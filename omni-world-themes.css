@@ -60,7 +60,10 @@ body[data-omni-theme] .omni-codex-stats article {
   border-radius: var(--world-radius) !important;
   box-shadow: var(--world-shadow) !important;
 }
+body[data-omni-theme] .card,
 body[data-omni-theme] .omni-panel,
+body[data-omni-theme] .omni-game-stage,
+body[data-omni-theme] .omni-game-panel,
 body[data-omni-theme] .omni-stat-card,
 body[data-omni-theme] .omni-game-card,
 body[data-omni-theme] .omni-shop-cosmetic,
