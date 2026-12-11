@@ -411,3 +411,65 @@ body[data-omni-theme] .omni-panel h3 { color:var(--world-text); }
     transition-duration:.01ms !important;
   }
 }
+
+
+/* Chaque monde possède aussi sa signature de mouvement, douce et reconnaissable. */
+body[data-omni-theme="aurora"] .omni-subpage-icon,
+body[data-omni-theme="aurora"] .omni-banner-emoji,
+body[data-omni-theme="aurora"] .omni-art-icon {
+  animation: omniAuroraFloat 5.6s ease-in-out infinite;
+}
+body[data-omni-theme="matrix"] .omni-arcade-online-dot,
+body[data-omni-theme="matrix"] .omni-live-pill span {
+  animation: omniMatrixSignal 2.8s ease-in-out infinite;
+}
+body[data-omni-theme="sunset"] .omni-subpage-icon,
+body[data-omni-theme="sunset"] .omni-banner-emoji,
+body[data-omni-theme="sunset"] .omni-art-icon {
+  animation: omniSunsetRise 4.8s ease-in-out infinite;
+}
+body[data-omni-theme="ocean"] .omni-logo-mark,
+body[data-omni-theme="ocean"] .omni-bot-avatar {
+  animation: omniOceanFloat 6.2s ease-in-out infinite;
+}
+body[data-omni-theme="nebula"] .omni-logo-mark::after,
+body[data-omni-theme="nebula"] .omni-codex-orb {
+  animation: omniNebulaOrbit 13s linear infinite;
+}
+@keyframes omniAuroraFloat {
+  0%,100% { transform:translateY(0) rotate(-2deg); filter:drop-shadow(0 0 12px rgba(90,238,206,.22)); }
+  50% { transform:translateY(-7px) rotate(2deg); filter:drop-shadow(0 0 23px rgba(90,238,206,.46)); }
+}
+@keyframes omniMatrixSignal {
+  0%,100% { opacity:.78; filter:drop-shadow(0 0 4px rgba(80,255,130,.35)); }
+  50% { opacity:1; filter:drop-shadow(0 0 12px rgba(80,255,130,.8)); }
+}
+@keyframes omniSunsetRise {
+  0%,100% { transform:translateY(2px) scale(1); filter:drop-shadow(0 7px 12px rgba(255,111,125,.18)); }
+  50% { transform:translateY(-5px) scale(1.035); filter:drop-shadow(0 9px 20px rgba(255,157,110,.4)); }
+}
+@keyframes omniOceanFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-5px); }
+}
+@keyframes omniNebulaOrbit {
+  from { transform:rotate(0deg) scale(1); opacity:.5; }
+  50% { transform:rotate(180deg) scale(1.055); opacity:1; }
+  to { transform:rotate(360deg) scale(1); opacity:.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-omni-theme="aurora"] .omni-subpage-icon,
+  body[data-omni-theme="aurora"] .omni-banner-emoji,
+  body[data-omni-theme="aurora"] .omni-art-icon,
+  body[data-omni-theme="matrix"] .omni-arcade-online-dot,
+  body[data-omni-theme="matrix"] .omni-live-pill span,
+  body[data-omni-theme="sunset"] .omni-subpage-icon,
+  body[data-omni-theme="sunset"] .omni-banner-emoji,
+  body[data-omni-theme="sunset"] .omni-art-icon,
+  body[data-omni-theme="ocean"] .omni-logo-mark,
+  body[data-omni-theme="ocean"] .omni-bot-avatar,
+  body[data-omni-theme="nebula"] .omni-logo-mark::after,
+  body[data-omni-theme="nebula"] .omni-codex-orb {
+    animation:none !important;
+  }
+}
