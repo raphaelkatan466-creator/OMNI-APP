@@ -2398,12 +2398,12 @@ const EFFECTS_LIST = [
 ];
 
 const THEMES_LIST = [
-  { id:"midnight", name:"Midnight Blue", icon:"🌙", cost:0, desc:"Le thème sombre original OMNI." },
-  { id:"aurora", name:"Aurore Boréale", icon:"🌌", cost:90, desc:"Des nuances turquoise et menthe." },
-  { id:"matrix", name:"Matrix Green", icon:"🧬", cost:140, desc:"Un univers hacker aux reflets verts." },
-  { id:"sunset", name:"Neon Sunset", icon:"🌅", cost:190, desc:"Un ciel cyberpunk rose et orange." },
-  { id:"ocean", name:"Deep Ocean", icon:"🌊", cost:240, desc:"Un monde bleu abyssal." },
-  { id:"nebula", name:"Nebula Violet", icon:"🪐", cost:320, desc:"Une galaxie violette et holographique." }
+  { id:"midnight", name:"Midnight Blue", icon:"🌙", cost:0, rarity:"STYLE DE DÉPART", desc:"L'identité OMNI originale : bleu électrique, violet discret, panneaux gamer et halos cyan." },
+  { id:"aurora", name:"Aurore Boréale", icon:"🌌", cost:90, rarity:"MONDE • NIVEAU 1", desc:"Une ambiance polaire : surfaces de verre, turquoise et menthe, bordures givrées et animations douces." },
+  { id:"matrix", name:"Matrix Green", icon:"🧬", cost:140, rarity:"MONDE • NIVEAU 2", desc:"Un terminal futuriste : typographie monospace, panneaux carrés, verts phosphorescents et lueurs système." },
+  { id:"sunset", name:"Neon Sunset", icon:"🌅", cost:190, rarity:"MONDE • NIVEAU 3", desc:"Un arcade au coucher du soleil : corail, rose et ambre, formes généreuses et reflets chaleureux." },
+  { id:"ocean", name:"Deep Ocean", icon:"🌊", cost:240, rarity:"MONDE • NIVEAU 4", desc:"Une plongée bleue : panneaux abyssaux, accents cyan, reliefs profonds et interfaces épurées." },
+  { id:"nebula", name:"Nebula Violet", icon:"🪐", cost:320, rarity:"MONDE • ULTIME", desc:"Une galaxie premium : lavande, violet et rose cosmique, halos holographiques et cartes lumineuses." }
 ];
 
 const AVATARS_LIST = [
@@ -2477,7 +2477,11 @@ function genererCartesCosmetiques(categorie) {
       ? "equiperCosmetique('" + categorie + "','" + item.id + "')"
       : "acheterCosmetique('" + categorie + "','" + item.id + "')";
     const price=owned ? "DÉJÀ POSSÉDÉ" : item.cost.toLocaleString("fr-FR") + " ⭐";
+    const themePreview=categorie==="themes"
+      ? '<span class="omni-shop-theme-preview preview-' + item.id + '" aria-hidden="true"></span>'
+      : "";
     return '<article class="cosmetic-card omni-shop-cosmetic ' + (owned ? "owned" : "locked") + '" style="--shop-card-index:' + index + '">' +
+      themePreview +
       '<span class="omni-shop-item-icon" aria-hidden="true">' + echapperHTMLOMNI(icon) + '</span>' +
       '<span class="omni-shop-rarity">' + echapperHTMLOMNI(item.rarity || "OBJET COSMÉTIQUE") + '</span>' +
       '<h4>' + echapperHTMLOMNI(item.name) + '</h4>' +
@@ -2522,7 +2526,23 @@ function changerCategorieBoutique(categorie) {
 function appliquerThemeOMNI() {
   const themes=THEMES_LIST.map(item => item.id);
   const chosen=themes.includes(state.activeTheme) ? state.activeTheme : "midnight";
+  if (!document.body) return;
   document.body.dataset.omniTheme=chosen;
+  document.documentElement.dataset.omniTheme=chosen;
+  const theme=THEMES_LIST.find(item => item.id===chosen);
+  document.documentElement.style.backgroundColor = ({
+    midnight:"#0b1020", aurora:"#0a1c20", matrix:"#06140b",
+    sunset:"#1d1020", ocean:"#081a2b", nebula:"#160f2c"
+  })[chosen] || "#0b1020";
+  document.body.classList.remove("omni-theme-switching");
+  void document.body.offsetWidth;
+  document.body.classList.add("omni-theme-switching");
+  window.clearTimeout(window.omniThemeSwitchTimer);
+  window.omniThemeSwitchTimer=window.setTimeout(() => {
+    document.body.classList.remove("omni-theme-switching");
+  }, 820);
+  const shopTitle=document.getElementById("shop-category-title");
+  if (shopTitle && omniShopCategory==="themes" && theme) shopTitle.textContent="Ambiance active : " + theme.name;
 }
 
 function equiperCosmetique(categorie,id) {
