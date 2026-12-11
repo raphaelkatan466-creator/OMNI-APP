@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "style.css", "script.js", "dilemmes.js", "manifest.json", "robots.txt",
+  "index.html", "style.css", "script.js", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -69,6 +69,14 @@ const canonical = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
 assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), "URL canonique manquante ou incorrecte.");
 assert.ok(/<meta name="robots" content="index, follow/.test(html), "Meta robots index/follow absente.");
 assert.ok(html.includes('href="./style.css"'), "Feuille de style absente.");
+assert.ok(html.includes('href="./omni-enhancements.css"'), "Couche de finition visuelle absente.");
+assert.ok(html.includes('src="omni-enhancements.js"'), "Interactions de finition absentes.");
+assert.ok(html.includes('id="main-content"') && html.includes("omni-skip-link"), "Lien d’accès direct au contenu absent.");
+assert.ok(css.includes(".omni-dilemme-options.has-answer") && css.includes("@keyframes omniDilemmeParticle"), "Animations de sélection des dilemmes absentes.");
+const enhancements = readFileSync("omni-enhancements.js", "utf8");
+assert.ok(enhancements.includes("window.voterDilemme = function"), "Animation et maintien des choix après validation absents.");
+assert.ok(enhancements.includes("synchroniserNavigation"), "Synchronisation accessible de la navigation absente.");
+assert.ok(enhancements.includes("CLAVIER : A / B OU 1 / 2"), "Aide clavier des dilemmes absente.");
 assert.ok(html.includes('src="script.js"'), "JavaScript principal absent.");
 assert.equal(manifest.start_url, "./");
 assert.equal(manifest.scope, "./");
