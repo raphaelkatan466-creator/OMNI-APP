@@ -357,11 +357,20 @@
 
 <!-- FIN DU NOUVEL ACCUEIL -->
 
-        <div class="card omni-profile-panel" style="display:flex; align-items:center; gap:20px;">
-          <div id="profile-avatar" style="font-size:55px; cursor:pointer;" onclick="changerAvatar()">🤖</div>
-          <div style="flex-grow:1;">
-            <input type="text" id="username-input" value="Joueur Cyber" onchange="sauvegarderProfil()">
+        <div class="card omni-profile-panel">
+          <div class="omni-profile-avatar-column">
+            <button type="button" id="profile-avatar" class="omni-profile-avatar" onclick="changerAvatar()" aria-label="Changer parmi les avatars OMNI débloqués" title="Clique pour faire défiler tes avatars débloqués">🤖</button>
+            <span class="omni-profile-avatar-hint">TON AVATAR</span>
+          </div>
+          <div class="omni-profile-details">
+            <input type="text" id="username-input" value="Joueur Cyber" maxlength="24" autocomplete="nickname" onchange="sauvegarderProfil()">
             <p id="profile-title-display" style="margin:8px 0 0 0; color:var(--neon-gold); font-weight:bold;">👑 Titre : Débutant Cyber | ⭐ Points OMNI : <span id="omni-points-display">100</span> pts</p>
+            <div class="omni-profile-photo-actions">
+              <button type="button" class="music-btn" onclick="choisirPhotoProfil()">📷 Importer une photo</button>
+              <button type="button" id="profile-photo-remove-btn" class="music-btn" onclick="retirerPhotoProfil()" hidden>↩ Retirer la photo</button>
+              <input type="file" id="profile-image-input" accept="image/png,image/jpeg,image/webp,image/gif" onchange="importerPhotoProfil(event)" hidden>
+            </div>
+            <p id="profile-photo-status" class="omni-profile-photo-status" role="status" aria-live="polite">Tes avatars achetés restent disponibles. Tu peux aussi importer une photo depuis tes fichiers.</p>
           </div>
         </div>
         <div class="card omni-profile-reset-panel" style="text-align:center;">
