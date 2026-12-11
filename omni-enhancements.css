@@ -462,6 +462,8 @@ main.content select:focus, main.content textarea:focus {
   .bottom-nav .nav-item { min-height: 51px; font-size: 9px; }
   #page-dilemme .omni-dilemme-card { padding: 18px !important; border-radius: 22px; }
   #page-dilemme .omni-dilemme-options { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  #page-dilemme .omni-dilemme-choice-a,
+  #page-dilemme .omni-dilemme-choice-b { grid-column: 1; grid-row: auto; }
   #page-dilemme .omni-dilemme-choice { min-height: 220px; padding: 51px 15px 20px; }
   #page-dilemme .omni-dilemme-choice-art { max-width: 310px; height: 112px; }
   #page-dilemme .omni-dilemme-versus { width: 39px; height: 39px; margin: -2px auto; }
