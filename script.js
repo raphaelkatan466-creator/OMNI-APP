@@ -38,7 +38,7 @@ function omniStorageRemove(key) {
 
 const state = {
   username: "Joueur Cyber", userAvatar: "🤖", profileImage: "",
-  profileGallery: [], unlockedProfileSlots: ["profile-slot-1"],
+  profileGallery: [], unlockedProfileSlots: [],
   pizzas: 0, clickPower: 1, pizzasPerSec: 0, omniPoints: 0,
   pizzaClicks: 0,
   activeSkin: "🍕", unlockedSkins: ["🍕"],
@@ -103,12 +103,15 @@ function chargerDonnees() {
           !/^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(state.profileImage)) {
         state.profileImage = "";
       }
-      if (!Array.isArray(state.unlockedProfileSlots)) state.unlockedProfileSlots=["profile-slot-1"];
-      const validProfileSlotIds=["profile-slot-1",...PROFILE_GALLERY_SLOTS.map(item=>item.id)];
-      state.unlockedProfileSlots=[...new Set(["profile-slot-1",...state.unlockedProfileSlots.filter(id=>validProfileSlotIds.includes(id))])];
+      if (!Array.isArray(state.unlockedProfileSlots)) state.unlockedProfileSlots=[];
+      const validProfileSlotIds=PROFILE_GALLERY_SLOTS.map(item=>item.id);
+      state.unlockedProfileSlots=[...new Set(state.unlockedProfileSlots.filter(id=>validProfileSlotIds.includes(id)))];
       if (!Array.isArray(state.profileGallery)) state.profileGallery=[];
       if (state.profileImage && !state.profileGallery.some(photo=>photo && photo.data===state.profileImage)) {
         state.profileGallery.unshift({id:"profile-photo-legacy",name:"Photo de profil",data:state.profileImage});
+      }
+      if ((state.profileImage || state.profileGallery.length>0) && state.unlockedProfileSlots.length===0) {
+        state.unlockedProfileSlots.push("profile-slot-1");
       }
       state.profileGallery=state.profileGallery
         .filter(photo=>photo && typeof photo.id==="string" && typeof photo.name==="string" &&
@@ -906,7 +909,7 @@ function actualiserAvatarProfil() {
 }
 
 function compterEmplacementsGalerieProfil() {
-  return Math.min(6,Math.max(1,Array.isArray(state.unlockedProfileSlots) ? state.unlockedProfileSlots.length : 1));
+  return Math.min(6,Math.max(0,Array.isArray(state.unlockedProfileSlots) ? state.unlockedProfileSlots.length : 0));
 }
 
 function actualiserGalerieProfil() {
@@ -915,8 +918,8 @@ function actualiserGalerieProfil() {
   const slotsLabel=document.getElementById("profile-gallery-slots");
   const photos=Array.isArray(state.profileGallery) ? state.profileGallery : [];
   const capacity=compterEmplacementsGalerieProfil();
-  if (count) count.textContent=photos.length+" / "+capacity+" photo"+(capacity>1?"s":"");
-  if (slotsLabel) slotsLabel.textContent=capacity+" emplacement"+(capacity>1?"s":"")+" débloqué"+(capacity>1?"s":"")+" sur 6";
+  if (count) count.textContent=photos.length+" photo"+(photos.length>1?"s":"")+" enregistrée"+(photos.length>1?"s":"");
+  if (slotsLabel) slotsLabel.textContent=capacity+" / 6 emplacement"+(capacity>1?"s":"")+" débloqué"+(capacity>1?"s":"");
 
   if (!grid) {
     actualiserAvatarProfil();
@@ -2859,11 +2862,12 @@ const AVATARS_LIST = [
 ];
 
 const PROFILE_GALLERY_SLOTS = [
-  {id:"profile-slot-2",name:"Album photo • 2e place",icon:"📷",cost:50,rarity:"EXTENSION • NIVEAU 1",desc:"Ajoute un deuxième souvenir à ta galerie de profil."},
-  {id:"profile-slot-3",name:"Album photo • 3e place",icon:"🖼️",cost:90,rarity:"EXTENSION • NIVEAU 2",desc:"Conserve une troisième image et change de photo quand tu veux."},
-  {id:"profile-slot-4",name:"Album photo • 4e place",icon:"🌠",cost:150,rarity:"EXTENSION • NIVEAU 3",desc:"Un emplacement de plus pour tes créations et tes images préférées."},
-  {id:"profile-slot-5",name:"Album photo • 5e place",icon:"💎",cost:230,rarity:"EXTENSION • NIVEAU 4",desc:"Agrandis ta collection personnelle avec une cinquième photo."},
-  {id:"profile-slot-6",name:"Album photo • 6e place",icon:"👑",cost:340,rarity:"EXTENSION • ULTIME",desc:"Débloque la capacité maximale de ta galerie OMNI."}
+  {id:"profile-slot-1",name:"Album photo • 1re place",icon:"📷",cost:40,rarity:"EXTENSION • DÉPART",desc:"Débloque ton premier emplacement pour importer une photo de profil."},
+  {id:"profile-slot-2",name:"Album photo • 2e place",icon:"🖼️",cost:70,rarity:"EXTENSION • NIVEAU 1",desc:"Garde une deuxième image dans ta galerie personnelle."},
+  {id:"profile-slot-3",name:"Album photo • 3e place",icon:"🌠",cost:110,rarity:"EXTENSION • NIVEAU 2",desc:"Conserve une troisième image et change de photo quand tu veux."},
+  {id:"profile-slot-4",name:"Album photo • 4e place",icon:"💎",cost:180,rarity:"EXTENSION • NIVEAU 3",desc:"Un emplacement de plus pour tes créations et tes images préférées."},
+  {id:"profile-slot-5",name:"Album photo • 5e place",icon:"🪩",cost:260,rarity:"EXTENSION • NIVEAU 4",desc:"Agrandis ta collection personnelle avec une cinquième photo."},
+  {id:"profile-slot-6",name:"Album photo • 6e place",icon:"👑",cost:380,rarity:"EXTENSION • ULTIME",desc:"Débloque la capacité maximale de ta galerie OMNI."}
 ];
 
 const SHOP_CATEGORIES = {
