@@ -529,7 +529,7 @@ function programmerPasRadio(station,step,when) {
     programmerNoteRadio(185,.085,.012*drums.snare,"triangle",when,115);
   }
 
-  if (beat%2===2 && drums.hat>0) {
+  if (beat%2===0 && drums.hat>0) {
     programmerBruitRadio(when,.035,.017*drums.hat,"highpass",7800);
   }
 
@@ -2679,9 +2679,9 @@ window.onload = () => {
     raveButton.textContent = state.raveMode ? "🟢 Mode Rave : ON" : "🔴 Mode Rave : OFF";
     raveButton.setAttribute("aria-pressed",String(state.raveMode));
   }
-  if (state.raveMode && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (state.raveMode && !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     creerParticuleRave();
-    raveEmojiInterval = setInterval(creerParticuleRave,950);
+    raveEmojiInterval = setInterval(creerParticuleRave,560);
   }
   if (crtOverlay) crtOverlay.style.display = state.crtMode ? "block" : "none";
   if (crtButton) crtButton.setAttribute("aria-pressed",String(state.crtMode));
@@ -4880,7 +4880,7 @@ function synchroniserEffetsAmbiants() {
   }
   if (state.raveMode && (raveEmojiInterval === null || raveEmojiInterval === undefined)) {
     creerParticuleRave();
-    raveEmojiInterval = setInterval(creerParticuleRave, 950);
+    raveEmojiInterval = setInterval(creerParticuleRave, 560);
   }
   if (radioIsPlaying && audioCtx) {
     audioCtx.resume().then(() => {

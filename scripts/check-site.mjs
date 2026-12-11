@@ -69,5 +69,7 @@ assert.ok(js.includes("function filtrerCodex(") && js.includes("function recherc
 assert.ok(js.includes('enregistrerDecouverte("matrix-hacker")'), "Découverte Matrix silencieuse absente.");
 assert.ok(!js.includes('alert("💻 MODE MATRIX ACTIVÉ !")'), "L'easter egg Matrix ne doit pas afficher d'alerte.");
 assert.ok(js.includes("MIDNIGHT PULSE") && js.includes("QUANTUM BLOOM"), "Stations musicales supplémentaires absentes.");
+assert.ok(js.includes("function programmerKickRadio(") && js.includes("function programmerBruitRadio("), "Percussions synthétisées absentes.");
+assert.ok(js.includes("if (beat%2===0 && drums.hat>0)"), "Motif de charleston du séquenceur invalide.");
 assert.ok(css.includes(".omni-click-effect.fx-fire") && css.includes(".omni-click-effect.fx-rainbow"), "Effets de clic cosmétiques absents.");
 console.log("OMNI-APP : contrôles statiques réussis (fichiers, IDs, handlers, boutique, Codex, audio, keyframes, performances, tactile et SEO).");
