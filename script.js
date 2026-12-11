@@ -1039,7 +1039,7 @@ function creerEntreePhotoGalerie(fichier,index) {
           context.drawImage(image,(taille-largeur)/2,(taille-hauteur)/2,largeur,hauteur);
           let data=context.canvas.toDataURL("image/webp",.76);
           if (!data.startsWith("data:image/webp;")) data=context.canvas.toDataURL("image/jpeg",.74);
-          if (data.length>350000) {
+          if (data.length>220000) {
             canvas.width=192;
             canvas.height=192;
             const compact=canvas.getContext("2d");
@@ -1050,10 +1050,24 @@ function creerEntreePhotoGalerie(fichier,index) {
             const miniWidth=image.naturalWidth*miniRatio;
             const miniHeight=image.naturalHeight*miniRatio;
             compact.drawImage(image,(192-miniWidth)/2,(192-miniHeight)/2,miniWidth,miniHeight);
-            data=compact.canvas.toDataURL("image/webp",.68);
-            if (!data.startsWith("data:image/webp;")) data=compact.canvas.toDataURL("image/jpeg",.68);
+            data=compact.canvas.toDataURL("image/webp",.66);
+            if (!data.startsWith("data:image/webp;")) data=compact.canvas.toDataURL("image/jpeg",.64);
           }
-          if (data.length>350000) throw new Error("Image trop volumineuse après compression.");
+          if (data.length>220000) {
+            canvas.width=160;
+            canvas.height=160;
+            const compact=canvas.getContext("2d");
+            if (!compact) throw new Error("Compression impossible.");
+            compact.fillStyle="#101a2d";
+            compact.fillRect(0,0,160,160);
+            const miniRatio=Math.max(160/image.naturalWidth,160/image.naturalHeight);
+            const miniWidth=image.naturalWidth*miniRatio;
+            const miniHeight=image.naturalHeight*miniRatio;
+            compact.drawImage(image,(160-miniWidth)/2,(160-miniHeight)/2,miniWidth,miniHeight);
+            data=compact.canvas.toDataURL("image/webp",.56);
+            if (!data.startsWith("data:image/webp;")) data=compact.canvas.toDataURL("image/jpeg",.54);
+          }
+          if (data.length>220000) throw new Error("Image trop volumineuse après compression.");
           const name=String(fichier.name||"Photo OMNI").replace(/\.[^.]+$/,"").slice(0,32) || "Photo OMNI";
           resolve({id:"profile-photo-"+Date.now()+"-"+index+"-"+Math.random().toString(36).slice(2,7),name,data});
         } catch(error) { reject(error); }
