@@ -2099,65 +2099,350 @@ function detruireSouciGeant() {
 
 // BOUTIQUE COSMÉTIQUE
 const SKINS_LIST = [
-  { id: '🍕', name: 'Pizza Classique', cost: 0 },
-  { id: '👑', name: 'Pizza Royale', cost: 50 },
-  { id: '🌌', name: 'Pizza Cosmique', cost: 100 }
+  { id:"🍕", name:"Pizza Classique", cost:0, desc:"La pizza originale du quartier OMNI.", rarity:"COMMUN" },
+  { id:"👑", name:"Pizza Royale", cost:50, desc:"Une pizza digne du trône cosmique.", rarity:"RARE" },
+  { id:"🌌", name:"Pizza Galaxie", cost:100, desc:"Un goût venu des nébuleuses.", rarity:"ÉPIQUE" },
+  { id:"🤖", name:"Pizza Cyber-Bot", cost:180, desc:"Assemblage robotique et croûte futuriste.", rarity:"ÉPIQUE" },
+  { id:"🍩", name:"Pizza Donut", cost:260, desc:"Une recette sucrée totalement inattendue.", rarity:"RARE" },
+  { id:"🐉", name:"Pizza Dragon", cost:390, desc:"Une apparence légendaire aux reflets ardents.", rarity:"LÉGENDAIRE" },
+  { id:"💎", name:"Pizza Cristal", cost:560, desc:"Des facettes lumineuses et précieuses.", rarity:"LÉGENDAIRE" },
+  { id:"🌋", name:"Pizza Magma", cost:800, desc:"La puissance du noyau terrestre.", rarity:"MYTHIQUE" }
 ];
+
 const EFFECTS_LIST = [
-  { id: 'cyan', name: 'Étincelles Cyan', cost: 0 },
-  { id: 'fire', name: 'Flammes 🔥', cost: 40 }
+  { id:"cyan", name:"Étincelles Cyan", icon:"✨", cost:0, desc:"Une onde lumineuse bleue à chaque clic." },
+  { id:"fire", name:"Flammes", icon:"🔥", cost:40, desc:"Des étincelles ardentes et rapides." },
+  { id:"purple", name:"Éclat Plasma", icon:"💜", cost:90, desc:"Un anneau violet électrisant." },
+  { id:"gold", name:"Poussière Stellaire", icon:"🌟", cost:140, desc:"Des particules dorées scintillantes." },
+  { id:"matrix", name:"Code Vert", icon:"💚", cost:190, desc:"Des symboles verts façon hacker." },
+  { id:"rainbow", name:"Prisme Arc-en-ciel", icon:"🌈", cost:260, desc:"Un dégradé multicolore en expansion." }
 ];
-function genererBoutiqueCosmetique() {
-  const grid = document.getElementById("pizza-skins-grid");
-  if(grid) {
-    grid.innerHTML = SKINS_LIST.map(s => {
-      const owned = state.unlockedSkins.includes(s.id);
-      return `<div class="cosmetic-card ${owned ? 'owned' : ''}">
-        <span style="font-size:45px;">${s.id}</span>
-        <h4 style="margin:10px 0 5px 0;">${s.name}</h4>
-        <p style="color:var(--neon-gold); font-size:13px; margin:0 0 10px 0;">${s.cost} ⭐</p>
-        ${owned ? 
-          `<button class="music-btn" onclick="equiperSkin('${s.id}')">${state.activeSkin === s.id ? 'Équipé ✅' : 'Équiper'}</button>` :
-          `<button class="btn" style="padding:6px; font-size:13px;" onclick="acheterSkin('${s.id}',${s.cost})">Acheter</button>`
-        }
-      </div>`;
-    }).join("");
-  }
-}
-function acheterSkin(id) {
-  const skin = SKINS_LIST.find(item => item.id === id);
-  if (!skin) return;
-  if (state.unlockedSkins.includes(id)) {
-    equiperSkin(id);
-    return;
-  }
-  if (state.omniPoints < skin.cost) {
-    jouerEffetSonore("error");
-    alert("Points OMNI ⭐ insuffisants !");
-    return;
-  }
-  state.omniPoints -= skin.cost;
-  state.unlockedSkins.push(id);
-  equiperSkin(id,true);
-  rafraichirAffichagePizza();
-}
-function equiperSkin(id, nouvelAchat = false) {
-  if (!state.unlockedSkins.includes(id)) return;
-  const changed = state.activeSkin !== id;
-  state.activeSkin = id;
-  const pizzaEl = document.getElementById("pizza-gigante");
-  if (pizzaEl) {
-    pizzaEl.innerText = id;
-    pizzaEl.classList.remove("clicked","skin-equipped");
-    void pizzaEl.offsetWidth;
-    pizzaEl.classList.add("skin-equipped");
-    setTimeout(() => pizzaEl.classList.remove("skin-equipped"),500);
-  }
-  if (changed) jouerEffetSonore(nouvelAchat ? "purchase" : "equip");
-  genererBoutiqueCosmetique();
+
+const THEMES_LIST = [
+  { id:"midnight", name:"Midnight Blue", icon:"🌙", cost:0, desc:"Le thème sombre original OMNI." },
+  { id:"aurora", name:"Aurore Boréale", icon:"🌌", cost:90, desc:"Des nuances turquoise et menthe." },
+  { id:"matrix", name:"Matrix Green", icon:"🧬", cost:140, desc:"Un univers hacker aux reflets verts." },
+  { id:"sunset", name:"Neon Sunset", icon:"🌅", cost:190, desc:"Un ciel cyberpunk rose et orange." },
+  { id:"ocean", name:"Deep Ocean", icon:"🌊", cost:240, desc:"Un monde bleu abyssal." },
+  { id:"nebula", name:"Nebula Violet", icon:"🪐", cost:320, desc:"Une galaxie violette et holographique." }
+];
+
+const AVATARS_LIST = [
+  { id:"🤖", name:"Mini-Bot", icon:"🤖", cost:0, desc:"Ton compagnon de départ." },
+  { id:"👽", name:"Alien Nova", icon:"👽", cost:60, desc:"Un visiteur venu d’ailleurs." },
+  { id:"👑", name:"Roi Cosmique", icon:"👑", cost:100, desc:"Le symbole du commandant OMNI." },
+  { id:"🦊", name:"Renard Pixel", icon:"🦊", cost:140, desc:"Rapide, malin et lumineux." },
+  { id:"🥷", name:"Ninja Néon", icon:"🥷", cost:180, desc:"Silencieux dans le cyber-espace." },
+  { id:"🦁", name:"Lion Stellaire", icon:"🦁", cost:230, desc:"Le gardien de la constellation." },
+  { id:"👾", name:"Pixel Invader", icon:"👾", cost:290, desc:"Un classique de l’arcade." },
+  { id:"🐉", name:"Dragon Nova", icon:"🐉", cost:380, desc:"Un avatar mythique et rare." }
+];
+
+const SHOP_CATEGORIES = {
+  skins:{list:SKINS_LIST,unlockedKey:"unlockedSkins",title:"Skins de pizza",gridId:"pizza-skins-grid"},
+  effects:{list:EFFECTS_LIST,unlockedKey:"unlockedEffects",title:"Effets de clic",gridId:"click-effects-grid"},
+  themes:{list:THEMES_LIST,unlockedKey:"unlockedThemes",title:"Thèmes de l'univers",gridId:"theme-shop-grid"},
+  avatars:{list:AVATARS_LIST,unlockedKey:"unlockedAvatars",title:"Avatars de profil",gridId:"avatar-shop-grid"}
+};
+
+let omniShopCategory = "skins";
+let omniCodexFilter = "all";
+let omniCodexSearch = "";
+
+function enregistrerDecouverte(id) {
+  if (typeof id!=="string" || !/^[a-z0-9-]{1,48}$/.test(id)) return;
+  if (!Array.isArray(state.discoveries)) state.discoveries=[];
+  if (state.discoveries.includes(id)) return;
+  state.discoveries.push(id);
   sauvegarderDonnees();
+  if (document.getElementById("codex-grid")) actualiserCodex();
 }
 
+function echapperHTMLOMNI(value) {
+  return String(value).replace(/[&<>"']/g,char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function afficherRetourBoutique(message,tone="success") {
+  const feedback=document.getElementById("shop-feedback");
+  if (!feedback) return;
+  feedback.textContent=message;
+  feedback.dataset.tone=tone;
+}
+
+function cosmetiquePossede(categorie,id) {
+  const config=SHOP_CATEGORIES[categorie];
+  return Boolean(config && Array.isArray(state[config.unlockedKey]) && state[config.unlockedKey].includes(id));
+}
+
+function cosmetiqueEquipe(categorie,id) {
+  if (categorie==="skins") return state.activeSkin===id;
+  if (categorie==="effects") return state.activeEffect===id;
+  if (categorie==="themes") return state.activeTheme===id;
+  if (categorie==="avatars") return state.userAvatar===id;
+  return false;
+}
+
+function genererCartesCosmetiques(categorie) {
+  const config=SHOP_CATEGORIES[categorie];
+  const grid=config && document.getElementById(config.gridId);
+  if (!config || !grid) return;
+
+  grid.innerHTML=config.list.map((item,index) => {
+    const owned=cosmetiquePossede(categorie,item.id);
+    const equipped=cosmetiqueEquipe(categorie,item.id);
+    const icon=item.icon || item.id;
+    const label=equipped ? "ÉQUIPÉ ✓" : owned ? "ÉQUIPER" : "DÉBLOQUER";
+    const action=owned
+      ? "equiperCosmetique('" + categorie + "','" + item.id + "')"
+      : "acheterCosmetique('" + categorie + "','" + item.id + "')";
+    const price=owned ? "DÉJÀ POSSÉDÉ" : item.cost.toLocaleString("fr-FR") + " ⭐";
+    return '<article class="cosmetic-card omni-shop-cosmetic ' + (owned ? "owned" : "locked") + '" style="--shop-card-index:' + index + '">' +
+      '<span class="omni-shop-item-icon" aria-hidden="true">' + echapperHTMLOMNI(icon) + '</span>' +
+      '<span class="omni-shop-rarity">' + echapperHTMLOMNI(item.rarity || "OBJET COSMÉTIQUE") + '</span>' +
+      '<h4>' + echapperHTMLOMNI(item.name) + '</h4>' +
+      '<p class="omni-shop-item-description">' + echapperHTMLOMNI(item.desc) + '</p>' +
+      '<span class="omni-shop-item-price">' + price + '</span>' +
+      '<button type="button" class="' + (owned ? "music-btn" : "btn") + '"' + (equipped ? " disabled" : "") + ' onclick="' + action + '">' + label + '</button>' +
+      '</article>';
+  }).join("");
+}
+
+function compterObjetsPossedes() {
+  return Object.entries(SHOP_CATEGORIES).reduce((total,entry) => {
+    const config=entry[1];
+    const owned=Array.isArray(state[config.unlockedKey]) ? state[config.unlockedKey] : [];
+    return total + config.list.filter(item => owned.includes(item.id)).length;
+  },0);
+}
+
+function mettreAJourCompteursBoutique() {
+  const points=document.getElementById("shop-points-value");
+  const owned=document.getElementById("shop-owned-count");
+  if (points) points.textContent=Math.floor(state.omniPoints).toLocaleString("fr-FR");
+  if (owned) owned.textContent=compterObjetsPossedes() + " / 28 objets possédés";
+}
+
+function changerCategorieBoutique(categorie) {
+  if (!SHOP_CATEGORIES[categorie]) return;
+  omniShopCategory=categorie;
+  document.querySelectorAll("[data-shop-category]").forEach(button => {
+    const active=button.dataset.shopCategory===categorie;
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-selected",String(active));
+  });
+  document.querySelectorAll("[data-shop-panel]").forEach(panel => {
+    panel.hidden=panel.dataset.shopPanel!==categorie;
+  });
+  const title=document.getElementById("shop-category-title");
+  if (title) title.textContent=SHOP_CATEGORIES[categorie].title;
+  mettreAJourCompteursBoutique();
+}
+
+function appliquerThemeOMNI() {
+  const themes=THEMES_LIST.map(item => item.id);
+  const chosen=themes.includes(state.activeTheme) ? state.activeTheme : "midnight";
+  document.body.dataset.omniTheme=chosen;
+}
+
+function equiperCosmetique(categorie,id) {
+  if (!cosmetiquePossede(categorie,id)) return false;
+  const changed=!cosmetiqueEquipe(categorie,id);
+
+  if (categorie==="skins") {
+    state.activeSkin=id;
+    const pizza=document.getElementById("pizza-gigante");
+    if (pizza) {
+      pizza.textContent=id;
+      pizza.classList.remove("clicked","skin-equipped");
+      void pizza.offsetWidth;
+      pizza.classList.add("skin-equipped");
+      setTimeout(() => pizza.classList.remove("skin-equipped"),550);
+    }
+  } else if (categorie==="effects") {
+    state.activeEffect=id;
+  } else if (categorie==="themes") {
+    state.activeTheme=id;
+    appliquerThemeOMNI();
+  } else if (categorie==="avatars") {
+    state.userAvatar=id;
+    const avatar=document.getElementById("profile-avatar");
+    if (avatar) avatar.textContent=id;
+  }
+
+  if (changed) jouerEffetSonore("equip");
+  afficherRetourBoutique(changed ? "✨ Objet équipé. Ton univers vient de changer !" : "Cet objet est déjà équipé.");
+  genererBoutiqueCosmetique();
+  sauvegarderDonnees();
+  return true;
+}
+
+function acheterCosmetique(categorie,id) {
+  const config=SHOP_CATEGORIES[categorie];
+  const item=config && config.list.find(entry => entry.id===id);
+  if (!item) return false;
+
+  if (cosmetiquePossede(categorie,id)) {
+    equiperCosmetique(categorie,id);
+    return true;
+  }
+  if (state.omniPoints<item.cost) {
+    jouerEffetSonore("error");
+    afficherRetourBoutique("Il te manque " + (item.cost-state.omniPoints).toLocaleString("fr-FR") + " ⭐ pour débloquer cet objet.","error");
+    return false;
+  }
+
+  state.omniPoints-=item.cost;
+  state[config.unlockedKey].push(id);
+  if (categorie==="skins") enregistrerDecouverte("first-skin");
+  if (categorie==="effects") enregistrerDecouverte("first-effect");
+  if (categorie==="themes") enregistrerDecouverte("first-theme");
+  if (categorie==="avatars") enregistrerDecouverte("first-avatar");
+
+  jouerEffetSonore("purchase");
+  equiperCosmetique(categorie,id);
+  afficherRetourBoutique("Débloqué : " + item.name + " ! Il est maintenant dans ton inventaire.","success");
+  sauvegarderDonnees();
+  return true;
+}
+
+function acheterSkin(id) { return acheterCosmetique("skins",id); }
+function equiperSkin(id) { return equiperCosmetique("skins",id); }
+
+function genererBoutiqueCosmetique() {
+  Object.keys(SHOP_CATEGORIES).forEach(genererCartesCosmetiques);
+  mettreAJourCompteursBoutique();
+  changerCategorieBoutique(omniShopCategory);
+}
+
+const CODEX_CHALLENGES = [
+  {id:"matrix-hacker",category:"secrets",title:"Matrix Hacker",icon:"🟢",description:"Un vieux signal caché a révélé le mode Matrix."},
+  {id:"rave-circuit",category:"secrets",title:"Rave Circuit",icon:"🎛️",description:"Tu as activé l'ambiance Rave pour la première fois."},
+  {id:"first-private-note",category:"secrets",title:"Message scellé",icon:"🔒",description:"Tu as écrit ta première note privée. Son contenu reste dans ton carnet."},
+  {id:"first-card",category:"challenges",title:"Première découverte",icon:"🎴",description:"Tu as révélé ta première carte cosmique."},
+  {id:"full-card-set",category:"challenges",title:"Collection complète",icon:"🏆",description:"Tu as découvert les six cartes cosmiques."},
+  {id:"first-skin",category:"challenges",title:"Style personnel",icon:"🍕",description:"Tu as débloqué ton premier skin de pizza."},
+  {id:"first-effect",category:"challenges",title:"Effet spécial",icon:"✨",description:"Tu as débloqué ton premier effet de clic."},
+  {id:"first-theme",category:"challenges",title:"Architecte d'univers",icon:"🌌",description:"Tu as obtenu un thème supplémentaire."},
+  {id:"first-avatar",category:"challenges",title:"Compagnon trouvé",icon:"🤖",description:"Tu as obtenu un avatar supplémentaire."},
+  {id:"first-time-capsule",category:"challenges",title:"Voyage temporel",icon:"⏳",description:"Tu as scellé ta première capsule temporelle."},
+  {id:"pizza-centurion",category:"challenges",title:"Centurion de la pizza",icon:"💯",description:"Tu as cliqué cent fois sur la pizza géante."},
+  {id:"first-wheel-spin",category:"challenges",title:"Première chance",icon:"🎡",description:"Tu as tenté ta chance avec la Grande Roue OMNI."}
+];
+
+function obtenirEntreesCodex() {
+  const entries=[];
+  Object.entries(SHOP_CATEGORIES).forEach(([categorie,config]) => {
+    config.list.forEach(item => {
+      entries.push({
+        id:"store-" + categorie + "-" + item.id,
+        category:"store",
+        title:item.name,
+        icon:item.icon || item.id,
+        description:item.desc,
+        unlocked:cosmetiquePossede(categorie,item.id),
+        status:cosmetiqueEquipe(categorie,item.id) ? "ÉQUIPÉ" : "OBJET COSMÉTIQUE"
+      });
+    });
+  });
+
+  cardsList.forEach(card => {
+    const quantity=Math.max(0,Number(state.cardsCollection && state.cardsCollection[card.id])||0);
+    entries.push({
+      id:"card-" + card.id,
+      category:"collection",
+      title:card.name,
+      icon:card.icon,
+      description:card.rarity + (quantity>0 ? " • Obtenue ×" + quantity : " • Carte à découvrir"),
+      unlocked:quantity>0,
+      status:quantity>0 ? "CARTE OBTENUE" : "CARTE VERROUILLÉE"
+    });
+  });
+
+  CODEX_CHALLENGES.forEach(item => {
+    const unlocked=Array.isArray(state.discoveries) && state.discoveries.includes(item.id);
+    entries.push({
+      id:"discovery-" + item.id,
+      category:item.category,
+      title:item.title,
+      icon:item.icon,
+      description:item.description,
+      unlocked,
+      status:item.category==="secrets" ? "SECRET" : "DÉFI"
+    });
+  });
+  return entries;
+}
+
+function actualiserCodex() {
+  const grid=document.getElementById("codex-grid");
+  if (!grid) return;
+  const entries=obtenirEntreesCodex();
+  const visibles=entries.filter(item => {
+    const categoryMatch=omniCodexFilter==="all" || item.category===omniCodexFilter;
+    const searchText=item.unlocked
+      ? (item.title + " " + item.description + " " + item.category).toLocaleLowerCase("fr")
+      : ("mystere verrouille " + item.category);
+    return categoryMatch && searchText.includes(omniCodexSearch);
+  });
+  const unlocked=entries.filter(item => item.unlocked);
+  const setText=(id,value) => {
+    const node=document.getElementById(id);
+    if (node) node.textContent=String(value);
+  };
+
+  setText("codex-unlocked-count",unlocked.length);
+  setText("codex-total-count",entries.length);
+  setText("codex-secret-count",unlocked.filter(item => item.category==="secrets").length);
+  setText("codex-collection-count",entries.filter(item => item.category==="collection" && item.unlocked).length);
+  setText("codex-challenge-count",unlocked.filter(item => item.category==="challenges").length);
+  setText("codex-reward-count",unlocked.filter(item => item.category==="store").length);
+  setText("codex-private-note-count",Array.isArray(state.secrets) ? state.secrets.length : 0);
+
+  const progress=document.getElementById("codex-progress-fill");
+  if (progress) progress.style.width=(entries.length ? unlocked.length/entries.length*100 : 0) + "%";
+  const label=document.getElementById("codex-progress-label");
+  if (label) {
+    label.textContent=unlocked.length===0
+      ? "Ton aventure commence ici."
+      : unlocked.length===entries.length
+        ? "Collection complète ! Tu as exploré tous les recoins d'OMNI."
+        : unlocked.length + " découvertes réunies. Continue ton exploration.";
+  }
+
+  grid.innerHTML=visibles.map(item => {
+    const title=item.unlocked ? item.title : "Signal non identifié";
+    const description=item.unlocked ? item.description : "Continue d'explorer OMNI pour révéler cette entrée.";
+    const icon=item.unlocked ? item.icon : "🔒";
+    const status=item.unlocked ? item.status : "VERROUILLÉ";
+    return '<article class="omni-codex-item ' + (item.unlocked ? "is-unlocked" : "is-locked") + '" data-category="' + item.category + '">' +
+      '<span class="omni-codex-item-icon" aria-hidden="true">' + echapperHTMLOMNI(icon) + '</span>' +
+      '<div class="omni-codex-item-copy"><strong>' + echapperHTMLOMNI(title) + '</strong>' +
+      '<p>' + echapperHTMLOMNI(description) + '</p><small>' + echapperHTMLOMNI(status) + '</small></div>' +
+      '<span class="omni-codex-item-status">' + (item.unlocked ? "✓" : "◈") + '</span></article>';
+  }).join("");
+
+  if (!visibles.length) grid.innerHTML='<p class="omni-codex-empty">Aucune entrée ne correspond à cette recherche.</p>';
+}
+
+function filtrerCodex(categorie) {
+  const allowed=["all","secrets","collection","store","challenges"];
+  omniCodexFilter=allowed.includes(categorie) ? categorie : "all";
+  document.querySelectorAll("[data-codex-filter]").forEach(button => {
+    const active=button.dataset.codexFilter===omniCodexFilter;
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-pressed",String(active));
+  });
+  actualiserCodex();
+}
+
+function rechercherCodex(value) {
+  omniCodexSearch=String(value||"").trim().toLocaleLowerCase("fr").slice(0,80);
+  actualiserCodex();
+}
+
+// FIN MEGA STORE & CODEX
 
 // ROUE OMNI — UNE TENTATIVE PAR JOUR CALENDAIRE
 let wheelCanvas, wheelCtx;
