@@ -7061,7 +7061,7 @@ body.omni-page-hidden *::after {
 .omni-shop-toolbar { display:flex; justify-content:space-between; align-items:end; gap:12px; margin:24px 2px 14px; }
 .omni-shop-toolbar h3 { margin:4px 0 0; color:#f1f7ff; font-size:clamp(22px,4vw,29px); }
 .omni-shop-owned-count { padding:7px 11px; border:1px solid #53667c; border-radius:999px; background:#142036; color:#bcd3e8; font-size:11px; white-space:nowrap; }
-.omni-shop-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; margin-bottom:15px; }
+.omni-shop-tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; margin-bottom:15px; }
 .omni-shop-tab { min-height:56px; display:flex; justify-content:center; align-items:center; gap:8px; border:1px solid #344964; border-radius:13px; background:linear-gradient(145deg,#17263e,#10192d); color:#b8c9dc; font-weight:850; letter-spacing:.2px; transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease; }
 .omni-shop-tab span { font-size:19px; }
 .omni-shop-tab.active { color:#fff; border-color:#6edfff; background:linear-gradient(125deg,#17456a,#32255f); box-shadow:0 0 20px #38dfff20,inset 0 0 18px #65dfff10; }
