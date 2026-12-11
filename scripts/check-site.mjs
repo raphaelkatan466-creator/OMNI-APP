@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+
+const requiredFiles = [
+  "index.html", "style.css", "script.js", "manifest.json", "robots.txt",
+  "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f23f.html"
+];
+for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
+
+const html = readFileSync("index.html", "utf8");
+const js = readFileSync("script.js", "utf8");
+const manifest = JSON.parse(readFileSync("manifest.json", "utf8"));
+const robots = readFileSync("robots.txt", "utf8");
+const sitemap = readFileSync("sitemap.xml", "utf8");
+const verification = readFileSync("googleb4eb5c2ae843f.html", "utf8").trim();
+
+const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
+assert.deepEqual([...new Set(duplicates)], [], "Les identifiants HTML doivent être uniques.");
+const idSet = new Set(ids);
+const references = [...js.matchAll(/getElementById\(["']([^"']+)["']\)/g)].map(match=>match[1]);
+const missingIds = [...new Set(references.filter(id=>!idSet.has(id)))];
+assert.deepEqual(missingIds, [], `Éléments HTML référencés mais absents : ${missingIds.join(", ")}`);
+
+const functions = new Set([...js.matchAll(/(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/g)].map(match=>match[1]));
+const inlineCalls = [...html.matchAll(/\bon(?:click|change|input|submit)=["']([A-Za-z_$][\w$]*)\s*\(/g)].map(match=>match[1]);
+const missingHandlers = [...new Set(inlineCalls.filter(name=>!functions.has(name)))];
+assert.deepEqual(missingHandlers, [], `Fonctions d'événements absentes : ${missingHandlers.join(", ")}`);
+
+for (const page of ["home","clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","wheel"]) {
+  assert.ok(html.includes(`id="page-${page}"`), `Module absent : page-${page}`);
+}
+const canonical = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
+assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), "URL canonique manquante ou incorrecte.");
+assert.ok(/<meta name="robots" content="index, follow/.test(html), "Meta robots index/follow absente.");
+assert.ok(html.includes('href="./style.css"'), "Feuille de style absente.");
+assert.ok(html.includes('src="script.js"'), "JavaScript principal absent.");
+assert.equal(manifest.start_url, "./");
+assert.equal(manifest.scope, "./");
+assert.ok(robots.includes(`Sitemap: ${canonical}sitemap.xml`), "Référence sitemap absente de robots.txt.");
+assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), "URL du sitemap incorrecte.");
+assert.equal(verification, "google-site-verification: googleb4eb5c2ae843f23f.html");
+
+const jsonLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+assert.ok(jsonLdMatch, "JSON-LD absent.");
+const jsonLd = JSON.parse(jsonLdMatch[1]);
+assert.equal(jsonLd["@type"], "WebApplication");
+assert.equal(jsonLd.url, canonical);
+assert.ok(!/name=["']robots["'][^>]*noindex/i.test(html), "La page ne doit pas être noindex.");
+console.log("OMNI-APP : contrôles statiques réussis (fichiers, IDs, handlers, navigation, manifest, JSON-LD, robots, sitemap et validation Google).");

@@ -1,3 +1,41 @@
+let omniStorageWarningShown = false;
+
+function omniWarnStorage(error) {
+  if (omniStorageWarningShown) return;
+  omniStorageWarningShown = true;
+  console.warn("Le stockage local OMNI-APP est indisponible dans ce navigateur.", error || "");
+}
+
+function omniStorageGet(key, fallback = null) {
+  try {
+    const value = window.localStorage.getItem(key);
+    return value === null ? fallback : value;
+  } catch (error) {
+    omniWarnStorage(error);
+    return fallback;
+  }
+}
+
+function omniStorageSet(key, value) {
+  try {
+    window.localStorage.setItem(key, String(value));
+    return true;
+  } catch (error) {
+    omniWarnStorage(error);
+    return false;
+  }
+}
+
+function omniStorageRemove(key) {
+  try {
+    window.localStorage.removeItem(key);
+    return true;
+  } catch (error) {
+    omniWarnStorage(error);
+    return false;
+  }
+}
+
 const state = {
   username: "Joueur Cyber", userAvatar: "🤖",
   pizzas: 0, clickPower: 1, pizzasPerSec: 0, omniPoints: 0,
@@ -10,7 +48,7 @@ const state = {
 let bonusHorsLigne = 0;
 
 function chargerDonnees() {
-  const save = localStorage.getItem("omni_app_full_save");
+  const save = omniStorageGet("omni_app_full_save");
 
   if (save) {
     try {
@@ -103,7 +141,11 @@ function sauvegarderDonnees() {
       }))
     };
 
-    localStorage.setItem("omni_app_full_save", JSON.stringify(donnees));
+    const sauvegardeOK = omniStorageSet("omni_app_full_save", JSON.stringify(donnees));
+    if (!sauvegardeOK) {
+      const statut = document.getElementById("app-save-status");
+      if (statut) statut.textContent = "⚠️ Sauvegarde indisponible : vérifie les réglages de stockage de ton navigateur.";
+    }
   } catch (erreur) {
     console.warn("La sauvegarde locale OMNI-APP a échoué :", erreur);
     const statut = document.getElementById("app-save-status");
@@ -123,18 +165,24 @@ function reinitialiserTout() {
 
   try {
     // Supprime uniquement la sauvegarde d'OMNI-APP
-    [
-  "omni_app_full_save",
-  "omni_simon_best_score",
-  "omni_snake_best",
-  "omni_memory_best_moves",
-  "omni_memory_last_back_motif",
-  "omni_reflex_best",
-  "omni_2048_best",
-  "omni_space_best",
-  "omni_quiz_best",
-  "omni_wheel_last_spin_date"
-].forEach(cle => localStorage.removeItem(cle));
+    const clesOMNI = [
+      "omni_app_full_save",
+      "omni_audio_preferences",
+      "omni_simon_best_score",
+      "omni_snake_best",
+      "omni_memory_best_moves",
+      "omni_memory_last_back_motif",
+      "omni_reflex_best",
+      "omni_2048_best",
+      "omni_space_best",
+      "omni_quiz_best",
+      "omni_wheel_last_spin_date"
+    ];
+    const suppressionOK = clesOMNI.every(cle => omniStorageRemove(cle));
+    if (!suppressionOK) {
+      alert("Le navigateur n'autorise pas la suppression des données locales. Vérifie ses réglages et réessaie.");
+      return;
+    }
 
     // Recharge l'application avec les valeurs de départ
     window.location.reload();
@@ -179,7 +227,7 @@ function chargerPreferencesAudio() {
   if (audioPreferencesLoaded) return;
   audioPreferencesLoaded = true;
   try {
-    const prefs = JSON.parse(localStorage.getItem("omni_audio_preferences") || "{}");
+    const prefs = JSON.parse(omniStorageGet("omni_audio_preferences") || "{}");
     if (typeof prefs.sfxEnabled === "boolean") omniSfxEnabled = prefs.sfxEnabled;
     if (Number.isFinite(prefs.sfxVolume)) omniSfxVolume = Math.max(0,Math.min(1,prefs.sfxVolume));
     if (Number.isFinite(prefs.musicVolume)) omniMusicVolume = Math.max(0, Math.min(.6, prefs.musicVolume));
@@ -193,7 +241,7 @@ function chargerPreferencesAudio() {
 
 function sauvegarderPreferencesAudio() {
   try {
-    localStorage.setItem("omni_audio_preferences", JSON.stringify({
+    omniStorageSet("omni_audio_preferences", JSON.stringify({
       sfxEnabled: omniSfxEnabled, sfxVolume: omniSfxVolume, musicVolume: omniMusicVolume, station: radioStationIndex
     }));
   } catch (error) {
@@ -1168,7 +1216,7 @@ let simonSequenceTimeout = null;
 function initialiserScoresSimon() {
   try {
     const sauvegarde = Number.parseInt(
-      localStorage.getItem("omni_simon_best_score") || "0",
+      omniStorageGet("omni_simon_best_score") || "0",
       10
     );
 
@@ -1202,7 +1250,7 @@ function enregistrerRecordSimon() {
     simonBestScore = simonCurrentScore;
 
     try {
-      localStorage.setItem(
+      omniStorageSet(
         "omni_simon_best_score",
         String(simonBestScore)
       );
@@ -1852,7 +1900,7 @@ function dateLocaleActuelle() {
 
 function roueDejaUtiliseeAujourdHui() {
   try {
-    return localStorage.getItem(OMNI_WHEEL_DATE_KEY) === dateLocaleActuelle();
+    return omniStorageGet(OMNI_WHEEL_DATE_KEY) === dateLocaleActuelle();
   } catch (erreur) {
     console.warn("Impossible de lire la date de la roue :", erreur);
     return false;
@@ -1943,7 +1991,9 @@ function tournerLaGrandeRoue() {
   isSpinning = true;
   jouerEffetSonore("wheel");
   try {
-    localStorage.setItem(OMNI_WHEEL_DATE_KEY, dateLocaleActuelle());
+    if (!omniStorageSet(OMNI_WHEEL_DATE_KEY, dateLocaleActuelle())) {
+      throw new Error("Le navigateur n'autorise pas la sauvegarde de la date de la roue.");
+    }
   } catch (erreur) {
     jouerEffetSonore("error");
     console.warn("La roue ne peut pas enregistrer sa date :", erreur);
@@ -2061,6 +2111,12 @@ window.onload = () => {
   
   const pizzaEl = document.getElementById("pizza-gigante");
   if(pizzaEl) pizzaEl.innerText = state.activeSkin;
+
+  // Restaure un onglet si l'utilisateur ouvre un lien interne partagé.
+  const routeMatch = window.location.hash.match(/^#page-([a-z0-9-]+)$/i);
+  if (routeMatch && document.getElementById("page-" + routeMatch[1])) {
+    switchTab(routeMatch[1]);
+  }
 };
 
 window.addEventListener("resize", () => {
@@ -2214,14 +2270,14 @@ let snakeDirection = "right";
 let snakeProchaineDirection = "right";
 let snakeNourriture = { x: 12, y: 10 };
 let snakeScore = 0;
-let snakeRecord = Number(localStorage.getItem("omni_snake_best")) || 0;
+let snakeRecord = Number(omniStorageGet("omni_snake_best")) || 0;
 let snakeEnCours = false;
 let snakeAnimationFrame = null;
 let snakeDernierPas = 0;
 let snakeGameOver = false;
 
 function chargerRecordSnake() {
-  snakeRecord = Number(localStorage.getItem("omni_snake_best")) || 0;
+  snakeRecord = Number(omniStorageGet("omni_snake_best")) || 0;
   afficherScoreSnake();
 }
 
@@ -2335,7 +2391,7 @@ function avancerSnake() {
 
     if (snakeScore > snakeRecord) {
       snakeRecord = snakeScore;
-      localStorage.setItem("omni_snake_best", snakeRecord);
+      omniStorageSet("omni_snake_best", snakeRecord);
     }
 
     placerNourritureSnake();
@@ -2667,7 +2723,7 @@ let memoryPairesTrouvees = 0;
 let memoryTimeout = null;
 
 let memoryMeilleurScore =
-  Number(localStorage.getItem("omni_memory_best_moves")) || 0;
+  Number(omniStorageGet("omni_memory_best_moves")) || 0;
 // ============================================
 // OMNI FUTURE — COLLECTION DE 30 MOTIFS
 // ============================================
@@ -2730,7 +2786,7 @@ function choisirMotifMemory() {
   if (memoryMotifPrecedent === null) {
     try {
       memoryMotifPrecedent =
-        localStorage.getItem("omni_memory_last_back_motif");
+        omniStorageGet("omni_memory_last_back_motif");
     } catch (erreur) {
       memoryMotifPrecedent = "";
     }
@@ -2751,7 +2807,7 @@ function choisirMotifMemory() {
   memoryMotifPrecedent = choix.id;
 
   try {
-    localStorage.setItem(
+    omniStorageSet(
       "omni_memory_last_back_motif",
       choix.id
     );
@@ -3037,7 +3093,7 @@ function terminerMemory() {
   ) {
     memoryMeilleurScore = memoryCoups;
 
-    localStorage.setItem(
+    omniStorageSet(
       "omni_memory_best_moves",
       String(memoryMeilleurScore)
     );
@@ -3091,7 +3147,7 @@ document.addEventListener("click", function(event) {
 let reflexTimer = null;
 let reflexEtat = "idle";
 let reflexDebut = 0;
-let reflexRecord = Number(localStorage.getItem("omni_reflex_best")) || 0;
+let reflexRecord = Number(omniStorageGet("omni_reflex_best")) || 0;
 
 function actualiserReflexe() {
   const best = document.getElementById("reflex-best");
@@ -3173,7 +3229,7 @@ function cliquerReflexe() {
 
   if (reflexRecord === 0 || reaction < reflexRecord) {
     reflexRecord = reaction;
-    localStorage.setItem("omni_reflex_best", String(reflexRecord));
+    omniStorageSet("omni_reflex_best", String(reflexRecord));
     statut.textContent = "🏆 NOUVEAU RECORD ! " + reaction + " ms";
   } else {
     statut.textContent = reaction < 250 ? "⚡ ÉCLAIR ! " + reaction + " ms" : "Bien joué ! " + reaction + " ms";
@@ -3461,7 +3517,7 @@ function arreterPong() {
 /* 2048 CYBER */
 let grille2048 = Array(16).fill(0);
 let score2048 = 0;
-let meilleur2048 = Number(localStorage.getItem("omni_2048_best")) || 0;
+let meilleur2048 = Number(omniStorageGet("omni_2048_best")) || 0;
 let jeu2048Initialise = false;
 let jeu2048Actif = false;
 let victoire2048 = false;
@@ -3568,7 +3624,7 @@ function deplacer2048(direction) {
   score2048 += pointsGagnes;
   if (score2048 > meilleur2048) {
     meilleur2048 = score2048;
-    localStorage.setItem("omni_2048_best", String(meilleur2048));
+    omniStorageSet("omni_2048_best", String(meilleur2048));
   }
   ajouterTuile2048();
   afficher2048();
@@ -3667,7 +3723,7 @@ let spaceEnCours = false;
 let spaceDerniereImage = 0;
 let spaceTemps = 0;
 let spaceScore = 0;
-let spaceRecord = Number(localStorage.getItem("omni_space_best")) || 0;
+let spaceRecord = Number(omniStorageGet("omni_space_best")) || 0;
 let spaceJoueurX = 210;
 let spaceJoueurCibleX = 210;
 let spaceObstacles = [];
@@ -3851,7 +3907,7 @@ function terminerSpaceDodger() {
   spaceAnimation = null;
   if (spaceScore > spaceRecord) {
     spaceRecord = spaceScore;
-    localStorage.setItem("omni_space_best", String(spaceRecord));
+    omniStorageSet("omni_space_best", String(spaceRecord));
   }
   actualiserScoreSpace();
   const statut = document.getElementById("space-status");
@@ -3889,7 +3945,7 @@ const BANQUE_QUESTIONS_QUIZ = [
 let quizQuestionsPartie = [];
 let quizIndex = 0;
 let quizScoreValeur = 0;
-let quizRecord = Number(localStorage.getItem("omni_quiz_best")) || 0;
+let quizRecord = Number(omniStorageGet("omni_quiz_best")) || 0;
 let quizEnCours = false;
 let quizRepondu = false;
 let quizTimerSuivant = null;
@@ -4005,7 +4061,7 @@ function terminerQuiz() {
 
   if (quizScoreValeur > quizRecord) {
     quizRecord = quizScoreValeur;
-    localStorage.setItem("omni_quiz_best", String(quizRecord));
+    omniStorageSet("omni_quiz_best", String(quizRecord));
     if (statut) statut.textContent = "🏆 Nouveau record ! " + quizScoreValeur + "/100 points.";
   } else if (statut) {
     statut.textContent = "Défi terminé : " + quizScoreValeur + "/100 points. Tu peux retenter ta chance !";

@@ -1,16 +1,28 @@
 {
+  "id": "./",
   "short_name": "OMNI-APP",
   "name": "OMNI-APP — Ton univers de jeux et de créativité",
-  "description": "Un univers ludique avec mini-jeux, créativité, collections et surprises.",
+  "description": "Mini-jeux, arcade, Pizza Clicker, collection de cartes et outils créatifs cyberpunk gratuits dans ton navigateur.",
+  "lang": "fr-FR",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
   "icons": [
     {
-      "src": "omni-app-icon-transparent.png",
+      "src": "./omni-app-icon-transparent.png",
       "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "512x512",
+      "purpose": "any"
     }
   ],
-  "start_url": "./index.html",
+  "start_url": "./",
+  "scope": "./",
   "background_color": "#0b1020",
   "theme_color": "#0b1020",
-  "display": "standalone"
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ]
 }

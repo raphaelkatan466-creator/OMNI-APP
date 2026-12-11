@@ -9,8 +9,38 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="OMNI-APP : un univers de mini-jeux, de créativité, de collections et de surprises. Entre dans ton univers !">
   <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="NEXOR">
+  <meta name="application-name" content="OMNI-APP">
+  <link rel="canonical" href="https://raphaelkatan466-creator.github.io/OMNI-APP/">
+  <link rel="icon" type="image/png" href="./omni-app-icon-transparent.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="OMNI-APP">
+  <meta property="og:title" content="OMNI-APP — Mini-jeux, arcade et créativité">
+  <meta property="og:description" content="Découvre OMNI-APP : mini-jeux, arcade, Pizza Clicker, cartes à collectionner et outils créatifs gratuits dans ton navigateur.">
+  <meta property="og:url" content="https://raphaelkatan466-creator.github.io/OMNI-APP/">
+  <meta property="og:image" content="https://raphaelkatan466-creator.github.io/OMNI-APP/omni-app-icon-transparent.png">
+  <meta property="og:image:alt" content="Icône lumineuse OMNI-APP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OMNI-APP — Mini-jeux, arcade et créativité">
+  <meta name="twitter:description" content="Des mini-jeux, des défis et un studio créatif cyberpunk gratuits dans ton navigateur.">
+  <meta name="twitter:image" content="https://raphaelkatan466-creator.github.io/OMNI-APP/omni-app-icon-transparent.png">
   <title>OMNI-APP — Ton univers de jeux et de créativité</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "OMNI-APP",
+    "url": "https://raphaelkatan466-creator.github.io/OMNI-APP/",
+    "description": "Une application web gratuite en français qui réunit des mini-jeux, une arcade, un clicker, des cartes à collectionner et des outils créatifs.",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "fr-FR",
+    "isAccessibleForFree": true
+  }
+  </script>
 </head>
 <body>
 
@@ -292,6 +322,33 @@
 
 </section>
 
+<section class="omni-seo-overview" aria-labelledby="omni-seo-title">
+  <div class="omni-seo-copy">
+    <span class="omni-section-label">✦ L'UNIVERS OMNI-APP</span>
+    <h2 id="omni-seo-title">Des mini-jeux gratuits, de l'arcade et de la créativité</h2>
+    <p>OMNI-APP rassemble des expériences ludiques accessibles directement dans ton navigateur : jeux d'arcade, défis de réflexe, puzzles, collection de cartes, création pixel art et petits outils pour faire une pause.</p>
+    <p>Choisis une activité, découvre les différents univers et retrouve ta progression sur le même appareil.</p>
+  </div>
+  <nav class="omni-seo-links" aria-label="Explorer les activités OMNI-APP">
+    <a href="#page-clicker" onclick="switchTab('clicker')">🍕 Pizza Clicker</a>
+    <a href="#page-arcade" onclick="switchTab('arcade')">🕹️ Jeux d'arcade et puzzles</a>
+    <a href="#page-cards" onclick="switchTab('cards')">🎴 Cartes à collectionner</a>
+    <a href="#page-sandbox" onclick="switchTab('sandbox')">🎨 Pixel art et création</a>
+    <a href="#page-dilemme" onclick="switchTab('dilemme')">⚖️ Dilemmes amusants</a>
+    <a href="#page-wheel" onclick="switchTab('wheel')">🎡 Roue de récompenses virtuelles</a>
+  </nav>
+  <div class="omni-seo-faq">
+    <article>
+      <h3>OMNI-APP est-elle gratuite ?</h3>
+      <p>Oui. Les activités présentées sont accessibles gratuitement depuis un navigateur récent, sans téléchargement obligatoire.</p>
+    </article>
+    <article>
+      <h3>Où est enregistrée ma progression ?</h3>
+      <p>Les scores et préférences sont enregistrés localement dans le navigateur de cet appareil. Les espaces communautaires et le Cyber-Bot sont des démonstrations locales : les messages ne sont pas publiés sur un serveur partagé.</p>
+    </article>
+  </div>
+</section>
+
 <!-- FIN DU NOUVEL ACCUEIL -->
 
         <div class="card omni-profile-panel" style="display:flex; align-items:center; gap:20px;">
@@ -302,6 +359,7 @@
           </div>
         </div>
         <div class="card omni-profile-reset-panel" style="text-align:center;">
+          <p id="app-save-status" class="omni-storage-status" role="status" aria-live="polite">✅ Sauvegarde automatique locale activée sur cet appareil.</p>
           <button class="btn" style="background:#ef4444; color:white; width:auto; max-width:350px;" onclick="reinitialiserTout()">🗑️ Réinitialiser ma partie</button>
         </div>
 
@@ -755,6 +813,7 @@
     <div id="omni-game-snake" class="omni-game-panel" hidden>
       <h3>🐍 SNAKE CYBER</h3>
       <p>Mange les bonus et évite les collisions.</p>
+      <p id="snake-status" class="omni-storage-status" role="status" aria-live="polite">Appuie sur Jouer pour commencer.</p>
       <div class="omni-game-stats">
         SCORE : <strong id="snake-score">0</strong>
         RECORD : <strong id="snake-best">0</strong>

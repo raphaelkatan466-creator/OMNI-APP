@@ -6755,3 +6755,84 @@ body.rave-active #rave-background-layer {
   #cards-selection-container.is-visible .omni-booster-select-heading,
   #cards-selection-container.is-visible .card-item { animation:none!important; }
 }
+
+
+/* OMNI-APP — accueil descriptif, navigation accessible et statuts */
+.omni-seo-overview {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  margin: 24px 0;
+  padding: clamp(20px, 3vw, 30px);
+  overflow: hidden;
+  border: 1px solid rgba(56,189,248,.22);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(168,85,247,.13), transparent 42%),
+    linear-gradient(145deg, rgba(18,30,54,.96), rgba(9,17,34,.97));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 14px 34px rgba(0,0,0,.2);
+}
+.omni-seo-copy { max-width: 850px; }
+.omni-seo-copy h2 {
+  margin: 9px 0;
+  color: #f3f7ff;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.18;
+}
+.omni-seo-copy p,
+.omni-seo-faq p {
+  color: #b7c5df;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.omni-seo-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.omni-seo-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 9px 13px;
+  border: 1px solid rgba(56,189,248,.25);
+  border-radius: 12px;
+  color: #d7edff;
+  background: rgba(56,189,248,.07);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.omni-seo-links a:hover,
+.omni-seo-links a:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(56,189,248,.7);
+  background: rgba(56,189,248,.14);
+  outline: none;
+}
+.omni-seo-faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.omni-seo-faq article {
+  padding: 15px;
+  border: 1px solid rgba(168,85,247,.18);
+  border-radius: 15px;
+  background: rgba(7,13,27,.42);
+}
+.omni-seo-faq h3 { margin: 0; color: #e7d8ff; font-size: 14px; }
+.omni-seo-faq p { margin: 8px 0 0; font-size: 12px; }
+.omni-storage-status {
+  min-height: 1.4em;
+  margin: 8px 0 12px;
+  color: #9debd0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#snake-status { text-align: center; }
+@media (max-width: 620px) {
+  .omni-seo-faq { grid-template-columns: 1fr; }
+  .omni-seo-overview { padding: 18px; }
+  .omni-seo-links a { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .omni-seo-links a { transition: none; }
+}
