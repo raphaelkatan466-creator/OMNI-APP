@@ -544,6 +544,7 @@ window.addEventListener("click",initAudio,{once:true});
 window.addEventListener("touchstart",initAudio,{once:true,passive:true});
 // MATRIX & RAVE
 let matrixCanvas, matrixCtx, matrixInterval;
+let matrixLastFrameAt = 0;
 const matrixChars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 let matrixDrops = [];
 
@@ -556,11 +557,19 @@ function initMatrixEngine() {
   const columns = Math.floor(matrixCanvas.width / 16);
   matrixDrops = [];
   for (let i = 0; i < columns; i++) matrixDrops[i] = Math.floor(Math.random() * -50);
+  matrixLastFrameAt = 0;
 }
-function drawMatrixFrame() {
+function drawMatrixFrame(timestamp = performance.now()) {
   matrixInterval = null;
   if (!state.matrixMode || !matrixCtx || document.hidden ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // Limite à environ 30 images/seconde pour éviter de gaspiller la batterie.
+  if (timestamp - matrixLastFrameAt < 32) {
+    matrixInterval = requestAnimationFrame(drawMatrixFrame);
+    return;
+  }
+  matrixLastFrameAt = timestamp;
 
   matrixCtx.fillStyle = "rgba(0, 0, 0, 0.05)";
   matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
