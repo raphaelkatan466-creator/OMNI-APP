@@ -38,8 +38,10 @@ body {
 
 #matrix-canvas-container {
   position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-  pointer-events: none; z-index: -1;
+  pointer-events: none; z-index: 0; opacity: 0;
+  transition: opacity .32s ease; contain: paint;
 }
+body.matrix-mode #matrix-canvas-container { opacity: .9; }
 #matrix-canvas { width: 100vw; height: 100vh; display: block; }
 body.matrix-mode { background-color: #000 !important; }
 
