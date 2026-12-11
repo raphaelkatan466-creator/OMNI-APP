@@ -1955,11 +1955,20 @@ function libelleThemeDilemme(themeId) {
 }
 
 function actualiserCompteurDilemmes() {
+  const totalCount = dilemmesIADatabase.length;
+  const vus = Math.min(dilemmeSeenIds.size, totalCount);
+  const pourcentage = totalCount ? Math.round((vus / totalCount) * 100) : 0;
   const compteur = document.getElementById("dilemme-count");
   if (compteur) {
-    compteur.textContent = dilemmeSeenIds.size.toLocaleString("fr-FR") + " / " +
-      dilemmesIADatabase.length.toLocaleString("fr-FR") + " découverts";
+    compteur.textContent = vus.toLocaleString("fr-FR") + " / " +
+      totalCount.toLocaleString("fr-FR") + " découverts";
   }
+  const valeurProgression = document.getElementById("dilemme-progress-value");
+  if (valeurProgression) valeurProgression.textContent = pourcentage + " %";
+  const barreProgression = document.getElementById("dilemme-progress-bar");
+  if (barreProgression) barreProgression.setAttribute("aria-valuenow", String(vus));
+  const remplissage = document.getElementById("dilemme-progress-fill");
+  if (remplissage) remplissage.style.width = pourcentage + "%";
   const themeCourant = document.getElementById("dilemme-category");
   if (themeCourant) {
     themeCourant.textContent = dilemmeActuel
@@ -1967,7 +1976,7 @@ function actualiserCompteurDilemmes() {
       : libelleThemeDilemme(dilemmeThemeActif);
   }
   const total = document.getElementById("dilemme-total");
-  if (total) total.textContent = dilemmesIADatabase.length.toLocaleString("fr-FR");
+  if (total) total.textContent = totalCount.toLocaleString("fr-FR");
 }
 
 function chargerDilemmeIA(message = "") {
@@ -2008,11 +2017,14 @@ function chargerDilemmeIA(message = "") {
   dilemmeSeenIds.add(choisi.id);
   sauvegarderHistoriqueDilemmes();
 
-  question.textContent = "⚖️ " + choisi.q;
+  question.textContent = choisi.q;
   option1.textContent = choisi.o1;
   option2.textContent = choisi.o2;
-  option1.disabled = false;
-  option2.disabled = false;
+  [option1, option2].forEach(option => {
+    option.disabled = false;
+    option.classList.remove("is-picked");
+    option.setAttribute("aria-pressed", "false");
+  });
 
   const selecteur = document.getElementById("dilemme-theme-select");
   if (selecteur && selecteur.value !== dilemmeThemeActif) selecteur.value = dilemmeThemeActif;
@@ -2043,12 +2055,15 @@ function voterDilemme(choix) {
   const options = document.getElementById("dilemme-options");
   const resultats = document.getElementById("dilemme-resultats");
   const texte = document.getElementById("res-texte");
+  const boutonChoisi = document.getElementById(choix === 1 ? "opt-1" : "opt-2");
+  if (boutonChoisi) {
+    boutonChoisi.classList.add("is-picked");
+    boutonChoisi.setAttribute("aria-pressed", "true");
+  }
   if (options) options.style.display = "none";
   if (resultats) resultats.style.display = "block";
-  if (texte) {
-    texte.textContent = "✅ Ton choix : " + choixTexte +
-      " — Défends ton option, car il n'y a pas de mauvaise réponse !";
-  }
+  if (texte) texte.textContent = choixTexte;
+  if (resultats) resultats.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 function prochainDilemmeIA() {
