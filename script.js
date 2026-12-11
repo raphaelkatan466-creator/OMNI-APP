@@ -1988,19 +1988,19 @@ function chargerDilemmeIA(message = "") {
   );
   let inedits = candidats.filter(d => !dilemmeSeenIds.has(d.id));
 
-  if (!inedits.length && candidats.length) {
-    candidats.forEach(d => dilemmeSeenIds.delete(d.id));
-    sauvegarderHistoriqueDilemmes();
-    inedits = candidats;
-    message = "✨ Tu as parcouru ce thème en entier ! Il repart dans un nouvel ordre, sans changer ses dilemmes.";
-  } else if (!inedits.length && !candidats.length) {
-    question.textContent = "Aucun dilemme disponible dans ce thème.";
-    return;
-  } else if (dilemmeSeenIds.size >= dilemmesIADatabase.length) {
+  if (dilemmeSeenIds.size >= dilemmesIADatabase.length) {
     dilemmeSeenIds.clear();
     sauvegarderHistoriqueDilemmes();
     inedits = candidats;
     message = "🏆 Les 1 000 dilemmes ont été découverts ! Une nouvelle série commence.";
+  } else if (!inedits.length && candidats.length) {
+    candidats.forEach(d => dilemmeSeenIds.delete(d.id));
+    sauvegarderHistoriqueDilemmes();
+    inedits = candidats;
+    message = "✨ Tu as parcouru ce thème en entier ! Il repart dans un nouvel ordre, sans changer ses dilemmes.";
+  } else if (!inedits.length) {
+    question.textContent = "Aucun dilemme disponible dans ce thème.";
+    return;
   }
 
   const choisi = inedits[Math.floor(Math.random() * inedits.length)];
