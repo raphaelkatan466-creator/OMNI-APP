@@ -488,3 +488,128 @@ main.content select:focus, main.content textarea:focus {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* PROFIL OMNI — avatar tactile, photo personnelle et import local */
+.omni-profile-panel {
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.omni-profile-avatar-column {
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+  gap:7px;
+}
+.omni-profile-avatar {
+  width:92px;
+  height:92px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  overflow:hidden;
+  border:2px solid rgba(104,207,255,.62);
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 22%,#36567d,#101a35 72%);
+  color:#fff;
+  font-size:49px;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 0 0 5px rgba(70,170,235,.08),0 0 26px rgba(56,189,248,.2),inset 0 1px 0 rgba(255,255,255,.15);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.omni-profile-avatar:hover {
+  transform:translateY(-3px) scale(1.035);
+  border-color:#9beaff;
+  box-shadow:0 0 0 6px rgba(70,170,235,.1),0 0 34px rgba(56,189,248,.32),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.omni-profile-avatar:active { transform:scale(.96); }
+.omni-profile-avatar:focus-visible {
+  outline:3px solid #a3edff;
+  outline-offset:5px;
+}
+.omni-profile-avatar img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+.omni-profile-avatar.has-custom-photo {
+  background:#101a2d;
+}
+.omni-profile-avatar-hint {
+  color:#8da9c5;
+  font-size:9px;
+  font-weight:950;
+  letter-spacing:.14em;
+}
+.omni-profile-details {
+  flex:1 1 0;
+  min-width:0;
+}
+.omni-profile-details #username-input {
+  width:min(100%,520px);
+  min-height:44px;
+  padding:10px 13px;
+  border:1px solid rgba(123,170,220,.3);
+  border-radius:12px;
+  background:rgba(7,15,31,.64);
+  color:#f2f7ff;
+  font:inherit;
+  font-weight:750;
+}
+.omni-profile-photo-actions {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:13px;
+}
+.omni-profile-photo-actions button {
+  min-height:39px;
+  width:auto;
+  padding:9px 13px;
+  border:1px solid rgba(110,190,235,.28);
+  border-radius:11px;
+  background:rgba(31,67,103,.5);
+  color:#e7f7ff;
+  font-size:11px;
+  font-weight:850;
+  cursor:pointer;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease;
+}
+.omni-profile-photo-actions button:hover {
+  transform:translateY(-2px);
+  border-color:rgba(133,222,255,.72);
+  background:rgba(39,94,139,.65);
+}
+.omni-profile-photo-actions button:focus-visible {
+  outline:2px solid #a3edff;
+  outline-offset:3px;
+}
+.omni-profile-photo-actions button[hidden] { display:none !important; }
+.omni-profile-photo-status {
+  min-height:17px;
+  margin:9px 0 0;
+  color:#91a5bd;
+  font-size:11px;
+  line-height:1.55;
+}
+@media (max-width:560px) {
+  .omni-profile-panel { align-items:flex-start !important; gap:13px !important; padding:16px !important; }
+  .omni-profile-avatar { width:72px; height:72px; font-size:39px; }
+  .omni-profile-photo-actions { gap:7px; }
+  .omni-profile-photo-actions button { min-height:42px; }
+}
+@media (max-width:380px) {
+  .omni-profile-panel { flex-direction:column; align-items:center !important; text-align:center; }
+  .omni-profile-details { width:100%; }
+  .omni-profile-details #username-input { width:100%; box-sizing:border-box; }
+  .omni-profile-photo-actions { justify-content:center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .omni-profile-avatar,.omni-profile-photo-actions button { transition:none; }
+}
