@@ -40,7 +40,7 @@ assert.equal(new Set(dilemmes.map(item => item.id)).size, 1000, "Les identifiant
 assert.equal(dilemmeThemes.length, 20, "La bibliothèque doit contenir 20 thèmes.");
 for (const theme of dilemmeThemes) {
   const count = dilemmes.filter(item => item.theme === theme.id).length;
-  assert.equal(count, 50, \`Le thème \${theme.id} doit contenir 50 dilemmes.\`);
+  assert.equal(count, 50, "Le thème " + theme.id + " doit contenir 50 dilemmes.");
 }
 assert.ok(dilemmes.every(item =>
   item.q && item.o1 && item.o2 && item.o1 !== item.o2 &&
