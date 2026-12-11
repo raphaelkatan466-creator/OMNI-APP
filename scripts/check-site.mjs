@@ -112,7 +112,8 @@ assert.ok(html.includes('href="./omni-world-themes.css"') && html.includes('src=
 const worldCss = readFileSync("omni-world-themes.css", "utf8");
 assert.ok(worldCss.includes("body::before") && worldCss.includes("background: none !important"), "Les textures globales en lignes/pixels doivent être supprimées.");
 assert.ok(worldCss.includes("--world-arcade-outline:#559fe0"), "Contour bleu lisible de l'Arcade absent.");
-assert.ok(worldCss.includes("#matrix-canvas-container {\n  z-index: 0 !important;"), "Canvas Matrix toujours masqué derrière le fond.");
+assert.ok(css.includes("#matrix-canvas-container") && css.includes("z-index: 0; opacity: 0"), "Positionnement initial du canvas Matrix absent.");
+assert.ok(worldCss.includes("#matrix-canvas-container {\n  z-index: 0 !important;"), "Canvas Matrix visible au-dessus du fond absent.");
 assert.ok(worldCss.includes("body.matrix-mode #matrix-canvas-container"), "Visibilité du canvas Matrix à l'activation absente.");
 assert.ok(worldCss.includes("body.matrix-mode[data-omni-theme]"), "Habillage complet du secret Matrix absent.");
 assert.ok(css.includes("#matrix-canvas-container") && css.includes("z-index: -1"), "Vérifier la règle source initiale du canvas Matrix.");
@@ -134,8 +135,17 @@ assert.ok(js.includes("function dessinerFondMatrixStatique()"), "Rendu Matrix st
 assert.ok(js.includes("state.titleClicks >= 5") && js.includes("state.titleClicks > 4"), "Déclencheur Matrix et validation du compteur absents.");
 assert.ok(js.includes('typeof state.matrixMode !== "boolean"'), "Migration sécurisée du mode Matrix absente.");
 assert.ok(js.includes('document.body.classList.toggle("matrix-mode", state.matrixMode)'), "Activation visuelle du mode Matrix absente.");
+assert.ok(html.includes('id="profile-image-input"') && html.includes('accept="image/png,image/jpeg,image/webp,image/gif"'), "Sélecteur de photo de profil absent.");
+assert.ok(html.includes('onclick="choisirPhotoProfil()"') && html.includes('onchange="importerPhotoProfil(event)"'), "Commandes d’import de photo absentes.");
+assert.ok(js.includes("function actualiserAvatarProfil()") && js.includes("function changerAvatar()"), "Rendu et défilement des avatars du profil absents.");
+assert.ok(js.includes("function importerPhotoProfil(event)") && js.includes("function retirerPhotoProfil()"), "Import et retrait de photo du profil absents.");
+assert.ok(js.includes("state.profileImage") && js.includes("canvas.toDataURL"), "Compression et sauvegarde locale de photo absentes.");
+assert.ok(js.includes("AVATARS_LIST.filter(item => Array.isArray(state.unlockedAvatars)") && js.includes('item.cost:60') === false, "Défilement des avatars possédés absent.");
+const avatarList = js.slice(js.indexOf("const AVATARS_LIST"), js.indexOf("const SHOP_CATEGORIES"));
+assert.equal((avatarList.match(/cost:/g) || []).length, 8, "Les huit avatars payants/gratuits doivent être conservés.");
+assert.ok(avatarList.includes('cost:0') && avatarList.includes('cost:60') && avatarList.includes('cost:380'), "Les tarifs des avatars doivent rester en monnaie du jeu.");
 assert.ok(enhancements.includes('mainTitle.addEventListener("keydown"'), "Déclencheur Matrix accessible au clavier absent.");
-assert.ok(enhancementCss.includes("#matrix-canvas-container") === false || true, "");
+assert.ok(enhancements.includes("function choisirPhotoProfil()") && enhancements.includes("function importerPhotoProfil(event)"), "Fonctions d’import de photo du profil absentes.");
 assert.ok(!js.includes('alert("💻 MODE MATRIX ACTIVÉ !")'), "L'easter egg Matrix ne doit pas afficher d'alerte.");
 assert.ok(js.includes("MIDNIGHT PULSE") && js.includes("QUANTUM BLOOM"), "Stations musicales supplémentaires absentes.");
 assert.ok(js.includes("function programmerKickRadio(") && js.includes("function programmerBruitRadio("), "Percussions synthétisées absentes.");
