@@ -1178,20 +1178,37 @@
         </div>
         <p id="dilemme-library-status" class="omni-dilemme-library-status" role="status" aria-live="polite">Les dilemmes déjà vus sont mis de côté pour te proposer de nouvelles questions.</p>
         <div class="card omni-dilemme-card">
-          <div class="omni-dilemme-meta">
-            <span id="dilemme-category">🌈 Tous les thèmes</span>
-            <span>PROGRESSION : <strong id="dilemme-count">0 / 1000 découverts</strong></span>
+          <div class="omni-dilemme-card-top">
+            <div class="omni-dilemme-meta">
+              <span id="dilemme-category">🌈 Tous les thèmes</span>
+              <span><strong id="dilemme-count">0 / 1000 découverts</strong></span>
+            </div>
+            <span class="omni-dilemme-live-tag"><i aria-hidden="true"></i> DUEL EN COURS</span>
           </div>
-          <p class="dilemme-giant-title" id="dilemme-question">Chargement des 1 000 dilemmes...</p>
+          <div class="omni-dilemme-progress" aria-label="Progression dans la bibliothèque">
+            <div class="omni-dilemme-progress-copy"><span>COLLECTION DES DILEMMES</span><strong id="dilemme-progress-value">0 %</strong></div>
+            <div class="omni-dilemme-progress-track" role="progressbar" aria-label="Dilemmes découverts" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="dilemme-progress-bar">
+              <span id="dilemme-progress-fill"></span>
+            </div>
+          </div>
+          <div class="omni-dilemme-question-panel">
+            <div class="omni-dilemme-question-kicker"><span>⚖️</span> LE GRAND CHOIX</div>
+            <p class="dilemme-giant-title" id="dilemme-question">Chargement des 1 000 dilemmes...</p>
+            <p class="omni-dilemme-question-hint">Prends quelques secondes pour imaginer les deux situations… puis choisis ton camp.</p>
+          </div>
+          <div class="omni-dilemme-pick-heading"><span>À TOI DE TRANCHER</span><span>UN SEUL CHOIX POSSIBLE</span></div>
           <div id="dilemme-options" class="omni-dilemme-options">
-            <button class="dilemme-giant-btn" id="opt-1" onclick="voterDilemme(1)">Option 1</button>
-            <button class="dilemme-giant-btn" id="opt-2" onclick="voterDilemme(2)">Option 2</button>
+            <button class="dilemme-giant-btn omni-dilemme-choice omni-dilemme-choice-a" id="opt-1" type="button" onclick="voterDilemme(1)">Option 1</button>
+            <button class="dilemme-giant-btn omni-dilemme-choice omni-dilemme-choice-b" id="opt-2" type="button" onclick="voterDilemme(2)">Option 2</button>
           </div>
           <div id="dilemme-resultats" class="omni-dilemme-results" style="display:none;">
+            <div class="omni-dilemme-result-icon" aria-hidden="true">✓</div>
+            <span class="omni-dilemme-result-kicker">CHOIX VALIDÉ</span>
             <p id="res-texte"></p>
-            <p class="omni-dilemme-vote-note">Ton choix reste personnel : il n'est pas présenté comme un sondage mondial en direct.</p>
-            <button class="btn" id="dilemme-next-btn" onclick="prochainDilemmeIA()">Prochain dilemme <span class="omni-inline-arrow" aria-hidden="true">→</span></button>
+            <p class="omni-dilemme-vote-note">Il n'y a pas de bonne ou de mauvaise réponse : c'est ton dilemme, ton avis !</p>
+            <button class="btn" id="dilemme-next-btn" type="button" onclick="prochainDilemmeIA()">DÉCOUVRIR LE SUIVANT <span class="omni-inline-arrow" aria-hidden="true">→</span></button>
           </div>
+          <div class="omni-dilemme-footer-note"><span aria-hidden="true">✦</span> 1 000 dilemmes t'attendent. Arriveras-tu au bout ?</div>
         </div>
       </section>
 
