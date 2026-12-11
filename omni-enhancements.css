@@ -1,0 +1,487 @@
+/* OMNI-APP — couche de finition visuelle globale */
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  --omni-glass: rgba(11, 19, 38, .82);
+  --omni-glass-border: rgba(148, 190, 255, .16);
+  --omni-cyan-soft: rgba(56, 213, 255, .16);
+  --omni-violet-soft: rgba(168, 117, 255, .16);
+}
+::selection { color: #071321; background: #8cecff; }
+html { scroll-padding-top: 24px; }
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+button, input, select, textarea { font: inherit; }
+button:not(:disabled) { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, summary:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #8cecff;
+  outline-offset: 3px;
+}
+.omni-skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 2000;
+  transform: translateY(-160%);
+  padding: 11px 15px;
+  border: 1px solid rgba(140, 236, 255, .55);
+  border-radius: 12px;
+  background: #091326;
+  color: #eafaff;
+  font-weight: 850;
+  box-shadow: 0 8px 26px rgba(0,0,0,.4);
+  transition: transform .2s ease;
+}
+.omni-skip-link:focus { transform: translateY(0); }
+main.content { scroll-margin-top: 18px; }
+.page.active { animation: omniPageMaterialize .42s cubic-bezier(.2,.75,.2,1) both; }
+@keyframes omniPageMaterialize {
+  from { opacity: .35; transform: translateY(8px) scale(.997); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Navigation en verre sombre : même ambiance sur toutes les pages. */
+.bottom-nav {
+  background: rgba(7, 13, 28, .91) !important;
+  border: 1px solid rgba(125, 179, 255, .2) !important;
+  box-shadow: 0 14px 42px rgba(0,0,0,.42), 0 0 28px rgba(56,189,248,.09) !important;
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+.bottom-nav .nav-item {
+  color: #a7b6cc !important;
+  border: 1px solid transparent !important;
+  transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease !important;
+}
+.bottom-nav .nav-item:hover {
+  color: #f0fbff !important;
+  background: rgba(80, 155, 220, .12) !important;
+  transform: translateY(-2px) !important;
+}
+.bottom-nav .nav-item.active,
+.bottom-nav .nav-item[aria-current="page"] {
+  color: #9ceeff !important;
+  background: linear-gradient(135deg, rgba(28, 138, 190, .24), rgba(104, 78, 196, .2)) !important;
+  border-color: rgba(116, 222, 255, .23) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 0 18px rgba(57,190,255,.08) !important;
+}
+.bottom-nav .nav-icon { filter: drop-shadow(0 0 7px rgba(103,210,255,.22)); }
+.more-menu {
+  background: rgba(8, 15, 31, .97) !important;
+  border: 1px solid rgba(125, 179, 255, .22) !important;
+  box-shadow: 0 18px 50px rgba(0,0,0,.5) !important;
+  backdrop-filter: blur(20px);
+}
+.bottom-nav .more-menu-item { color: #cbd8eb !important; }
+.bottom-nav .more-menu-item:hover,
+.bottom-nav .more-menu-item.active {
+  color: #a9efff !important;
+  background: rgba(56,189,248,.13) !important;
+}
+.bottom-nav .more-toggle { color: #c5d2e6 !important; }
+
+/* Micro-interactions cohérentes entre les différents modules. */
+.btn, .music-btn, .omni-play-btn, .omni-radio-tool, .omni-radio-play,
+.omni-game-card, .omni-feature-card, .omni-stat-card, .omni-panel {
+  -webkit-tap-highlight-color: transparent;
+}
+.btn, .music-btn, .omni-play-btn, .omni-radio-tool, .omni-radio-play {
+  transition: transform .2s ease, box-shadow .22s ease, filter .2s ease, border-color .2s ease;
+}
+.btn:not(:disabled):active, .music-btn:not(:disabled):active,
+.omni-play-btn:not(:disabled):active, .omni-radio-tool:not(:disabled):active,
+.omni-radio-play:not(:disabled):active {
+  transform: translateY(1px) scale(.975);
+  filter: brightness(1.12);
+}
+@media (hover: hover) {
+  .omni-feature-card:hover, .omni-stat-card:hover, .omni-game-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(92, 213, 255, .4);
+  }
+  .omni-radio-player:hover {
+    border-color: rgba(97, 209, 255, .3);
+    box-shadow: 0 16px 38px rgba(0,0,0,.3), 0 0 25px rgba(56,189,248,.1);
+  }
+}
+.omni-radio-player {
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+main.content input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+main.content select, main.content textarea {
+  accent-color: #42c8ee;
+}
+main.content input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):focus,
+main.content select:focus, main.content textarea:focus {
+  border-color: rgba(89, 213, 255, .78) !important;
+  box-shadow: 0 0 0 3px rgba(56,189,248,.12), 0 0 22px rgba(56,189,248,.08);
+}
+.omni-subpage-banner, .omni-page-banner {
+  isolation: isolate;
+}
+.omni-subpage-banner::after, .omni-page-banner::after {
+  content: "";
+  position: absolute;
+  inset: auto 8% 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(126,224,255,.35), rgba(181,142,255,.3), transparent);
+  pointer-events: none;
+}
+.omni-feature-art .omni-art-icon,
+.omni-banner-art .omni-banner-emoji,
+.omni-subpage-banner-art .omni-subpage-icon {
+  filter: drop-shadow(0 8px 22px rgba(0,0,0,.36));
+}
+.omni-feature-card .omni-play-btn { min-height: 46px; }
+.omni-feature-card .omni-play-btn:focus-visible { outline-offset: 4px; }
+
+/* Tribunal des dilemmes — duel illustré et interactif. */
+#page-dilemme .omni-dilemme-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(116, 177, 255, .23);
+  border-radius: 27px;
+  background:
+    radial-gradient(ellipse at 9% 12%, rgba(30, 190, 238, .12), transparent 31%),
+    radial-gradient(ellipse at 92% 10%, rgba(164, 112, 255, .13), transparent 32%),
+    linear-gradient(145deg, rgba(16, 25, 47, .98), rgba(7, 13, 28, .99));
+  box-shadow: 0 24px 70px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.055);
+}
+#page-dilemme .omni-dilemme-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .22;
+  background-image: radial-gradient(rgba(179,220,255,.58) .7px, transparent .7px);
+  background-size: 23px 23px;
+  mask-image: linear-gradient(120deg, #000, transparent 70%);
+  pointer-events: none;
+}
+#page-dilemme .omni-dilemme-card-top { position: relative; z-index: 1; }
+#page-dilemme .omni-dilemme-live-tag {
+  padding: 8px 12px;
+  border: 1px solid rgba(89, 227, 176, .2);
+  border-radius: 999px;
+  background: rgba(16, 185, 129, .08);
+}
+#page-dilemme .omni-dilemme-question-panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 42px) clamp(18px, 4vw, 44px);
+  border: 1px solid rgba(246, 198, 91, .21);
+  border-radius: 23px;
+  background:
+    radial-gradient(circle at 50% 0, rgba(246, 198, 91, .14), transparent 58%),
+    linear-gradient(145deg, rgba(27, 35, 57, .92), rgba(13, 20, 38, .95));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 15px 34px rgba(0,0,0,.2);
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+#page-dilemme .omni-dilemme-question-panel::before {
+  width: 190px;
+  height: 190px;
+  left: 50%;
+  top: -135px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255,225,164,.16);
+  box-shadow: 0 0 45px rgba(246,198,91,.12);
+  animation: omniDilemmeQuestionOrbit 18s linear infinite;
+}
+#page-dilemme .omni-dilemme-question-kicker {
+  justify-content: center;
+  gap: 10px;
+  color: #f8d994;
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+#page-dilemme #dilemme-question-emoji {
+  display: inline-grid;
+  place-items: center;
+  min-width: 39px;
+  min-height: 39px;
+  border: 1px solid rgba(255,226,169,.25);
+  border-radius: 13px;
+  background: rgba(246,198,91,.09);
+  box-shadow: 0 0 22px rgba(246,198,91,.12);
+  font-size: 22px;
+  animation: omniDilemmeEmojiFloat 3.8s ease-in-out infinite;
+}
+#page-dilemme .dilemme-giant-title {
+  max-width: 900px;
+  margin: 18px auto 15px;
+  color: #fff5d8;
+  font-size: clamp(25px, 4vw, 42px);
+  font-weight: 950;
+  letter-spacing: -.025em;
+  line-height: 1.18;
+  text-shadow: 0 3px 24px rgba(246,198,91,.13);
+}
+#page-dilemme .omni-dilemme-question-hint {
+  max-width: 660px;
+  margin-inline: auto;
+  color: #aab9cf;
+  font-size: 13px;
+  line-height: 1.65;
+}
+#page-dilemme .omni-dilemme-pick-heading {
+  margin: 25px 0 14px;
+  color: #dce9fa;
+  font-size: 11px;
+  letter-spacing: .16em;
+}
+#page-dilemme .omni-dilemme-pick-heading span:first-child {
+  color: #f4e3bf;
+  font-weight: 950;
+}
+#page-dilemme .omni-dilemme-pick-heading span:last-child {
+  color: #92a4bc;
+  font-size: 9px;
+  letter-spacing: .1em;
+}
+#page-dilemme .omni-dilemme-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 13px;
+  perspective: 1000px;
+}
+#page-dilemme .omni-dilemme-choice {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 295px;
+  padding: 58px 19px 24px;
+  border-radius: 23px;
+  overflow: hidden;
+  transform: translateZ(0);
+  transition: transform .36s cubic-bezier(.2,.8,.2,1), opacity .3s ease, filter .3s ease,
+              border-color .28s ease, box-shadow .3s ease;
+}
+#page-dilemme .omni-dilemme-choice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .75;
+  background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,.08) 48%, transparent 72%);
+  transform: translateX(-130%);
+  transition: transform .75s ease;
+  pointer-events: none;
+}
+#page-dilemme .omni-dilemme-choice:hover::after { transform: translateX(130%); }
+#page-dilemme .omni-dilemme-choice-a {
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(68, 221, 255, .22), transparent 62%),
+    linear-gradient(155deg, #103d55 0%, #102b46 58%, #101a31 100%);
+  border: 1px solid rgba(89, 221, 255, .52);
+  box-shadow: 0 16px 35px rgba(0,0,0,.23), inset 0 1px 0 rgba(255,255,255,.09);
+}
+#page-dilemme .omni-dilemme-choice-b {
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(185, 143, 255, .22), transparent 62%),
+    linear-gradient(155deg, #44305f 0%, #302744 58%, #1b1b35 100%);
+  border: 1px solid rgba(189, 154, 255, .52);
+  box-shadow: 0 16px 35px rgba(0,0,0,.23), inset 0 1px 0 rgba(255,255,255,.09);
+}
+#page-dilemme .omni-dilemme-choice-a::before,
+#page-dilemme .omni-dilemme-choice-b::before {
+  top: 17px;
+  left: 18px;
+  z-index: 2;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+#page-dilemme .omni-dilemme-choice-art {
+  position: relative;
+  max-width: 330px;
+  height: 132px;
+  margin: 0 auto 2px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 19px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,.08), transparent 65%),
+    rgba(4, 12, 27, .38);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.11), 0 12px 25px rgba(0,0,0,.22);
+  transition: transform .35s ease, filter .35s ease, box-shadow .35s ease;
+}
+#page-dilemme .omni-dilemme-choice-picture {
+  filter: saturate(1.18) contrast(1.04) drop-shadow(0 7px 12px rgba(0,0,0,.22));
+  transform: scale(1.015);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), filter .35s ease;
+}
+#page-dilemme .omni-dilemme-choice-emoji {
+  min-width: 34px;
+  min-height: 34px;
+  margin: 1px auto 0;
+  padding: 3px 9px;
+  border-color: rgba(255,255,255,.22);
+  background: rgba(4, 11, 25, .6);
+  font-size: 19px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.16);
+}
+#page-dilemme .omni-dilemme-choice-label {
+  max-width: 390px;
+  margin: 2px auto 0;
+  color: #f4f8ff;
+  font-size: clamp(15px, 1.7vw, 19px);
+  font-weight: 850;
+  line-height: 1.4;
+}
+#page-dilemme .omni-dilemme-versus {
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255,225,164,.34);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246,198,91,.19), rgba(20,25,42,.96));
+  color: #ffe4a8;
+  font-size: 10px;
+  font-weight: 1000;
+  letter-spacing: .08em;
+  box-shadow: 0 0 24px rgba(246,198,91,.13), inset 0 1px 0 rgba(255,255,255,.12);
+  animation: omniDilemmeVersusPulse 2.8s ease-in-out infinite;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #page-dilemme .omni-dilemme-choice:hover {
+    transform: translateY(-8px) rotateX(2deg);
+  }
+  #page-dilemme .omni-dilemme-choice:hover .omni-dilemme-choice-art {
+    transform: translateY(-3px) scale(1.035);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 16px 34px rgba(0,0,0,.28);
+  }
+  #page-dilemme .omni-dilemme-choice:hover .omni-dilemme-choice-picture {
+    transform: scale(1.08) rotate(-1deg);
+  }
+}
+#page-dilemme .omni-dilemme-options.has-answer .omni-dilemme-choice.is-muted {
+  opacity: .38;
+  filter: saturate(.48);
+  transform: scale(.965);
+}
+#page-dilemme .omni-dilemme-options.has-answer .omni-dilemme-choice.is-picked {
+  z-index: 2;
+  opacity: 1;
+  filter: saturate(1.2);
+  transform: translateY(-7px) scale(1.025);
+  border-color: rgba(134,239,172,.83);
+  box-shadow: 0 0 0 2px rgba(134,239,172,.16), 0 0 38px rgba(52,211,153,.22),
+              0 20px 42px rgba(0,0,0,.31), inset 0 1px 0 rgba(255,255,255,.13);
+}
+#page-dilemme .omni-dilemme-options.has-answer .omni-dilemme-choice.is-picked::after {
+  background: linear-gradient(120deg, transparent 10%, rgba(255,255,255,.18) 48%, transparent 80%);
+  transform: translateX(130%);
+}
+#page-dilemme .omni-dilemme-options.has-answer .omni-dilemme-choice.is-picked .omni-dilemme-choice-art {
+  border-color: rgba(134,239,172,.46);
+  box-shadow: 0 0 25px rgba(52,211,153,.13), inset 0 1px 0 rgba(255,255,255,.13);
+}
+#page-dilemme .omni-dilemme-card.has-answer .omni-dilemme-question-panel {
+  border-color: rgba(134,239,172,.3);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 28px rgba(52,211,153,.07);
+}
+#page-dilemme .omni-dilemme-results {
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid rgba(134,239,172,.2);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 0, rgba(52,211,153,.11), transparent 65%),
+    rgba(7, 25, 30, .72);
+  text-align: center;
+  animation: omniDilemmeResultReveal .48s cubic-bezier(.2,.8,.2,1) both;
+}
+#page-dilemme .omni-dilemme-result-icon {
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 10px;
+  border: 1px solid rgba(134,239,172,.45);
+  border-radius: 18px;
+  background: rgba(16,185,129,.16);
+  color: #9ef4bd;
+  box-shadow: 0 0 30px rgba(52,211,153,.13);
+  animation: omniDilemmeResultPop .5s cubic-bezier(.2,.8,.2,1) both;
+}
+#page-dilemme .omni-dilemme-result-kicker { color: #a6f2c0; letter-spacing: .18em; }
+#page-dilemme .omni-dilemme-results #res-texte {
+  color: #effff4;
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 850;
+  line-height: 1.45;
+}
+#page-dilemme #dilemme-next-btn {
+  min-height: 52px;
+  padding-inline: 25px;
+  border: 1px solid rgba(163, 232, 255, .26);
+  border-radius: 14px;
+  background: linear-gradient(110deg, #087eaa, #5b48b6);
+  color: white;
+  box-shadow: 0 10px 24px rgba(20, 113, 174, .23);
+}
+#page-dilemme .omni-dilemme-footer-note {
+  padding-top: 22px;
+  color: #8d9db3;
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+#page-dilemme .omni-dilemme-footer-note span { color: #f5d58e; }
+.omni-dilemme-particle {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  color: #dbfff0;
+  font-size: 15px;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 0 0 12px rgba(134,239,172,.9);
+  animation: omniDilemmeParticle .76s ease-out forwards;
+}
+@keyframes omniDilemmeQuestionOrbit { to { transform: translateX(-50%) rotate(360deg); } }
+@keyframes omniDilemmeEmojiFloat { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
+@keyframes omniDilemmeVersusPulse { 0%,100% { box-shadow: 0 0 18px rgba(246,198,91,.1); } 50% { box-shadow: 0 0 32px rgba(246,198,91,.28); } }
+@keyframes omniDilemmeResultReveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes omniDilemmeResultPop { 0% { opacity: 0; transform: scale(.65) rotate(-12deg); } 75% { transform: scale(1.08) rotate(4deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes omniDilemmeParticle {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.4); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--omni-dx)), calc(-50% + var(--omni-dy))) scale(0); }
+}
+@media (max-width: 760px) {
+  .bottom-nav { bottom: max(8px, env(safe-area-inset-bottom)); width: calc(100% - 16px); }
+  .bottom-nav .nav-item { min-height: 51px; font-size: 9px; }
+  #page-dilemme .omni-dilemme-card { padding: 18px !important; border-radius: 22px; }
+  #page-dilemme .omni-dilemme-options { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  #page-dilemme .omni-dilemme-choice { min-height: 220px; padding: 51px 15px 20px; }
+  #page-dilemme .omni-dilemme-choice-art { max-width: 310px; height: 112px; }
+  #page-dilemme .omni-dilemme-versus { width: 39px; height: 39px; margin: -2px auto; }
+  #page-dilemme .omni-dilemme-pick-heading { align-items: flex-start; gap: 8px; flex-direction: column; }
+  #page-dilemme .omni-dilemme-question-panel { padding: 23px 16px; }
+  #page-dilemme .dilemme-giant-title { font-size: clamp(24px, 7vw, 34px); }
+}
+@media (max-width: 390px) {
+  .bottom-nav { padding: 5px; gap: 1px; }
+  .bottom-nav .nav-item { padding: 7px 2px; }
+  .bottom-nav .nav-icon { font-size: 19px; }
+  #page-dilemme .omni-dilemme-choice { min-height: 205px; }
+  #page-dilemme .omni-dilemme-choice-label { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
