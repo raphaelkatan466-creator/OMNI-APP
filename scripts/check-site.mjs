@@ -28,7 +28,7 @@ const inlineCalls = [...html.matchAll(/\bon(?:click|change|input|submit)=["']([A
 const missingHandlers = [...new Set(inlineCalls.filter(name=>!functions.has(name)))];
 assert.deepEqual(missingHandlers, [], `Fonctions d'événements absentes : ${missingHandlers.join(", ")}`);
 
-for (const page of ["home","clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","wheel"]) {
+for (const page of ["home","clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel"]) {
   assert.ok(html.includes(`id="page-${page}"`), `Module absent : page-${page}`);
 }
 const canonical = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
@@ -59,4 +59,15 @@ assert.ok(css.includes("prefers-reduced-motion: reduce"), "Préférence réduire
 const keyframeNames = [...css.matchAll(/@keyframes\s+([a-zA-Z0-9_-]+)/g)].map(match => match[1]);
 const duplicateKeyframes = keyframeNames.filter((name, index) => keyframeNames.indexOf(name) !== index);
 assert.deepEqual([...new Set(duplicateKeyframes)], [], "Les noms des keyframes CSS doivent être uniques.");
-console.log("OMNI-APP : contrôles statiques réussis (fichiers, IDs, handlers, keyframes, performance, commandes tactiles, accessibilité et SEO).");
+assert.ok(js.includes("function changerCategorieBoutique("), "Onglets de la Mega Store absents.");
+assert.ok(js.includes("function acheterCosmetique("), "Moteur d'achat cosmétique absent.");
+for (const marker of ['name:"Pizza Magma"','name:"Étincelles Cyan"','name:"Nebula Violet"','name:"Dragon Nova"']) {
+  assert.ok(js.includes(marker), "Catalogue cosmétique incomplet : " + marker);
+}
+assert.ok(js.includes("function actualiserCodex("), "Inventaire Codex absent.");
+assert.ok(js.includes("function filtrerCodex(") && js.includes("function rechercherCodex("), "Filtres/recherche Codex absents.");
+assert.ok(js.includes('enregistrerDecouverte("matrix-hacker")'), "Découverte Matrix silencieuse absente.");
+assert.ok(!js.includes('alert("💻 MODE MATRIX ACTIVÉ !")'), "L'easter egg Matrix ne doit pas afficher d'alerte.");
+assert.ok(js.includes("MIDNIGHT PULSE") && js.includes("QUANTUM BLOOM"), "Stations musicales supplémentaires absentes.");
+assert.ok(css.includes(".omni-click-effect.fx-fire") && css.includes(".omni-click-effect.fx-rainbow"), "Effets de clic cosmétiques absents.");
+console.log("OMNI-APP : contrôles statiques réussis (fichiers, IDs, handlers, boutique, Codex, audio, keyframes, performances, tactile et SEO).");

@@ -7184,3 +7184,113 @@ body[data-omni-theme="hacker"] .app-container::before { background:radial-gradie
   .omni-shop-grid .cosmetic-card::before,
   .omni-shop-tab { transition:none !important; }
 }
+
+
+/* IDENTITÉS VISUELLES OMNI — emblèmes ronds et logos qui respirent */
+.omni-subpage-banner-art { min-width:180px; }
+.omni-logo-mark {
+  width:124px;height:124px;aspect-ratio:1;display:grid;place-items:center;flex:0 0 124px;
+  border-radius:50%!important;overflow:visible;position:relative;isolation:isolate;
+  border:1px solid rgba(179,239,255,.62);
+  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.24),transparent 35%),radial-gradient(circle,rgba(var(--omni-accent-rgb),.24),rgba(9,18,40,.90) 70%);
+  box-shadow:0 0 0 8px rgba(var(--omni-accent-rgb),.07),0 0 35px rgba(var(--omni-accent-rgb),.24),inset 0 0 24px rgba(255,255,255,.12);
+  animation:omniLogoHover 5s ease-in-out infinite;
+}
+.omni-logo-mark::after {
+  content:"";position:absolute;inset:-9px;z-index:-1;border:1px solid rgba(var(--omni-accent-rgb),.28);
+  border-radius:50%;box-shadow:0 0 17px rgba(var(--omni-accent-rgb),.12);animation:omniLogoOrbit 9s linear infinite;
+}
+.omni-logo-mark svg { display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 14px rgba(0,0,0,.32)); }
+.omni-logo-shop { --omni-accent-rgb:62,215,255; }
+.omni-logo-secrets { --omni-accent-rgb:66,184,255; }
+.omni-logo-bot { --omni-accent-rgb:149,116,255; }
+.omni-logo-codex { --omni-accent-rgb:183,128,255; }
+.omni-bot-avatar {
+  width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center;border-radius:50%!important;overflow:hidden;
+  border:1px solid rgba(117,235,255,.56);background:radial-gradient(circle at 30% 24%,#315c83,#101a39 72%);
+  box-shadow:0 0 22px rgba(56,213,255,.2),inset 0 0 14px rgba(255,255,255,.1);animation:omniLogoHover 4.3s ease-in-out infinite;
+}
+.omni-bot-avatar svg { width:56px;height:56px; }
+@keyframes omniLogoOrbit {
+  from { transform:rotate(0deg) scale(1);opacity:.45; }
+  50% { transform:rotate(180deg) scale(1.035);opacity:.9; }
+  to { transform:rotate(360deg) scale(1);opacity:.45; }
+}
+
+/* Les thèmes achetés changent l'ambiance générale sans casser les composants. */
+body[data-omni-theme="aurora"] {
+  background:radial-gradient(ellipse at 12% 5%,rgba(35,224,190,.17),transparent 33%),radial-gradient(ellipse at 88% 18%,rgba(66,163,216,.18),transparent 30%),linear-gradient(180deg,#071d26 0%,#091522 55%,#0a1a24 100%);
+}
+body[data-omni-theme="matrix"] {
+  background:radial-gradient(ellipse at 50% 0%,rgba(0,255,95,.12),transparent 38%),linear-gradient(180deg,#020d09 0%,#06140e 55%,#07150e 100%);
+}
+body[data-omni-theme="sunset"] {
+  background:radial-gradient(ellipse at 10% 4%,rgba(255,104,121,.18),transparent 34%),radial-gradient(ellipse at 90% 15%,rgba(255,167,74,.15),transparent 32%),linear-gradient(180deg,#1d1025 0%,#171329 55%,#0c1222 100%);
+}
+body[data-omni-theme="ocean"] {
+  background:radial-gradient(ellipse at 12% 8%,rgba(42,153,255,.2),transparent 35%),radial-gradient(ellipse at 88% 20%,rgba(35,221,233,.12),transparent 33%),linear-gradient(180deg,#07152a 0%,#071d32 55%,#091526 100%);
+}
+body[data-omni-theme="nebula"] {
+  background:radial-gradient(ellipse at 15% 8%,rgba(164,91,255,.22),transparent 36%),radial-gradient(ellipse at 88% 24%,rgba(235,90,189,.13),transparent 35%),linear-gradient(180deg,#160f2e 0%,#111329 55%,#0b1021 100%);
+}
+body[data-omni-theme="aurora"] .omni-shop-tab.active,
+body[data-omni-theme="aurora"] .omni-codex-filter-row button.active { border-color:#4fe6c0; }
+body[data-omni-theme="matrix"] .omni-shop-tab.active,
+body[data-omni-theme="matrix"] .omni-codex-filter-row button.active { border-color:#55ed89;background:#123d2a; }
+body[data-omni-theme="sunset"] .omni-shop-tab.active,
+body[data-omni-theme="sunset"] .omni-codex-filter-row button.active { border-color:#ff9b8f; }
+body[data-omni-theme="ocean"] .omni-shop-tab.active,
+body[data-omni-theme="ocean"] .omni-codex-filter-row button.active { border-color:#55ceef; }
+body[data-omni-theme="nebula"] .omni-shop-tab.active,
+body[data-omni-theme="nebula"] .omni-codex-filter-row button.active { border-color:#bb91ff; }
+
+/* Les effets de clic achetés changent réellement les halos et particules. */
+.omni-click-effect { --omni-click-color:#fbbf24;--omni-click-glow:#fb923c; }
+.omni-click-effect .omni-click-ring { border-color:var(--omni-click-color);box-shadow:0 0 12px var(--omni-click-glow),0 0 25px var(--omni-click-color); }
+.omni-click-effect .omni-click-number { color:var(--omni-click-color);text-shadow:0 0 5px #fff,0 0 12px var(--omni-click-color),0 0 25px var(--omni-click-glow); }
+.omni-click-effect .omni-click-particle { background:var(--omni-click-color);box-shadow:0 0 8px var(--omni-click-glow),0 0 16px var(--omni-click-color); }
+.omni-click-effect.fx-cyan { --omni-click-color:#68efff;--omni-click-glow:#159dff; }
+.omni-click-effect.fx-fire { --omni-click-color:#ffb15c;--omni-click-glow:#ff4d31; }
+.omni-click-effect.fx-purple { --omni-click-color:#d6a5ff;--omni-click-glow:#874cff; }
+.omni-click-effect.fx-gold { --omni-click-color:#fff0a1;--omni-click-glow:#e9a72b; }
+.omni-click-effect.fx-matrix { --omni-click-color:#8cffac;--omni-click-glow:#00b84c; }
+.omni-click-effect.fx-rainbow { --omni-click-color:#f0a8ff;--omni-click-glow:#58d8ff; }
+.omni-click-effect.fx-matrix .omni-click-number { font-family:monospace; }
+.omni-click-effect.fx-rainbow .omni-click-ring { border-image:linear-gradient(45deg,#38bdf8,#a855f7,#ec4899,#eab308) 1;border-radius:50%; }
+
+/* Boutique et Codex : entrée douce, reflet mobile et cartes tactiles. */
+.omni-shop-grid .omni-shop-cosmetic {
+  animation:omniShopCardIn .42s cubic-bezier(.2,.8,.2,1) both;
+  animation-delay:calc(var(--shop-card-index,0) * 28ms);transform-origin:50% 70%;
+}
+@keyframes omniShopCardIn {
+  from { opacity:0;transform:translateY(12px) scale(.97); }
+  to { opacity:1;transform:translateY(0) scale(1); }
+}
+.omni-codex-item { transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+.omni-codex-item.is-unlocked:hover { transform:translateY(-3px);border-color:#5ce2c0;box-shadow:0 10px 24px rgba(35,217,174,.1); }
+.omni-codex-empty { grid-column:1/-1;padding:22px;border:1px dashed #425979;border-radius:14px;color:#aabbd1;text-align:center; }
+.omni-shop-tab,.omni-codex-filter-row button,.omni-shop-grid .cosmetic-card button { -webkit-tap-highlight-color:transparent;touch-action:manipulation; }
+.omni-shop-tab:active,.omni-codex-filter-row button:active,.omni-shop-grid .cosmetic-card button:active:not(:disabled) { transform:scale(.97); }
+.omni-shop-cosmetic .omni-shop-rarity { display:inline-flex;margin-bottom:6px;color:#8edff2;font-size:9px;font-weight:950;letter-spacing:1.2px; }
+.omni-shop-cosmetic.owned { box-shadow:0 0 0 1px rgba(81,225,182,.18),0 12px 25px rgba(27,163,123,.08); }
+.omni-shop-cosmetic.locked .omni-shop-item-icon { filter:drop-shadow(0 0 13px rgba(143,194,255,.14)); }
+.omni-codex-item.is-locked .omni-codex-item-icon { filter:grayscale(.4); }
+.rave-emoji { filter:hue-rotate(var(--rave-hue,0deg)) drop-shadow(0 0 10px currentColor); }
+body.rave-active #rave-background-layer { background-size:240% 240%;animation:omniRaveFlow 11s ease-in-out infinite alternate; }
+body.rave-active .app-container::before { opacity:.28;animation:omniAmbientDrift 13s ease-in-out infinite alternate; }
+#rave-emoji-container { overflow:hidden; }
+@media (max-width:650px) {
+  .omni-logo-mark { width:104px;height:104px;flex-basis:104px; }
+  .omni-shop-wallet { padding:18px !important; }
+  .omni-shop-footer-card { align-items:flex-start;flex-wrap:wrap; }
+  .omni-shop-footer-card button { width:100%;min-height:44px; }
+  .omni-codex-private-note { align-items:flex-start;flex-wrap:wrap; }
+  .omni-codex-private-note button { width:100%;min-height:44px; }
+  .omni-codex-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .omni-logo-mark,.omni-logo-mark::after,.omni-bot-avatar,.omni-shop-grid .omni-shop-cosmetic,
+  body.rave-active .app-container::before { animation:none!important; }
+  .omni-codex-item,.omni-shop-tab,.omni-codex-filter-row button,.omni-shop-grid .cosmetic-card button { transition:none!important; }
+}
