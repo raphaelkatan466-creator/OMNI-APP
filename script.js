@@ -991,13 +991,16 @@ function retirerPhotoProfil() {
 
 function changerAvatar() {
   const possedes=AVATARS_LIST.filter(item => Array.isArray(state.unlockedAvatars) && state.unlockedAvatars.includes(item.id));
+  const photoWasActive=Boolean(state.profileImage);
+
+  if (photoWasActive) state.profileImage="";
   if (!possedes.length) {
     state.userAvatar="🤖";
     actualiserAvatarProfil();
+    sauvegarderDonnees();
     return;
   }
 
-  if (state.profileImage) state.profileImage="";
   const index=possedes.findIndex(item => item.id===state.userAvatar);
   if (possedes.length>1) {
     state.userAvatar=possedes[(index+1+possedes.length)%possedes.length].id;
@@ -1005,18 +1008,20 @@ function changerAvatar() {
     genererBoutiqueCosmetique();
   } else if (index<0) {
     state.userAvatar=possedes[0].id;
-  } else {
-    if (!state.profileImage) {
-      actualiserAvatarProfil();
-      sauvegarderDonnees();
-      mettreAJourStatutPhotoProfil("Débloque un autre avatar dans la Mega Store pour faire défiler les compagnons.");
-      jouerEffetSonore("tap");
-      return;
-    }
+    jouerEffetSonore("equip");
+  } else if (!photoWasActive) {
+    actualiserAvatarProfil();
+    sauvegarderDonnees();
+    mettreAJourStatutPhotoProfil("Débloque d'autres avatars dans la Mega Store avec tes points OMNI pour les faire défiler ici.");
+    jouerEffetSonore("tap");
+    return;
   }
 
   actualiserAvatarProfil();
   sauvegarderDonnees();
+  if (photoWasActive) {
+    mettreAJourStatutPhotoProfil("Photo retirée. Tu peux maintenant faire défiler tes avatars achetés.");
+  }
 }
 function sauvegarderProfil() {
   const input=document.getElementById("username-input");
@@ -2754,8 +2759,7 @@ function equiperCosmetique(categorie,id) {
     appliquerThemeOMNI();
   } else if (categorie==="avatars") {
     state.userAvatar=id;
-    const avatar=document.getElementById("profile-avatar");
-    if (avatar) avatar.textContent=id;
+    actualiserAvatarProfil();
   }
 
   if (changed) jouerEffetSonore("equip");
