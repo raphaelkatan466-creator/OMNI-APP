@@ -613,3 +613,188 @@ main.content select:focus, main.content textarea:focus {
 @media (prefers-reduced-motion: reduce) {
   .omni-profile-avatar,.omni-profile-photo-actions button { transition:none; }
 }
+
+
+/* GALERIE DE PROFIL — album personnel et emplacements OMNI achetables */
+.omni-profile-gallery {
+  margin:16px 0 22px;
+  padding:clamp(16px,3vw,24px);
+  border:1px solid rgba(112,177,226,.2);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(15,27,48,.94),rgba(8,16,31,.96));
+  box-shadow:0 12px 30px rgba(0,0,0,.2);
+}
+.omni-profile-gallery-heading {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.omni-profile-gallery-heading h3 {
+  margin:5px 0 5px;
+  color:#eaf7ff;
+  font-size:clamp(18px,2.4vw,23px);
+}
+.omni-profile-gallery-heading p {
+  margin:0;
+  max-width:620px;
+  color:#99acc3;
+  font-size:12px;
+  line-height:1.55;
+}
+.omni-profile-gallery-count {
+  flex:0 0 auto;
+  padding:8px 11px;
+  border:1px solid rgba(100,196,244,.32);
+  border-radius:999px;
+  background:rgba(28,92,139,.18);
+  color:#adf0ff;
+  font-size:11px;
+  font-weight:900;
+}
+.omni-profile-gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+  gap:12px;
+  margin-top:17px;
+}
+.omni-profile-gallery-empty {
+  grid-column:1/-1;
+  margin:0;
+  padding:24px;
+  border:1px dashed rgba(116,171,214,.34);
+  border-radius:14px;
+  color:#9eb0c8;
+  text-align:center;
+  font-size:12px;
+}
+.omni-profile-gallery-card {
+  min-width:0;
+  overflow:hidden;
+  border:1px solid rgba(112,177,226,.24);
+  border-radius:15px;
+  background:rgba(8,17,33,.8);
+  box-shadow:0 8px 22px rgba(0,0,0,.18);
+}
+.omni-profile-gallery-card > img {
+  display:block;
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  background:#101a2d;
+}
+.omni-profile-gallery-photo-info {
+  display:grid;
+  gap:5px;
+  padding:10px 10px 7px;
+}
+.omni-profile-gallery-photo-info strong {
+  overflow:hidden;
+  color:#e7f2ff;
+  font-size:11px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.omni-profile-gallery-photo-info span {
+  color:#8da7c0;
+  font-size:8px;
+  font-weight:950;
+  letter-spacing:.1em;
+}
+.omni-profile-gallery-photo-info span:first-letter { color:#62e8bd; }
+.omni-profile-gallery-photo-actions {
+  display:flex;
+  gap:6px;
+  padding:0 8px 9px;
+}
+.omni-profile-gallery-photo-actions button {
+  flex:1 1 0;
+  min-width:0;
+  min-height:34px;
+  padding:6px;
+  border:1px solid rgba(108,186,228,.26);
+  border-radius:9px;
+  background:rgba(29,66,100,.42);
+  color:#dff5ff;
+  font-size:9px;
+  font-weight:850;
+  cursor:pointer;
+}
+.omni-profile-gallery-photo-actions button:disabled {
+  border-color:rgba(74,214,162,.35);
+  background:rgba(27,128,93,.2);
+  color:#a2f4d0;
+  cursor:default;
+}
+.omni-profile-gallery-photo-actions button.is-danger {
+  border-color:rgba(248,113,113,.22);
+  color:#ffb5b5;
+}
+.omni-profile-gallery-footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+  color:#91a9c1;
+  font-size:10px;
+}
+.omni-profile-gallery-footer button {
+  min-height:38px;
+  padding:8px 12px;
+  border:1px solid rgba(113,190,234,.3);
+  border-radius:10px;
+  background:rgba(24,73,112,.35);
+  color:#dff6ff;
+  font-size:10px;
+  font-weight:850;
+  cursor:pointer;
+}
+.omni-profile-gallery-footer button:hover { border-color:#8be5ff; }
+.omni-profile-gallery-footer button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+.omni-shop-gallery-note {
+  margin:0 0 16px;
+  padding:12px 14px;
+  border:1px solid rgba(105,185,235,.2);
+  border-radius:12px;
+  background:rgba(20,66,103,.18);
+  color:#acd5eb;
+  font-size:11px;
+  line-height:1.5;
+}
+.omni-shop-cosmetic:has(.omni-shop-rarity) .omni-shop-item-description { line-height:1.5; }
+body[data-omni-theme] .omni-profile-gallery {
+  border-color:var(--world-border);
+  border-radius:var(--world-radius);
+  background:var(--world-surface-raised);
+  box-shadow:var(--world-shadow);
+}
+body[data-omni-theme] .omni-profile-gallery-heading h3,
+body[data-omni-theme] .omni-profile-gallery-photo-info strong { color:var(--world-text); }
+body[data-omni-theme] .omni-profile-gallery-card {
+  border-color:var(--world-border);
+  border-radius:calc(var(--world-radius) * .75);
+  background:var(--world-surface);
+}
+body[data-omni-theme] .omni-profile-gallery-count,
+body[data-omni-theme] .omni-profile-gallery-footer button,
+body[data-omni-theme] .omni-profile-gallery-photo-actions button {
+  border-color:var(--world-border);
+  background:var(--world-surface);
+  color:var(--world-text);
+}
+body[data-omni-theme] .omni-profile-gallery-photo-actions button:disabled {
+  color:var(--world-accent);
+  border-color:var(--world-accent);
+}
+@media (max-width:520px) {
+  .omni-profile-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .omni-profile-gallery-heading { flex-direction:column; }
+  .omni-profile-gallery-footer { align-items:flex-start; flex-direction:column; }
+  .omni-profile-gallery-footer button { width:100%; min-height:42px; }
+}
