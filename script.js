@@ -38,6 +38,7 @@ function omniStorageRemove(key) {
 
 const state = {
   username: "Joueur Cyber", userAvatar: "🤖", profileImage: "",
+  profileGallery: [], unlockedProfileSlots: ["profile-slot-1"],
   pizzas: 0, clickPower: 1, pizzasPerSec: 0, omniPoints: 0,
   pizzaClicks: 0,
   activeSkin: "🍕", unlockedSkins: ["🍕"],
@@ -102,6 +103,19 @@ function chargerDonnees() {
           !/^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(state.profileImage)) {
         state.profileImage = "";
       }
+      if (!Array.isArray(state.unlockedProfileSlots)) state.unlockedProfileSlots=["profile-slot-1"];
+      const validProfileSlotIds=["profile-slot-1",...PROFILE_GALLERY_SLOTS.map(item=>item.id)];
+      state.unlockedProfileSlots=[...new Set(["profile-slot-1",...state.unlockedProfileSlots.filter(id=>validProfileSlotIds.includes(id))])];
+      if (!Array.isArray(state.profileGallery)) state.profileGallery=[];
+      if (state.profileImage && !state.profileGallery.some(photo=>photo && photo.data===state.profileImage)) {
+        state.profileGallery.unshift({id:"profile-photo-legacy",name:"Photo de profil",data:state.profileImage});
+      }
+      state.profileGallery=state.profileGallery
+        .filter(photo=>photo && typeof photo.id==="string" && typeof photo.name==="string" &&
+          typeof photo.data==="string" && photo.data.length<=850000 &&
+          /^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(photo.data))
+        .slice(0,state.unlockedProfileSlots.length);
+      if (state.profileImage && !state.profileGallery.some(photo=>photo.data===state.profileImage)) state.profileImage="";
       if (!Number.isSafeInteger(state.titleClicks) || state.titleClicks < 0 || state.titleClicks > 4) state.titleClicks = 0;
       if (typeof state.matrixMode !== "boolean") state.matrixMode = false;
       if (typeof state.raveMode !== "boolean") state.raveMode = false;
@@ -206,11 +220,14 @@ function sauvegarderDonnees() {
     if (!sauvegardeOK) {
       const statut = document.getElementById("app-save-status");
       if (statut) statut.textContent = "⚠️ Sauvegarde indisponible : vérifie les réglages de stockage de ton navigateur.";
+      return false;
     }
+    return true;
   } catch (erreur) {
     console.warn("La sauvegarde locale OMNI-APP a échoué :", erreur);
     const statut = document.getElementById("app-save-status");
     if (statut) statut.textContent = "⚠️ Sauvegarde impossible : vérifie l'espace disponible du navigateur.";
+    return false;
   }
 }
 
@@ -886,6 +903,224 @@ function actualiserAvatarProfil() {
   }
 
   if (removePhotoButton) removePhotoButton.hidden=!state.profileImage;
+}
+
+function compterEmplacementsGalerieProfil() {
+  return Math.min(6,Math.max(1,Array.isArray(state.unlockedProfileSlots) ? state.unlockedProfileSlots.length : 1));
+}
+
+function actualiserGalerieProfil() {
+  const grid=document.getElementById("profile-gallery-grid");
+  const count=document.getElementById("profile-gallery-count");
+  const slotsLabel=document.getElementById("profile-gallery-slots");
+  const photos=Array.isArray(state.profileGallery) ? state.profileGallery : [];
+  const capacity=compterEmplacementsGalerieProfil();
+  if (count) count.textContent=photos.length+" / "+capacity+" photo"+(capacity>1?"s":"");
+  if (slotsLabel) slotsLabel.textContent=capacity+" emplacement"+(capacity>1?"s":"")+" débloqué"+(capacity>1?"s":"")+" sur 6";
+
+  if (!grid) {
+    actualiserAvatarProfil();
+    return;
+  }
+  grid.replaceChildren();
+  if (!photos.length) {
+    const empty=document.createElement("p");
+    empty.className="omni-profile-gallery-empty";
+    empty.textContent="Ta galerie est vide. Ajoute ta première image !";
+    grid.appendChild(empty);
+  } else {
+    photos.forEach(photo=>{
+      const card=document.createElement("article");
+      card.className="omni-profile-gallery-card";
+      const image=document.createElement("img");
+      image.src=photo.data;
+      image.alt=photo.name || "Photo de la galerie";
+      image.loading="lazy";
+      const info=document.createElement("div");
+      info.className="omni-profile-gallery-photo-info";
+      const name=document.createElement("strong");
+      name.textContent=photo.name || "Souvenir OMNI";
+      const status=document.createElement("span");
+      status.textContent=state.profileImage===photo.data ? "● PHOTO DE PROFIL" : "DANS LA GALERIE";
+      info.append(name,status);
+      const actions=document.createElement("div");
+      actions.className="omni-profile-gallery-photo-actions";
+      const use=document.createElement("button");
+      use.type="button";
+      use.className="music-btn";
+      use.textContent=state.profileImage===photo.data ? "✓ Affichée" : "Utiliser";
+      use.disabled=state.profileImage===photo.data;
+      use.addEventListener("click",()=>choisirPhotoGalerieProfil(photo.id));
+      const remove=document.createElement("button");
+      remove.type="button";
+      remove.className="music-btn is-danger";
+      remove.textContent="Supprimer";
+      remove.addEventListener("click",()=>retirerPhotoGalerieProfil(photo.id));
+      actions.append(use,remove);
+      card.append(image,info,actions);
+      grid.appendChild(card);
+    });
+  }
+  const add=document.getElementById("profile-gallery-add-btn");
+  if (add) {
+    add.disabled=photos.length>=capacity;
+    add.textContent=photos.length>=capacity ? "Galerie complète" : "📷 Ajouter des photos";
+  }
+  actualiserAvatarProfil();
+}
+
+function choisirPhotoGalerieProfil(id) {
+  const photo=(state.profileGallery||[]).find(item=>item.id===id);
+  if (!photo) return false;
+  state.profileImage=photo.data;
+  actualiserGalerieProfil();
+  sauvegarderDonnees();
+  mettreAJourStatutPhotoProfil("Photo choisie ! Elle s’affiche maintenant sur ton profil.");
+  jouerEffetSonore("equip");
+  return true;
+}
+
+function retirerPhotoGalerieProfil(id) {
+  const photo=(state.profileGallery||[]).find(item=>item.id===id);
+  if (!photo) return false;
+  const wasActive=state.profileImage===photo.data;
+  state.profileGallery=state.profileGallery.filter(item=>item.id!==id);
+  if (wasActive) state.profileImage=state.profileGallery[0]?.data || "";
+  actualiserGalerieProfil();
+  const saved=sauvegarderDonnees();
+  if (!saved) {
+    state.profileGallery.push(photo);
+    if (wasActive) state.profileImage=photo.data;
+    actualiserGalerieProfil();
+    mettreAJourStatutPhotoProfil("Impossible de sauvegarder cette modification : le stockage de cet appareil est plein.");
+    return false;
+  }
+  mettreAJourStatutPhotoProfil(wasActive ? "Photo supprimée. Une autre photo de ta galerie prend sa place." : "Photo supprimée de ta galerie.");
+  jouerEffetSonore("tap");
+  return true;
+}
+
+function choisirPhotoProfil() {
+  const capacity=compterEmplacementsGalerieProfil();
+  const remaining=capacity-(Array.isArray(state.profileGallery)?state.profileGallery.length:0);
+  if (remaining<=0) {
+    mettreAJourStatutPhotoProfil("Ta galerie est complète. Débloque un emplacement supplémentaire dans la boutique avec tes ⭐ Points OMNI.");
+    switchTab("shop");
+    changerCategorieBoutique("gallery");
+    return;
+  }
+  const input=document.getElementById("profile-image-input");
+  if (input) input.click();
+}
+
+function creerEntreePhotoGalerie(fichier,index) {
+  return new Promise((resolve,reject)=>{
+    const typesAutorises=["image/jpeg","image/png","image/webp","image/gif"];
+    if (!typesAutorises.includes(fichier.type)) return reject(new Error("Format refusé pour "+fichier.name));
+    if (fichier.size>6*1024*1024) return reject(new Error("Fichier trop volumineux : "+fichier.name));
+    const lecteur=new FileReader();
+    lecteur.onerror=()=>reject(new Error("Lecture impossible : "+fichier.name));
+    lecteur.onload=()=>{
+      const image=new Image();
+      image.onerror=()=>reject(new Error("Image illisible : "+fichier.name));
+      image.onload=()=>{
+        try {
+          const taille=256;
+          const canvas=document.createElement("canvas");
+          canvas.width=taille;
+          canvas.height=taille;
+          const context=canvas.getContext("2d");
+          if (!context) throw new Error("Canvas non disponible.");
+          context.fillStyle="#101a2d";
+          context.fillRect(0,0,taille,taille);
+          const ratio=Math.max(taille/image.naturalWidth,taille/image.naturalHeight);
+          const largeur=image.naturalWidth*ratio;
+          const hauteur=image.naturalHeight*ratio;
+          context.drawImage(image,(taille-largeur)/2,(taille-hauteur)/2,largeur,hauteur);
+          let data=context.canvas.toDataURL("image/webp",.76);
+          if (!data.startsWith("data:image/webp;")) data=context.canvas.toDataURL("image/jpeg",.74);
+          if (data.length>350000) {
+            canvas.width=192;
+            canvas.height=192;
+            const compact=canvas.getContext("2d");
+            if (!compact) throw new Error("Compression impossible.");
+            compact.fillStyle="#101a2d";
+            compact.fillRect(0,0,192,192);
+            const miniRatio=Math.max(192/image.naturalWidth,192/image.naturalHeight);
+            const miniWidth=image.naturalWidth*miniRatio;
+            const miniHeight=image.naturalHeight*miniRatio;
+            compact.drawImage(image,(192-miniWidth)/2,(192-miniHeight)/2,miniWidth,miniHeight);
+            data=compact.canvas.toDataURL("image/webp",.68);
+            if (!data.startsWith("data:image/webp;")) data=compact.canvas.toDataURL("image/jpeg",.68);
+          }
+          if (data.length>350000) throw new Error("Image trop volumineuse après compression.");
+          const name=String(fichier.name||"Photo OMNI").replace(/\.[^.]+$/,"").slice(0,32) || "Photo OMNI";
+          resolve({id:"profile-photo-"+Date.now()+"-"+index+"-"+Math.random().toString(36).slice(2,7),name,data});
+        } catch(error) { reject(error); }
+      };
+      image.src=String(lecteur.result||"");
+    };
+    lecteur.readAsDataURL(fichier);
+  });
+}
+
+async function importerPhotosGalerieProfil(event) {
+  const input=event && event.target;
+  const files=Array.from(input && input.files ? input.files : []);
+  if (!files.length) return;
+  const capacity=compterEmplacementsGalerieProfil();
+  const existing=Array.isArray(state.profileGallery) ? state.profileGallery : [];
+  const remaining=Math.max(0,capacity-existing.length);
+  if (!remaining) {
+    mettreAJourStatutPhotoProfil("Galerie complète ! Débloque un emplacement supplémentaire dans la boutique.");
+    if (input) input.value="";
+    return;
+  }
+  const selected=files.slice(0,remaining);
+  const added=[];
+  const errors=[];
+  for (let index=0;index<selected.length;index++) {
+    try { added.push(await creerEntreePhotoGalerie(selected[index],index)); }
+    catch(error) { errors.push(error.message); }
+  }
+  if (input) input.value="";
+  if (!added.length) {
+    mettreAJourStatutPhotoProfil(errors[0] || "Aucune photo valide n’a été importée.");
+    return;
+  }
+
+  const previousGallery=existing.slice();
+  const previousImage=state.profileImage;
+  state.profileGallery=previousGallery.concat(added);
+  if (!state.profileImage) state.profileImage=added[0].data;
+  const saved=sauvegarderDonnees();
+  if (!saved) {
+    state.profileGallery=previousGallery;
+    state.profileImage=previousImage;
+    actualiserGalerieProfil();
+    mettreAJourStatutPhotoProfil("Le stockage de ton appareil est plein. Supprime une photo ou essaie une image plus légère.");
+    return;
+  }
+  enregistrerDecouverte("first-gallery-photo");
+  actualiserGalerieProfil();
+  const skipped=files.length-selected.length;
+  const message=added.length+" photo"+(added.length>1?"s ajoutées":" ajoutée")+" à ta galerie."+
+    (skipped ? " "+skipped+" fichier(s) non importé(s) : débloque d’autres emplacements." : "")+
+    (errors.length ? " "+errors.length+" fichier(s) refusé(s)." : "");
+  mettreAJourStatutPhotoProfil("✅ "+message);
+  jouerEffetSonore("equip");
+}
+
+function importerPhotoProfil(event) {
+  return importerPhotosGalerieProfil(event);
+}
+
+function retirerPhotoProfil() {
+  state.profileImage="";
+  actualiserGalerieProfil();
+  sauvegarderDonnees();
+  mettreAJourStatutPhotoProfil("Ton avatar de jeu est de nouveau affiché. Tes photos restent dans ta galerie.");
+  jouerEffetSonore("tap");
 }
 
 function mettreAJourStatutPhotoProfil(message) {
@@ -2609,11 +2844,20 @@ const AVATARS_LIST = [
   { id:"🐉", name:"Dragon Nova", icon:"🐉", cost:380, desc:"Un avatar mythique et rare." }
 ];
 
+const PROFILE_GALLERY_SLOTS = [
+  {id:"profile-slot-2",name:"Album photo • 2e place",icon:"📷",cost:50,rarity:"EXTENSION • NIVEAU 1",desc:"Ajoute un deuxième souvenir à ta galerie de profil."},
+  {id:"profile-slot-3",name:"Album photo • 3e place",icon:"🖼️",cost:90,rarity:"EXTENSION • NIVEAU 2",desc:"Conserve une troisième image et change de photo quand tu veux."},
+  {id:"profile-slot-4",name:"Album photo • 4e place",icon:"🌠",cost:150,rarity:"EXTENSION • NIVEAU 3",desc:"Un emplacement de plus pour tes créations et tes images préférées."},
+  {id:"profile-slot-5",name:"Album photo • 5e place",icon:"💎",cost:230,rarity:"EXTENSION • NIVEAU 4",desc:"Agrandis ta collection personnelle avec une cinquième photo."},
+  {id:"profile-slot-6",name:"Album photo • 6e place",icon:"👑",cost:340,rarity:"EXTENSION • ULTIME",desc:"Débloque la capacité maximale de ta galerie OMNI."}
+];
+
 const SHOP_CATEGORIES = {
   skins:{list:SKINS_LIST,unlockedKey:"unlockedSkins",title:"Skins de pizza",gridId:"pizza-skins-grid"},
   effects:{list:EFFECTS_LIST,unlockedKey:"unlockedEffects",title:"Effets de clic",gridId:"click-effects-grid"},
   themes:{list:THEMES_LIST,unlockedKey:"unlockedThemes",title:"Thèmes de l'univers",gridId:"theme-shop-grid"},
-  avatars:{list:AVATARS_LIST,unlockedKey:"unlockedAvatars",title:"Avatars de profil",gridId:"avatar-shop-grid"}
+  avatars:{list:AVATARS_LIST,unlockedKey:"unlockedAvatars",title:"Avatars de profil",gridId:"avatar-shop-grid"},
+  gallery:{list:PROFILE_GALLERY_SLOTS,unlockedKey:"unlockedProfileSlots",title:"Galerie photo",gridId:"profile-gallery-shop-grid"}
 };
 
 let omniShopCategory = "skins";
@@ -2664,11 +2908,14 @@ function genererCartesCosmetiques(categorie) {
     const owned=cosmetiquePossede(categorie,item.id);
     const equipped=cosmetiqueEquipe(categorie,item.id);
     const icon=item.icon || item.id;
-    const label=equipped ? "ÉQUIPÉ ✓" : owned ? "ÉQUIPER" : "DÉBLOQUER";
+    const label=categorie==="gallery"
+      ? (owned ? "EMPLACEMENT DÉBLOQUÉ ✓" : "AGRANDIR MA GALERIE")
+      : equipped ? "ÉQUIPÉ ✓" : owned ? "ÉQUIPER" : "DÉBLOQUER";
     const action=owned
       ? "equiperCosmetique('" + categorie + "','" + item.id + "')"
       : "acheterCosmetique('" + categorie + "','" + item.id + "')";
-    const price=owned ? "DÉJÀ POSSÉDÉ" : item.cost.toLocaleString("fr-FR") + " ⭐";
+    const price=owned ? (categorie==="gallery" ? "DÉBLOQUÉ" : "DÉJÀ POSSÉDÉ") : item.cost.toLocaleString("fr-FR") + " ⭐";
+    const disabled=(equipped || (categorie==="gallery" && owned)) ? " disabled" : "";
     const themePreview=categorie==="themes"
       ? '<span class="omni-shop-theme-preview preview-' + item.id + '" aria-hidden="true"></span>'
       : "";
@@ -2679,13 +2926,13 @@ function genererCartesCosmetiques(categorie) {
       '<h4>' + echapperHTMLOMNI(item.name) + '</h4>' +
       '<p class="omni-shop-item-description">' + echapperHTMLOMNI(item.desc) + '</p>' +
       '<span class="omni-shop-item-price">' + price + '</span>' +
-      '<button type="button" class="' + (owned ? "music-btn" : "btn") + '"' + (equipped ? " disabled" : "") + ' onclick="' + action + '">' + label + '</button>' +
+      '<button type="button" class="' + (owned ? "music-btn" : "btn") + '"' + disabled + ' onclick="' + action + '">' + label + '</button>' +
       '</article>';
   }).join("");
 }
 
 function compterObjetsPossedes() {
-  return Object.entries(SHOP_CATEGORIES).reduce((total,entry) => {
+  return Object.entries(SHOP_CATEGORIES).filter(([categorie])=>categorie!=="gallery").reduce((total,entry) => {
     const config=entry[1];
     const owned=Array.isArray(state[config.unlockedKey]) ? state[config.unlockedKey] : [];
     return total + config.list.filter(item => owned.includes(item.id)).length;
@@ -2696,7 +2943,8 @@ function mettreAJourCompteursBoutique() {
   const points=document.getElementById("shop-points-value");
   const owned=document.getElementById("shop-owned-count");
   if (points) points.textContent=Math.floor(state.omniPoints).toLocaleString("fr-FR");
-  if (owned) owned.textContent=compterObjetsPossedes() + " / 28 objets possédés";
+  if (owned) owned.textContent=compterObjetsPossedes() + " / 28 objets • Galerie " + compterEmplacementsGalerieProfil() + "/6";
+  actualiserGalerieProfil();
 }
 
 function changerCategorieBoutique(categorie) {
@@ -2759,7 +3007,10 @@ function equiperCosmetique(categorie,id) {
     appliquerThemeOMNI();
   } else if (categorie==="avatars") {
     state.userAvatar=id;
+    state.profileImage="";
     actualiserAvatarProfil();
+  } else if (categorie==="gallery") {
+    actualiserGalerieProfil();
   }
 
   if (changed) jouerEffetSonore("equip");
@@ -2790,6 +3041,7 @@ function acheterCosmetique(categorie,id) {
   if (categorie==="effects") enregistrerDecouverte("first-effect");
   if (categorie==="themes") enregistrerDecouverte("first-theme");
   if (categorie==="avatars") enregistrerDecouverte("first-avatar");
+  if (categorie==="gallery") enregistrerDecouverte("first-gallery-slot");
 
   jouerEffetSonore("purchase");
   equiperCosmetique(categorie,id);
@@ -2817,6 +3069,8 @@ const CODEX_CHALLENGES = [
   {id:"first-effect",category:"challenges",title:"Effet spécial",icon:"✨",description:"Tu as débloqué ton premier effet de clic."},
   {id:"first-theme",category:"challenges",title:"Architecte d'univers",icon:"🌌",description:"Tu as obtenu un thème supplémentaire."},
   {id:"first-avatar",category:"challenges",title:"Compagnon trouvé",icon:"🤖",description:"Tu as obtenu un avatar supplémentaire."},
+  {id:"first-gallery-slot",category:"challenges",title:"Album agrandi",icon:"📸",description:"Tu as débloqué un emplacement supplémentaire pour ta galerie de profil."},
+  {id:"first-gallery-photo",category:"challenges",title:"Souvenirs en images",icon:"🖼️",description:"Tu as ajouté ta première image à ta galerie personnelle."},
   {id:"first-time-capsule",category:"challenges",title:"Voyage temporel",icon:"⏳",description:"Tu as scellé ta première capsule temporelle."},
   {id:"pizza-centurion",category:"challenges",title:"Centurion de la pizza",icon:"💯",description:"Tu as cliqué cent fois sur la pizza géante."},
   {id:"first-wheel-spin",category:"challenges",title:"Première chance",icon:"🎡",description:"Tu as tenté ta chance avec la Grande Roue OMNI."}
@@ -3140,6 +3394,7 @@ window.onload = () => {
 
   if (profileAvatar) {
     actualiserAvatarProfil();
+    actualiserGalerieProfil();
   }
   appliquerThemeOMNI();
   initMatrixEngine();
