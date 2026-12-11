@@ -1979,6 +1979,138 @@ function actualiserCompteurDilemmes() {
   if (total) total.textContent = totalCount.toLocaleString("fr-FR");
 }
 
+const DILEMME_EMOJI_KEYWORDS = [
+  { terms:["pizza","pancake","chocolat","glace","gateau","patisserie","brunch","repas","dessert","cuisine","plat","recette"], emoji:"🍕" },
+  { terms:["chat","chien","panda","renard","pigeon","dauphin","elephant","loutre","papillon","dragon","animal","chiot"], emoji:"🐾" },
+  { terms:["voler","aigle","oiseau","ailes","ciel","nuage"], emoji:"🪽" },
+  { terms:["invisible","fantome","invisibilite","cache"], emoji:"👻" },
+  { terms:["teleporter","teleportation","portail"], emoji:"🌀" },
+  { terms:["train","gare","wagon","metro"], emoji:"🚆" },
+  { terms:["bateau","voilier","navire","ocean","mer","plage","kayak"], emoji:"🌊" },
+  { terms:["avion","drone","vaisseau","fusée","fusée","fusée","rover","satellite"], emoji:"🚀" },
+  { terms:["etoile","galaxie","nebuleuse","saturne","planete","lune","espace","asteroide"], emoji:"🌌" },
+  { terms:["foret","arbre","jardin","plante","fleur","riviere","cascade","montagne","nature"], emoji:"🌿" },
+  { terms:["photo","photograph","camera","film","cinema","video","court-metrage"], emoji:"📸" },
+  { terms:["musique","concert","piano","batterie","orchestre","danse","playlist","studio","jazz"], emoji:"🎵" },
+  { terms:["jeu","gamer","personnage","puzzle","carte","tournoi","mission","enigme"], emoji:"🎮" },
+  { terms:["robot","intelligence artificielle","assistant","hologramme","lunettes","montre","imprimante","technologie"], emoji:"🤖" },
+  { terms:["dessin","peindre","peinture","sculpture","bd","bande dessinee","croquis","creativite"], emoji:"🎨" },
+  { terms:["ecole","cours","classe","bibliotheque","apprendre","histoire","sciences","expose"], emoji:"📚" },
+  { terms:["ami","equipe","groupe","ensemble","partager","collectif"], emoji:"🤝" },
+  { terms:["sport","velo","basket","volley","badminton","escalade","skateboard","gymnastique","arc"], emoji:"🏅" },
+  { terms:["temps","minute","heure","avenir","futur","epoque","souvenir"], emoji:"⏳" },
+  { terms:["detective","enquete","mystere","indice","chateau","secret","carte fragment"], emoji:"🕵️" },
+  { terms:["lampe","fauteuil","lecture","coussin","repos","detente","dimanche"], emoji:"🛋️" },
+  { terms:["soleil","reveil","journee","quotidien","agenda","promenade"], emoji:"☀️" }
+];
+
+const DILEMME_THEME_EMOJIS = {
+  absurde:["😂","🤹","🪄"], gourmandises:["🍕","🍩","🍰"], animaux:["🐾","🦊","🐬"],
+  voyages:["🧭","🗺️","🚆"], pouvoirs:["🦸","✨","⚡"], technologie:["🤖","💡","🛰️"],
+  ecole:["📚","🧪","✏️"], amitie:["🤝","🎉","💬"], creation:["🎨","🎬","🖌️"],
+  jeux:["🎮","🕹️","🏆"], nature:["🌿","🌳","🌈"], sport:["🏅","⚽","🚴"],
+  musique:["🎵","🎧","🎹"], temps:["⏳","⌛","🕰️"], detente:["🛋️","☁️","🪴"],
+  mysteres:["🕵️","🔎","🗝️"], espace:["🚀","🌌","🪐"], inventions:["🔧","⚙️","💡"],
+  quotidien:["☀️","🧩","🗓️"], curiosite:["🧠","🔭","💭"]
+};
+
+function normaliserTexteEmojiDilemme(texte) {
+  return String(texte || "").toLocaleLowerCase("fr")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function obtenirEmojiDilemme(texte, themeId, index = 0) {
+  const normalise = normaliserTexteEmojiDilemme(texte);
+  for (const entree of DILEMME_EMOJI_KEYWORDS) {
+    if (entree.terms.some(mot => normalise.includes(normaliserTexteEmojiDilemme(mot)))) {
+      return entree.emoji;
+    }
+  }
+  const choixTheme = DILEMME_THEME_EMOJIS[themeId] || ["✨","💫","⭐"];
+  return choixTheme[Math.abs(index) % choixTheme.length];
+}
+
+function creerIllustrationChoixDilemme(emoji, variante) {
+  const namespace = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(namespace, "svg");
+  svg.setAttribute("viewBox", "0 0 240 104");
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-hidden", "true");
+  svg.classList.add("omni-dilemme-choice-picture");
+
+  const couleurs = variante === 1
+    ? { base:"#0d5368", glow:"#38cbe9", light:"#b4f4ff" }
+    : { base:"#49326f", glow:"#ae85ff", light:"#e4d3ff" };
+
+  const fond = document.createElementNS(namespace, "rect");
+  fond.setAttribute("x","1"); fond.setAttribute("y","1");
+  fond.setAttribute("width","238"); fond.setAttribute("height","102");
+  fond.setAttribute("rx","16"); fond.setAttribute("fill",couleurs.base);
+  svg.appendChild(fond);
+
+  const halo = document.createElementNS(namespace, "ellipse");
+  halo.setAttribute("cx", "120"); halo.setAttribute("cy", "52");
+  halo.setAttribute("rx", "72"); halo.setAttribute("ry", "38");
+  halo.setAttribute("fill", couleurs.glow); halo.setAttribute("opacity", ".17");
+  svg.appendChild(halo);
+
+  for (let i = 0; i < 3; i++) {
+    const orbite = document.createElementNS(namespace, "ellipse");
+    orbite.setAttribute("cx", String(120 + (variante === 1 ? -5 : 5)));
+    orbite.setAttribute("cy", "52");
+    orbite.setAttribute("rx", String(39 + i * 16));
+    orbite.setAttribute("ry", String(19 + i * 7));
+    orbite.setAttribute("fill", "none");
+    orbite.setAttribute("stroke", couleurs.light);
+    orbite.setAttribute("stroke-width", "1");
+    orbite.setAttribute("opacity", String(.24 - i * .045));
+    svg.appendChild(orbite);
+  }
+
+  const etoiles = [[22,24,3],[206,21,2.5],[35,80,2],[218,79,3],[184,14,1.8]];
+  etoiles.forEach((point,index) => {
+    const etoile = document.createElementNS(namespace, "circle");
+    etoile.setAttribute("cx", String(point[0]));
+    etoile.setAttribute("cy", String(point[1]));
+    etoile.setAttribute("r", String(point[2]));
+    etoile.setAttribute("fill", couleurs.light);
+    etoile.setAttribute("opacity", index % 2 ? ".55" : ".85");
+    svg.appendChild(etoile);
+  });
+
+  const icone = document.createElementNS(namespace, "text");
+  icone.setAttribute("x","120"); icone.setAttribute("y","58");
+  icone.setAttribute("text-anchor","middle"); icone.setAttribute("dominant-baseline","middle");
+  icone.setAttribute("font-size","53");
+  icone.setAttribute("font-family","Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif");
+  icone.textContent = emoji;
+  svg.appendChild(icone);
+  return svg;
+}
+
+function afficherIllustrationChoixDilemme(bouton, texte, themeId, variante) {
+  const emoji = obtenirEmojiDilemme(texte, themeId, variante - 1);
+  bouton.replaceChildren();
+
+  const image = document.createElement("span");
+  image.className = "omni-dilemme-choice-art";
+  image.appendChild(creerIllustrationChoixDilemme(emoji, variante));
+
+  const label = document.createElement("span");
+  label.className = "omni-dilemme-choice-label";
+  label.textContent = texte;
+
+  const emojiLabel = document.createElement("span");
+  emojiLabel.className = "omni-dilemme-choice-emoji";
+  emojiLabel.setAttribute("aria-hidden", "true");
+  emojiLabel.textContent = emoji;
+
+  bouton.append(image, emojiLabel, label);
+  bouton.setAttribute("aria-label", emoji + " " + texte);
+  bouton.dataset.dilemmeEmoji = emoji;
+}
+
 function chargerDilemmeIA(message = "") {
   const question = document.getElementById("dilemme-question");
   const option1 = document.getElementById("opt-1");
@@ -2018,8 +2150,13 @@ function chargerDilemmeIA(message = "") {
   sauvegarderHistoriqueDilemmes();
 
   question.textContent = choisi.q;
-  option1.textContent = choisi.o1;
-  option2.textContent = choisi.o2;
+  const emojiQuestion = document.getElementById("dilemme-question-emoji");
+  if (emojiQuestion) {
+    emojiQuestion.textContent = obtenirEmojiDilemme(choisi.q, choisi.theme, 0);
+    emojiQuestion.setAttribute("aria-label", "Illustration du dilemme : " + choisi.themeName);
+  }
+  afficherIllustrationChoixDilemme(option1, choisi.o1, choisi.theme, 1);
+  afficherIllustrationChoixDilemme(option2, choisi.o2, choisi.theme, 2);
   [option1, option2].forEach(option => {
     option.disabled = false;
     option.classList.remove("is-picked");
