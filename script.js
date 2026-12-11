@@ -2199,7 +2199,10 @@ function voterDilemme(choix) {
   }
   if (options) options.style.display = "none";
   if (resultats) resultats.style.display = "block";
-  if (texte) texte.textContent = choixTexte;
+  const emojiChoisi = boutonChoisi && boutonChoisi.dataset.dilemmeEmoji
+    ? boutonChoisi.dataset.dilemmeEmoji
+    : obtenirEmojiDilemme(choixTexte, dilemmeActuel.theme, choix - 1);
+  if (texte) texte.textContent = emojiChoisi + " " + choixTexte;
   if (resultats) resultats.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
