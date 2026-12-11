@@ -473,3 +473,110 @@ body[data-omni-theme="nebula"] .omni-codex-orb {
     animation:none !important;
   }
 }
+
+
+/* MATRIX SECRET — couche visible au-dessus du fond, sous l'interface. */
+#matrix-canvas-container {
+  z-index: 0 !important;
+  opacity: 0;
+  transition: opacity .32s ease;
+  contain: paint;
+}
+body.matrix-mode #matrix-canvas-container {
+  opacity: .9;
+}
+body.matrix-mode[data-omni-theme] {
+  --world-bg:#020805;
+  --world-surface:#06170d;
+  --world-surface-raised:#0a2313;
+  --world-border:rgba(64,255,131,.58);
+  --world-accent:#78ffa5;
+  --world-accent-strong:#078d43;
+  --world-glow:rgba(13,255,104,.16);
+  --world-glow-strong:rgba(13,255,104,.31);
+  --world-text:#e5ffeb;
+  --world-muted:#9dcdaa;
+  --world-button-text:#03150a;
+  --world-radius:12px;
+  --world-button-radius:8px;
+  --world-title-spacing:.05em;
+  --world-arcade-outline:#42d977;
+  --world-font:"Consolas","SFMono-Regular",monospace;
+  --world-heading:"Consolas","SFMono-Regular",monospace;
+  background-color:#020805 !important;
+  background-image:none !important;
+  color:#e5ffeb !important;
+}
+body.matrix-mode .app-container {
+  color:#e5ffeb;
+}
+body.matrix-mode header h1,
+body.matrix-mode .omni-subpage-banner h2,
+body.matrix-mode .omni-arcade-title,
+body.matrix-mode .omni-hero h2 {
+  color:#baffcb !important;
+  text-shadow:0 0 11px rgba(0,255,91,.38),0 0 30px rgba(0,255,91,.22) !important;
+}
+body.matrix-mode .card,
+body.matrix-mode .omni-panel,
+body.matrix-mode .omni-feature-card,
+body.matrix-mode .omni-game-card,
+body.matrix-mode .omni-radio-player,
+body.matrix-mode .omni-shop-wallet,
+body.matrix-mode .omni-shop-cosmetic,
+body.matrix-mode .omni-codex-overview,
+body.matrix-mode .omni-codex-private-note,
+body.matrix-mode .omni-dilemme-question-panel,
+body.matrix-mode .omni-subpage-banner,
+body.matrix-mode .omni-page-banner {
+  border-color:rgba(64,255,131,.4) !important;
+  box-shadow:0 12px 32px rgba(0,0,0,.32),0 0 18px rgba(0,255,91,.07) !important;
+}
+body.matrix-mode .card,
+body.matrix-mode .omni-panel,
+body.matrix-mode .omni-game-card,
+body.matrix-mode .omni-shop-cosmetic,
+body.matrix-mode .omni-dilemme-question-panel,
+body.matrix-mode .omni-subpage-banner {
+  background:#06170d !important;
+}
+body.matrix-mode .omni-eyebrow,
+body.matrix-mode .omni-arcade-eyebrow,
+body.matrix-mode .omni-section-label,
+body.matrix-mode .omni-shop-rarity,
+body.matrix-mode .omni-feature-category {
+  color:#78ffa5 !important;
+}
+body.matrix-mode .btn:not(.music-btn),
+body.matrix-mode .omni-play-btn,
+body.matrix-mode .omni-radio-play {
+  border-color:rgba(87,255,143,.55) !important;
+  background:linear-gradient(115deg,#07572a,#0ba64d) !important;
+  color:#eaffef !important;
+  box-shadow:0 0 19px rgba(0,255,91,.16) !important;
+}
+body.matrix-mode .bottom-nav,
+body.matrix-mode .more-menu,
+body.matrix-mode .omni-utility-bar {
+  border-color:rgba(64,255,131,.34) !important;
+  background:rgba(3,18,8,.95) !important;
+}
+body.matrix-mode .bottom-nav .nav-item.active {
+  color:#aaffc0 !important;
+  background:rgba(0,255,91,.13) !important;
+}
+body.matrix-mode #page-arcade .omni-game-card {
+  border-color:rgba(64,255,131,.53) !important;
+  background:linear-gradient(145deg,#0a2814,#05140b) !important;
+}
+body.matrix-mode #page-arcade .omni-game-card:hover {
+  border-color:#83ffac !important;
+  box-shadow:0 0 26px rgba(0,255,91,.22) !important;
+}
+body.matrix-mode .omni-shop-theme-preview {
+  filter:saturate(.6) brightness(.75);
+}
+@media (prefers-reduced-motion: reduce) {
+  #matrix-canvas-container { transition:none; }
+  body.matrix-mode #matrix-canvas-container { opacity:.58; }
+}
