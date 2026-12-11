@@ -139,12 +139,17 @@ assert.ok(html.includes('id="profile-image-input"') && html.includes('accept="im
 assert.ok(html.includes('onclick="choisirPhotoProfil()"') && html.includes('onchange="importerPhotoProfil(event)"'), "Commandes d’import de photo absentes.");
 assert.ok(js.includes("function actualiserAvatarProfil()") && js.includes("function changerAvatar()"), "Rendu et défilement des avatars du profil absents.");
 assert.ok(js.includes("const PROFILE_GALLERY_SLOTS = ["), "Catalogue des emplacements de galerie absent.");
-assert.equal((js.slice(js.indexOf("const PROFILE_GALLERY_SLOTS"), js.indexOf("const SHOP_CATEGORIES")).match(/cost:/g) || []).length, 5, "Cinq extensions payantes de galerie doivent être proposées.");
+assert.equal((js.slice(js.indexOf("const PROFILE_GALLERY_SLOTS"), js.indexOf("const SHOP_CATEGORIES")).match(/cost:/g) || []).length, 6, "Six emplacements payants de galerie doivent être proposés.");
+const galleryPrices = js.slice(js.indexOf("const PROFILE_GALLERY_SLOTS"), js.indexOf("const SHOP_CATEGORIES"));
+assert.ok(["cost:40","cost:70","cost:110","cost:180","cost:260","cost:380"].every(price=>galleryPrices.includes(price)), "Les six tarifs croissants de la galerie sont absents.");
+assert.ok(js.includes("unlockedProfileSlots.length===0"), "La conservation automatique des anciennes photos n’est pas vérifiée.");
+assert.ok(js.includes("Math.max(0,Array.isArray(state.unlockedProfileSlots) ? state.unlockedProfileSlots.length : 0)"), "La galerie ne doit pas fournir d’emplacement gratuit.");
+
 assert.ok(js.includes('gallery:{list:PROFILE_GALLERY_SLOTS,unlockedKey:"unlockedProfileSlots"'), "Catégorie Galerie de la boutique absente.");
 assert.ok(js.includes("function actualiserGalerieProfil()") && js.includes("function choisirPhotoGalerieProfil(id)") && js.includes("function retirerPhotoGalerieProfil(id)"), "Gestion de la galerie de profil absente.");
 assert.ok(js.includes("async function importerPhotosGalerieProfil(event)") && js.includes("files.slice(0,remaining)"), "Import multiple de photos et limite d'emplacements absents.");
 assert.ok(js.includes("data.length>220000") && js.includes("Image trop volumineuse après compression"), "Limite de taille des photos de galerie absente.");
-assert.ok(js.includes("profileGallery: [], unlockedProfileSlots: [\"profile-slot-1\"]"), "Sauvegarde des emplacements de galerie absente.");
+assert.ok(js.includes("profileGallery: [], unlockedProfileSlots: []"), "Sauvegarde des emplacements de galerie absente.");
 assert.ok(js.includes('enregistrerDecouverte("first-gallery-slot")') && js.includes('enregistrerDecouverte("first-gallery-photo")'), "Défis du Codex de galerie absents.");
 assert.ok(html.includes('data-shop-category="gallery"') && html.includes('id="profile-gallery-shop-grid"'), "Catégorie Galerie dans la Mega Store absente.");
 assert.ok(html.includes('id="profile-gallery-grid"') && html.includes('multiple onchange="importerPhotoProfil(event)"'), "Album photo multiple du profil absent.");
