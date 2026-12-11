@@ -37,7 +37,7 @@ function omniStorageRemove(key) {
 }
 
 const state = {
-  username: "Joueur Cyber", userAvatar: "🤖",
+  username: "Joueur Cyber", userAvatar: "🤖", profileImage: "",
   pizzas: 0, clickPower: 1, pizzasPerSec: 0, omniPoints: 0,
   pizzaClicks: 0,
   activeSkin: "🍕", unlockedSkins: ["🍕"],
@@ -97,6 +97,11 @@ function chargerDonnees() {
       if (!Array.isArray(state.unlockedThemes)) state.unlockedThemes = ["midnight"];
       if (!Array.isArray(state.unlockedAvatars)) state.unlockedAvatars = ["🤖"];
       if (!Array.isArray(state.discoveries)) state.discoveries = [];
+      if (typeof state.profileImage !== "string" ||
+          state.profileImage.length > 850000 ||
+          !/^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(state.profileImage)) {
+        state.profileImage = "";
+      }
       if (!Number.isSafeInteger(state.titleClicks) || state.titleClicks < 0 || state.titleClicks > 4) state.titleClicks = 0;
       if (typeof state.matrixMode !== "boolean") state.matrixMode = false;
       if (typeof state.raveMode !== "boolean") state.raveMode = false;
@@ -858,19 +863,159 @@ function toggleCRTMode() {
   sauvegarderDonnees();
 }
 
-function changerAvatar() {
-  const possedes = AVATARS_LIST.filter(item => state.unlockedAvatars.includes(item.id));
-  if (possedes.length <= 1) {
-    afficherRetourBoutique("Débloque d'autres avatars dans la Mega Store pour changer de compagnon.","error");
-    jouerEffetSonore("tap");
+function actualiserAvatarProfil() {
+  const avatar=document.getElementById("profile-avatar");
+  const removePhotoButton=document.getElementById("profile-photo-remove-btn");
+  if (!avatar) return;
+
+  avatar.replaceChildren();
+  if (state.profileImage) {
+    const image=document.createElement("img");
+    image.src=state.profileImage;
+    image.alt="Photo de profil personnalisée";
+    image.decoding="async";
+    avatar.appendChild(image);
+    avatar.classList.add("has-custom-photo");
+    avatar.setAttribute("aria-label","Photo de profil. Clique pour revenir à tes avatars OMNI.");
+    avatar.title="Clique pour revenir à tes avatars OMNI débloqués";
+  } else {
+    avatar.textContent=state.userAvatar || "🤖";
+    avatar.classList.remove("has-custom-photo");
+    avatar.setAttribute("aria-label","Changer parmi les avatars OMNI débloqués");
+    avatar.title="Clique pour faire défiler tes avatars débloqués";
+  }
+
+  if (removePhotoButton) removePhotoButton.hidden=!state.profileImage;
+}
+
+function mettreAJourStatutPhotoProfil(message) {
+  const status=document.getElementById("profile-photo-status");
+  if (status) status.textContent=message;
+}
+
+function choisirPhotoProfil() {
+  const input=document.getElementById("profile-image-input");
+  if (input) input.click();
+}
+
+function importerPhotoProfil(event) {
+  const input=event && event.target;
+  const fichier=input && input.files && input.files[0];
+  if (!fichier) return;
+
+  const typesAutorises=["image/jpeg","image/png","image/webp","image/gif"];
+  if (!typesAutorises.includes(fichier.type)) {
+    mettreAJourStatutPhotoProfil("Format non pris en charge. Choisis une image JPG, PNG, WEBP ou GIF.");
+    input.value="";
     return;
   }
-  const index = possedes.findIndex(item => item.id === state.userAvatar);
-  state.userAvatar = possedes[(index + 1 + possedes.length) % possedes.length].id;
-  const avatar = document.getElementById("profile-avatar");
-  if (avatar) avatar.textContent = state.userAvatar;
-  jouerEffetSonore("equip");
-  genererBoutiqueCosmetique();
+  if (fichier.size>6*1024*1024) {
+    mettreAJourStatutPhotoProfil("Cette image est trop volumineuse. La limite est de 6 Mo.");
+    input.value="";
+    return;
+  }
+
+  const lecteur=new FileReader();
+  lecteur.onerror=() => {
+    mettreAJourStatutPhotoProfil("Impossible de lire ce fichier. Essaie une autre image.");
+    input.value="";
+  };
+  lecteur.onload=() => {
+    const image=new Image();
+    image.onerror=() => {
+      mettreAJourStatutPhotoProfil("Cette image ne peut pas être ouverte. Essaie un autre fichier.");
+      input.value="";
+    };
+    image.onload=() => {
+      try {
+        const taille=384;
+        const canvas=document.createElement("canvas");
+        canvas.width=taille;
+        canvas.height=taille;
+        const context=canvas.getContext("2d");
+        if (!context) throw new Error("Canvas non disponible.");
+
+        context.fillStyle="#101a2d";
+        context.fillRect(0,0,taille,taille);
+        const ratio=Math.max(taille/image.naturalWidth,taille/image.naturalHeight);
+        const largeur=image.naturalWidth*ratio;
+        const hauteur=image.naturalHeight*ratio;
+        context.drawImage(image,(taille-largeur)/2,(taille-hauteur)/2,largeur,hauteur);
+
+        let imageCompressee=canvas.toDataURL("image/webp",.82);
+        if (!imageCompressee.startsWith("data:image/webp;")) {
+          imageCompressee=canvas.toDataURL("image/jpeg",.8);
+        }
+        if (imageCompressee.length>850000) {
+          canvas.width=256;
+          canvas.height=256;
+          const compact=canvas.getContext("2d");
+          if (!compact) throw new Error("Compression impossible.");
+          compact.fillStyle="#101a2d";
+          compact.fillRect(0,0,256,256);
+          const miniRatio=Math.max(256/image.naturalWidth,256/image.naturalHeight);
+          const miniW=image.naturalWidth*miniRatio;
+          const miniH=image.naturalHeight*miniRatio;
+          compact.drawImage(image,(256-miniW)/2,(256-miniH)/2,miniW,miniH);
+          imageCompressee=compact.toDataURL("image/webp",.72);
+          if (!imageCompressee.startsWith("data:image/webp;")) {
+            imageCompressee=compact.toDataURL("image/jpeg",.72);
+          }
+        }
+        if (imageCompressee.length>850000) throw new Error("Image trop lourde après compression.");
+
+        state.profileImage=imageCompressee;
+        actualiserAvatarProfil();
+        sauvegarderDonnees();
+        mettreAJourStatutPhotoProfil("✅ Photo de profil enregistrée sur cet appareil. Tes avatars achetés restent dans ta collection.");
+        jouerEffetSonore("equip");
+      } catch (error) {
+        console.warn("Import de photo OMNI impossible :",error);
+        mettreAJourStatutPhotoProfil("Impossible d'enregistrer cette image. Vérifie l'espace disponible puis réessaie.");
+      } finally {
+        input.value="";
+      }
+    };
+    image.src=String(lecteur.result || "");
+  };
+  lecteur.readAsDataURL(fichier);
+}
+
+function retirerPhotoProfil() {
+  state.profileImage="";
+  actualiserAvatarProfil();
+  sauvegarderDonnees();
+  mettreAJourStatutPhotoProfil("Photo retirée. Ton avatar OMNI est de nouveau affiché.");
+  jouerEffetSonore("tap");
+}
+
+function changerAvatar() {
+  const possedes=AVATARS_LIST.filter(item => Array.isArray(state.unlockedAvatars) && state.unlockedAvatars.includes(item.id));
+  if (!possedes.length) {
+    state.userAvatar="🤖";
+    actualiserAvatarProfil();
+    return;
+  }
+
+  if (state.profileImage) state.profileImage="";
+  const index=possedes.findIndex(item => item.id===state.userAvatar);
+  if (possedes.length>1) {
+    state.userAvatar=possedes[(index+1+possedes.length)%possedes.length].id;
+    jouerEffetSonore("equip");
+    genererBoutiqueCosmetique();
+  } else if (index<0) {
+    state.userAvatar=possedes[0].id;
+  } else {
+    if (!state.profileImage) {
+      actualiserAvatarProfil();
+      sauvegarderDonnees();
+      mettreAJourStatutPhotoProfil("Débloque un autre avatar dans la Mega Store pour faire défiler les compagnons.");
+      jouerEffetSonore("tap");
+      return;
+    }
+  }
+
+  actualiserAvatarProfil();
   sauvegarderDonnees();
 }
 function sauvegarderProfil() {
@@ -2990,7 +3135,7 @@ window.onload = () => {
   }
 
   if (profileAvatar) {
-    profileAvatar.textContent = state.userAvatar;
+    actualiserAvatarProfil();
   }
   appliquerThemeOMNI();
   initMatrixEngine();
