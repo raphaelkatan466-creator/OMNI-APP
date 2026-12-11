@@ -6836,3 +6836,180 @@ body.rave-active #rave-background-layer {
 @media (prefers-reduced-motion: reduce) {
   .omni-seo-links a { transition: none; }
 }
+
+
+/* OMNI MOTION SYSTEM — ambiance vivante, légère et adaptée au tactile */
+.app-container {
+  position: relative;
+  isolation: isolate;
+}
+.app-container::before {
+  content: "";
+  position: fixed;
+  inset: -22%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .20;
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(56,189,248,.22), transparent 34%),
+    radial-gradient(ellipse at 82% 28%, rgba(168,85,247,.18), transparent 32%),
+    radial-gradient(ellipse at 62% 86%, rgba(236,72,153,.12), transparent 34%);
+  filter: blur(26px);
+  transform: translate3d(-1.5%, 0, 0) scale(1);
+  animation: omniAmbientDrift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.app-container::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .035;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0,
+    transparent 3px,
+    rgba(135,205,255,.55) 4px
+  );
+  background-size: 100% 5px;
+  animation: omniScanDrift 18s linear infinite;
+}
+@keyframes omniAmbientDrift {
+  0% { transform: translate3d(-2%, -1%, 0) scale(.98) rotate(-1deg); }
+  50% { transform: translate3d(1.5%, 1%, 0) scale(1.025) rotate(1deg); }
+  100% { transform: translate3d(2%, -1.5%, 0) scale(1.04) rotate(-.5deg); }
+}
+@keyframes omniScanDrift {
+  from { background-position: 0 0; }
+  to { background-position: 0 90px; }
+}
+
+/* Un retour tactile immédiat sur téléphone et tablette. */
+button,
+summary,
+[role="button"],
+.omni-feature-card,
+.shop-item,
+.cosmetic-card {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+}
+button:active:not(:disabled),
+summary:active,
+[role="button"]:active {
+  transform: scale(.975);
+}
+button:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible,
+a:focus-visible {
+  outline: 2px solid #7ddfff;
+  outline-offset: 3px;
+}
+#snake-canvas,
+#pong-canvas,
+#space-canvas,
+#2048-grid {
+  touch-action: none;
+  overscroll-behavior: contain;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#snake-canvas,
+#pong-canvas,
+#space-canvas {
+  display: block;
+  max-width: 100%;
+  margin-inline: auto;
+  border-radius: 16px;
+  box-shadow: 0 0 24px rgba(56,189,248,.12);
+}
+#page-arcade .omni-game-panel button,
+#page-arcade .omni-direction-pad button,
+#page-arcade .omni-pong-controls button {
+  min-width: 46px;
+  min-height: 46px;
+}
+#page-sandbox .bubble-item {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0;
+  font-size: 0;
+  line-height: 1;
+}
+#page-sandbox .bubble-item,
+#page-sandbox .omni-pixel-cell {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#page-sandbox #bubble-wrap-container,
+#page-sandbox #pixel-grid,
+#page-community #graffiti-canvas {
+  overscroll-behavior: contain;
+}
+body.omni-page-hidden *,
+body.omni-page-hidden *::before,
+body.omni-page-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+/* Sur les écrans tactiles, pas d'effet hover collé après un tap. */
+@media (hover: none) {
+  .omni-feature-card:hover,
+  .shop-item:hover,
+  .cosmetic-card:hover,
+  .omni-collection-card:hover,
+  .omni-seo-links a:hover {
+    transform: none;
+    filter: none;
+  }
+  button:active:not(:disabled),
+  summary:active,
+  [role="button"]:active {
+    filter: brightness(1.12);
+    transform: scale(.965);
+  }
+}
+@media (pointer: coarse) {
+  .bottom-nav .nav-item,
+  .bottom-nav .more-menu-item,
+  .omni-utility-bar button,
+  .omni-radio-player button,
+  .omni-pong-controls button,
+  .omni-direction-pad button {
+    min-height: 44px;
+  }
+  .omni-pong-controls button,
+  .omni-direction-pad button {
+    min-width: 48px;
+    min-height: 48px;
+  }
+}
+
+/* Animations calmes ou désactivées selon la préférence système. */
+@media (prefers-reduced-motion: reduce) {
+  .app-container::before,
+  .app-container::after {
+    animation: none !important;
+    transform: none !important;
+  }
+  body *,
+  body *::before,
+  body *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  button:active:not(:disabled),
+  summary:active,
+  [role="button"]:active {
+    transform: none !important;
+  }
+}

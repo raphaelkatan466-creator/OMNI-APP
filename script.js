@@ -46,6 +46,33 @@ const state = {
 };
 
 let bonusHorsLigne = 0;
+let dernierTickProduction = Date.now();
+let dernierAutosaveAt = Date.now();
+let productionFractionnaire = 0;
+const OMNI_AUTOSAVE_INTERVAL = 15000;
+const OMNI_MAX_PRODUCTION_SECONDS = 8 * 60 * 60;
+
+function appliquerProductionEcoulee(instant = Date.now()) {
+  const maintenant = Number.isFinite(instant) ? instant : Date.now();
+  const ecoule = Math.max(0, Math.min(
+    (maintenant - dernierTickProduction) / 1000,
+    OMNI_MAX_PRODUCTION_SECONDS
+  ));
+  dernierTickProduction = maintenant;
+  if (ecoule <= 0) return;
+
+  state.playTimeSeconds = Math.max(0, Number(state.playTimeSeconds) || 0) + ecoule;
+  const cadence = Math.max(0, Number(state.pizzasPerSec) || 0);
+  if (cadence <= 0) return;
+
+  const production = cadence * ecoule + productionFractionnaire;
+  const gagne = Math.floor(production);
+  productionFractionnaire = production - gagne;
+  if (gagne > 0) {
+    state.pizzas += gagne;
+    rafraichirAffichagePizza();
+  }
+}
 
 function chargerDonnees() {
   const save = omniStorageGet("omni_app_full_save");
@@ -124,8 +151,9 @@ function chargerDonnees() {
     }
   }
 
-  // Enregistrer immédiatement l'heure de reprise pour éviter de compter deux fois le bonus.
-  state.lastSavedAt = Date.now();
+  dernierTickProduction = Date.now();
+  dernierAutosaveAt = dernierTickProduction;
+  productionFractionnaire = 0;
   sauvegarderDonnees();
 }
 
@@ -133,6 +161,7 @@ function chargerDonnees() {
 function sauvegarderDonnees() {
   try {
     state.lastSavedAt = Date.now();
+    dernierAutosaveAt = state.lastSavedAt;
     const donnees = {
       ...state,
       offresBoutique: OFFRES_BOUTIQUE.map(item => ({
@@ -529,33 +558,44 @@ function initMatrixEngine() {
   for (let i = 0; i < columns; i++) matrixDrops[i] = Math.floor(Math.random() * -50);
 }
 function drawMatrixFrame() {
-  if (!state.matrixMode || !matrixCtx) return;
+  matrixInterval = null;
+  if (!state.matrixMode || !matrixCtx || document.hidden ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   matrixCtx.fillStyle = "rgba(0, 0, 0, 0.05)";
   matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
   matrixCtx.fillStyle = "#00ff66";
   matrixCtx.font = "14px monospace";
+
   for (let i = 0; i < matrixDrops.length; i++) {
     const text = matrixChars.charAt(Math.floor(Math.random() * matrixChars.length));
     matrixCtx.fillText(text, i * 16, matrixDrops[i] * 16);
     if (matrixDrops[i] * 16 > matrixCanvas.height && Math.random() > 0.975) matrixDrops[i] = 0;
     matrixDrops[i]++;
   }
+
+  matrixInterval = requestAnimationFrame(drawMatrixFrame);
 }
+
 function toggleMatrix() {
   jouerEffetSonore("matrix");
-
   state.matrixMode = !state.matrixMode;
   document.body.classList.toggle("matrix-mode", state.matrixMode);
+
   if (state.matrixMode) {
     initMatrixEngine();
-    if (!matrixInterval) matrixInterval = setInterval(drawMatrixFrame, 33);
+    if (!matrixInterval && !document.hidden &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      matrixInterval = requestAnimationFrame(drawMatrixFrame);
+    }
   } else {
-    if (matrixInterval) clearInterval(matrixInterval);
+    if (matrixInterval !== null) cancelAnimationFrame(matrixInterval);
     matrixInterval = null;
-    if (matrixCtx) matrixCtx.clearRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+    if (matrixCtx && matrixCanvas) matrixCtx.clearRect(0, 0, matrixCanvas.width, matrixCanvas.height);
   }
   sauvegarderDonnees();
 }
+
 function compterClicsTitre() {
   jouerEffetSonore("click");
   state.titleClicks++;
@@ -745,7 +785,7 @@ function rafraichirAffichagePizza() {
     points.innerText = state.omniPoints.toLocaleString("fr-FR");
   }
 
-  genererInterfaceBoutique();
+  actualiserBoutiqueInterface();
 }
 
 
@@ -956,7 +996,7 @@ function genererInterfaceBoutique() {
     const canAfford = state.pizzas >= item.cost;
 
     return `
-      <article class="shop-item ${canAfford ? "available" : ""}">
+      <article class="shop-item ${canAfford ? "available" : ""}" data-upgrade-card="${item.id}">
 
         <div class="shop-item-details">
 
@@ -974,7 +1014,7 @@ function genererInterfaceBoutique() {
 
             <small>${item.desc}</small>
 
-            <span class="shop-item-cost">
+            <span class="shop-item-cost" data-upgrade-cost="${item.id}">
               ${item.cost.toLocaleString("fr-FR")} 🍕
             </span>
 
@@ -984,6 +1024,7 @@ function genererInterfaceBoutique() {
 
         <button
           class="shop-buy-btn"
+          data-upgrade-buy="${item.id}"
           ${canAfford ? "" : "disabled"}
           onclick="acheterObjet(${item.id})">
 
@@ -996,6 +1037,30 @@ function genererInterfaceBoutique() {
 
   }).join("");
 
+}
+
+function actualiserBoutiqueInterface() {
+  const grid = document.getElementById("shop-container");
+  if (!grid) return;
+
+  if (grid.querySelectorAll("[data-upgrade-card]").length !== OFFRES_BOUTIQUE.length) {
+    genererInterfaceBoutique();
+    return;
+  }
+
+  OFFRES_BOUTIQUE.forEach(item => {
+    const carte = grid.querySelector('[data-upgrade-card="' + item.id + '"]');
+    if (!carte) return;
+    const bouton = carte.querySelector("[data-upgrade-buy]");
+    const prix = carte.querySelector("[data-upgrade-cost]");
+    const disponible = state.pizzas >= item.cost;
+    carte.classList.toggle("available", disponible);
+    if (bouton) {
+      bouton.disabled = !disponible;
+      bouton.textContent = disponible ? "ACHETER" : "VERROUILLÉ";
+    }
+    if (prix) prix.textContent = item.cost.toLocaleString("fr-FR") + " 🍕";
+  });
 }
 
 
@@ -1416,36 +1481,59 @@ function envoyerMessageIA() {
 
 // PAPIER BULLE & PIXEL ART — INTERACTIONS POINTEUR / TACTILE
 let isSwipingBubble = false;
+let bubblePointerId = null;
+
 function initPapierBulle() {
   const container = document.getElementById("bubble-wrap-container");
   if (!container) return;
-  container.innerHTML = "";
+  container.replaceChildren();
   container.style.touchAction = "none";
-  for (let i=0;i<40;i++) {
-    const bubble = document.createElement("div");
+
+  const faireEclater = bubble => {
+    if (!bubble || !bubble.classList.contains("bubble-item") || bubble.classList.contains("popped")) return;
+    bubble.classList.add("popped");
+    const label = bubble.getAttribute("aria-label") || "Bulle";
+    bubble.setAttribute("aria-label", label + " — éclatée");
+    jouerEffetSonore("bubble");
+  };
+
+  for (let i = 0; i < 40; i++) {
+    const bubble = document.createElement("button");
+    bubble.type = "button";
     bubble.className = "bubble-item";
-    bubble.setAttribute("role","button");
-    bubble.setAttribute("tabindex","0");
-    bubble.setAttribute("aria-label","Faire éclater une bulle "+(i+1));
-    const pop = () => {
-      if (bubble.classList.contains("popped")) return;
-      bubble.classList.add("popped");
-      jouerEffetSonore("bubble");
-    };
-    bubble.addEventListener("pointerdown",event => {
-      isSwipingBubble = true;
-      event.preventDefault();
-      pop();
-    });
-    bubble.addEventListener("pointerenter",() => { if (isSwipingBubble) pop(); });
-    bubble.addEventListener("keydown",event => {
-      if (event.key==="Enter" || event.key===" ") {
-        event.preventDefault();
-        pop();
-      }
-    });
+    bubble.setAttribute("aria-label", "Faire éclater une bulle " + (i + 1));
+    bubble.addEventListener("click", () => faireEclater(bubble));
     container.appendChild(bubble);
   }
+
+  if (container.dataset.pointerReady === "true") return;
+  container.dataset.pointerReady = "true";
+
+  container.addEventListener("pointerdown", event => {
+    const bubble = event.target.closest(".bubble-item");
+    if (!bubble || event.button > 0) return;
+    bubblePointerId = event.pointerId;
+    isSwipingBubble = true;
+    event.preventDefault();
+    faireEclater(bubble);
+    try { container.setPointerCapture(event.pointerId); } catch (error) {}
+  });
+
+  container.addEventListener("pointermove", event => {
+    if (!isSwipingBubble || event.pointerId !== bubblePointerId) return;
+    const element = document.elementFromPoint(event.clientX, event.clientY);
+    const bubble = element && element.closest ? element.closest(".bubble-item") : null;
+    if (bubble && container.contains(bubble)) faireEclater(bubble);
+  });
+
+  const terminerGlissement = event => {
+    if (event && bubblePointerId !== null && event.pointerId !== bubblePointerId) return;
+    isSwipingBubble = false;
+    bubblePointerId = null;
+  };
+  container.addEventListener("pointerup", terminerGlissement);
+  container.addEventListener("pointercancel", terminerGlissement);
+  container.addEventListener("lostpointercapture", terminerGlissement);
 }
 
 let currentColor = "#38bdf8";
@@ -1461,64 +1549,96 @@ function jouerSonPixelArt() {
 function initPixelArtPro() {
   const palette = document.getElementById("palette-container");
   if (!palette) return;
-  palette.innerHTML = "";
-  colorsList.forEach((color,index) => {
+  palette.replaceChildren();
+
+  colorsList.forEach(color => {
     const swatch = document.createElement("button");
     swatch.type = "button";
-    swatch.className = "color-swatch"+(index===0?" active":"");
+    swatch.className = "color-swatch" + (color === currentColor ? " active" : "");
     swatch.style.background = color;
-    swatch.setAttribute("aria-label","Choisir la couleur "+color);
-    swatch.setAttribute("aria-pressed",String(index===0));
-    if (color==="#0f172a") swatch.style.border = "1px solid #64748b";
-    swatch.addEventListener("click",() => {
-      document.querySelectorAll(".color-swatch").forEach(node => {
+    swatch.setAttribute("aria-label", "Choisir la couleur " + color);
+    swatch.setAttribute("aria-pressed", String(color === currentColor));
+    if (color === "#0f172a") swatch.style.border = "1px solid #64748b";
+    swatch.addEventListener("click", () => {
+      palette.querySelectorAll(".color-swatch").forEach(node => {
         node.classList.remove("active");
-        node.setAttribute("aria-pressed","false");
+        node.setAttribute("aria-pressed", "false");
       });
       swatch.classList.add("active");
-      swatch.setAttribute("aria-pressed","true");
-      currentColor=color;
+      swatch.setAttribute("aria-pressed", "true");
+      currentColor = color;
+      jouerEffetSonore("tap");
     });
     palette.appendChild(swatch);
   });
+
   const grid = document.getElementById("pixel-grid");
   if (!grid) return;
-  grid.innerHTML = "";
+  grid.replaceChildren();
   grid.style.touchAction = "none";
-  for (let index=0;index<144;index++) {
-    const cell=document.createElement("div");
-    cell.className="omni-pixel-cell";
-    cell.style.width="18px";
-    cell.style.height="18px";
-    cell.style.background="#1e293b";
-    cell.style.borderRadius="3px";
-    cell.setAttribute("role","button");
-    cell.setAttribute("tabindex","0");
-    cell.setAttribute("aria-label","Pixel "+(index+1));
-    const paint=() => {
-      if (cell.dataset.color===currentColor) return;
-      cell.dataset.color=currentColor;
-      cell.style.background=currentColor;
-      cell.setAttribute("aria-label","Pixel "+(index+1)+" peint");
-      jouerSonPixelArt();
-    };
-    cell.addEventListener("pointerdown",event => {
-      isDrawingPixel=true;
-      event.preventDefault();
-      paint();
-    });
-    cell.addEventListener("pointerenter",() => { if (isDrawingPixel) paint(); });
-    cell.addEventListener("keydown",event => {
-      if (event.key==="Enter" || event.key===" ") {
+
+  const peindre = cell => {
+    if (!cell || !cell.classList.contains("omni-pixel-cell")) return;
+    if (cell.dataset.color === currentColor) return;
+    cell.dataset.color = currentColor;
+    cell.style.background = currentColor;
+    cell.setAttribute("aria-label", cell.dataset.label + " peint");
+    jouerSonPixelArt();
+  };
+
+  for (let index = 0; index < 144; index++) {
+    const cell = document.createElement("div");
+    cell.className = "omni-pixel-cell";
+    cell.style.width = "18px";
+    cell.style.height = "18px";
+    cell.style.background = "#1e293b";
+    cell.style.borderRadius = "3px";
+    cell.dataset.label = "Pixel " + (index + 1);
+    cell.setAttribute("role", "button");
+    cell.setAttribute("tabindex", "0");
+    cell.setAttribute("aria-label", cell.dataset.label);
+    cell.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        paint();
+        peindre(cell);
       }
     });
     grid.appendChild(cell);
   }
+
+  if (grid.dataset.pointerReady === "true") return;
+  grid.dataset.pointerReady = "true";
+  let pointerActif = null;
+
+  grid.addEventListener("pointerdown", event => {
+    const cell = event.target.closest(".omni-pixel-cell");
+    if (!cell || event.button > 0) return;
+    pointerActif = event.pointerId;
+    isDrawingPixel = true;
+    event.preventDefault();
+    peindre(cell);
+    try { grid.setPointerCapture(event.pointerId); } catch (error) {}
+  });
+
+  grid.addEventListener("pointermove", event => {
+    if (!isDrawingPixel || event.pointerId !== pointerActif) return;
+    const element = document.elementFromPoint(event.clientX, event.clientY);
+    const cell = element && element.closest ? element.closest(".omni-pixel-cell") : null;
+    if (cell && grid.contains(cell)) peindre(cell);
+  });
+
+  const terminerPeinture = event => {
+    if (event && pointerActif !== null && event.pointerId !== pointerActif) return;
+    isDrawingPixel = false;
+    pointerActif = null;
+  };
+  grid.addEventListener("pointerup", terminerPeinture);
+  grid.addEventListener("pointercancel", terminerPeinture);
+  grid.addEventListener("lostpointercapture", terminerPeinture);
 }
-window.addEventListener("pointerup",() => { isSwipingBubble=false; isDrawingPixel=false; });
-window.addEventListener("pointercancel",() => { isSwipingBubble=false; isDrawingPixel=false; });
+
+window.addEventListener("pointerup",() => { isSwipingBubble=false; isDrawingPixel=false; bubblePointerId=null; });
+window.addEventListener("pointercancel",() => { isSwipingBubble=false; isDrawingPixel=false; bubblePointerId=null; });
 window.addEventListener("blur",() => {
   isSwipingBubble=false;
   isDrawingPixel=false;
@@ -2045,17 +2165,24 @@ function tournerLaGrandeRoue() {
   }, 4200);
 }
 
-function switchTab(tabId) {
+function switchTab(tabId, mettreAJourURL = true) {
+  const page = document.getElementById("page-" + tabId);
+  if (!page) return;
+
   jouerEffetSonore("nav");
   const moreMenu = document.querySelector(".more-nav");
   if (moreMenu) moreMenu.open = false;
 
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.querySelectorAll(".menu-btn").forEach(b => b.classList.remove("active"));
-  const p = document.getElementById("page-" + tabId);
   const b = document.getElementById("btn-" + tabId);
-  if(p) p.classList.add("active");
+  page.classList.add("active");
   if(b) b.classList.add("active");
+
+  const fragment = "#page-" + tabId;
+  if (mettreAJourURL && window.location.hash !== fragment) {
+    window.history.pushState({ tab: tabId }, "", fragment);
+  }
 }
 
 window.onload = () => {
@@ -2073,7 +2200,10 @@ window.onload = () => {
   }
   initMatrixEngine();
   document.body.classList.toggle("matrix-mode",state.matrixMode);
-  if (state.matrixMode && !matrixInterval) matrixInterval = setInterval(drawMatrixFrame,33);
+  if (state.matrixMode && !matrixInterval && !document.hidden &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    matrixInterval = requestAnimationFrame(drawMatrixFrame);
+  }
   const raveButton = document.getElementById("rave-btn");
   const crtButton = document.getElementById("crt-toggle-btn");
   const crtOverlay = document.getElementById("crt-overlay");
@@ -2120,20 +2250,26 @@ window.onload = () => {
 };
 
 window.addEventListener("resize", () => {
-  if (matrixCanvas) {
-    matrixCanvas.width = window.innerWidth;
-    matrixCanvas.height = window.innerHeight;
+  if (!matrixCanvas) return;
+  initMatrixEngine();
+  if (state.matrixMode && !matrixInterval && !document.hidden &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    matrixInterval = requestAnimationFrame(drawMatrixFrame);
   }
 });
 
 setInterval(() => {
-  state.playTimeSeconds = (state.playTimeSeconds || 0) + 1;
-  if (state.pizzasPerSec > 0) {
-    state.pizzas += state.pizzasPerSec;
-    rafraichirAffichagePizza();
+  appliquerProductionEcoulee();
+  const maintenant = Date.now();
+  if (maintenant - dernierAutosaveAt >= OMNI_AUTOSAVE_INTERVAL) {
+    sauvegarderDonnees();
   }
-  sauvegarderDonnees();
 }, 1000);
+
+window.addEventListener("pagehide", () => {
+  appliquerProductionEcoulee();
+  sauvegarderDonnees();
+});
 
 /* ==========================================
    OMNI-APP — ARCADE NAVIGATION + SNAKE CYBER
@@ -2660,18 +2796,18 @@ function arreterSnake(redessiner = false) {
   }
 }
 
-// Commandes à la souris : orienter le serpent vers le curseur
-snakeCanvas.addEventListener("pointermove", event => {
+// Commandes au pointeur : souris, doigt ou stylet.
+snakeCanvas.style.touchAction = "none";
+function orienterSnakeDepuisPointeur(event) {
   if (!snakeEnCours || snakeCorps.length === 0) return;
-
   const rect = snakeCanvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+
   const x = (event.clientX - rect.left) * (snakeCanvas.width / rect.width);
   const y = (event.clientY - rect.top) * (snakeCanvas.height / rect.height);
-
   const tete = snakeCorps[0];
   const dx = x - (tete.x + 0.5) * SNAKE_CASE;
   const dy = y - (tete.y + 0.5) * SNAKE_CASE;
-
   if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
 
   if (Math.abs(dx) > Math.abs(dy)) {
@@ -2679,11 +2815,23 @@ snakeCanvas.addEventListener("pointermove", event => {
   } else {
     changerDirectionSnake(dy > 0 ? "down" : "up");
   }
+}
+snakeCanvas.addEventListener("pointerdown", event => {
+  if (event.pointerType === "touch" || event.pointerType === "pen") {
+    event.preventDefault();
+    orienterSnakeDepuisPointeur(event);
+  }
+});
+snakeCanvas.addEventListener("pointermove", event => {
+  if (event.pointerType !== "mouse" && event.buttons === 0) return;
+  orienterSnakeDepuisPointeur(event);
 });
 
 // Commandes au clavier : flèches et ZQSD
 document.addEventListener("keydown", event => {
   const panneau = document.getElementById("omni-game-snake");
+  if (event.target && event.target.closest &&
+      event.target.closest("input, textarea, select, [contenteditable='true']")) return;
 
   if (!panneau || panneau.hidden || !snakeEnCours) return;
 
@@ -3272,10 +3420,43 @@ let pongScoreJoueur = 0;
 let pongScoreCpu = 0;
 let pongBalle = { x: 240, y: 160, vx: 3.1, vy: 3.4, r: 7 };
 
+function installerCommandesPointeurPong() {
+  if (!pongCanvas || pongCanvas.dataset.pointerReady === "true") return;
+  pongCanvas.dataset.pointerReady = "true";
+  pongCanvas.style.touchAction = "none";
+
+  const positionnerRaquette = event => {
+    const rect = pongCanvas.getBoundingClientRect();
+    if (!rect.width) return;
+    const x = ((event.clientX - rect.left) / rect.width) * PONG_LARGEUR;
+    pongJoueurCibleX = Math.max(0, Math.min(
+      PONG_LARGEUR - PONG_RAQUETTE_L,
+      x - PONG_RAQUETTE_L / 2
+    ));
+    if (!pongEnCours && pongRaquetteIdleAnimation === null) {
+      pongRaquetteIdleDerniereImage = 0;
+      pongRaquetteIdleAnimation = requestAnimationFrame(animerRaquettePongHorsJeu);
+    }
+  };
+
+  pongCanvas.addEventListener("pointerdown", event => {
+    if (event.button > 0) return;
+    event.preventDefault();
+    positionnerRaquette(event);
+    try { pongCanvas.setPointerCapture(event.pointerId); } catch (error) {}
+  });
+  pongCanvas.addEventListener("pointermove", event => {
+    if (event.pointerType === "mouse" || event.buttons > 0) positionnerRaquette(event);
+  });
+}
+
 function obtenirCanvasPong() {
   if (!pongCanvas) {
     pongCanvas = document.getElementById("pong-canvas");
-    if (pongCanvas) pongCtx = pongCanvas.getContext("2d");
+    if (pongCanvas) {
+      pongCtx = pongCanvas.getContext("2d");
+      installerCommandesPointeurPong();
+    }
   }
   return pongCanvas && pongCtx;
 }
@@ -3554,8 +3735,34 @@ function afficher2048() {
   if (record) record.textContent = meilleur2048.toLocaleString("fr-FR");
 }
 
+function installerGestes2048() {
+  const grille = document.getElementById("2048-grid");
+  if (!grille || grille.dataset.gesturesReady === "true") return;
+  grille.dataset.gesturesReady = "true";
+  grille.style.touchAction = "none";
+  let debut = null;
+
+  grille.addEventListener("pointerdown", event => {
+    if (event.button > 0) return;
+    debut = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    try { grille.setPointerCapture(event.pointerId); } catch (error) {}
+  });
+  grille.addEventListener("pointerup", event => {
+    if (!debut || event.pointerId !== debut.id) return;
+    const dx = event.clientX - debut.x;
+    const dy = event.clientY - debut.y;
+    debut = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 28) return;
+    if (Math.abs(dx) > Math.abs(dy)) deplacer2048(dx > 0 ? "right" : "left");
+    else deplacer2048(dy > 0 ? "down" : "up");
+  });
+  grille.addEventListener("pointercancel", () => { debut = null; });
+  grille.addEventListener("lostpointercapture", () => { debut = null; });
+}
+
 function demarrer2048() {
   jouerEffetSonore("start");
+  installerGestes2048();
 
   grille2048 = Array(16).fill(0);
   score2048 = 0;
@@ -3735,10 +3942,38 @@ let spaceEtoiles = Array.from({ length: 42 }, () => ({
   vitesse: 12 + Math.random() * 30
 }));
 
+function installerCommandesPointeurSpace() {
+  if (!spaceCanvas || spaceCanvas.dataset.pointerReady === "true") return;
+  spaceCanvas.dataset.pointerReady = "true";
+  spaceCanvas.style.touchAction = "none";
+
+  const positionnerVaisseau = event => {
+    const rect = spaceCanvas.getBoundingClientRect();
+    if (!rect.width) return;
+    const x = ((event.clientX - rect.left) / rect.width) * 420;
+    spaceJoueurCibleX = Math.max(22, Math.min(398, x));
+  };
+
+  spaceCanvas.addEventListener("pointerdown", event => {
+    if (!spaceEnCours || event.button > 0) return;
+    event.preventDefault();
+    positionnerVaisseau(event);
+    try { spaceCanvas.setPointerCapture(event.pointerId); } catch (error) {}
+  });
+  spaceCanvas.addEventListener("pointermove", event => {
+    if (spaceEnCours && (event.pointerType === "mouse" || event.buttons > 0)) {
+      positionnerVaisseau(event);
+    }
+  });
+}
+
 function obtenirCanvasSpace() {
   if (!spaceCanvas) {
     spaceCanvas = document.getElementById("space-canvas");
-    if (spaceCanvas) spaceCtx = spaceCanvas.getContext("2d");
+    if (spaceCanvas) {
+      spaceCtx = spaceCanvas.getContext("2d");
+      installerCommandesPointeurSpace();
+    }
   }
   return Boolean(spaceCanvas && spaceCtx);
 }
@@ -4143,3 +4378,73 @@ document.addEventListener("keydown", function(event) {
     }
   }
 });
+
+
+/* GESTION DES ONGLETS, BATTERIE ET ANIMATIONS */
+function synchroniserEffetsAmbiants() {
+  const mouvementAutorise = !document.hidden &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!mouvementAutorise) {
+    if (matrixInterval !== null) {
+      cancelAnimationFrame(matrixInterval);
+      matrixInterval = null;
+    }
+    if (raveEmojiInterval !== null && raveEmojiInterval !== undefined) {
+      clearInterval(raveEmojiInterval);
+      raveEmojiInterval = null;
+    }
+    const particules = document.getElementById("rave-emoji-container");
+    if (particules) particules.replaceChildren();
+
+    if (radioTimer !== null) {
+      clearInterval(radioTimer);
+      radioTimer = null;
+    }
+    if (audioCtx && radioIsPlaying && audioCtx.state === "running") {
+      audioCtx.suspend().catch(() => {});
+    }
+    return;
+  }
+
+  if (state.matrixMode && matrixCanvas && matrixInterval === null) {
+    matrixInterval = requestAnimationFrame(drawMatrixFrame);
+  }
+  if (state.raveMode && (raveEmojiInterval === null || raveEmojiInterval === undefined)) {
+    creerParticuleRave();
+    raveEmojiInterval = setInterval(creerParticuleRave, 950);
+  }
+  if (radioIsPlaying && audioCtx) {
+    audioCtx.resume().then(() => {
+      if (document.hidden || !radioIsPlaying || radioTimer !== null) return;
+      radioNextStepAt = audioCtx.currentTime + 0.06;
+      programmerBoucleRadio();
+      radioTimer = setInterval(programmerBoucleRadio, 70);
+    }).catch(error => console.warn("Reprise audio impossible :", error));
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    appliquerProductionEcoulee();
+    sauvegarderDonnees();
+    document.body.classList.add("omni-page-hidden");
+  } else {
+    appliquerProductionEcoulee();
+    document.body.classList.remove("omni-page-hidden");
+  }
+  synchroniserEffetsAmbiants();
+});
+
+const omniMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+if (omniMotionPreference.addEventListener) {
+  omniMotionPreference.addEventListener("change", synchroniserEffetsAmbiants);
+} else if (omniMotionPreference.addListener) {
+  omniMotionPreference.addListener(synchroniserEffetsAmbiants);
+}
+
+window.addEventListener("popstate", () => {
+  const match = window.location.hash.match(/^#page-([a-z0-9-]+)$/i);
+  switchTab(match ? match[1] : "home", false);
+});
+
