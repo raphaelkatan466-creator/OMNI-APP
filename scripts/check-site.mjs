@@ -1,14 +1,16 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "style.css", "script.js", "manifest.json", "robots.txt",
+  "index.html", "style.css", "script.js", "dilemmes.js", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
 
 const html = readFileSync("index.html", "utf8");
 const js = readFileSync("script.js", "utf8");
+const dilemmesSource = readFileSync("dilemmes.js", "utf8");
 const css = readFileSync("style.css", "utf8");
 const manifest = JSON.parse(readFileSync("manifest.json", "utf8"));
 const robots = readFileSync("robots.txt", "utf8");
@@ -27,6 +29,32 @@ const functions = new Set([...js.matchAll(/(?:async\s+)?function\s+([A-Za-z_$][\
 const inlineCalls = [...html.matchAll(/\bon(?:click|change|input|submit)=["']([A-Za-z_$][\w$]*)\s*\(/g)].map(match=>match[1]);
 const missingHandlers = [...new Set(inlineCalls.filter(name=>!functions.has(name)))];
 assert.deepEqual(missingHandlers, [], `Fonctions d'événements absentes : ${missingHandlers.join(", ")}`);
+
+const dilemmesSandbox = { window: {} };
+runInNewContext(dilemmesSource, dilemmesSandbox);
+const dilemmes = dilemmesSandbox.window.OMNI_DILEMMES;
+const dilemmeThemes = dilemmesSandbox.window.OMNI_DILEMMES_THEMES;
+assert.ok(Array.isArray(dilemmes), "Bibliothèque des dilemmes absente.");
+assert.equal(dilemmes.length, 1000, "La bibliothèque doit contenir exactement 1 000 dilemmes.");
+assert.equal(new Set(dilemmes.map(item => item.id)).size, 1000, "Les identifiants des dilemmes doivent être uniques.");
+assert.equal(dilemmeThemes.length, 20, "La bibliothèque doit contenir 20 thèmes.");
+for (const theme of dilemmeThemes) {
+  const count = dilemmes.filter(item => item.theme === theme.id).length;
+  assert.equal(count, 50, \`Le thème \${theme.id} doit contenir 50 dilemmes.\`);
+}
+assert.ok(dilemmes.every(item =>
+  item.q && item.o1 && item.o2 && item.o1 !== item.o2 &&
+  typeof item.id === "string" && typeof item.themeName === "string"
+), "Chaque dilemme doit avoir une question et deux choix distincts.");
+const dilemmeCompositeKeys = dilemmes.map(item =>
+  [item.q, item.o1, item.o2].join("||").toLocaleLowerCase("fr")
+);
+assert.equal(new Set(dilemmeCompositeKeys).size, 1000, "Les dilemmes question/choix doivent tous être différents.");
+assert.ok(html.includes('src="dilemmes.js"'), "Le fichier des dilemmes doit être chargé avant l'application.");
+assert.ok(html.includes('id="dilemme-theme-select"') && html.includes('id="dilemme-count"'), "Les filtres et la progression des dilemmes doivent être présents.");
+assert.ok(js.includes("function changerThemeDilemme("), "Le filtre par thème des dilemmes est absent.");
+assert.ok(js.includes("omni_dilemme_seen_v1"), "L'historique anti-répétition des dilemmes est absent.");
+assert.ok(!js.includes("Répartition simulée pour s'amuser"), "Les faux pourcentages de sondage doivent être supprimés.");
 
 for (const page of ["home","clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel"]) {
   assert.ok(html.includes(`id="page-${page}"`), `Module absent : page-${page}`);
