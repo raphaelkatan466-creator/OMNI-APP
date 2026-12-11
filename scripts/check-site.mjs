@@ -112,6 +112,9 @@ assert.ok(html.includes('href="./omni-world-themes.css"') && html.includes('src=
 const worldCss = readFileSync("omni-world-themes.css", "utf8");
 assert.ok(worldCss.includes("body::before") && worldCss.includes("background: none !important"), "Les textures globales en lignes/pixels doivent être supprimées.");
 assert.ok(worldCss.includes("--world-arcade-outline:#559fe0"), "Contour bleu lisible de l'Arcade absent.");
+for (const motion of ["omniAuroraFloat","omniMatrixSignal","omniSunsetRise","omniOceanFloat","omniNebulaOrbit"]) {
+  assert.ok(worldCss.includes("@keyframes " + motion), "Animation de thème absente : " + motion);
+}
 for (const theme of ["midnight","aurora","matrix","sunset","ocean","nebula"]) {
   assert.ok(worldCss.includes('body[data-omni-theme="' + theme + '"]'), "Style complet du thème absent : " + theme);
 }
