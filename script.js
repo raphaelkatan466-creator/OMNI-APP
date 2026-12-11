@@ -1921,32 +1921,142 @@ function genererCitationIA() {
   jouerEffetSonore("open");
 }
 
-const dilemmesIADatabase = [
-  { q: "🥐 Quel est le vrai nom sacré de cette viennoiserie ?", o1: "🥐 Pain au Chocolat", o2: "🍫 Chocolatine" },
-  { q: "⚡ Quel pouvoir cyberpunk choisis-tu d'incarner ?", o1: "🦅 Voler dans les airs", o2: "👻 Invisibilité totale" },
-  { q: "🍔 Que préfères-tu manger gratuitement à vie ?", o1: "🍕 Pizzas à volonté", o2: "🍔 Burgers gastronomiques" }
-];
-let currentDilemmeIndex = 0;
-function chargerDilemmeIA() {
-  const d = dilemmesIADatabase[currentDilemmeIndex % dilemmesIADatabase.length];
-  if(document.getElementById("dilemme-question")) {
-    document.getElementById("dilemme-question").innerText = "⚖️ " + d.q;
-    document.getElementById("opt-1").innerText = d.o1;
-    document.getElementById("opt-2").innerText = d.o2;
+const dilemmesIADatabase = Array.isArray(window.OMNI_DILEMMES)
+  ? window.OMNI_DILEMMES
+  : [];
+const dilemmeThemesDatabase = Array.isArray(window.OMNI_DILEMMES_THEMES)
+  ? window.OMNI_DILEMMES_THEMES
+  : [];
+const DILEMME_SEEN_STORAGE_KEY = "omni_dilemme_seen_v1";
+const dilemmeIdsDisponibles = new Set(dilemmesIADatabase.map(d => d.id));
+let dilemmeThemeActif = "all";
+let dilemmeActuel = null;
+let dilemmeSeenIds = new Set();
+
+try {
+  const historiqueDilemmes = JSON.parse(omniStorageGet(DILEMME_SEEN_STORAGE_KEY, "[]"));
+  if (Array.isArray(historiqueDilemmes)) {
+    dilemmeSeenIds = new Set(
+      historiqueDilemmes.filter(id => typeof id === "string" && dilemmeIdsDisponibles.has(id))
+    );
+  }
+} catch (error) {
+  console.warn("Historique des dilemmes indisponible :", error);
+}
+
+function sauvegarderHistoriqueDilemmes() {
+  omniStorageSet(DILEMME_SEEN_STORAGE_KEY, JSON.stringify([...dilemmeSeenIds]));
+}
+
+function libelleThemeDilemme(themeId) {
+  if (themeId === "all") return "Tous les thèmes";
+  const theme = dilemmeThemesDatabase.find(item => item.id === themeId);
+  return theme ? theme.icon + " " + theme.name : "Tous les thèmes";
+}
+
+function actualiserCompteurDilemmes() {
+  const compteur = document.getElementById("dilemme-count");
+  if (compteur) {
+    compteur.textContent = dilemmeSeenIds.size.toLocaleString("fr-FR") + " / " +
+      dilemmesIADatabase.length.toLocaleString("fr-FR") + " découverts";
+  }
+  const themeCourant = document.getElementById("dilemme-category");
+  if (themeCourant) {
+    themeCourant.textContent = dilemmeActuel
+      ? dilemmeActuel.icon + " " + dilemmeActuel.themeName
+      : libelleThemeDilemme(dilemmeThemeActif);
+  }
+  const total = document.getElementById("dilemme-total");
+  if (total) total.textContent = dilemmesIADatabase.length.toLocaleString("fr-FR");
+}
+
+function chargerDilemmeIA(message = "") {
+  const question = document.getElementById("dilemme-question");
+  const option1 = document.getElementById("opt-1");
+  const option2 = document.getElementById("opt-2");
+  if (!question || !option1 || !option2) return;
+
+  if (!dilemmesIADatabase.length) {
+    question.textContent = "La bibliothèque des dilemmes n'a pas pu être chargée.";
+    option1.disabled = true;
+    option2.disabled = true;
+    return;
+  }
+
+  const candidats = dilemmesIADatabase.filter(d =>
+    dilemmeThemeActif === "all" || d.theme === dilemmeThemeActif
+  );
+  let inedits = candidats.filter(d => !dilemmeSeenIds.has(d.id));
+
+  if (!inedits.length && candidats.length) {
+    candidats.forEach(d => dilemmeSeenIds.delete(d.id));
+    sauvegarderHistoriqueDilemmes();
+    inedits = candidats;
+    message = "✨ Tu as parcouru ce thème en entier ! Il repart dans un nouvel ordre, sans changer ses dilemmes.";
+  } else if (!inedits.length && !candidats.length) {
+    question.textContent = "Aucun dilemme disponible dans ce thème.";
+    return;
+  } else if (dilemmeSeenIds.size >= dilemmesIADatabase.length) {
+    dilemmeSeenIds.clear();
+    sauvegarderHistoriqueDilemmes();
+    inedits = candidats;
+    message = "🏆 Les 1 000 dilemmes ont été découverts ! Une nouvelle série commence.";
+  }
+
+  const choisi = inedits[Math.floor(Math.random() * inedits.length)];
+  dilemmeActuel = choisi;
+  dilemmeSeenIds.add(choisi.id);
+  sauvegarderHistoriqueDilemmes();
+
+  question.textContent = "⚖️ " + choisi.q;
+  option1.textContent = choisi.o1;
+  option2.textContent = choisi.o2;
+  option1.disabled = false;
+  option2.disabled = false;
+
+  const selecteur = document.getElementById("dilemme-theme-select");
+  if (selecteur && selecteur.value !== dilemmeThemeActif) selecteur.value = dilemmeThemeActif;
+
+  const statut = document.getElementById("dilemme-library-status");
+  if (statut) {
+    statut.textContent = message || "Les dilemmes déjà vus sont mis de côté jusqu'à ce que tu aies parcouru le thème.";
+  }
+  actualiserCompteurDilemmes();
+}
+
+function changerThemeDilemme(themeId) {
+  const themeAutorise = themeId === "all" || dilemmeThemesDatabase.some(theme => theme.id === themeId);
+  dilemmeThemeActif = themeAutorise ? themeId : "all";
+  const options = document.getElementById("dilemme-options");
+  const resultats = document.getElementById("dilemme-resultats");
+  if (options) options.style.display = "flex";
+  if (resultats) resultats.style.display = "none";
+  jouerEffetSonore("nav");
+  chargerDilemmeIA("Thème : " + libelleThemeDilemme(dilemmeThemeActif) + ".");
+}
+
+function voterDilemme(choix) {
+  if (!dilemmeActuel || (choix !== 1 && choix !== 2)) return;
+  jouerEffetSonore("choice");
+
+  const choixTexte = choix === 1 ? dilemmeActuel.o1 : dilemmeActuel.o2;
+  const options = document.getElementById("dilemme-options");
+  const resultats = document.getElementById("dilemme-resultats");
+  const texte = document.getElementById("res-texte");
+  if (options) options.style.display = "none";
+  if (resultats) resultats.style.display = "block";
+  if (texte) {
+    texte.textContent = "✅ Ton choix : " + choixTexte +
+      " — Défends ton option, car il n'y a pas de mauvaise réponse !";
   }
 }
-function voterDilemme(choix) {
-  jouerEffetSonore("choice");
-  const p1 = Math.floor(Math.random() * 40) + 30;
-  document.getElementById("dilemme-options").style.display = "none";
-  document.getElementById("dilemme-resultats").style.display = "block";
-  document.getElementById("res-texte").textContent = `📊 Répartition simulée pour s'amuser : Choix 1 : ${p1}% | Choix 2 : ${100 - p1}%`;
-}
+
 function prochainDilemmeIA() {
   jouerEffetSonore("open");
-  currentDilemmeIndex++;
-  document.getElementById("dilemme-options").style.display = "flex";
-  document.getElementById("dilemme-resultats").style.display = "none";
+  const options = document.getElementById("dilemme-options");
+  const resultats = document.getElementById("dilemme-resultats");
+  if (options) options.style.display = "flex";
+  if (resultats) resultats.style.display = "none";
   chargerDilemmeIA();
 }
 
