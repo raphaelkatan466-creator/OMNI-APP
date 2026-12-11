@@ -36,7 +36,7 @@ jobs:
         with:
           node-version: 22
       - name: Check JavaScript syntax
-        run: node --check script.js && node --check omni-enhancements.js
+        run: node --check script.js && node --check omni-enhancements.js && node --check omni-world-themes.js
       - name: Run static site checks
         run: node scripts/check-site.mjs
       - name: Setup Pages
