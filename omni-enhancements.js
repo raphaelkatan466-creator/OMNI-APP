@@ -104,6 +104,19 @@
   }
   synchroniserNavigation();
 
+  /* Le titre garde son secret cliquable, mais fonctionne aussi au clavier. */
+  var mainTitle = document.getElementById("main-title");
+  if (mainTitle) {
+    mainTitle.setAttribute("tabindex", "0");
+    mainTitle.setAttribute("aria-label", "Titre OMNI-APP interactif");
+    mainTitle.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        if (typeof window.compterClicsTitre === "function") window.compterClicsTitre();
+      }
+    });
+  }
+
   document.addEventListener("keydown", function (event) {
     var page = document.getElementById("page-dilemme");
     if (!page || !page.classList.contains("active")) return;
