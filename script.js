@@ -2529,6 +2529,7 @@ function appliquerThemeOMNI() {
   if (!document.body) return;
   document.body.dataset.omniTheme=chosen;
   document.documentElement.dataset.omniTheme=chosen;
+  document.dispatchEvent(new CustomEvent("omni:themechange", { detail:{ theme:chosen } }));
   const theme=THEMES_LIST.find(item => item.id===chosen);
   document.documentElement.style.backgroundColor = ({
     midnight:"#0b1020", aurora:"#0a1c20", matrix:"#06140b",
