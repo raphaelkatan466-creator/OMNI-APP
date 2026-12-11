@@ -143,6 +143,7 @@ assert.equal((js.slice(js.indexOf("const PROFILE_GALLERY_SLOTS"), js.indexOf("co
 assert.ok(js.includes('gallery:{list:PROFILE_GALLERY_SLOTS,unlockedKey:"unlockedProfileSlots"'), "Catégorie Galerie de la boutique absente.");
 assert.ok(js.includes("function actualiserGalerieProfil()") && js.includes("function choisirPhotoGalerieProfil(id)") && js.includes("function retirerPhotoGalerieProfil(id)"), "Gestion de la galerie de profil absente.");
 assert.ok(js.includes("async function importerPhotosGalerieProfil(event)") && js.includes("files.slice(0,remaining)"), "Import multiple de photos et limite d'emplacements absents.");
+assert.ok(js.includes("data.length>220000") && js.includes("Image trop volumineuse après compression"), "Limite de taille des photos de galerie absente.");
 assert.ok(js.includes("profileGallery: [], unlockedProfileSlots: [\"profile-slot-1\"]"), "Sauvegarde des emplacements de galerie absente.");
 assert.ok(js.includes('enregistrerDecouverte("first-gallery-slot")') && js.includes('enregistrerDecouverte("first-gallery-photo")'), "Défis du Codex de galerie absents.");
 assert.ok(html.includes('data-shop-category="gallery"') && html.includes('id="profile-gallery-shop-grid"'), "Catégorie Galerie dans la Mega Store absente.");
@@ -154,7 +155,7 @@ assert.ok(js.includes("fichier.size>6*1024*1024") && js.includes("canvas.toDataU
 assert.ok(js.includes("state.profileImage") && js.includes("profileImage: \"\""), "Sauvegarde locale de photo de profil absente.");
 assert.ok(js.includes("state.profileImage") && js.includes("canvas.toDataURL"), "Compression et sauvegarde locale de photo absentes.");
 assert.ok(js.includes("AVATARS_LIST.filter(item => Array.isArray(state.unlockedAvatars)") && js.includes("state.unlockedAvatars.includes(item.id)"), "Défilement des avatars possédés absent.");
-const avatarList = js.slice(js.indexOf("const AVATARS_LIST"), js.indexOf("const SHOP_CATEGORIES"));
+const avatarList = js.slice(js.indexOf("const AVATARS_LIST"), js.indexOf("const PROFILE_GALLERY_SLOTS"));
 assert.equal((avatarList.match(/cost:/g) || []).length, 8, "Les huit avatars payants/gratuits doivent être conservés.");
 assert.ok(avatarList.includes('cost:0') && avatarList.includes('cost:60') && avatarList.includes('cost:380'), "Les tarifs des avatars doivent rester en monnaie du jeu.");
 assert.ok(enhancements.includes('mainTitle.addEventListener("keydown"'), "Déclencheur Matrix accessible au clavier absent.");
