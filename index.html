@@ -1137,21 +1137,60 @@
    <span class="omni-eyebrow">OMNI DECISION SYSTEM</span>
    <h2>TRIBUNAL DES <span>DILEMMES</span></h2>
    <p>Fais ton choix, assume-le et découvre ce que les autres options auraient pu changer.</p>
-   <span class="omni-banner-tag">À TOI DE TRANCHER</span>
+   <span class="omni-banner-tag">1 000 DILEMMES • 20 THÈMES • À TOI DE TRANCHER</span>
   </div>
   <div class="omni-subpage-banner-art" aria-hidden="true">
    <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">⚖️</span><span class="omni-subpage-spark">✦</span>
   </div>
  </div>
-        <div class="card" style="padding:40px 25px;">
-          <p class="dilemme-giant-title" id="dilemme-question">Chargement du dilemme IA...</p>
-          <div id="dilemme-options" style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="omni-dilemme-controls">
+          <div class="omni-dilemme-library-stat">
+            <span class="omni-eyebrow">BIBLIOTHÈQUE OMNI</span>
+            <strong><span id="dilemme-total">1000</span><small> DILEMMES ORIGINAUX</small></strong>
+            <p>20 thèmes • 50 choix par thème</p>
+          </div>
+          <div class="omni-dilemme-theme-picker">
+            <label for="dilemme-theme-select">CHOISIR UN THÈME</label>
+            <select id="dilemme-theme-select" onchange="changerThemeDilemme(this.value)">
+              <option value="all">🌈 Tous les thèmes</option>
+              <option value="absurde">😂 Humour & absurdité</option>
+              <option value="gourmandises">🍕 Cuisine & gourmandises</option>
+              <option value="animaux">🐾 Animaux & compagnons</option>
+              <option value="voyages">🧭 Voyages & aventures</option>
+              <option value="pouvoirs">🦸 Super-pouvoirs</option>
+              <option value="technologie">💡 Technologie & futur</option>
+              <option value="ecole">📚 École & apprentissages</option>
+              <option value="amitie">🤝 Amitié & moments partagés</option>
+              <option value="creation">🎨 Art & créativité</option>
+              <option value="jeux">🎮 Jeux & défis</option>
+              <option value="nature">🌿 Nature & plein air</option>
+              <option value="sport">🏅 Sports & mouvement</option>
+              <option value="musique">🎵 Musique & spectacles</option>
+              <option value="temps">⏳ Temps & imagination</option>
+              <option value="detente">🛋️ Détente & confort</option>
+              <option value="mysteres">🕵️ Mystères & enquêtes</option>
+              <option value="espace">🚀 Espace & galaxies</option>
+              <option value="inventions">🔧 Inventions & robots</option>
+              <option value="quotidien">☀️ Vie quotidienne</option>
+              <option value="curiosite">🧠 Curiosité & grandes idées</option>
+            </select>
+          </div>
+        </div>
+        <p id="dilemme-library-status" class="omni-dilemme-library-status" role="status" aria-live="polite">Les dilemmes déjà vus sont mis de côté pour te proposer de nouvelles questions.</p>
+        <div class="card omni-dilemme-card">
+          <div class="omni-dilemme-meta">
+            <span id="dilemme-category">🌈 Tous les thèmes</span>
+            <span>PROGRESSION : <strong id="dilemme-count">0 / 1000 découverts</strong></span>
+          </div>
+          <p class="dilemme-giant-title" id="dilemme-question">Chargement des 1 000 dilemmes...</p>
+          <div id="dilemme-options" class="omni-dilemme-options">
             <button class="dilemme-giant-btn" id="opt-1" onclick="voterDilemme(1)">Option 1</button>
             <button class="dilemme-giant-btn" id="opt-2" onclick="voterDilemme(2)">Option 2</button>
           </div>
-          <div id="dilemme-resultats" style="display:none; text-align: center; margin-top: 30px;">
-            <p id="res-texte" style="font-weight: bold; color: var(--neon-blue); font-size: 24px; line-height: 1.6;"></p>
-            <button class="btn" onclick="prochainDilemmeIA()" style="background: var(--neon-green); color: white; margin-top:20px; font-size:18px; padding:15px;">Prochain Dilemme IA <span class="omni-inline-arrow" aria-hidden="true">→</span></button>
+          <div id="dilemme-resultats" class="omni-dilemme-results" style="display:none;">
+            <p id="res-texte"></p>
+            <p class="omni-dilemme-vote-note">Ton choix reste personnel : il n'est pas présenté comme un sondage mondial en direct.</p>
+            <button class="btn" id="dilemme-next-btn" onclick="prochainDilemmeIA()">Prochain dilemme <span class="omni-inline-arrow" aria-hidden="true">→</span></button>
           </div>
         </div>
       </section>
@@ -1396,6 +1435,7 @@
 
 
 
+  <script src="dilemmes.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
