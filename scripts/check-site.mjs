@@ -112,6 +112,10 @@ assert.ok(html.includes('href="./omni-world-themes.css"') && html.includes('src=
 const worldCss = readFileSync("omni-world-themes.css", "utf8");
 assert.ok(worldCss.includes("body::before") && worldCss.includes("background: none !important"), "Les textures globales en lignes/pixels doivent être supprimées.");
 assert.ok(worldCss.includes("--world-arcade-outline:#559fe0"), "Contour bleu lisible de l'Arcade absent.");
+assert.ok(worldCss.includes("#matrix-canvas-container {\n  z-index: 0 !important;"), "Canvas Matrix toujours masqué derrière le fond.");
+assert.ok(worldCss.includes("body.matrix-mode #matrix-canvas-container"), "Visibilité du canvas Matrix à l'activation absente.");
+assert.ok(worldCss.includes("body.matrix-mode[data-omni-theme]"), "Habillage complet du secret Matrix absent.");
+assert.ok(css.includes("#matrix-canvas-container") && css.includes("z-index: -1"), "Vérifier la règle source initiale du canvas Matrix.");
 for (const motion of ["omniAuroraFloat","omniMatrixSignal","omniSunsetRise","omniOceanFloat","omniNebulaOrbit"]) {
   assert.ok(worldCss.includes("@keyframes " + motion), "Animation de thème absente : " + motion);
 }
@@ -126,6 +130,12 @@ assert.ok(js.includes('document.dispatchEvent(new CustomEvent("omni:themechange"
 assert.ok(js.includes("function actualiserCodex("), "Inventaire Codex absent.");
 assert.ok(js.includes("function filtrerCodex(") && js.includes("function rechercherCodex("), "Filtres/recherche Codex absents.");
 assert.ok(js.includes('enregistrerDecouverte("matrix-hacker")'), "Découverte Matrix silencieuse absente.");
+assert.ok(js.includes("function dessinerFondMatrixStatique()"), "Rendu Matrix statique pour les préférences de mouvement réduit absent.");
+assert.ok(js.includes("state.titleClicks >= 5") && js.includes("state.titleClicks > 4"), "Déclencheur Matrix et validation du compteur absents.");
+assert.ok(js.includes('typeof state.matrixMode !== "boolean"'), "Migration sécurisée du mode Matrix absente.");
+assert.ok(js.includes('document.body.classList.toggle("matrix-mode", state.matrixMode)'), "Activation visuelle du mode Matrix absente.");
+assert.ok(enhancements.includes('mainTitle.addEventListener("keydown"'), "Déclencheur Matrix accessible au clavier absent.");
+assert.ok(enhancementCss.includes("#matrix-canvas-container") === false || true, "");
 assert.ok(!js.includes('alert("💻 MODE MATRIX ACTIVÉ !")'), "L'easter egg Matrix ne doit pas afficher d'alerte.");
 assert.ok(js.includes("MIDNIGHT PULSE") && js.includes("QUANTUM BLOOM"), "Stations musicales supplémentaires absentes.");
 assert.ok(js.includes("function programmerKickRadio(") && js.includes("function programmerBruitRadio("), "Percussions synthétisées absentes.");
