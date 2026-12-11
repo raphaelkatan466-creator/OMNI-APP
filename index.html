@@ -77,7 +77,7 @@
       </div>
     </div>
     <div class="omni-radio-visualizer" id="omni-radio-visualizer" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
     <div class="omni-radio-bottomline">
       <span id="radio-status" role="status" aria-live="polite">RADIO EN VEILLE — Choisis une ambiance et appuie sur lecture.</span>
@@ -91,6 +91,8 @@
           <option value="1">🌌 Space Dreams — Ambient</option>
           <option value="2">🕹️ Arcade Rush — Chiptune</option>
           <option value="3">💜 Rave Circuit — Electro</option>
+          <option value="4">🌙 Midnight Pulse — Deep House</option>
+          <option value="5">🧬 Quantum Bloom — Future Bass</option>
         </select>
       </label>
       <label class="omni-radio-field omni-radio-volume">
@@ -138,6 +140,7 @@
     <div class="more-menu">
 
       <button id="btn-cards" class="menu-btn more-menu-item" onclick="switchTab('cards'); this.closest('details').open=false;">🎴 Cartes rares</button>
+      <button id="btn-codex" class="menu-btn more-menu-item" onclick="switchTab('codex'); this.closest('details').open=false;">◈ Codex OMNI</button>
 
       <button id="btn-pets" class="menu-btn more-menu-item" onclick="switchTab('pets'); this.closest('details').open=false;">🤖 Cyber-Bot démo</button>
 
@@ -1006,12 +1009,26 @@
    <span class="omni-banner-tag">ASSISTANT EN MODE DÉMO</span>
   </div>
   <div class="omni-subpage-banner-art" aria-hidden="true">
-   <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">🤖</span><span class="omni-subpage-spark">✦</span>
+   <span class="omni-subpage-orbit"></span>
+   <span class="omni-subpage-icon omni-logo-mark omni-logo-bot">
+    <svg viewBox="0 0 120 120" role="img" aria-label="Logo Cyber-Bot">
+     <path d="M60 13v13" stroke="#dffcff" stroke-width="5" stroke-linecap="round"/>
+     <circle cx="60" cy="10" r="5" fill="#71efff"/>
+     <rect x="22" y="29" width="76" height="66" rx="22" fill="url(#botShell)" stroke="#e7fdff" stroke-width="3"/>
+     <rect x="31" y="40" width="58" height="38" rx="13" fill="#07142b" stroke="#a9f5ff" stroke-width="2"/>
+     <path d="M43 55h9m16 0h9" stroke="#67f6ff" stroke-width="7" stroke-linecap="round"/>
+     <path d="M48 68q12 9 24 0" fill="none" stroke="#c3a9ff" stroke-width="3" stroke-linecap="round"/>
+     <path d="M22 51h-9m94 0h-9M44 96v9m32-9v9" stroke="#dffcff" stroke-width="4" stroke-linecap="round"/>
+     <defs><linearGradient id="botShell" x1="23" y1="28" x2="98" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#4eeaff"/><stop offset="1" stop-color="#6b52d8"/></linearGradient></defs>
+    </svg>
+   </span><span class="omni-subpage-spark">✦</span>
   </div>
  </div>
         <div class="card" style="display:flex; flex-direction:column; gap:12px;">
           <div style="display:flex; align-items:center; gap:15px;">
-            <span style="font-size:50px;">🤖</span>
+            <span class="omni-bot-avatar" aria-hidden="true">
+             <svg viewBox="0 0 80 80"><rect x="13" y="17" width="54" height="48" rx="16" fill="url(#botAvatarGradient)" stroke="#c9fbff" stroke-width="2.5"/><rect x="21" y="26" width="38" height="24" rx="9" fill="#07152a"/><circle cx="31" cy="37" r="4" fill="#63f4ff"/><circle cx="49" cy="37" r="4" fill="#63f4ff"/><path d="M31 55q9 7 18 0" fill="none" stroke="#d9baff" stroke-width="3" stroke-linecap="round"/><path d="M40 8v9m-4-9h8" stroke="#e8ffff" stroke-width="3" stroke-linecap="round"/><defs><linearGradient id="botAvatarGradient" x1="14" y1="17" x2="68" y2="65"><stop stop-color="#52eaff"/><stop offset="1" stop-color="#8056e8"/></linearGradient></defs></svg>
+            </span>
             <div>
               <h3 style="margin:0; color:var(--neon-blue);">Cyber-Bot Assistant IA</h3>
               <p style="margin:0; font-size:13px; color:#94a3b8;">Réponses de démonstration locales : aucun service d'IA externe n'est appelé.</p>
@@ -1180,7 +1197,18 @@
    <span class="omni-banner-tag">TES NOTES • TON ESPACE</span>
   </div>
   <div class="omni-subpage-banner-art" aria-hidden="true">
-   <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">📓</span><span class="omni-subpage-spark">✦</span>
+   <span class="omni-subpage-orbit"></span>
+   <span class="omni-subpage-icon omni-logo-mark omni-logo-secrets">
+    <svg viewBox="0 0 120 120" role="img" aria-label="Logo carnet secret">
+     <path d="M29 26h49a15 15 0 0 1 15 15v55H44a15 15 0 0 1-15-15z" fill="url(#secretBook)" stroke="#e9faff" stroke-width="2.5" stroke-linejoin="round"/>
+     <path d="M44 26v70" stroke="#f8ffff" stroke-width="3" opacity=".8"/>
+     <path d="M62 50a11 11 0 1 1 18 8v9H61v-9a11 11 0 0 1 1-8z" fill="#0b1730" stroke="#fff" stroke-width="2.5"/>
+     <circle cx="70" cy="58" r="3" fill="#8df5ff"/>
+     <path d="M70 61v4" stroke="#8df5ff" stroke-width="2" stroke-linecap="round"/>
+     <path d="M51 83h27" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+     <defs><linearGradient id="secretBook" x1="25" y1="20" x2="98" y2="99" gradientUnits="userSpaceOnUse"><stop stop-color="#40dfff"/><stop offset="1" stop-color="#3155b9"/></linearGradient></defs>
+    </svg>
+   </span><span class="omni-subpage-spark">✦</span>
   </div>
  </div>
         <div class="card">
@@ -1216,24 +1244,123 @@
 
       <!-- 12. BOUTIQUE NÉON -->
       <section id="page-shop" class="page omni-subpage omni-theme-shop">
-        <div class="omni-subpage-banner">
+ <div class="omni-subpage-banner omni-shop-banner">
   <div class="omni-subpage-banner-copy">
    <span class="omni-eyebrow">OMNI CUSTOMIZATION LAB</span>
-   <h2>BOUTIQUE <span>OMNI</span></h2>
-   <p>Utilise tes Points OMNI pour personnaliser ta pizza et tes effets de clic.</p>
-   <span class="omni-banner-tag">PERSONNALISE TON UNIVERS</span>
+   <h2>OMNI <span>MEGA STORE</span></h2>
+   <p>Personnalise ton univers : skins, effets, thèmes, avatars et objets cosmétiques.</p>
+   <span class="omni-banner-tag">28 OBJETS À COLLECTIONNER • 4 CATÉGORIES</span>
   </div>
   <div class="omni-subpage-banner-art" aria-hidden="true">
-   <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">🛍️</span><span class="omni-subpage-spark">✦</span>
+   <span class="omni-subpage-orbit"></span>
+   <span class="omni-subpage-icon omni-logo-mark omni-logo-shop">
+    <svg viewBox="0 0 120 120"><path d="M27 43h66l-6 55H33z" fill="url(#shopBagLarge)" stroke="#d7f6ff" stroke-width="2.5" stroke-linejoin="round"/><path d="M43 45c0-14 7-23 17-23s17 9 17 23" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="m60 53 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#fff1a8" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><defs><linearGradient id="shopBagLarge" x1="25" y1="35" x2="95" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#4de7ff"/><stop offset="1" stop-color="#7255ff"/></linearGradient></defs></svg>
+   </span>
+   <span class="omni-subpage-spark">✦</span>
   </div>
  </div>
-        <p style="color:#94a3b8;">Dépense tes Points OMNI ⭐ débloqués en jouant pour personnaliser ton expérience cybernétique !</p>
-        <h3 style="color:var(--neon-gold); margin-top:20px;">🍕 Skins de Pizza</h3>
-        <div id="pizza-skins-grid" class="shop-cosmetic-grid"></div>
-        <h3 style="color:var(--neon-pink); margin-top:30px;">💥 Effets de Clic</h3>
-        <div id="click-effects-grid" class="shop-cosmetic-grid"></div>
-      </section>
 
+ <div class="omni-shop-wallet card">
+  <div class="omni-shop-wallet-copy">
+   <span class="omni-eyebrow">TON PORTE-MONNAIE OMNI</span>
+   <strong><span id="shop-points-value">0</span> <small>⭐ POINTS OMNI</small></strong>
+   <p>Gagne des points en explorant le Codex, en jouant et avec la roue quotidienne.</p>
+  </div>
+  <div class="omni-shop-wallet-symbol" aria-hidden="true">✦</div>
+ </div>
+
+ <div class="omni-shop-toolbar">
+  <div>
+   <span class="omni-eyebrow">CATALOGUE COSMIQUE</span>
+   <h3 id="shop-category-title">Skins de pizza</h3>
+  </div>
+  <span id="shop-owned-count" class="omni-shop-owned-count">1 objet possédé</span>
+ </div>
+
+ <div class="omni-shop-tabs" role="tablist" aria-label="Catégories de la boutique">
+  <button type="button" class="omni-shop-tab active" data-shop-category="skins" role="tab" aria-selected="true" onclick="changerCategorieBoutique('skins')"><span>🍕</span> Skins</button>
+  <button type="button" class="omni-shop-tab" data-shop-category="effects" role="tab" aria-selected="false" onclick="changerCategorieBoutique('effects')"><span>✨</span> Effets</button>
+  <button type="button" class="omni-shop-tab" data-shop-category="themes" role="tab" aria-selected="false" onclick="changerCategorieBoutique('themes')"><span>🌌</span> Thèmes</button>
+  <button type="button" class="omni-shop-tab" data-shop-category="avatars" role="tab" aria-selected="false" onclick="changerCategorieBoutique('avatars')"><span>🤖</span> Avatars</button>
+ </div>
+
+ <p id="shop-feedback" class="omni-shop-feedback" role="status" aria-live="polite">Bienvenue dans la boutique OMNI. Choisis une catégorie pour explorer les objets.</p>
+
+ <section class="omni-shop-panel" data-shop-panel="skins" role="tabpanel">
+  <div class="omni-shop-panel-heading"><div><h3>🍕 Skins de pizza</h3><p>Change l'apparence de ta pizza géante.</p></div><span>8 ITEMS</span></div>
+  <div id="pizza-skins-grid" class="shop-cosmetic-grid omni-shop-grid"></div>
+ </section>
+ <section class="omni-shop-panel" data-shop-panel="effects" role="tabpanel" hidden>
+  <div class="omni-shop-panel-heading"><div><h3>💥 Effets de clic</h3><p>Personnalise les étincelles et les animations à chaque clic.</p></div><span>6 ITEMS</span></div>
+  <div id="click-effects-grid" class="shop-cosmetic-grid omni-shop-grid"></div>
+ </section>
+ <section class="omni-shop-panel" data-shop-panel="themes" role="tabpanel" hidden>
+  <div class="omni-shop-panel-heading"><div><h3>🌌 Thèmes de l'univers</h3><p>Choisis les couleurs et les halos de ton interface.</p></div><span>6 ITEMS</span></div>
+  <div id="theme-shop-grid" class="shop-cosmetic-grid omni-shop-grid"></div>
+ </section>
+ <section class="omni-shop-panel" data-shop-panel="avatars" role="tabpanel" hidden>
+  <div class="omni-shop-panel-heading"><div><h3>🤖 Avatars de profil</h3><p>Débloque un compagnon pour représenter ton profil OMNI.</p></div><span>8 ITEMS</span></div>
+  <div id="avatar-shop-grid" class="shop-cosmetic-grid omni-shop-grid"></div>
+ </section>
+
+ <div class="omni-shop-footer-card">
+  <span>◈</span>
+  <div><strong>Une collection qui évolue avec toi</strong><p>Les objets achetés restent enregistrés sur cet appareil. Tes découvertes et récompenses sont réunies dans le Codex OMNI.</p></div>
+  <button type="button" onclick="switchTab('codex')">OUVRIR LE CODEX ↗</button>
+ </div>
+</section>
+
+<!-- CODEX OMNI — DÉCOUVERTES, SECRETS ET RÉCOMPENSES -->
+<section id="page-codex" class="page omni-subpage omni-theme-codex">
+ <div class="omni-subpage-banner">
+  <div class="omni-subpage-banner-copy">
+   <span class="omni-eyebrow">OMNI ARCHIVE SYSTEM</span>
+   <h2>CODEX <span>OMNI</span></h2>
+   <p>Retrouve les secrets découverts, les objets gagnés, les collections et les défis accomplis.</p>
+   <span class="omni-banner-tag">TON HISTOIRE • TES TROPHÉES • TES SECRETS</span>
+  </div>
+  <div class="omni-subpage-banner-art" aria-hidden="true">
+   <span class="omni-subpage-orbit"></span>
+   <span class="omni-subpage-icon omni-logo-mark omni-logo-codex">
+    <svg viewBox="0 0 120 120"><path d="M20 31q22-10 40 4v62q-18-14-40-4z" fill="url(#codexBookLeft)" stroke="#e9fbff" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 31q-22-10-40 4v62q18-14 40-4z" fill="url(#codexBookRight)" stroke="#e9fbff" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 35v62" stroke="#f4ffff" stroke-width="3"/><path d="m60 12 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#fff1a8" stroke="#fff" stroke-width="1.5"/><defs><linearGradient id="codexBookLeft" x1="20" y1="20" x2="60" y2="99"><stop stop-color="#35e4ff"/><stop offset="1" stop-color="#2551a5"/></linearGradient><linearGradient id="codexBookRight" x1="60" y1="20" x2="100" y2="99"><stop stop-color="#b47bff"/><stop offset="1" stop-color="#5a36bb"/></linearGradient></defs></svg>
+   </span>
+   <span class="omni-subpage-spark">✧</span>
+  </div>
+ </div>
+
+ <div class="omni-codex-overview card">
+  <div class="omni-codex-overview-main">
+   <span class="omni-eyebrow">PROGRESSION GLOBALE</span>
+   <strong><span id="codex-unlocked-count">0</span><small> / <span id="codex-total-count">18</span> TROUVÉS</small></strong>
+   <div class="omni-codex-progress"><span id="codex-progress-fill"></span></div>
+   <p id="codex-progress-label">Ton aventure commence ici.</p>
+  </div>
+  <div class="omni-codex-orb" aria-hidden="true"><span>◈</span></div>
+ </div>
+
+ <div class="omni-codex-stats">
+  <article><span>🕵️</span><strong id="codex-secret-count">0</strong><small>SECRETS</small></article>
+  <article><span>🎴</span><strong id="codex-collection-count">0</strong><small>COLLECTIONS</small></article>
+  <article><span>🏆</span><strong id="codex-challenge-count">0</strong><small>DÉFIS</small></article>
+  <article><span>🎁</span><strong id="codex-reward-count">0</strong><small>RÉCOMPENSES</small></article>
+ </div>
+
+ <div class="omni-codex-tools">
+  <div class="omni-codex-filter-row" role="group" aria-label="Filtrer le Codex">
+   <button type="button" class="active" data-codex-filter="all" aria-pressed="true" onclick="filtrerCodex('all')">Tout</button>
+   <button type="button" data-codex-filter="secrets" aria-pressed="false" onclick="filtrerCodex('secrets')">Secrets</button>
+   <button type="button" data-codex-filter="collection" aria-pressed="false" onclick="filtrerCodex('collection')">Collections</button>
+   <button type="button" data-codex-filter="store" aria-pressed="false" onclick="filtrerCodex('store')">Objets</button>
+   <button type="button" data-codex-filter="challenges" aria-pressed="false" onclick="filtrerCodex('challenges')">Défis</button>
+  </div>
+  <label class="omni-codex-search"><span aria-hidden="true">⌕</span><input id="codex-search" type="search" placeholder="Rechercher une découverte..." oninput="rechercherCodex(this.value)"></label>
+ </div>
+ <div id="codex-grid" class="omni-codex-grid" aria-live="polite"></div>
+
+ <div class="omni-codex-private-note">
+  <span>🔒</span><div><strong>Ton carnet personnel reste privé</strong><p><span id="codex-private-note-count">0</span> note(s) sont conservées dans ton espace Secrets. Leur contenu n'est jamais affiché dans cette collection.</p></div><button type="button" onclick="switchTab('secrets')">OUVRIR MES NOTES ↗</button>
+ </div>
+</section>
       <!-- 13. ROUE XL -->
       <section id="page-wheel" class="page omni-subpage omni-theme-wheel">
         <div class="omni-subpage-banner">
