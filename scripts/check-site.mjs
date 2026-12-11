@@ -55,6 +55,12 @@ assert.ok(html.includes('id="dilemme-theme-select"') && html.includes('id="dilem
 assert.ok(js.includes("function changerThemeDilemme("), "Le filtre par thème des dilemmes est absent.");
 assert.ok(js.includes("omni_dilemme_seen_v1"), "L'historique anti-répétition des dilemmes est absent.");
 assert.ok(!js.includes("Répartition simulée pour s'amuser"), "Les faux pourcentages de sondage doivent être supprimés.");
+assert.ok(js.includes("function obtenirEmojiDilemme("), "Association des emojis aux dilemmes absente.");
+assert.ok(js.includes("function creerIllustrationChoixDilemme("), "Illustrations vectorielles des réponses absentes.");
+assert.ok(js.includes("function afficherIllustrationChoixDilemme("), "Affichage des illustrations dans les réponses absent.");
+assert.ok(html.includes('id="dilemme-question-emoji"'), "Emoji de thème de la question absent.");
+assert.ok(css.includes(".omni-dilemme-choice-picture") && css.includes(".omni-dilemme-choice-art"), "Style des illustrations dans les choix absent.");
+
 
 for (const page of ["home","clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel"]) {
   assert.ok(html.includes(`id="page-${page}"`), `Module absent : page-${page}`);
