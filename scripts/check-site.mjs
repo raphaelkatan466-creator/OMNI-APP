@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 
 const requiredFiles = [
   "index.html", "style.css", "script.js", "manifest.json", "robots.txt",
-  "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f23f.html"
+  "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
 
@@ -39,7 +39,7 @@ assert.equal(manifest.start_url, "./");
 assert.equal(manifest.scope, "./");
 assert.ok(robots.includes(`Sitemap: ${canonical}sitemap.xml`), "Référence sitemap absente de robots.txt.");
 assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), "URL du sitemap incorrecte.");
-assert.equal(verification, "google-site-verification: googleb4eb5c2ae843f23f.html");
+assert.equal(verification, "google-site-verification: googleb4eb5c2ae843f.html");
 
 const jsonLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
 assert.ok(jsonLdMatch, "JSON-LD absent.");
