@@ -139,13 +139,15 @@ assert.ok(html.includes('id="profile-image-input"') && html.includes('accept="im
 assert.ok(html.includes('onclick="choisirPhotoProfil()"') && html.includes('onchange="importerPhotoProfil(event)"'), "Commandes d’import de photo absentes.");
 assert.ok(js.includes("function actualiserAvatarProfil()") && js.includes("function changerAvatar()"), "Rendu et défilement des avatars du profil absents.");
 assert.ok(js.includes("function importerPhotoProfil(event)") && js.includes("function retirerPhotoProfil()"), "Import et retrait de photo du profil absents.");
+assert.ok(js.includes("fichier.size>6*1024*1024") && js.includes("canvas.toDataURL"), "Validation du fichier et compression de la photo absentes.");
+assert.ok(js.includes("state.profileImage") && js.includes("profileImage: \"\""), "Sauvegarde locale de photo de profil absente.");
 assert.ok(js.includes("state.profileImage") && js.includes("canvas.toDataURL"), "Compression et sauvegarde locale de photo absentes.");
-assert.ok(js.includes("AVATARS_LIST.filter(item => Array.isArray(state.unlockedAvatars)") && js.includes('item.cost:60') === false, "Défilement des avatars possédés absent.");
+assert.ok(js.includes("AVATARS_LIST.filter(item => Array.isArray(state.unlockedAvatars)") && js.includes("state.unlockedAvatars.includes(item.id)"), "Défilement des avatars possédés absent.");
 const avatarList = js.slice(js.indexOf("const AVATARS_LIST"), js.indexOf("const SHOP_CATEGORIES"));
 assert.equal((avatarList.match(/cost:/g) || []).length, 8, "Les huit avatars payants/gratuits doivent être conservés.");
 assert.ok(avatarList.includes('cost:0') && avatarList.includes('cost:60') && avatarList.includes('cost:380'), "Les tarifs des avatars doivent rester en monnaie du jeu.");
 assert.ok(enhancements.includes('mainTitle.addEventListener("keydown"'), "Déclencheur Matrix accessible au clavier absent.");
-assert.ok(enhancements.includes("function choisirPhotoProfil()") && enhancements.includes("function importerPhotoProfil(event)"), "Fonctions d’import de photo du profil absentes.");
+assert.ok(js.includes("function choisirPhotoProfil()") && js.includes("function importerPhotoProfil(event)"), "Fonctions d’import de photo du profil absentes.");
 assert.ok(!js.includes('alert("💻 MODE MATRIX ACTIVÉ !")'), "L'easter egg Matrix ne doit pas afficher d'alerte.");
 assert.ok(js.includes("MIDNIGHT PULSE") && js.includes("QUANTUM BLOOM"), "Stations musicales supplémentaires absentes.");
 assert.ok(js.includes("function programmerKickRadio(") && js.includes("function programmerBruitRadio("), "Percussions synthétisées absentes.");
