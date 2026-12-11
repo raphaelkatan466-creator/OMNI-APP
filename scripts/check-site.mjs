@@ -74,6 +74,7 @@ assert.ok(html.includes('src="omni-enhancements.js"'), "Interactions de finition
 assert.ok(html.includes('id="main-content"') && html.includes("omni-skip-link"), "Lien d’accès direct au contenu absent.");
 const enhancementCss = readFileSync("omni-enhancements.css", "utf8");
 assert.ok(enhancementCss.includes(".omni-dilemme-options.has-answer") && enhancementCss.includes("@keyframes omniDilemmeParticle"), "Animations de sélection des dilemmes absentes.");
+assert.ok(enhancementCss.includes(".omni-dilemme-versus { grid-column: 1; grid-row: auto; }"), "Disposition verticale des duels sur mobile absente.");
 const enhancements = readFileSync("omni-enhancements.js", "utf8");
 assert.ok(enhancements.includes("window.voterDilemme = function"), "Animation et maintien des choix après validation absents.");
 assert.ok(enhancements.includes("synchroniserNavigation"), "Synchronisation accessible de la navigation absente.");
