@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "style.css", "script.js", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "manifest.json", "robots.txt",
+  "index.html", "style.css", "script.js", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -108,6 +108,18 @@ assert.ok(js.includes("function acheterCosmetique("), "Moteur d'achat cosmétiqu
 for (const marker of ['name:"Pizza Magma"','name:"Étincelles Cyan"','name:"Nebula Violet"','name:"Dragon Nova"']) {
   assert.ok(js.includes(marker), "Catalogue cosmétique incomplet : " + marker);
 }
+assert.ok(html.includes('href="./omni-world-themes.css"') && html.includes('src="omni-world-themes.js"'), "Système des six thèmes complets absent.");
+const worldCss = readFileSync("omni-world-themes.css", "utf8");
+assert.ok(worldCss.includes("body::before") && worldCss.includes("background: none !important"), "Les textures globales en lignes/pixels doivent être supprimées.");
+assert.ok(worldCss.includes("--world-arcade-outline:#559fe0"), "Contour bleu lisible de l'Arcade absent.");
+for (const theme of ["midnight","aurora","matrix","sunset","ocean","nebula"]) {
+  assert.ok(worldCss.includes('body[data-omni-theme="' + theme + '"]'), "Style complet du thème absent : " + theme);
+}
+const themesBlock = js.slice(js.indexOf("const THEMES_LIST"), js.indexOf("const AVATARS_LIST"));
+assert.equal((themesBlock.match(/cost:/g) || []).length, 6, "Six thèmes doivent être disponibles.");
+assert.ok(/aurora[^\n]*cost:90/.test(themesBlock) && /matrix[^\n]*cost:140/.test(themesBlock) && /sunset[^\n]*cost:190/.test(themesBlock) && /ocean[^\n]*cost:240/.test(themesBlock) && /nebula[^\n]*cost:320/.test(themesBlock), "Les cinq thèmes achetables doivent avoir des coûts progressifs.");
+assert.ok(js.includes("omni-shop-theme-preview preview-"), "Aperçus des thèmes absents de la boutique.");
+assert.ok(js.includes('document.dispatchEvent(new CustomEvent("omni:themechange"'), "Synchronisation des aperçus de thèmes absente.");
 assert.ok(js.includes("function actualiserCodex("), "Inventaire Codex absent.");
 assert.ok(js.includes("function filtrerCodex(") && js.includes("function rechercherCodex("), "Filtres/recherche Codex absents.");
 assert.ok(js.includes('enregistrerDecouverte("matrix-hacker")'), "Découverte Matrix silencieuse absente.");
