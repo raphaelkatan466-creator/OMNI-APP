@@ -1,0 +1,404 @@
+/* OMNI WORLD THEMES — six habillages complets, fonds unis et arcade lisible */
+html { background: #0b1020; }
+body::before,
+.app-container::before,
+.app-container::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+  animation: none !important;
+}
+body[data-omni-theme] {
+  min-height: 100vh;
+  background-color: var(--world-bg) !important;
+  background-image: none !important;
+  color: var(--world-text);
+  font-family: var(--world-font);
+  transition: background-color .38s ease, color .38s ease;
+}
+body[data-omni-theme] .app-container {
+  background: transparent !important;
+  color: var(--world-text);
+  font-family: var(--world-font);
+}
+body[data-omni-theme] header h1,
+body[data-omni-theme] .omni-hero h2,
+body[data-omni-theme] .omni-subpage-banner h2,
+body[data-omni-theme] .omni-page-banner h2,
+body[data-omni-theme] .omni-arcade-title {
+  font-family: var(--world-heading);
+  letter-spacing: var(--world-title-spacing);
+}
+body[data-omni-theme] header h1 {
+  color: var(--world-accent);
+  text-shadow: 0 0 15px var(--world-glow), 0 0 35px var(--world-glow-strong);
+}
+body[data-omni-theme] h2,
+body[data-omni-theme] h3,
+body[data-omni-theme] h4 {
+  font-family: var(--world-heading);
+}
+body[data-omni-theme] .card,
+body[data-omni-theme] .omni-panel,
+body[data-omni-theme] .omni-feature-card,
+body[data-omni-theme] .omni-stat-card,
+body[data-omni-theme] .omni-game-card,
+body[data-omni-theme] .omni-radio-player,
+body[data-omni-theme] .omni-shop-wallet,
+body[data-omni-theme] .omni-shop-footer-card,
+body[data-omni-theme] .omni-codex-overview,
+body[data-omni-theme] .omni-codex-private-note,
+body[data-omni-theme] .omni-dilemme-library-stat,
+body[data-omni-theme] .omni-dilemme-theme-picker,
+body[data-omni-theme] .omni-subpage-banner,
+body[data-omni-theme] .omni-page-banner,
+body[data-omni-theme] .omni-hero,
+body[data-omni-theme] .omni-seo-overview,
+body[data-omni-theme] .omni-shop-cosmetic,
+body[data-omni-theme] .omni-codex-stats article {
+  border-color: var(--world-border) !important;
+  border-radius: var(--world-radius) !important;
+  box-shadow: var(--world-shadow) !important;
+}
+body[data-omni-theme] .omni-panel,
+body[data-omni-theme] .omni-stat-card,
+body[data-omni-theme] .omni-game-card,
+body[data-omni-theme] .omni-shop-cosmetic,
+body[data-omni-theme] .omni-codex-stats article,
+body[data-omni-theme] .omni-dilemme-library-stat,
+body[data-omni-theme] .omni-dilemme-theme-picker,
+body[data-omni-theme] .omni-radio-player,
+body[data-omni-theme] .omni-subpage-banner {
+  background: var(--world-surface) !important;
+}
+body[data-omni-theme] .omni-feature-card,
+body[data-omni-theme] .omni-shop-wallet,
+body[data-omni-theme] .omni-shop-footer-card,
+body[data-omni-theme] .omni-codex-overview,
+body[data-omni-theme] .omni-codex-private-note,
+body[data-omni-theme] .omni-hero,
+body[data-omni-theme] .omni-seo-overview {
+  background: var(--world-surface-raised) !important;
+}
+body[data-omni-theme] .omni-feature-art,
+body[data-omni-theme] .omni-banner-art,
+body[data-omni-theme] .omni-subpage-banner-art {
+  filter: saturate(1.05);
+}
+body[data-omni-theme] .omni-eyebrow,
+body[data-omni-theme] .omni-section-label,
+body[data-omni-theme] .omni-feature-category,
+body[data-omni-theme] .omni-arcade-eyebrow,
+body[data-omni-theme] .omni-arcade-category {
+  color: var(--world-accent) !important;
+}
+body[data-omni-theme] .omni-subpage-banner h2 span,
+body[data-omni-theme] .omni-page-banner h2 span,
+body[data-omni-theme] .omni-hero h2 span,
+body[data-omni-theme] .omni-arcade-title span {
+  color: var(--world-accent) !important;
+  text-shadow: 0 0 18px var(--world-glow);
+}
+body[data-omni-theme] .omni-shop-tab,
+body[data-omni-theme] .omni-codex-filter-row button,
+body[data-omni-theme] .omni-shop-cosmetic button,
+body[data-omni-theme] .omni-play-btn,
+body[data-omni-theme] .omni-radio-play,
+body[data-omni-theme] .btn {
+  border-color: var(--world-border) !important;
+  border-radius: var(--world-button-radius) !important;
+}
+body[data-omni-theme] .omni-shop-tab.active,
+body[data-omni-theme] .omni-codex-filter-row button.active,
+body[data-omni-theme] .omni-play-btn,
+body[data-omni-theme] .omni-radio-play,
+body[data-omni-theme] .btn:not(.music-btn) {
+  background: linear-gradient(115deg, var(--world-accent-strong), var(--world-accent)) !important;
+  color: var(--world-button-text) !important;
+  box-shadow: 0 7px 22px var(--world-glow) !important;
+}
+body[data-omni-theme] .omni-shop-cosmetic button.music-btn,
+body[data-omni-theme] .music-btn {
+  border-color: var(--world-border);
+  background-color: var(--world-surface-raised);
+  color: var(--world-text);
+}
+body[data-omni-theme] .bottom-nav {
+  border-color: var(--world-border) !important;
+  background: color-mix(in srgb, var(--world-surface) 94%, transparent) !important;
+}
+body[data-omni-theme] .bottom-nav .nav-item.active {
+  border-color: var(--world-border) !important;
+  color: var(--world-accent) !important;
+  background: color-mix(in srgb, var(--world-accent) 15%, var(--world-surface)) !important;
+}
+body[data-omni-theme] .more-menu {
+  border-color: var(--world-border) !important;
+  background: var(--world-surface) !important;
+}
+body[data-omni-theme] input,
+body[data-omni-theme] select,
+body[data-omni-theme] textarea {
+  accent-color: var(--world-accent);
+}
+body[data-omni-theme] input:focus,
+body[data-omni-theme] select:focus,
+body[data-omni-theme] textarea:focus {
+  border-color: var(--world-accent) !important;
+  box-shadow: 0 0 0 3px var(--world-glow) !important;
+}
+body[data-omni-theme] .omni-arcade-menu-heading > span,
+body[data-omni-theme] #page-arcade .omni-game-card {
+  border: 1.5px solid var(--world-arcade-outline) !important;
+}
+body[data-omni-theme] #page-arcade .omni-game-card {
+  background: linear-gradient(145deg, var(--world-surface-raised), var(--world-surface)) !important;
+  box-shadow: 0 11px 26px rgba(0,0,0,.22), 0 0 18px var(--world-glow) !important;
+}
+body[data-omni-theme] #page-arcade .omni-game-card:hover {
+  border-color: var(--world-accent) !important;
+  box-shadow: 0 15px 34px rgba(0,0,0,.28), 0 0 25px var(--world-glow-strong) !important;
+}
+body[data-omni-theme] .omni-arcade-title { text-shadow: 0 0 22px var(--world-glow); }
+body[data-omni-theme] .omni-dilemme-question-panel,
+body[data-omni-theme] #page-dilemme .omni-dilemme-card {
+  border-color: var(--world-border) !important;
+}
+body[data-omni-theme] .omni-dilemme-meta > span:first-child,
+body[data-omni-theme] .omni-dilemme-live-tag {
+  border-color: var(--world-border) !important;
+}
+body[data-omni-theme] .omni-dilemme-progress-track span,
+body[data-omni-theme] .omni-codex-progress span {
+  background: linear-gradient(90deg, var(--world-accent-strong), var(--world-accent)) !important;
+}
+body[data-omni-theme] .omni-shop-theme-preview {
+  border: 1px solid var(--world-border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 9px 22px rgba(0,0,0,.23);
+}
+body.omni-theme-switching .app-container {
+  animation: omniWorldChange .72s ease both;
+}
+@keyframes omniWorldChange {
+  0% { opacity: .76; filter: saturate(.72); }
+  45% { opacity: .92; filter: saturate(1.35); }
+  100% { opacity: 1; filter: saturate(1); }
+}
+
+/* Aperçu vivant des 6 mondes dans la boutique. */
+.omni-shop-theme-preview {
+  display: block;
+  width: 100%;
+  height: 74px;
+  margin: 0 0 15px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--theme-preview);
+  position: relative;
+}
+.omni-shop-theme-preview::before,
+.omni-shop-theme-preview::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(1px);
+}
+.omni-shop-theme-preview::before {
+  width: 84px;
+  height: 84px;
+  top: -34px;
+  left: 15%;
+  background: var(--theme-orb-a);
+  box-shadow: 95px 40px 0 -18px var(--theme-orb-b), 175px 4px 0 -28px rgba(255,255,255,.8);
+}
+.omni-shop-theme-preview::after {
+  width: 52%;
+  height: 2px;
+  left: 24%;
+  bottom: 17px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.72), transparent);
+  box-shadow: 0 0 14px rgba(255,255,255,.45);
+}
+.omni-shop-theme-preview.preview-midnight { --theme-preview:linear-gradient(135deg,#0b1020,#192b4d 58%,#12152c);--theme-orb-a:#287cb9;--theme-orb-b:#7552ac; }
+.omni-shop-theme-preview.preview-aurora { --theme-preview:linear-gradient(135deg,#0a2428,#16534d 58%,#102b42);--theme-orb-a:#3be2bf;--theme-orb-b:#65cafa; }
+.omni-shop-theme-preview.preview-matrix { --theme-preview:linear-gradient(135deg,#03170d,#0c3b21 58%,#092817);--theme-orb-a:#37fb79;--theme-orb-b:#a8ff63; }
+.omni-shop-theme-preview.preview-sunset { --theme-preview:linear-gradient(135deg,#261226,#6b274b 58%,#38203b);--theme-orb-a:#ff7f8e;--theme-orb-b:#ffc16d; }
+.omni-shop-theme-preview.preview-ocean { --theme-preview:linear-gradient(135deg,#06182d,#0c4163 58%,#0d2b45);--theme-orb-a:#38bce9;--theme-orb-b:#4c74ff; }
+.omni-shop-theme-preview.preview-nebula { --theme-preview:linear-gradient(135deg,#130d2b,#43245f 58%,#21153f);--theme-orb-a:#b174ff;--theme-orb-b:#ff86ce; }
+
+/* 0 — MIDNIGHT BLUE : l'identité gamer OMNI, bleu électrique et violet. */
+body[data-omni-theme="midnight"] {
+  --world-bg:#0b1020;
+  --world-surface:#141e35;
+  --world-surface-raised:#192744;
+  --world-border:rgba(82,164,232,.58);
+  --world-accent:#6bc8ff;
+  --world-accent-strong:#287fc2;
+  --world-glow:rgba(66,167,245,.16);
+  --world-glow-strong:rgba(66,167,245,.28);
+  --world-text:#f3f7ff;
+  --world-muted:#9eacc7;
+  --world-button-text:#061525;
+  --world-radius:18px;
+  --world-button-radius:13px;
+  --world-title-spacing:.02em;
+  --world-arcade-outline:#559fe0;
+  --world-font:"Segoe UI",system-ui,sans-serif;
+  --world-heading:"Segoe UI",system-ui,sans-serif;
+  --world-shadow:0 12px 30px rgba(0,0,0,.26),0 0 18px rgba(66,167,245,.045);
+}
+
+/* 1 — AURORE BORÉALE : verre givré, menthe et turquoise. */
+body[data-omni-theme="aurora"] {
+  --world-bg:#0a1c20;
+  --world-surface:#102a2d;
+  --world-surface-raised:#16383b;
+  --world-border:rgba(74,220,192,.55);
+  --world-accent:#65efd0;
+  --world-accent-strong:#239e91;
+  --world-glow:rgba(65,226,194,.17);
+  --world-glow-strong:rgba(65,226,194,.3);
+  --world-text:#edfffb;
+  --world-muted:#a6d8d1;
+  --world-button-text:#06201d;
+  --world-radius:25px;
+  --world-button-radius:18px;
+  --world-title-spacing:.015em;
+  --world-arcade-outline:#50cbbd;
+  --world-font:"Trebuchet MS","Segoe UI",sans-serif;
+  --world-heading:"Trebuchet MS","Segoe UI",sans-serif;
+  --world-shadow:0 16px 38px rgba(0,0,0,.25),0 0 24px rgba(65,226,194,.075);
+}
+body[data-omni-theme="aurora"] .omni-feature-card,
+body[data-omni-theme="aurora"] .omni-shop-cosmetic {
+  backdrop-filter:blur(8px);
+}
+
+/* 2 — MATRIX GREEN : terminal futuriste, angles nets et vert phosphore. */
+body[data-omni-theme="matrix"] {
+  --world-bg:#06140b;
+  --world-surface:#0b2113;
+  --world-surface-raised:#102d1a;
+  --world-border:rgba(83,235,127,.62);
+  --world-accent:#72f69d;
+  --world-accent-strong:#15994b;
+  --world-glow:rgba(54,237,112,.14);
+  --world-glow-strong:rgba(54,237,112,.3);
+  --world-text:#e7ffeb;
+  --world-muted:#9acda6;
+  --world-button-text:#03150a;
+  --world-radius:9px;
+  --world-button-radius:7px;
+  --world-title-spacing:.055em;
+  --world-arcade-outline:#54c97d;
+  --world-font:"Consolas","SFMono-Regular",monospace;
+  --world-heading:"Consolas","SFMono-Regular",monospace;
+  --world-shadow:0 12px 30px rgba(0,0,0,.32),0 0 19px rgba(54,237,112,.07);
+}
+body[data-omni-theme="matrix"] .omni-eyebrow,
+body[data-omni-theme="matrix"] .omni-shop-rarity,
+body[data-omni-theme="matrix"] .omni-arcade-eyebrow {
+  letter-spacing:.14em;
+}
+body[data-omni-theme="matrix"] .omni-feature-card,
+body[data-omni-theme="matrix"] .omni-shop-cosmetic {
+  border-style:solid !important;
+  box-shadow:inset 0 0 0 1px rgba(83,235,127,.05),0 0 22px rgba(54,237,112,.08) !important;
+}
+
+/* 3 — NEON SUNSET : rose corail, ambre et surfaces chaudes. */
+body[data-omni-theme="sunset"] {
+  --world-bg:#1d1020;
+  --world-surface:#2a1a31;
+  --world-surface-raised:#38203d;
+  --world-border:rgba(255,141,143,.55);
+  --world-accent:#ffad98;
+  --world-accent-strong:#e65b82;
+  --world-glow:rgba(255,118,132,.16);
+  --world-glow-strong:rgba(255,118,132,.3);
+  --world-text:#fff3ef;
+  --world-muted:#d8b0ad;
+  --world-button-text:#2b1021;
+  --world-radius:27px;
+  --world-button-radius:20px;
+  --world-title-spacing:.01em;
+  --world-arcade-outline:#e68aa3;
+  --world-font:"Trebuchet MS","Segoe UI",sans-serif;
+  --world-heading:"Trebuchet MS","Segoe UI",sans-serif;
+  --world-shadow:0 16px 40px rgba(0,0,0,.3),0 0 24px rgba(255,118,132,.075);
+}
+body[data-omni-theme="sunset"] .omni-feature-art,
+body[data-omni-theme="sunset"] .omni-banner-art {
+  filter:saturate(1.22) sepia(.06);
+}
+
+/* 4 — DEEP OCEAN : bleu profond, cyan marin et lignes épurées. */
+body[data-omni-theme="ocean"] {
+  --world-bg:#081a2b;
+  --world-surface:#10263d;
+  --world-surface-raised:#15334f;
+  --world-border:rgba(76,190,224,.55);
+  --world-accent:#65dafa;
+  --world-accent-strong:#236fbd;
+  --world-glow:rgba(64,185,235,.16);
+  --world-glow-strong:rgba(64,185,235,.29);
+  --world-text:#edfaff;
+  --world-muted:#a3c6d9;
+  --world-button-text:#051b2a;
+  --world-radius:15px;
+  --world-button-radius:11px;
+  --world-title-spacing:.025em;
+  --world-arcade-outline:#4ba9dc;
+  --world-font:"Segoe UI",system-ui,sans-serif;
+  --world-heading:"Segoe UI",system-ui,sans-serif;
+  --world-shadow:0 14px 34px rgba(0,0,0,.3),0 0 22px rgba(64,185,235,.08);
+}
+body[data-omni-theme="ocean"] .omni-radio-player,
+body[data-omni-theme="ocean"] .omni-panel {
+  box-shadow:inset 0 1px 0 rgba(170,232,255,.06),0 15px 36px rgba(0,0,0,.3),0 0 20px rgba(64,185,235,.07) !important;
+}
+
+/* 5 — NEBULA VIOLET : galaxie lumineuse, lavande et rose cosmique. */
+body[data-omni-theme="nebula"] {
+  --world-bg:#160f2c;
+  --world-surface:#24183e;
+  --world-surface-raised:#30204e;
+  --world-border:rgba(180,135,255,.58);
+  --world-accent:#d0adff;
+  --world-accent-strong:#884bd0;
+  --world-glow:rgba(172,113,255,.17);
+  --world-glow-strong:rgba(172,113,255,.31);
+  --world-text:#f8f0ff;
+  --world-muted:#c0addd;
+  --world-button-text:#180d2b;
+  --world-radius:28px;
+  --world-button-radius:18px;
+  --world-title-spacing:.018em;
+  --world-arcade-outline:#a783dc;
+  --world-font:"Trebuchet MS","Segoe UI",sans-serif;
+  --world-heading:"Trebuchet MS","Segoe UI",sans-serif;
+  --world-shadow:0 17px 42px rgba(0,0,0,.32),0 0 25px rgba(172,113,255,.09);
+}
+body[data-omni-theme="nebula"] .omni-feature-card,
+body[data-omni-theme="nebula"] .omni-shop-cosmetic,
+body[data-omni-theme="nebula"] .omni-codex-stats article {
+  box-shadow:0 14px 33px rgba(0,0,0,.28),0 0 26px rgba(172,113,255,.11) !important;
+}
+
+/* Finitions de contraste pour la sélection et les panneaux des mini-jeux. */
+body[data-omni-theme] #page-arcade .omni-game-card strong { color:var(--world-text); }
+body[data-omni-theme] #page-arcade .omni-game-card > span:not(.omni-game-icon) { color:var(--world-muted); }
+body[data-omni-theme] #page-arcade .omni-game-card small { color:var(--world-accent); }
+body[data-omni-theme] .omni-stat-card strong,
+body[data-omni-theme] .omni-shop-wallet strong { color:var(--world-text); }
+body[data-omni-theme] .omni-feature-info h3,
+body[data-omni-theme] .omni-panel h3 { color:var(--world-text); }
+@media (max-width: 700px) {
+  .omni-shop-theme-preview { height:66px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.omni-theme-switching .app-container { animation:none !important; }
+  body[data-omni-theme] *, body[data-omni-theme] *::before, body[data-omni-theme] *::after {
+    transition-duration:.01ms !important;
+  }
+}
