@@ -9,6 +9,7 @@ for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis ma
 
 const html = readFileSync("index.html", "utf8");
 const js = readFileSync("script.js", "utf8");
+const css = readFileSync("style.css", "utf8");
 const manifest = JSON.parse(readFileSync("manifest.json", "utf8"));
 const robots = readFileSync("robots.txt", "utf8");
 const sitemap = readFileSync("sitemap.xml", "utf8");
@@ -54,5 +55,8 @@ assert.ok(js.includes("OMNI_AUTOSAVE_INTERVAL = 15000"), "Sauvegarde périodique
 assert.ok(js.includes("function installerGestes2048()"), "Contrôle 2048 par balayage absent.");
 assert.ok(js.includes("function synchroniserEffetsAmbiants()"), "Gestion de visibilité des animations absente.");
 assert.ok(!js.includes("setInterval(drawMatrixFrame"), "Le moteur Matrix ne doit pas utiliser un intervalle fixe.");
-assert.ok(readFileSync("style.css", "utf8").includes("prefers-reduced-motion: reduce"), "Préférence réduire les animations absente.");
-console.log("OMNI-APP : contrôles statiques réussis (fichiers, IDs, handlers, performance, commandes tactiles, accessibilité et SEO).");
+assert.ok(css.includes("prefers-reduced-motion: reduce"), "Préférence réduire les animations absente.");
+const keyframeNames = [...css.matchAll(/@keyframes\s+([a-zA-Z0-9_-]+)/g)].map(match => match[1]);
+const duplicateKeyframes = keyframeNames.filter((name, index) => keyframeNames.indexOf(name) !== index);
+assert.deepEqual([...new Set(duplicateKeyframes)], [], "Les noms des keyframes CSS doivent être uniques.");
+console.log("OMNI-APP : contrôles statiques réussis (fichiers, IDs, handlers, keyframes, performance, commandes tactiles, accessibilité et SEO).");

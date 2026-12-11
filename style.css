@@ -54,11 +54,6 @@ body.rave-active #rave-background-layer {
   position: fixed; font-size: 30px; pointer-events: none; z-index: 99;
   animation: fallEmoji 2.5s linear forwards;
 }
-@keyframes fallEmoji {
-  0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
-  100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
-}
-
 .app-container {
   max-width: 950px; margin: 0 auto; padding: 20px; padding-bottom: 120px;
 }
