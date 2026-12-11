@@ -580,3 +580,32 @@ body.matrix-mode .omni-shop-theme-preview {
   #matrix-canvas-container { transition:none; }
   body.matrix-mode #matrix-canvas-container { opacity:.58; }
 }
+
+
+/* Le profil suit aussi l'identité visuelle équipée, sans modifier les avatars achetés. */
+body[data-omni-theme] .omni-profile-avatar {
+  border-color:var(--world-border);
+  background:var(--world-surface-raised);
+  color:var(--world-text);
+  box-shadow:0 0 0 5px var(--world-glow),0 0 26px var(--world-glow-strong),inset 0 1px 0 rgba(255,255,255,.15);
+}
+body[data-omni-theme] .omni-profile-avatar:hover { border-color:var(--world-accent); }
+body[data-omni-theme] .omni-profile-details #username-input {
+  border-color:var(--world-border);
+  background:var(--world-surface);
+  color:var(--world-text);
+}
+body[data-omni-theme] .omni-profile-photo-actions button {
+  border-color:var(--world-border);
+  background:var(--world-surface-raised);
+  color:var(--world-text);
+}
+body[data-omni-theme] .omni-profile-photo-actions button:hover {
+  border-color:var(--world-accent);
+  box-shadow:0 0 18px var(--world-glow);
+}
+body.matrix-mode .omni-profile-avatar {
+  border-color:#62f98b;
+  background:#092113;
+  box-shadow:0 0 0 5px rgba(43,255,114,.08),0 0 28px rgba(0,255,90,.18);
+}
