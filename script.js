@@ -39,9 +39,13 @@ function omniStorageRemove(key) {
 const state = {
   username: "Joueur Cyber", userAvatar: "🤖",
   pizzas: 0, clickPower: 1, pizzasPerSec: 0, omniPoints: 0,
-  activeSkin: '🍕', unlockedSkins: ['🍕'],
+  pizzaClicks: 0,
+  activeSkin: "🍕", unlockedSkins: ["🍕"],
   cardsCollection: {},
-  activeEffect: 'cyan', unlockedEffects: ['cyan'],
+  activeEffect: "cyan", unlockedEffects: ["cyan"],
+  activeTheme: "midnight", unlockedThemes: ["midnight"],
+  unlockedAvatars: ["🤖"],
+  discoveries: [],
   secrets: [], capsules: [], titleClicks: 0, matrixMode: false, raveMode: false, crtMode: false
 };
 
@@ -90,6 +94,25 @@ function chargerDonnees() {
       if (!Array.isArray(state.capsules)) state.capsules = [];
       if (!Array.isArray(state.unlockedSkins)) state.unlockedSkins = ["🍕"];
       if (!Array.isArray(state.unlockedEffects)) state.unlockedEffects = ["cyan"];
+      if (!Array.isArray(state.unlockedThemes)) state.unlockedThemes = ["midnight"];
+      if (!Array.isArray(state.unlockedAvatars)) state.unlockedAvatars = ["🤖"];
+      if (!Array.isArray(state.discoveries)) state.discoveries = [];
+      if (!Number.isSafeInteger(state.pizzaClicks) || state.pizzaClicks < 0) state.pizzaClicks = 0;
+      if (typeof state.userAvatar === "string" && AVATARS_LIST.some(item => item.id === state.userAvatar) &&
+          !state.unlockedAvatars.includes(state.userAvatar)) state.unlockedAvatars.push(state.userAvatar);
+      state.unlockedSkins = state.unlockedSkins.filter(id => SKINS_LIST.some(item => item.id === id));
+      state.unlockedEffects = state.unlockedEffects.filter(id => EFFECTS_LIST.some(item => item.id === id));
+      state.unlockedThemes = state.unlockedThemes.filter(id => THEMES_LIST.some(item => item.id === id));
+      state.unlockedAvatars = state.unlockedAvatars.filter(id => AVATARS_LIST.some(item => item.id === id));
+      state.discoveries = [...new Set(state.discoveries.filter(id => typeof id === "string" && /^[a-z0-9-]{1,48}$/.test(id)))];
+      if (!state.unlockedSkins.includes("🍕")) state.unlockedSkins.unshift("🍕");
+      if (!state.unlockedEffects.includes("cyan")) state.unlockedEffects.unshift("cyan");
+      if (!state.unlockedThemes.includes("midnight")) state.unlockedThemes.unshift("midnight");
+      if (!state.unlockedAvatars.includes("🤖")) state.unlockedAvatars.unshift("🤖");
+      if (!state.unlockedSkins.includes(state.activeSkin)) state.activeSkin = "🍕";
+      if (!state.unlockedEffects.includes(state.activeEffect)) state.activeEffect = "cyan";
+      if (!state.unlockedThemes.includes(state.activeTheme)) state.activeTheme = "midnight";
+      if (!state.unlockedAvatars.includes(state.userAvatar)) state.userAvatar = "🤖";
       const collectionSauvee = state.cardsCollection && typeof state.cardsCollection === "object" && !Array.isArray(state.cardsCollection)
         ? state.cardsCollection
         : {};
@@ -238,18 +261,24 @@ let radioNextStepAt = 0;
 let radioStationIndex = 0;
 
 const OMNI_RADIO_STATIONS = [
-  { name:"NEON DRIVE", style:"Synthwave • 112 BPM", bpm:112, root:55,
+  { name:"NEON DRIVE", style:"Synthwave cinématique • 112 BPM", bpm:112, root:55,
     scale:[0,2,3,7,9,10,12,14], chords:[[0,3,7],[5,8,12],[3,7,10],[7,10,14]],
-    bass:[0,5,3,7], melody:[0,2,4,7,4,2,5,7,0,2,4,9,7,5,4,2], lead:"triangle", bassWave:"sawtooth" },
+    bass:[0,5,3,7], melody:[0,2,4,7,4,2,5,7,0,2,4,9,7,5,4,2], lead:"triangle", bassWave:"sawtooth", drums:{kick:.7,snare:.28,hat:.23} },
   { name:"SPACE DREAMS", style:"Ambient spatial • 76 BPM", bpm:76, root:49,
     scale:[0,2,5,7,9,12,14,17], chords:[[0,4,7],[2,5,9],[5,9,12],[7,11,14]],
-    bass:[0,2,5,7], melody:[0,null,2,null,4,null,7,null,5,null,4,null,2,null,0,null], lead:"sine", bassWave:"triangle" },
+    bass:[0,2,5,7], melody:[0,null,2,null,4,null,7,null,5,null,4,null,2,null,0,null], lead:"sine", bassWave:"triangle", drums:{kick:.12,snare:0,hat:.08} },
   { name:"ARCADE RUSH", style:"Chiptune rétro • 132 BPM", bpm:132, root:65.41,
     scale:[0,2,4,7,9,12,14,16], chords:[[0,4,7],[7,11,14],[5,9,12],[3,7,10]],
-    bass:[0,7,5,3], melody:[0,4,7,4,2,5,9,5,0,4,7,12,9,7,4,2], lead:"square", bassWave:"triangle" },
-  { name:"RAVE CIRCUIT", style:"Electro néon • 126 BPM", bpm:126, root:73.42,
+    bass:[0,7,5,3], melody:[0,4,7,4,2,5,9,5,0,4,7,12,9,7,4,2], lead:"square", bassWave:"triangle", drums:{kick:.72,snare:.38,hat:.42} },
+  { name:"RAVE CIRCUIT", style:"Electro rave • 128 BPM", bpm:128, root:73.42,
     scale:[0,2,3,6,7,9,10,12], chords:[[0,3,7],[3,6,10],[5,9,12],[7,10,14]],
-    bass:[0,0,5,3], melody:[0,3,6,7,3,6,9,7,0,3,6,10,9,7,6,3], lead:"sawtooth", bassWave:"square" }
+    bass:[0,0,5,3], melody:[0,3,6,7,3,6,9,7,0,3,6,10,9,7,6,3], lead:"sawtooth", bassWave:"square", drums:{kick:1,snare:.82,hat:.68} },
+  { name:"MIDNIGHT PULSE", style:"Deep house nocturne • 118 BPM", bpm:118, root:46.25,
+    scale:[0,2,3,7,9,10,12,14], chords:[[0,3,7],[5,9,12],[3,7,10],[7,10,14]],
+    bass:[0,0,5,3], melody:[0,null,3,5,7,null,5,3,0,null,3,7,9,null,7,5], lead:"sine", bassWave:"triangle", drums:{kick:.92,snare:.52,hat:.5} },
+  { name:"QUANTUM BLOOM", style:"Future bass lumineux • 104 BPM", bpm:104, root:55,
+    scale:[0,2,4,7,9,11,12,16], chords:[[0,4,7],[2,5,9],[7,11,14],[4,7,11]],
+    bass:[0,2,7,4], melody:[0,4,7,9,7,4,2,4,0,4,9,12,11,9,7,4], lead:"triangle", bassWave:"sawtooth", drums:{kick:.68,snare:.32,hat:.34} }
 ];
 
 function chargerPreferencesAudio() {
@@ -363,10 +392,10 @@ function jouerEffetSonore(type="click") {
     crash:[[260,.17,.045,"sawtooth",0,95],[160,.2,.025,"triangle",.08,70]],
     win:[[523,.13,.035,"sine",0],[659,.13,.04,"sine",.11],[784,.18,.04,"triangle",.22],[1046,.3,.035,"sine",.36]],
     wheel:[[260,.09,.022,"sawtooth",0,500],[420,.1,.028,"triangle",.1,720],[620,.14,.025,"sine",.2,1000]],
-    raveOn:[[392,.09,.025,"sawtooth",0],[587,.11,.03,"square",.07],[784,.16,.025,"triangle",.15]],
-    raveOff:[[660,.08,.025,"sine",0],[440,.14,.025,"sine",.08]],
+    raveOn:[[392,.09,.022,"sawtooth",0],[587,.11,.026,"square",.065],[784,.13,.025,"triangle",.13],[1175,.18,.018,"sine",.22],[1568,.22,.012,"triangle",.34]],
+    raveOff:[[880,.075,.018,"sine",0],[659,.11,.02,"triangle",.07],[494,.19,.016,"sine",.16]],
     crt:[[180,.07,.025,"square",0],[420,.09,.022,"triangle",.06]],
-    matrix:[[900,.045,.02,"square",0],[1200,.055,.018,"square",.05]],
+    matrix:[[520,.055,.018,"square",0,1600],[1040,.045,.018,"square",.055,520],[1560,.05,.014,"triangle",.11,780],[2080,.075,.012,"sine",.17,1040]],
     whoosh:[[520,.18,.028,"sawtooth",0,120]],
     open:[[460,.1,.03,"sine",0],[690,.13,.025,"triangle",.1]],
     paint:[[520,.045,.035,"triangle",0],[780,.055,.018,"sine",.025]],
@@ -425,30 +454,99 @@ function programmerNoteRadio(freq,duration,volume,wave,when,endFreq=null) {
   jouerOscillateur(freq,duration,Math.min(.085,volume*2.4),wave,omniMusicGain,when,endFreq);
 }
 
+let radioNoiseBuffer = null;
+function obtenirBruitRadio() {
+  if (!audioCtx) return null;
+  if (radioNoiseBuffer) return radioNoiseBuffer;
+  const taille = Math.max(256, Math.floor(audioCtx.sampleRate * .28));
+  radioNoiseBuffer = audioCtx.createBuffer(1, taille, audioCtx.sampleRate);
+  const donnees = radioNoiseBuffer.getChannelData(0);
+  for (let i=0;i<taille;i++) donnees[i] = (Math.random()*2-1) * (1-i/taille);
+  return radioNoiseBuffer;
+}
+
+function programmerKickRadio(when,intensite=.7) {
+  if (!audioCtx || !omniMusicGain) return;
+  const oscillateur = audioCtx.createOscillator();
+  const enveloppe = audioCtx.createGain();
+  oscillateur.type = "sine";
+  oscillateur.frequency.setValueAtTime(118,when);
+  oscillateur.frequency.exponentialRampToValueAtTime(43,when+.145);
+  enveloppe.gain.setValueAtTime(.0001,when);
+  enveloppe.gain.linearRampToValueAtTime(.105*intensite,when+.006);
+  enveloppe.gain.exponentialRampToValueAtTime(.0001,when+.19);
+  oscillateur.connect(enveloppe);
+  enveloppe.connect(omniMusicGain);
+  oscillateur.start(when);
+  oscillateur.stop(when+.205);
+}
+
+function programmerBruitRadio(when,duree,volume,filtre="highpass",frequence=6500) {
+  if (!audioCtx || !omniMusicGain) return;
+  const buffer = obtenirBruitRadio();
+  if (!buffer) return;
+  const source = audioCtx.createBufferSource();
+  const filter = audioCtx.createBiquadFilter();
+  const enveloppe = audioCtx.createGain();
+  source.buffer = buffer;
+  filter.type = filtre;
+  filter.frequency.setValueAtTime(frequence,when);
+  filter.Q.setValueAtTime(.7,when);
+  enveloppe.gain.setValueAtTime(.0001,when);
+  enveloppe.gain.linearRampToValueAtTime(Math.max(.0001,volume),when+.004);
+  enveloppe.gain.exponentialRampToValueAtTime(.0001,when+duree);
+  source.connect(filter);
+  filter.connect(enveloppe);
+  enveloppe.connect(omniMusicGain);
+  source.start(when);
+  source.stop(when+duree+.012);
+}
+
 function programmerPasRadio(station,step,when) {
   const position = step % 64;
   const bar = Math.floor(position/16) % station.chords.length;
   const beat = position % 16;
   const root = station.root;
-  const stepDuration = 60/station.bpm/2;
+  const stepDuration = 60 / station.bpm / 4;
+  const drums = station.drums || {};
 
   if (beat===0 || beat===8) {
     station.chords[bar].forEach((interval,index) => {
       const freq = root*4*Math.pow(2,interval/12);
-      programmerNoteRadio(freq,1.55,index===0?.016:.011,"sine",when);
+      programmerNoteRadio(freq,1.15,index===0?.014:.009,"sine",when);
     });
   }
+
   if (beat%4===0) {
     const bass = station.bass[bar] || 0;
     const freq = root*2*Math.pow(2,bass/12);
-    programmerNoteRadio(freq,.32,.04,station.bassWave,when,freq*.985);
+    programmerNoteRadio(freq,.26,.034,station.bassWave,when,freq*.985);
+    if (drums.kick>0) programmerKickRadio(when,drums.kick);
   }
+
+  if ((beat===4 || beat===12) && drums.snare>0) {
+    programmerBruitRadio(when,.105,.032*drums.snare,"bandpass",1750);
+    programmerNoteRadio(185,.085,.012*drums.snare,"triangle",when,115);
+  }
+
+  if (beat%2===2 && drums.hat>0) {
+    programmerBruitRadio(when,.035,.017*drums.hat,"highpass",7800);
+  }
+
   const melody = station.melody[beat];
   if (melody!==null && melody!==undefined) {
-    const freq = root*8*Math.pow(2,station.scale[melody%station.scale.length]/12);
-    programmerNoteRadio(freq,station.lead==="square"?.105:.16,station.lead==="square"?.01:.02,station.lead,when);
+    const degree = station.scale[melody%station.scale.length];
+    const freq = root*8*Math.pow(2,degree/12);
+    programmerNoteRadio(freq,station.lead==="square"?.075:.12,station.lead==="square"?.009:.016,station.lead,when);
   }
-  if (beat%4===2 && station.name==="RAVE CIRCUIT") programmerNoteRadio(1700,.025,.005,"square",when);
+
+  if (station.name==="RAVE CIRCUIT" && (beat===2 || beat===6 || beat===10 || beat===14)) {
+    programmerNoteRadio(root*16,.045,.009,"square",when,root*20);
+  }
+  if (station.name==="QUANTUM BLOOM" && (beat===6 || beat===14)) {
+    const shimmer = root*16*Math.pow(2,station.scale[(bar+2)%station.scale.length]/12);
+    programmerNoteRadio(shimmer,.19,.012,"sine",when);
+  }
   return stepDuration;
 }
 
@@ -545,44 +643,87 @@ window.addEventListener("touchstart",initAudio,{once:true,passive:true});
 // MATRIX & RAVE
 let matrixCanvas, matrixCtx, matrixInterval;
 let matrixLastFrameAt = 0;
-const matrixChars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const matrixChars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワABCDEFGHIJKLMNOPQRSTUVWXYZ";
 let matrixDrops = [];
+let matrixColumnSpeeds = [];
+let matrixColumnLengths = [];
 
 function initMatrixEngine() {
   matrixCanvas = document.getElementById("matrix-canvas");
   if (!matrixCanvas) return;
   matrixCtx = matrixCanvas.getContext("2d");
-  matrixCanvas.width = window.innerWidth;
-  matrixCanvas.height = window.innerHeight;
-  const columns = Math.floor(matrixCanvas.width / 16);
+  if (!matrixCtx) return;
+
+  const pixelRatio = Math.min(window.devicePixelRatio || 1,1.5);
+  matrixCanvas.width = Math.floor(window.innerWidth*pixelRatio);
+  matrixCanvas.height = Math.floor(window.innerHeight*pixelRatio);
+  matrixCanvas.style.width = window.innerWidth+"px";
+  matrixCanvas.style.height = window.innerHeight+"px";
+  matrixCtx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+
+  const columns = Math.ceil(window.innerWidth/16);
   matrixDrops = [];
-  for (let i = 0; i < columns; i++) matrixDrops[i] = Math.floor(Math.random() * -50);
+  matrixColumnSpeeds = [];
+  matrixColumnLengths = [];
+  for (let i=0;i<columns;i++) {
+    matrixDrops[i] = Math.floor(Math.random()*-70);
+    matrixColumnSpeeds[i] = .65+Math.random()*1.15;
+    matrixColumnLengths[i] = 18+Math.floor(Math.random()*32);
+  }
   matrixLastFrameAt = 0;
 }
-function drawMatrixFrame(timestamp = performance.now()) {
+
+function drawMatrixFrame(timestamp=performance.now()) {
   matrixInterval = null;
   if (!state.matrixMode || !matrixCtx || document.hidden ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // Limite à environ 30 images/seconde pour éviter de gaspiller la batterie.
-  if (timestamp - matrixLastFrameAt < 32) {
+  if (timestamp-matrixLastFrameAt<32) {
     matrixInterval = requestAnimationFrame(drawMatrixFrame);
     return;
   }
+  const delta = matrixLastFrameAt ? Math.min((timestamp-matrixLastFrameAt)/33.333,2) : 1;
   matrixLastFrameAt = timestamp;
 
-  matrixCtx.fillStyle = "rgba(0, 0, 0, 0.05)";
-  matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-  matrixCtx.fillStyle = "#00ff66";
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  matrixCtx.fillStyle = "rgba(0,4,2,.14)";
+  matrixCtx.fillRect(0,0,width,height);
   matrixCtx.font = "14px monospace";
+  matrixCtx.textAlign = "center";
 
-  for (let i = 0; i < matrixDrops.length; i++) {
-    const text = matrixChars.charAt(Math.floor(Math.random() * matrixChars.length));
-    matrixCtx.fillText(text, i * 16, matrixDrops[i] * 16);
-    if (matrixDrops[i] * 16 > matrixCanvas.height && Math.random() > 0.975) matrixDrops[i] = 0;
-    matrixDrops[i]++;
+  for (let i=0;i<matrixDrops.length;i++) {
+    const x = i*16+8;
+    const y = matrixDrops[i]*16;
+    const length = matrixColumnLengths[i]||24;
+    const symbol = matrixChars.charAt(Math.floor(Math.random()*matrixChars.length));
+
+    matrixCtx.shadowBlur = 0;
+    matrixCtx.fillStyle = "rgba(0,150,65,.48)";
+    matrixCtx.fillText(symbol,x,y-length*16);
+    matrixCtx.shadowColor = "#00ff70";
+    matrixCtx.shadowBlur = 9;
+    matrixCtx.fillStyle = "#b9ffd0";
+    matrixCtx.fillText(symbol,x,y);
+    matrixCtx.shadowBlur = 0;
+
+    matrixCtx.fillStyle = "rgba(20,255,115,.78)";
+    for (let trail=1;trail<=3;trail++) {
+      matrixCtx.globalAlpha = .68/trail;
+      matrixCtx.fillText(matrixChars.charAt(Math.floor(Math.random()*matrixChars.length)),x,y-trail*16);
+    }
+    matrixCtx.globalAlpha = 1;
+
+    if (y>height+length*16 && Math.random()>.975) {
+      matrixDrops[i] = -Math.random()*35;
+      matrixColumnSpeeds[i] = .65+Math.random()*1.15;
+      matrixColumnLengths[i] = 18+Math.floor(Math.random()*32);
+    } else {
+      matrixDrops[i] += matrixColumnSpeeds[i]*delta;
+    }
   }
 
+  matrixCtx.textAlign = "start";
   matrixInterval = requestAnimationFrame(drawMatrixFrame);
 }
 
@@ -610,8 +751,8 @@ function compterClicsTitre() {
   state.titleClicks++;
   if (state.titleClicks >= 5) {
     state.titleClicks = 0;
+    enregistrerDecouverte("matrix-hacker");
     toggleMatrix();
-    alert("💻 MODE MATRIX ACTIVÉ !");
   }
 }
 
@@ -620,30 +761,42 @@ function creerParticuleRave() {
   if (!state.raveMode || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const container = document.getElementById("rave-emoji-container");
   if (!container) return;
+
+  const symbols = ["✦","✧","⚡","♫","◆","✺","💠","★","♬","🔥"];
   const particle = document.createElement("span");
-  const symbols = ["✦","✧","⚡","♫","◆"];
   particle.className = "rave-emoji";
   particle.textContent = symbols[Math.floor(Math.random()*symbols.length)];
-  particle.style.left = (5+Math.random()*90)+"vw";
-  particle.style.animationDuration = (3.2+Math.random()*1.4)+"s";
-  particle.style.opacity = String(.35+Math.random()*.35);
+  particle.style.left = (3+Math.random()*94)+"vw";
+  particle.style.animationDuration = (4.1+Math.random()*3.2)+"s";
+  particle.style.opacity = String(.42+Math.random()*.42);
+  particle.style.fontSize = (17+Math.random()*21)+"px";
+  particle.style.setProperty("--rave-hue",Math.floor(Math.random()*90-35)+"deg");
+
+  while (container.childElementCount >= 32) container.firstElementChild?.remove();
   container.appendChild(particle);
-  setTimeout(() => particle.remove(),5000);
+  particle.addEventListener("animationend",() => particle.remove(),{once:true});
+  setTimeout(() => particle.remove(),8000);
 }
+
 function toggleRaveMode() {
   state.raveMode = !state.raveMode;
   document.body.classList.toggle("rave-active",state.raveMode);
   const button = document.getElementById("rave-btn");
   if (button) {
-    button.innerText = state.raveMode ? "🟢 Mode Rave : ON" : "🔴 Mode Rave : OFF";
+    button.textContent = state.raveMode ? "🟢 Mode Rave : ON" : "🔴 Mode Rave : OFF";
     button.setAttribute("aria-pressed",String(state.raveMode));
   }
-  if (raveEmojiInterval) { clearInterval(raveEmojiInterval); raveEmojiInterval = null; }
+  if (raveEmojiInterval) {
+    clearInterval(raveEmojiInterval);
+    raveEmojiInterval = null;
+  }
+
   if (state.raveMode) {
+    enregistrerDecouverte("rave-circuit");
     jouerEffetSonore("raveOn");
     creerParticuleRave();
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      raveEmojiInterval = setInterval(creerParticuleRave,950);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && !document.hidden) {
+      raveEmojiInterval = setInterval(creerParticuleRave,560);
     }
   } else {
     jouerEffetSonore("raveOff");
@@ -652,6 +805,7 @@ function toggleRaveMode() {
   }
   sauvegarderDonnees();
 }
+
 function toggleCRTMode() {
   state.crtMode = !state.crtMode;
   const overlay = document.getElementById("crt-overlay");
@@ -700,7 +854,8 @@ function afficherEffetClicPizza(e) {
     : rect.top + rect.height / 2;
 
   const effect = document.createElement("div");
-  effect.className = "omni-click-effect";
+  const effetChoisi = EFFECTS_LIST.some(item => item.id === state.activeEffect) ? state.activeEffect : "cyan";
+  effect.className = "omni-click-effect fx-" + effetChoisi;
   effect.style.left = `${x}px`;
   effect.style.top = `${y}px`;
   effect.setAttribute("aria-hidden", "true");
@@ -740,6 +895,8 @@ function afficherEffetClicPizza(e) {
 // CLIQUER SUR LA PIZZA
 
 function cliquerPizza(e) {
+  state.pizzaClicks = Math.max(0,Number(state.pizzaClicks)||0)+1;
+  if (state.pizzaClicks >= 100) enregistrerDecouverte("pizza-centurion");
 
   // Ajouter les pizzas gagnées
   state.pizzas += state.clickPower;
