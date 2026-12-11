@@ -817,11 +817,18 @@ function toggleCRTMode() {
 }
 
 function changerAvatar() {
-  jouerEffetSonore("open");
-
-  const avatars = ["🤖", "👽", "👑", "🦊", "🥷", "🦁", "👾"];
-  state.userAvatar = avatars[(avatars.indexOf(state.userAvatar) + 1 || 0) % avatars.length];
-  document.getElementById("profile-avatar").innerText = state.userAvatar;
+  const possedes = AVATARS_LIST.filter(item => state.unlockedAvatars.includes(item.id));
+  if (possedes.length <= 1) {
+    afficherRetourBoutique("Débloque d'autres avatars dans la Mega Store pour changer de compagnon.","error");
+    jouerEffetSonore("tap");
+    return;
+  }
+  const index = possedes.findIndex(item => item.id === state.userAvatar);
+  state.userAvatar = possedes[(index + 1 + possedes.length) % possedes.length].id;
+  const avatar = document.getElementById("profile-avatar");
+  if (avatar) avatar.textContent = state.userAvatar;
+  jouerEffetSonore("equip");
+  genererBoutiqueCosmetique();
   sauvegarderDonnees();
 }
 function sauvegarderProfil() {
@@ -1397,6 +1404,10 @@ function revelerCarte(id) {
   }
   const duplicate = Number(state.cardsCollection[card.id])>0;
   state.cardsCollection[card.id] = (Number(state.cardsCollection[card.id])||0)+1;
+  enregistrerDecouverte("first-card");
+  if (cardsList.every(item => Number(state.cardsCollection[item.id]) > 0)) {
+    enregistrerDecouverte("full-card-set");
+  }
   if (selection) selection.style.display = "none";
 
   icon.textContent = card.icon;
@@ -1410,6 +1421,7 @@ function revelerCarte(id) {
 
   jouerEffetSonore(card.rarity==="LÉGENDAIRE"||card.rarity==="MYTHIQUE"?"legendary":duplicate?"coin":"success");
   afficherCollectionCartes();
+  actualiserCodex();
   sauvegarderDonnees();
 }
 
@@ -1956,6 +1968,7 @@ function creerCapsule() {
 
   if (!Array.isArray(state.capsules)) state.capsules = [];
   state.capsules.unshift({ text: txt, unlockTime });
+  enregistrerDecouverte("first-time-capsule");
   jouerEffetSonore("success");
   state.capsules = state.capsules.slice(0, 50);
 
@@ -2031,6 +2044,7 @@ function publierSecret() {
 
   if (!Array.isArray(state.secrets)) state.secrets = [];
   state.secrets.unshift(txt);
+  enregistrerDecouverte("first-private-note");
   jouerEffetSonore("success");
   state.secrets = state.secrets.slice(0, 50);
   input.value = "";
@@ -2589,6 +2603,7 @@ function tournerLaGrandeRoue() {
   wheelSpinTimeout = setTimeout(() => {
     wheelSpinTimeout = null;
 
+    enregistrerDecouverte("first-wheel-spin");
     if (reward.type === "omni") {
       jouerEffetSonore("win");
       state.omniPoints += reward.amount;
@@ -2649,6 +2664,7 @@ window.onload = () => {
   if (profileAvatar) {
     profileAvatar.textContent = state.userAvatar;
   }
+  appliquerThemeOMNI();
   initMatrixEngine();
   document.body.classList.toggle("matrix-mode",state.matrixMode);
   if (state.matrixMode && !matrixInterval && !document.hidden &&
@@ -2675,6 +2691,7 @@ window.onload = () => {
   chargerDilemmeIA();
   genererBoutiqueCosmetique();
   afficherCollectionCartes();
+  actualiserCodex();
   chargerPreferencesAudio();
   actualiserInterfaceRadio();
   afficherCapsules();
