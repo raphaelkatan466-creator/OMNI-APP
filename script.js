@@ -97,6 +97,10 @@ function chargerDonnees() {
       if (!Array.isArray(state.unlockedThemes)) state.unlockedThemes = ["midnight"];
       if (!Array.isArray(state.unlockedAvatars)) state.unlockedAvatars = ["🤖"];
       if (!Array.isArray(state.discoveries)) state.discoveries = [];
+      if (!Number.isSafeInteger(state.titleClicks) || state.titleClicks < 0 || state.titleClicks > 4) state.titleClicks = 0;
+      if (typeof state.matrixMode !== "boolean") state.matrixMode = false;
+      if (typeof state.raveMode !== "boolean") state.raveMode = false;
+      if (typeof state.crtMode !== "boolean") state.crtMode = false;
       if (!Number.isSafeInteger(state.pizzaClicks) || state.pizzaClicks < 0) state.pizzaClicks = 0;
       if (typeof state.userAvatar === "string" && AVATARS_LIST.some(item => item.id === state.userAvatar) &&
           !state.unlockedAvatars.includes(state.userAvatar)) state.unlockedAvatars.push(state.userAvatar);
@@ -648,6 +652,36 @@ let matrixDrops = [];
 let matrixColumnSpeeds = [];
 let matrixColumnLengths = [];
 
+/* Mode Matrix sans mouvement : une composition statique reste visible si
+   l'appareil ou les préférences demandent de réduire les animations. */
+function dessinerFondMatrixStatique() {
+  if (!matrixCtx || !matrixCanvas) return;
+  const width=window.innerWidth;
+  const height=window.innerHeight;
+  matrixCtx.clearRect(0,0,width,height);
+  matrixCtx.font="14px monospace";
+  matrixCtx.textAlign="center";
+  matrixCtx.shadowBlur=0;
+
+  for (let column=0;column<matrixDrops.length;column++) {
+    const x=column*16+8;
+    const startY=12+Math.random()*Math.max(1,height/16-12);
+    const count=5+Math.floor(Math.random()*9);
+    for(let row=0;row<count;row++) {
+      const y=startY*16-row*16;
+      const symbol=matrixChars.charAt(Math.floor(Math.random()*matrixChars.length));
+      matrixCtx.globalAlpha=Math.max(.16,.88-row*.075);
+      matrixCtx.fillStyle=row===0 ? "#d5ffe2" : row<3 ? "#39ff83" : "#10a64e";
+      matrixCtx.shadowColor=row===0 ? "#baffd0" : "#00e85c";
+      matrixCtx.shadowBlur=row===0 ? 10 : 3;
+      matrixCtx.fillText(symbol,x,y);
+    }
+  }
+  matrixCtx.globalAlpha=1;
+  matrixCtx.shadowBlur=0;
+  matrixCtx.textAlign="start";
+}
+
 function initMatrixEngine() {
   matrixCanvas = document.getElementById("matrix-canvas");
   if (!matrixCanvas) return;
@@ -671,6 +705,9 @@ function initMatrixEngine() {
     matrixColumnLengths[i] = 18+Math.floor(Math.random()*32);
   }
   matrixLastFrameAt = 0;
+  if (state.matrixMode && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    dessinerFondMatrixStatique();
+  }
 }
 
 function drawMatrixFrame(timestamp=performance.now()) {
@@ -741,14 +778,19 @@ function toggleMatrix() {
   } else {
     if (matrixInterval !== null) cancelAnimationFrame(matrixInterval);
     matrixInterval = null;
-    if (matrixCtx && matrixCanvas) matrixCtx.clearRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+    if (matrixCtx && matrixCanvas) {
+      matrixCtx.clearRect(0,0,window.innerWidth,window.innerHeight);
+    }
   }
   sauvegarderDonnees();
 }
 
 function compterClicsTitre() {
   jouerEffetSonore("click");
-  state.titleClicks++;
+  if (!Number.isSafeInteger(state.titleClicks) || state.titleClicks < 0 || state.titleClicks > 4) {
+    state.titleClicks = 0;
+  }
+  state.titleClicks += 1;
   if (state.titleClicks >= 5) {
     state.titleClicks = 0;
     enregistrerDecouverte("matrix-hacker");
@@ -2531,10 +2573,10 @@ function appliquerThemeOMNI() {
   document.documentElement.dataset.omniTheme=chosen;
   document.dispatchEvent(new CustomEvent("omni:themechange", { detail:{ theme:chosen } }));
   const theme=THEMES_LIST.find(item => item.id===chosen);
-  document.documentElement.style.backgroundColor = ({
+  document.documentElement.style.backgroundColor = state.matrixMode ? "#020805" : (({
     midnight:"#0b1020", aurora:"#0a1c20", matrix:"#06140b",
     sunset:"#1d1020", ocean:"#081a2b", nebula:"#160f2c"
-  })[chosen] || "#0b1020";
+  })[chosen] || "#0b1020");
   document.body.classList.remove("omni-theme-switching");
   void document.body.offsetWidth;
   document.body.classList.add("omni-theme-switching");
