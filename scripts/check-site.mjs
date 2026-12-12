@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -34,6 +34,8 @@ const wordGameJs = readFileSync("omni-word-game.js", "utf8");
 const wordGameCss = readFileSync("omni-word-game.css", "utf8");
 const mazeGameJs = readFileSync("omni-maze-game.js", "utf8");
 const mazeGameCss = readFileSync("omni-maze-game.css", "utf8");
+const globalSearchJs = readFileSync("omni-global-search.js", "utf8");
+const globalSearchCss = readFileSync("omni-global-search.css", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -91,6 +93,7 @@ assert.ok(html.includes('href="./omni-arcade-discovery.css"') && html.includes('
 assert.ok(html.includes('href="./omni-achievements.css"') && html.includes('src="omni-achievements.js"'), "La salle des trophées doit être chargée.");
 assert.ok(html.includes('href="./omni-word-game.css"') && html.includes('src="omni-word-game.js"'), "Le jeu Mot Mystère doit être chargé.");
 assert.ok(html.includes('href="./omni-maze-game.css"') && html.includes('src="omni-maze-game.js"'), "Le Labyrinthe Cyber doit être chargé.");
+assert.ok(html.includes('href="./omni-global-search.css"') && html.includes('src="omni-global-search.js"'), "La recherche générale OMNI doit être chargée.");
 assert.ok(html.includes('href="./omni-enhancements.css"'), "Couche de finition visuelle absente.");
 assert.ok(html.includes('src="omni-enhancements.js"'), "Interactions de finition absentes.");
 assert.ok(html.includes('id="main-content"') && html.includes("omni-skip-link"), "Lien d’accès direct au contenu absent.");
@@ -325,6 +328,28 @@ assert.ok(mazeGameJs.includes("function generateMaze(") && mazeGameJs.includes("
 assert.ok(mazeGameJs.includes('setAttribute("role", "gridcell")') && mazeGameJs.includes('setAttribute("aria-label", "Couloir'), "Les cellules du labyrinthe doivent être nommées pour les lecteurs d'écran.");
 assert.ok(mazeGameJs.includes("omni_maze_stats_v1") && mazeGameJs.includes("data-omni-maze-direction"), "Les statistiques locales ou les commandes tactiles du labyrinthe sont absentes.");
 assert.ok(mazeGameCss.includes(".omni-maze-cell.wall-top") && mazeGameCss.includes("@media (max-width:480px)"), "Le plateau du labyrinthe doit être responsive et dessiner ses murs.");
+
+assert.ok(globalSearchJs.includes("function searchCatalog(query, limit = 8)") && globalSearchJs.includes("window.OMNI_GLOBAL_SEARCH_API"), "Le moteur de recherche général et son index doivent être disponibles.");
+assert.ok(globalSearchJs.includes("aria-autocomplete") && globalSearchJs.includes("aria-activedescendant") && globalSearchJs.includes("ArrowDown"), "La recherche générale doit prendre en charge la navigation clavier accessible.");
+assert.ok(globalSearchCss.includes(".omni-global-search-results") && globalSearchCss.includes("@media (max-width:480px)"), "La recherche générale doit être responsive.");
+
+const globalSearchSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+runInNewContext(globalSearchJs, globalSearchSandbox);
+const globalSearchApi = globalSearchSandbox.window.OMNI_GLOBAL_SEARCH_API;
+assert.ok(globalSearchApi && globalSearchApi.catalog.length >= 30, "L'index de recherche OMNI doit contenir les pages et jeux.");
+assert.deepEqual(
+  JSON.parse(JSON.stringify(globalSearchApi.searchCatalog("labyrinthe").map(item => item.id))),
+  ["maze"],
+  "La recherche générale doit trouver le Labyrinthe Cyber."
+);
+assert.ok(
+  globalSearchApi.searchCatalog("mot mystere").some(item => item.id === "word"),
+  "La recherche doit ignorer les accents pour retrouver Mot Mystère."
+);
+assert.ok(
+  globalSearchApi.searchCatalog("sauvegarde cloud").some(item => item.id === "account"),
+  "La recherche doit retrouver les raccourcis de compte et de sauvegarde."
+);
 
 const mazeSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} }, console: { warn() {} } };
 runInNewContext(mazeGameJs, mazeSandbox);
