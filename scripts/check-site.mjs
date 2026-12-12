@@ -305,6 +305,7 @@ assert.deepEqual(
   expectedShopOffers,
   "Les 16 améliorations Pizza Clicker (prix et bonus initiaux) doivent rester inchangées."
 );
+assert.ok(shopOffers.every(item => Number.isSafeInteger(item.cost) && item.cost > 0), "Les prix de départ des améliorations Pizza Clicker doivent être des entiers positifs.");
 assert.ok(
   js.includes("item.cost = Math.floor(item.cost * 1.25)"),
   "La progression de prix de la boutique Pizza Clicker doit conserver son multiplicateur actuel."
@@ -340,6 +341,7 @@ for (const catalogue of protectedCatalogues) {
     "Les prix du catalogue " + catalogue.name + " doivent rester inchangés."
   );
   assert.equal(new Set(items.map(item => item.id)).size, items.length, "Les identifiants doivent rester uniques dans " + catalogue.name + ".");
+  assert.ok(items.every(item => Number.isSafeInteger(item.cost) && item.cost >= 0), "Chaque prix doit rester un entier positif ou nul dans " + catalogue.name + ".");
 }
 
 assert.ok(
@@ -360,6 +362,10 @@ assert.deepEqual(
 );
 assert.ok(wheelTables.classic.length === 6 && wheelTables.premium.length === 6, "Chaque roue doit conserver six segments.");
 assert.ok(
+  [...wheelTables.classic, ...wheelTables.premium].every(item => Number.isSafeInteger(item.amount) && item.amount > 0),
+  "Chaque récompense de roue doit rester un montant virtuel positif et entier."
+);
+assert.ok(
   js.includes("Math.floor(Math.random() * rewards.length)"),
   "Chaque segment de la roue doit conserver une probabilité uniforme."
 );
@@ -374,6 +380,7 @@ assert.deepEqual(
   "Les poids de tirage des six cartes doivent rester inchangés."
 );
 assert.equal(cards.reduce((total,card) => total + card.weight, 0), 100, "Les poids des cartes doivent totaliser 100.");
+assert.ok(cards.every(card => Number.isSafeInteger(card.weight) && card.weight > 0), "Chaque poids de carte doit rester strictement positif.");
 
 const dailyContractStart = js.indexOf("function creerContratsQuotidiensOMNI(date)");
 const dailyContractEnd = dailyContractStart < 0 ? -1 : js.indexOf("\n}", dailyContractStart);
