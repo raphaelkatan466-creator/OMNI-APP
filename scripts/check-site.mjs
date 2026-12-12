@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -18,6 +18,7 @@ const sitemap = readFileSync("sitemap.xml", "utf8");
 const verification = readFileSync("googleb4eb5c2ae843f.html", "utf8").trim();
 const platformMigration = readFileSync("supabase/migrations/20261212150124_omni_platform_v1.sql", "utf8");
 const platformMessageValidation = readFileSync("supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "utf8");
+const platformRealtimeUpdates = readFileSync("supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "utf8");
 const platformHardening = readFileSync("supabase/migrations/20261212150336_omni_platform_hardening.sql", "utf8");
 const platformCommunityGate = readFileSync("supabase/migrations/20261212150442_omni_community_admin_gate.sql", "utf8");
 const platformStaffNotifications = readFileSync("supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "utf8");
@@ -233,6 +234,8 @@ assert.ok(html.includes("Connecte ton compte OMNI") && html.includes("Exporte te
 assert.ok(platformMigration.includes("omni_guard_friend_request_update") && platformMigration.includes("omni_friend_request_update_guard"), "Les demandes d’amis doivent protéger leurs champs immuables.");
 assert.ok(platformMigration.includes("omni_guard_friend_challenge_update") && platformMigration.includes("omni_friend_challenge_update_guard"), "Les défis doivent protéger leurs paramètres contre les modifications non autorisées.");
 assert.ok(platformMessageValidation.includes("www[.]") && platformMessageValidation.includes("[.][[:alpha:]]{2,}") && platformMessageValidation.includes("https?://"), "Le filtre serveur des URL et e-mails doit utiliser des motifs sans double échappement.");
+assert.ok(platformRealtimeUpdates.includes("omni_reactions") && platformRealtimeUpdates.includes("omni_notifications") && platformJs.includes('table: "omni_reactions"') && platformJs.includes('table: "omni_notifications"'), "Les réactions et notifications doivent être reliées au flux Realtime.");
+assert.ok(platformJs.includes("communityReady = false") && platformJs.includes("staffMode = false"), "Les autorisations d’interface doivent être réinitialisées lors d’un changement de compte.");
 assert.ok(platformMigration.includes("omni_guard_notification_update") && platformMigration.includes("omni_notification_update_guard"), "Les notifications doivent protéger leur contenu et ne permettre que le marquage comme lu.");
 assert.ok(platformMigration.includes("not (select private.omni_is_blocked_between(opponent_id))"), "Un défi ne doit pas pouvoir être créé entre membres qui se bloquent.");
 assert.ok(html.includes('href="./privacy.html"'), "La page de confidentialité doit être accessible depuis le site.");
