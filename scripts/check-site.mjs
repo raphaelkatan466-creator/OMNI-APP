@@ -1345,7 +1345,7 @@ const periodicLevelTestSource=readFileSync("omni-periodic-missions.js","utf8");
 const periodicLevelTestSandbox={window:{},document:{readyState:"loading",addEventListener(){}}};
 runInNewContext(periodicLevelTestSource,periodicLevelTestSandbox);
 const periodicLevelApi=periodicLevelTestSandbox.window.OMNI_PERIODIC_MISSIONS_API;
-assert.ok(periodicLevelApi && periodicLevelApi.version===1);
+assert.ok(periodicLevelApi && periodicLevelApi.version===2);
 assert.ok(periodicLevelTestSource.includes("lifetimeBadges") && periodicLevelTestSource.includes('omni:mission-badge-unlocked'));
 const periodicWithLifetime=periodicLevelApi.normalizeStore({
   currentWeek:{id:"2026-12-07",games:[],pages:[],pizzaClicks:0,contracts:0,unlocked:["arcade","pizza"]},
@@ -1359,4 +1359,33 @@ const oldPeriodicWithoutLifetime=periodicLevelApi.normalizeStore({
   weeklyHistory:[],monthlyHistory:[]
 },new Date(2026,11,12,12));
 assert.equal(oldPeriodicWithoutLifetime.lifetimeBadges,2,"Les anciens badges doivent être comptés lors de la migration.");
+const periodicCalendarCss = readFileSync("omni-periodic-missions.css","utf8");
+const calendarSnapshot = periodicLevelApi.createCalendarSnapshot({
+  currentWeek:{id:"2026-12-07",games:["logic"],pages:["points"],pizzaClicks:0,contracts:0,unlocked:["explore"]},
+  currentMonth:{id:"2026-12",games:["logic"],pages:["points"],pizzaClicks:0,contracts:0,unlocked:["explore"]},
+  weeklyHistory:[{id:"2026-11-30",games:["word"],pages:[],pizzaClicks:0,contracts:0,unlocked:["arcade"]}],
+  monthlyHistory:[{id:"2026-11",games:["maze"],pages:[],pizzaClicks:0,contracts:0,unlocked:["arcade"]}],
+  lifetimeBadges:3
+},2026,11,new Date(2026,11,12,12));
+assert.equal(calendarSnapshot.monthId,"2026-12");
+assert.equal(calendarSnapshot.cells.filter(cell=>cell.inMonth).length,31);
+assert.equal(calendarSnapshot.cells.length%7,0);
+assert.equal(calendarSnapshot.nextWeekResetDate,"2026-12-14");
+assert.equal(calendarSnapshot.nextMonthResetDate,"2027-01-01");
+assert.equal(calendarSnapshot.daysToWeekReset,2);
+assert.equal(calendarSnapshot.daysToMonthReset,20);
+assert.equal(calendarSnapshot.currentWeekBadges,1);
+assert.equal(calendarSnapshot.currentMonthBadges,1);
+const todayCell=calendarSnapshot.cells.find(cell=>cell.isToday);
+assert.equal(todayCell.date,"2026-12-12");
+assert.equal(todayCell.isCurrentWeek,true);
+const previousWeekStart=calendarSnapshot.cells.find(cell=>cell.date==="2026-11-30");
+assert.ok(previousWeekStart && previousWeekStart.hasWeekActivity && previousWeekStart.weekBadgeCount===1);
+assert.equal(calendarSnapshot.canGoNext,false);
+assert.equal(calendarSnapshot.canGoPrevious,true);
+const clampedCalendar = periodicLevelApi.createCalendarSnapshot({},2010,0,new Date(2026,11,12,12));
+assert.equal(clampedCalendar.monthId,"2026-07","La navigation de l'historique doit rester limitée aux six derniers mois.");
+assert.equal(clampedCalendar.canGoPrevious,false);
+assert.ok(periodicLevelTestSource.includes("omni-challenge-calendar-grid") && periodicCalendarCss.includes(".omni-challenge-calendar-day.is-today") && periodicCalendarCss.includes("@media(max-width:580px)"));
+console.log("OMNI-APP : calendrier local des défis, renouvellements et périodes archivées vérifiés.");
 console.log("OMNI-APP : niveaux de profil, XP décorative, badges cumulatifs et progression locale vérifiés.");
