@@ -52,6 +52,9 @@ const state = {
   secrets: [], capsules: [], titleClicks: 0, matrixMode: false, raveMode: false, crtMode: false
 };
 
+// Pont contrôlé vers les modules OMNI chargés après le moteur principal.
+window.OMNI_STATE = state;
+
 let bonusHorsLigne = 0;
 let dernierTickProduction = Date.now();
 let dernierAutosaveAt = Date.now();
