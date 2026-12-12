@@ -1073,8 +1073,27 @@ assert.equal(motionApi.normalizeEffect("unknown"),"pop");
 assert.equal(motionApi.isMotionReduced(true,false),true);
 assert.equal(motionApi.isMotionReduced(false,true),true);
 assert.equal(motionApi.isMotionReduced(false,false),false);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(motionApi.effects)),
+  ["page","reveal","hover","tap","pop","pulse","glow","shake","float","shimmer","reward","sparkle","confetti","unlock","ripple","slide","flip","bounce","wave","orbit","streak","success","levelup","zoom"],
+  "Toutes les familles d’animations déclarées doivent rester disponibles."
+);
+assert.deepEqual(JSON.parse(JSON.stringify(motionApi.particleKinds)),["sparkle","confetti","streak","unlock"]);
+assert.equal(motionApi.normalizeParticleKind("confetti"),"confetti");
+assert.equal(motionApi.normalizeParticleKind("not-a-particle"),"sparkle");
+for (const effect of ["ripple","slide","flip","bounce","wave","orbit","streak","success","levelup","zoom"]) {
+  assert.ok(motionApi.effectDuration(effect,"dynamic") > 0, "Durée absente pour l’effet " + effect);
+  assert.ok(motionCss.includes(".omni-motion-" + effect), "Style CSS absent pour l’effet " + effect);
+}
+for (const keyframe of ["omniFlipIn","omniWaveGlow","omniLevelUp","omniRippleWash","omniStreakSweep"]) {
+  assert.ok(motionCss.includes("@keyframes " + keyframe), "Animation CSS absente : " + keyframe);
+}
+assert.ok(motionJs.includes('addEventListener("pointerdown"') && motionJs.includes("omni-motion-ripple-host"), "Le retour tactile/souris doit créer un ripple.");
+assert.ok(motionJs.includes("omni:mission-badge-unlocked") && motionJs.includes("omni:game-win") && motionJs.includes("omni:card-revealed") && motionJs.includes("omni:profile-level-up"), "Le moteur doit pouvoir animer les événements clés du jeu et de progression.");
+assert.ok(motionJs.includes("omni-game-") && motionJs.includes("wrappedEquip"), "L'ouverture de jeux et l'équipement cosmétique doivent être animés.");
+assert.ok(motionCss.includes("omni-motion-stagger") && motionCss.includes("@media(prefers-reduced-motion:reduce)") && motionCss.includes("body.omni-reduce-motion"), "Les apparitions décalées doivent respecter la réduction du mouvement.");
 assert.ok(accessibilityJs.includes("motionStyle") && accessibilityJs.includes("omniMotionStyle"), "Les préférences d’accessibilité doivent mémoriser le style d’animation.");
-console.log("OMNI-APP : page Points OMNI, historique des variations et système global d’animations vérifiés.");
+console.log("OMNI-APP : page Points OMNI, historique des variations et moteur d’animations étendu vérifiés.");
 
 
 // PUZZLE LOGIQUE — grilles 3x3 et 5x5, coups réversibles, record local sans monnaie.
