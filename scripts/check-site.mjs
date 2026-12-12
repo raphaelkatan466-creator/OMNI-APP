@@ -73,6 +73,7 @@ assert.ok(html.includes('href="./omni-enhancements.css"'), "Couche de finition v
 assert.ok(html.includes('src="omni-enhancements.js"'), "Interactions de finition absentes.");
 assert.ok(html.includes('id="main-content"') && html.includes("omni-skip-link"), "Lien d’accès direct au contenu absent.");
 const enhancementCss = readFileSync("omni-enhancements.css", "utf8");
+const baseCss = readFileSync("style.css", "utf8");
 assert.ok(enhancementCss.includes(".omni-dilemme-options.has-answer") && enhancementCss.includes("@keyframes omniDilemmeParticle"), "Animations de sélection des dilemmes absentes.");
 assert.ok(enhancementCss.includes(".omni-dilemme-versus { grid-column: 1; grid-row: auto; }"), "Disposition verticale des duels sur mobile absente.");
 const enhancements = readFileSync("omni-enhancements.js", "utf8");
@@ -188,4 +189,23 @@ assert.ok(presenceConfig.includes('supabaseUrl: ""') && presenceConfig.includes(
 assert.ok(communityRules.includes("public") && communityRules.includes("informations personnelles"), "Les règles de sécurité communautaire sont incomplètes.");
 assert.ok(presenceSetup.includes("publishable") && presenceSetup.includes("secret"), "La procédure de présence doit distinguer clé publique et clé secrète.");
 
-console.log("OMNI-APP : contrôles statiques réussis (fichiers, IDs, handlers, boutique, Codex, missions quotidiennes, communauté réelle, présence, audio, thèmes, accessibilité et SEO).");
+
+assert.ok(js.includes("const WHEEL_REWARD_TABLES = {") && js.includes("function obtenirRecompensesRoue("), "Les deux tables de gains de la nouvelle roue sont absentes.");
+assert.ok(js.includes("const OMNI_PREMIUM_WHEEL_COST = 180") && js.includes("function acheterOuChangerRouePremium("), "Le déblocage cosmique payant en Points OMNI est absent.");
+assert.ok(js.includes("premiumWheelUnlocked: false") && js.includes('activeWheelTheme: "classic"'), "La migration de la roue premium n'est pas initialisée.");
+assert.ok(js.includes("state.omniPoints = balance - OMNI_PREMIUM_WHEEL_COST"), "Le prix de l'upgrade ne passe pas par les Points OMNI.");
+assert.ok(js.includes("omniStorageSet(OMNI_WHEEL_DATE_KEY, dateLocaleActuelle())"), "La tentative quotidienne n'est pas sauvegardée.");
+assert.ok(js.includes("La récompense n'a pas été attribuée") && js.includes("sauvegardeDonnees()"), "Le traitement des erreurs de sauvegarde de la roue est absent.");
+assert.ok(!js.includes('alert("🎉 Bravo ! Tu remportes') && !js.includes('alert("😢 Pas de récompense'), "La roue ne doit plus utiliser d'alertes.");
+assert.ok(js.includes("function afficherResultatRoue(") && js.includes("function dessinerRoue("), "Affichage du résultat et dessin de la roue absents.");
+assert.ok(html.includes('id="wheel-reward-list"') && html.includes('id="wheel-odds-note"'), "La liste transparente des récompenses est absente.");
+assert.ok(html.includes('id="wheel-premium-btn"') && html.includes('id="wheel-premium-status"'), "Le contrôle d'achat/de changement du thème premium est absent.");
+assert.ok(html.includes('id="wheel-canvas" width="600" height="600"') && html.includes('id="wheel-open-btn"'), "La roue canvas améliorée ou son bouton principal est absent.");
+assert.ok(!html.includes('id="wheel-modal"') && !html.includes('id="spin-wheel-btn"'), "L'ancienne modale roue doit être retirée.");
+assert.ok(enhancements.includes("function installerAnimationsGlobales(") && enhancements.includes("IntersectionObserver"), "Les animations transversales OMNI sont absentes.");
+assert.ok(enhancements.includes("omni-global-tap"), "Les retours visuels globaux au clic sont absents.");
+assert.ok(enhancementCss.includes("@keyframes omniWheelOrbit") && enhancementCss.includes("@keyframes omniWheelConfetti"), "Les animations de la roue nouvelle génération sont absentes.");
+assert.ok(enhancementCss.includes("@media (prefers-reduced-motion: reduce)") && enhancementCss.includes("omniWheelPointer"), "La compatibilité des animations roue avec les préférences de mouvement réduit est absente.");
+assert.ok(!baseCss.includes("#wheel-modal"), "Les anciens styles de modale de roue doivent être supprimés.");
+
+console.log("OMNI-APP : contrôles statiques réussis (modules existants, missions, communauté, présence, roue 2.0, interactions globales, audio, thèmes, accessibilité et SEO).");
