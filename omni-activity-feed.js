@@ -193,7 +193,7 @@
 
   function buildUI() {
     const home = document.getElementById("page-home");
-    const anchor = home && home.querySelector(".omni-profile-panel");
+    const anchor = home && home.querySelector(".omni-hero");
     if (!home || home.querySelector(".omni-activity-panel")) return;
 
     panel = document.createElement("section");
