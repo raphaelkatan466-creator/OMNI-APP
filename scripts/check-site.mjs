@@ -380,7 +380,7 @@ assert.equal(memoryGalaxyApi.resolvePair({pairId:2},{pairId:3}),"mismatch");
 assert.equal(memoryGalaxyApi.resolvePair(null,{pairId:2}),"invalid");
 const galaxyStats = memoryGalaxyApi.normalizeStats({played:{4:5,6:-2},wins:{4:8,6:7},bestMoves:{4:22,6:"bad"}});
 assert.deepEqual(JSON.parse(JSON.stringify(galaxyStats)),{played:{4:5,6:0},wins:{4:5,6:0},bestMoves:{4:22,6:null}});
-assert.ok(arcadeDiscoveryJs.includes('"memory-pro": "memory"') && globalSearchJs.includes('id: "memory-pro"') && arcadeGuidesJs.includes('"memory-pro": {') && periodicLevelTestSource.includes('"memory-pro"'), "Memory Galaxy doit être relié aux filtres, guides et défis.");
+assert.ok(arcadeDiscoveryJs.includes('"memory-pro": "memory"') && globalSearchJs.includes('id: "memory-pro"') && arcadeGuidesJs.includes('"memory-pro": {') && readFileSync("omni-periodic-missions.js","utf8").includes('"memory-pro"'), "Memory Galaxy doit être relié aux filtres, guides et défis.");
 
 assert.ok(arcadeDiscoveryJs.includes('word: "puzzle"'), "Mot Mystère doit être présent dans le filtre et l'historique de l'Arcade.");
 assert.ok(achievementsJs.includes('"quiz", "word"'), "Mot Mystère doit être reconnu dans les activités récentes des trophées.");
