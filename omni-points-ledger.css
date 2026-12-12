@@ -1,0 +1,28 @@
+.omni-points-page{display:grid;gap:18px}
+.omni-points-balance-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:clamp(20px,4vw,30px);border:1px solid rgba(250,204,21,.34);border-radius:20px;background:radial-gradient(circle at 85% 10%,rgba(250,204,21,.16),transparent 36%),linear-gradient(135deg,#17233d,#11172c);box-shadow:0 16px 38px #0004}
+.omni-points-balance-copy{display:grid;gap:7px}
+.omni-points-balance-copy h2{margin:0;color:#f8fafc;font-size:clamp(1.35rem,3vw,2rem)}
+.omni-points-balance-copy p{margin:0;color:#cbd5e1;max-width:620px;line-height:1.55}
+.omni-points-balance-value{color:#fde68a;font-size:clamp(2rem,6vw,3.2rem);font-weight:900;font-variant-numeric:tabular-nums}
+.omni-points-ledger-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.omni-points-ledger-stat{display:grid;gap:7px;padding:16px;border:1px solid rgba(148,163,184,.24);border-radius:14px;background:rgba(15,23,42,.78);min-width:0}
+.omni-points-ledger-stat span{color:#a9bdd4;font-size:.78rem}
+.omni-points-ledger-stat strong{color:#f8fafc;font-size:clamp(1rem,2.4vw,1.35rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.omni-points-ledger-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.omni-points-ledger-tools h3{margin:0;color:#e0f2fe}
+.omni-points-ledger-tools select{min-height:42px;padding:8px 12px;border:1px solid rgba(125,211,252,.48);border-radius:10px;background:#071326;color:#fff;font:inherit}
+.omni-points-transactions{display:grid;gap:9px}
+.omni-points-transaction{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px;border:1px solid rgba(148,163,184,.22);border-radius:13px;background:rgba(13,25,45,.8);min-width:0}
+.omni-points-transaction-marker{display:grid;width:38px;height:38px;place-items:center;border-radius:12px;background:rgba(34,197,94,.12);color:#86efac;font-size:1.35rem;font-weight:900}
+.omni-points-spend .omni-points-transaction-marker{background:rgba(248,113,113,.12);color:#fca5a5}
+.omni-points-transaction-copy{display:grid;gap:4px;min-width:0}
+.omni-points-transaction-copy strong{color:#f8fafc;overflow-wrap:anywhere}
+.omni-points-transaction-copy small{color:#9fb0c6;font-size:.78rem}
+.omni-points-transaction-amount{color:#86efac;font-size:1rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.omni-points-spend .omni-points-transaction-amount{color:#fca5a5}
+.omni-points-empty{margin:0;padding:24px;border:1px dashed rgba(125,211,252,.3);border-radius:12px;color:#a9bdd4;text-align:center;line-height:1.5}
+.omni-points-ledger-note{margin:0;padding:14px;border:1px solid rgba(125,211,252,.2);border-radius:12px;background:rgba(8,24,42,.6);color:#cbd5e1;font-size:.88rem;line-height:1.55}
+body.omni-high-contrast .omni-points-balance-card,body.omni-high-contrast .omni-points-ledger-stat,body.omni-high-contrast .omni-points-transaction{border-color:#fff;background:#000}
+body.omni-high-contrast .omni-points-balance-copy p,body.omni-high-contrast .omni-points-ledger-stat span,body.omni-high-contrast .omni-points-transaction-copy small{color:#fff}
+@media(max-width:760px){.omni-points-ledger-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.omni-points-transaction{grid-template-columns:36px minmax(0,1fr);gap:10px}.omni-points-transaction-marker{width:34px;height:34px}.omni-points-transaction-amount{grid-column:2;justify-self:start}}
