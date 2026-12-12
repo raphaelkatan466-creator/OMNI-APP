@@ -1507,38 +1507,72 @@
 </section>
       <!-- 13. ROUE XL -->
       <section id="page-wheel" class="page omni-subpage omni-theme-wheel">
-        <div class="omni-subpage-banner">
-  <div class="omni-subpage-banner-copy">
-   <span class="omni-eyebrow">OMNI DAILY REWARDS</span>
-   <h2>ROUE <span>OMNI</span></h2>
-   <p>Découvre les récompenses virtuelles de la roue et tente ta chance une fois par jour.</p>
-   <span class="omni-banner-tag">UNE TENTATIVE PAR JOUR</span>
+  <div class="omni-subpage-banner omni-wheel-banner">
+    <div class="omni-subpage-banner-copy">
+      <span class="omni-eyebrow">OMNI DAILY REWARDS • SYSTEM 2.0</span>
+      <h2>LA GRANDE <span>ROUE OMNI</span></h2>
+      <p>Un tirage gratuit par jour, six gains visibles et une roue cosmique à débloquer avec tes Points OMNI.</p>
+      <span class="omni-banner-tag">🎁 1 TENTATIVE GRATUITE • TOUS LES SEGMENTS GAGNANTS</span>
+    </div>
+    <div class="omni-subpage-banner-art" aria-hidden="true">
+      <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">🎡</span><span class="omni-subpage-spark">✦</span>
+    </div>
   </div>
-  <div class="omni-subpage-banner-art" aria-hidden="true">
-   <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">🎡</span><span class="omni-subpage-spark">✦</span>
+
+  <div class="omni-wheel-topline">
+    <div class="omni-wheel-mode-card">
+      <span class="omni-eyebrow">MODE ACTUEL</span>
+      <strong id="wheel-mode-label">ROUE CLASSIQUE</strong>
+      <small><span id="wheel-omni-balance">100</span> ⭐ Points OMNI disponibles</small>
+    </div>
+    <div class="omni-wheel-daily-card">
+      <span class="omni-wheel-daily-dot" aria-hidden="true"></span>
+      <div><strong>Roue quotidienne</strong><small id="wheel-page-status">Vérification de ta tentative quotidienne…</small></div>
+    </div>
   </div>
- </div>
-        <div class="card" style="text-align:center; padding:30px;">
-          <h3 style="font-size:26px; color:var(--neon-gold);">🎰 La Grande Roue de la Fortune</h3>
-          <p style="color:#94a3b8; margin-bottom:12px; font-size:15px;">Une tentative gratuite par jour. Les récompenses sont virtuelles et restent sur cet appareil.</p>
-          <p id="wheel-page-status" class="omni-local-notice" aria-live="polite">Vérification de ta tentative quotidienne…</p>
-          <button id="wheel-open-btn" class="btn" style="background:var(--neon-gold); color:#0f172a; font-size:20px; padding:18px; width:auto;" onclick="ouvrirGrandeRoue()">🎡 Lancer la Grande Roue !</button>
-        </div>
+
+  <div class="omni-wheel-layout">
+    <section class="omni-wheel-machine-card" aria-label="Roue de récompenses OMNI">
+      <div class="omni-wheel-machine-header">
+        <div><span class="omni-eyebrow">SPIN • WIN • REPEAT</span><h3>La roue des récompenses</h3></div>
+        <span class="omni-wheel-live-tag"><i></i> 6 SEGMENTS</span>
+      </div>
+      <div class="omni-wheel-stage">
+        <div class="omni-wheel-pointer" aria-hidden="true"><span></span></div>
+        <canvas id="wheel-canvas" width="600" height="600" aria-label="Roue à six segments : chaque segment correspond à une récompense affichée ci-dessous."></canvas>
+        <div class="omni-wheel-hub" aria-hidden="true"><span>✦</span><strong>OMNI</strong><small>SPIN</small></div>
+      </div>
+      <p id="wheel-status" class="omni-wheel-status" role="status" aria-live="polite">Ta tentative gratuite est prête. Les six récompenses possibles sont affichées et ont la même probabilité.</p>
+      <div class="omni-wheel-actions">
+        <button id="wheel-open-btn" class="omni-wheel-spin-btn" type="button" onclick="tournerLaGrandeRoue()">🎡 LANCER MA TENTATIVE GRATUITE</button>
+      </div>
+      <p class="omni-wheel-footnote">La tentative est gratuite. Les récompenses sont virtuelles et ta progression reste enregistrée dans ce navigateur.</p>
+    </section>
+
+    <aside class="omni-wheel-side-column">
+      <section class="omni-wheel-rewards-card">
+        <div class="omni-wheel-side-heading"><div><span class="omni-eyebrow">TABLE DES GAINS</span><h3>Ce que tu peux gagner</h3></div><span class="omni-wheel-rewards-icon">🎁</span></div>
+        <ul id="wheel-reward-list" class="omni-wheel-reward-list" aria-live="polite"></ul>
+        <p id="wheel-odds-note" class="omni-wheel-odds-note">6 gains visibles • 1 chance sur 6 pour chaque segment.</p>
       </section>
+
+      <section class="omni-wheel-premium-card">
+        <div class="omni-wheel-premium-art" aria-hidden="true"><span>✦</span><strong>NEBULA</strong><small>EDITION</small></div>
+        <span class="omni-eyebrow">UPGRADE COSMIQUE</span>
+        <h3>Débloque la roue premium</h3>
+        <p>Un achat unique en Points OMNI pour changer le style et afficher une nouvelle table de récompenses. Ton tirage quotidien reste gratuit et unique.</p>
+        <div class="omni-wheel-premium-price"><strong>180</strong><span>⭐ Points OMNI</span></div>
+        <button id="wheel-premium-btn" class="omni-wheel-premium-btn" type="button" onclick="acheterOuChangerRouePremium()">🔓 Débloquer la roue cosmique • 180 ⭐</button>
+        <p id="wheel-premium-status" class="omni-wheel-premium-status" role="status" aria-live="polite">Déblocage unique : cela change le design et les gains affichés, mais n'ajoute aucun tirage.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section id="wheel-result" class="omni-wheel-result" role="status" aria-live="polite" aria-label="Résultat de la roue"></section>
+  <div class="omni-wheel-transparency"><strong>🔍 Transparence OMNI :</strong> les six segments sont visibles avant de tourner et ont chacun exactement la même probabilité (1/6). Aucun segment « Rien ». Les Points OMNI et les pizzas sont des récompenses virtuelles, sans valeur monétaire.</div>
+</section>
     </main>
   </div>
-
-  <!-- MODAL ROUE GEANTE -->
-  <div id="wheel-modal">
-    <h2 style="color:var(--neon-gold); font-size:34px; margin-bottom:15px; text-shadow:0 0 15px var(--neon-gold);">🎡 GRANDE ROUE OMNI 🎡</h2>
-    <p id="wheel-status" class="omni-local-notice" aria-live="polite"></p>
-    <canvas id="wheel-canvas" width="320" height="320"></canvas>
-    <br>
-    <button class="btn" id="spin-wheel-btn" style="width:auto; font-size:20px; padding:14px 35px; background:var(--neon-gold); color:#0f172a;" onclick="tournerLaGrandeRoue()">🎰 TOURNER !</button>
-    <button id="wheel-close-btn" class="music-btn" style="margin-top:15px;" onclick="fermerGrandeRoue()">❌ Fermer</button>
-  </div>
-
-
 
   <script src="dilemmes.js"></script>
   <script src="script.js"></script>
