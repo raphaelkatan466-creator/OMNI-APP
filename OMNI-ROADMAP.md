@@ -716,5 +716,6 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Ajouter des contrôles automatisés de solvabilité, mouvements légaux, statistiques, intégration et animations.
 - [x] Réussir la validation GitHub Actions de cette branche (syntaxe JS et tests anti-régression).
 - [x] Remplacer le modèle générique de SECURITY.md par une procédure de signalement adaptée au dépôt et rappeler de garder les secrets hors du code.
-- [ ] Revue CodeQL de la branche.
+- [x] Revue CodeQL de la branche (analyses Actions et JavaScript/TypeScript réussies).
+- [x] Fusionner cette tranche de travail dans `main` après validation automatique.
 - [ ] Parcours manuel du nouveau jeu et de ses animations sur ordinateur et téléphone.
