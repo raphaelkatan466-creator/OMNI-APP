@@ -13,9 +13,10 @@
     word:{key:"omni_word_game_stats_v1",title:"Mot Mystère",icon:"🔤",label:"Meilleure série",shape:"word"},
     maze:{key:"omni_maze_stats_v1",title:"Labyrinthe Cyber",icon:"🧭",label:"Meilleur parcours",shape:"maze",lower:true},
     math:{key:"omni_math_game_stats_v1",title:"Calcul Mental",icon:"🧮",label:"Meilleur score",shape:"math"},
-    logic:{key:"omni_logic_grid_stats_v1",title:"Puzzle Logique",icon:"💠",label:"Meilleurs parcours",shape:"logic",lower:true}
+    logic:{key:"omni_logic_grid_stats_v1",title:"Puzzle Logique",icon:"💠",label:"Meilleurs parcours",shape:"logic",lower:true},
+    platformer:{key:"omni_platformer_stats_v1",title:"OMNI Jump",icon:"🪂",label:"Meilleur niveau",shape:"platformer"}
   });
-  const GAME_IDS=Object.freeze(["simon","snake","memory","reflex","pong","2048","morpion","space","quiz","word","maze","math","logic"]);
+  const GAME_IDS=Object.freeze(["simon","snake","memory","reflex","pong","2048","morpion","space","quiz","word","maze","math","logic","platformer"]);
   function count(value){
     const n=Number(value);
     return Number.isSafeInteger(n)&&n>=0?n:0;
@@ -51,6 +52,15 @@
     });
     return {played,wins,bestMoves};
   }
+  function normalizePlatformerStats(raw){
+    const s=object(raw)||{},played=count(s.played);
+    return {
+      played,wins:Math.min(played,count(s.wins)),
+      levelsCompleted:count(s.levelsCompleted),
+      bestLevel:Math.min(3,count(s.bestLevel)),
+      starsCollected:count(s.starsCollected),falls:count(s.falls)
+    };
+  }
   function buildReport(readValue){
     const read=typeof readValue==="function"?readValue:()=>null;
     function readRecord(key){if(!key)return null;try{return record(read(key));}catch{return null;}}
@@ -59,6 +69,7 @@
     const maze=normalizeMazeStats(readJson(SOURCES.maze.key));
     const math=normalizeMathStats(readJson(SOURCES.math.key));
     const logic=normalizeLogicStats(readJson(SOURCES.logic.key));
+    const platformer=normalizePlatformerStats(readJson(SOURCES.platformer.key));
     const games=GAME_IDS.map(id=>{
       const source=SOURCES[id];
       let best=readRecord(source.key),played=null,wins=null,recordText="Aucun record enregistré";
@@ -71,12 +82,16 @@
       }else if(id==="logic"){
         const candidates=[logic.bestMoves[3],logic.bestMoves[5]].filter(v=>v!==null);
         best=candidates.length?Math.min(...candidates):null;
+      }else if(id==="platformer"){
+        best=platformer.bestLevel||null;played=platformer.played;wins=platformer.wins;
       }
       if(id==="logic"){
         const parts=[3,5].filter(n=>logic.bestMoves[n]!==null).map(n=>n+"×"+n+" : "+logic.bestMoves[n]+" coups");
         recordText=parts.length?parts.join(" • "):"Aucun record enregistré";
         played=logic.played[3]+logic.played[5];
         wins=logic.wins[3]+logic.wins[5];
+      }else if(id==="platformer"){
+        recordText=best!==null?"Niveau "+best+" / 3":"Aucun niveau terminé";
       }else if(best!==null&&source.format){recordText=source.format(best);}
       const hasData=best!==null||(played!==null&&played>0);
       return {
@@ -165,7 +180,7 @@
   }
   window.OMNI_ARCADE_STATISTICS_API=Object.freeze({
     version:1,gameIds:GAME_IDS,normalizeWordStats,normalizeMazeStats,
-    normalizeMathStats,normalizeLogicStats,buildReport
+    normalizeMathStats,normalizeLogicStats,normalizePlatformerStats,buildReport
   });
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
