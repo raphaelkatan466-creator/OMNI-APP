@@ -9,7 +9,7 @@
     clicker: { label: "Pizza Clicker", icon: "🍕" },
     profile: { label: "Mon profil", icon: "👤" },
     progression: { label: "Progression", icon: "🏆" },
-    cards: { label: "Cartes rares", icon: "🎴" },
+    cards: { label: "Boosters de cartes", icon: "🎴" },
     arcade: { label: "Arcade", icon: "🕹️" },
     pets: { label: "Cyber-Bot", icon: "🤖" },
     sandbox: { label: "Créatif & Chill", icon: "🎨" },
