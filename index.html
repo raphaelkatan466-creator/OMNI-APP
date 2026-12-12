@@ -328,6 +328,31 @@
 
 </section>
 
+
+<section class="omni-daily-missions" aria-labelledby="omni-daily-title">
+  <div class="omni-daily-heading">
+    <div>
+      <span class="omni-section-label">✦ CONTRATS OMNI</span>
+      <h2 id="omni-daily-title">TES MISSIONS DU JOUR</h2>
+      <p>De petits objectifs facultatifs pour gagner des ⭐ Points OMNI.</p>
+    </div>
+    <span class="omni-daily-refresh">🔄 Renouvellement quotidien</span>
+  </div>
+  <div id="omni-daily-mission-grid" class="omni-daily-mission-grid" aria-live="polite">
+    <p class="omni-local-notice">Chargement de tes contrats…</p>
+  </div>
+  <p id="omni-daily-mission-status" class="omni-daily-mission-status" role="status">Ta progression est enregistrée localement. Aucune série ne se perd si tu fais une pause.</p>
+</section>
+<section class="omni-presence-panel" aria-label="Présence en direct sur OMNI-APP">
+  <div class="omni-presence-symbol" aria-hidden="true">👥</div>
+  <div class="omni-presence-copy">
+    <span class="omni-eyebrow">OMNI NETWORK</span>
+    <strong>Sessions connectées en direct</strong>
+    <p data-omni-presence-status>Compteur non connecté : aucune donnée en direct n'est encore disponible.</p>
+  </div>
+  <div class="omni-presence-count" data-omni-online-count aria-live="polite">—</div>
+</section>
+
 <section class="omni-seo-overview" aria-labelledby="omni-seo-title">
   <div class="omni-seo-copy">
     <span class="omni-section-label">✦ L'UNIVERS OMNI-APP</span>
@@ -1117,50 +1142,76 @@
 
       <!-- 7. COMMUNAUTÉ -->
       <section id="page-community" class="page omni-subpage omni-theme-community">
-        <div class="omni-subpage-banner">
-  <div class="omni-subpage-banner-copy">
-   <span class="omni-eyebrow">OMNI SOCIAL HUB</span>
-   <h2>ESPACE <span>COMMUNAUTAIRE</span></h2>
-   <p>Choisis ton humeur, écris dans le salon de démonstration et dessine sur le mur de graffiti local.</p>
-   <span class="omni-banner-tag">ESPACE LOCAL • MODE DÉMO</span>
+  <div class="omni-subpage-banner">
+    <div class="omni-subpage-banner-copy">
+      <span class="omni-eyebrow">OMNI SOCIAL HUB</span>
+      <h2>LA COMMUNAUTÉ <span>OMNI</span></h2>
+      <p>Des échanges publics et partagés pour parler des jeux, proposer des idées et montrer tes créations.</p>
+      <span class="omni-banner-tag">VRAIES DISCUSSIONS • PAS DE FAUX CHAT</span>
+    </div>
+    <div class="omni-subpage-banner-art" aria-hidden="true">
+      <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">🌐</span><span class="omni-subpage-spark">✦</span>
+    </div>
   </div>
-  <div class="omni-subpage-banner-art" aria-hidden="true">
-   <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">🌐</span><span class="omni-subpage-spark">✦</span>
+
+  <section class="omni-presence-panel omni-presence-panel-community" aria-label="Présence en direct sur OMNI-APP">
+    <div class="omni-presence-symbol" aria-hidden="true">🟢</div>
+    <div class="omni-presence-copy">
+      <span class="omni-eyebrow">OMNI NETWORK</span>
+      <strong>Qui est connecté ?</strong>
+      <p data-omni-presence-status>Compteur non connecté : aucune donnée en direct n'est encore disponible.</p>
+    </div>
+    <div class="omni-presence-count" data-omni-online-count aria-live="polite">—</div>
+  </section>
+
+  <article class="card omni-community-main-card">
+    <span class="omni-eyebrow">ESPACE DE DISCUSSION PARTAGÉ</span>
+    <h3>💬 Parler avec la communauté</h3>
+    <p>Les discussions OMNI sont hébergées sur GitHub Discussions : les sujets et les réponses sont réellement publiés et visibles par les autres membres. Il faut un compte GitHub pour écrire ou répondre.</p>
+    <a class="omni-community-open-link" href="https://github.com/raphaelkatan466-creator/OMNI-APP/discussions" target="_blank" rel="noopener noreferrer">
+      <span>🌐 OUVRIR LES DISCUSSIONS OMNI</span><span aria-hidden="true">↗</span>
+    </a>
+    <p class="omni-community-external-note">La conversation s'ouvre sur GitHub. Les messages ne sont pas privés : ils peuvent être lus publiquement.</p>
+  </article>
+
+  <div class="omni-community-topics">
+    <article class="omni-community-topic-card">
+      <span>👋</span><h3>Présentations</h3>
+      <p>Dis ce que tu aimes dans OMNI sans révéler d'informations personnelles.</p>
+    </article>
+    <article class="omni-community-topic-card">
+      <span>💡</span><h3>Idées & améliorations</h3>
+      <p>Propose des fonctionnalités, signale un bug ou vote avec les réactions.</p>
+    </article>
+    <article class="omni-community-topic-card">
+      <span>🎮</span><h3>Jeux & astuces</h3>
+      <p>Parle de tes mini-jeux préférés et partage des conseils adaptés à tous.</p>
+    </article>
+    <article class="omni-community-topic-card">
+      <span>🎨</span><h3>Créations</h3>
+      <p>Présente tes créations sans publier de photo privée ni de coordonnées.</p>
+    </article>
   </div>
- </div>
-        <div class="card">
-          <h3 style="color:var(--neon-gold);">📊 Météo d'humeur & salon de discussion</h3>
-          <p class="omni-local-notice">Mode démo : les messages et les choix d'humeur sont visibles uniquement dans cette session sur cet appareil. Ils ne sont pas transmis aux autres joueurs.</p>
-          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:15px;">
-            <button class="menu-btn" onclick="voterHumeur('🔥 Super')">🔥 Super</button>
-            <button class="menu-btn" onclick="voterHumeur('😎 Cool')">😎 Cool</button>
-            <button class="menu-btn" onclick="voterHumeur('😴 Fatigué')">😴 Fatigué</button>
-            <button class="menu-btn" onclick="voterHumeur('⚡ Électrique')">⚡ Électrique</button>
-            <button class="menu-btn" onclick="voterHumeur('🚀 Motivé')">🚀 Motivé</button>
-          </div>
-          <p id="mood-status" class="omni-local-notice" aria-live="polite">Choisis une humeur pour l'afficher ici.</p>
-          <div id="community-chat-box" style="height:180px; background:#090d16; border:1px solid #334155; border-radius:10px; padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
-            <div style="background:#1e293b; padding:8px 12px; border-radius:8px; font-size:13px;">
-              <strong style="color:var(--neon-blue);">Message exemple :</strong> Bienvenue dans le salon de démonstration !
-            </div>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="community-input" placeholder="Écris dans le chat..." onkeydown="if(event.key==='Enter') envoyerChatCommunautaire()">
-            <button class="btn" style="width:auto;" onclick="envoyerChatCommunautaire()">Envoyer</button>
-          </div>
-        </div>
 
-        <div class="card">
-          <h3 style="color:var(--neon-green);">🎨 Mur de graffiti local</h3>
-          <canvas id="graffiti-canvas" width="340" height="200" style="background:#090d16; border:2px solid var(--neon-blue); border-radius:10px; display:block; margin:0 auto; cursor:crosshair; touch-action:none;"></canvas>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
-            <span style="font-size:12px; color:#94a3b8;">Ton dessin reste ici jusqu'à ce que tu l'effaces ou recharges la page.</span>
-            <button class="menu-btn" onclick="effacerGraffiti()" style="padding:6px 12px; font-size:12px;">🗑️ Effacer</button>
-          </div>
-        </div>
-      </section>
+  <article class="card omni-community-safety-card">
+    <h3>🛡️ Les règles pour garder OMNI agréable</h3>
+    <p>Respecte les autres. Ne publie jamais ton nom complet, ton adresse, ton établissement, ton numéro, ta localisation précise, tes mots de passe ou des photos personnelles.</p>
+    <p>Ne partage pas de coordonnées privées et ne suis pas quelqu'un qui te demande de quitter l'espace public pour discuter en secret. En cas de message inquiétant, ne réponds pas, signale-le et demande l'aide d'un adulte de confiance.</p>
+    <a href="https://github.com/raphaelkatan466-creator/OMNI-APP/blob/main/COMMUNITY_RULES.md" target="_blank" rel="noopener noreferrer">Lire les règles complètes de la communauté ↗</a>
+  </article>
 
-      <!-- 8. DILEMMES XL -->
+  <article class="card omni-community-graffiti-card">
+    <h3 style="color:var(--neon-green);">🎨 Atelier graffiti personnel</h3>
+    <p class="omni-local-notice">Ce tableau reste uniquement sur ton appareil : il n'est pas publié dans les discussions.</p>
+    <canvas id="graffiti-canvas" width="340" height="200" style="background:#090d16; border:2px solid var(--neon-blue); border-radius:10px; display:block; margin:0 auto; cursor:crosshair; touch-action:none;"></canvas>
+    <div class="omni-community-graffiti-footer">
+      <span>Ton dessin reste local jusqu'à ce que tu l'effaces ou quittes la page.</span>
+      <button class="menu-btn" onclick="effacerGraffiti()" style="padding:6px 12px; font-size:12px;">🗑️ Effacer</button>
+    </div>
+  </article>
+</section>
+
+<!-- 8. DILEMMES XL -->
       <section id="page-dilemme" class="page omni-subpage omni-theme-dilemme">
         <div class="omni-subpage-banner">
   <div class="omni-subpage-banner-copy">
@@ -1493,5 +1544,7 @@
   <script src="script.js"></script>
   <script src="omni-enhancements.js"></script>
   <script src="omni-world-themes.js"></script>
+  <script src="omni-presence-config.js"></script>
+  <script src="omni-live-presence.js"></script>
 </body>
 </html>
