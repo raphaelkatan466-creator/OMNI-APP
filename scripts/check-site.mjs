@@ -163,7 +163,7 @@ assert.ok(js.includes("function actualiserGalerieProfil()") && js.includes("func
 assert.ok(js.includes("async function importerPhotosGalerieProfil(event)") && js.includes("files.slice(0,remaining)"), "Import multiple de photos et limite d'emplacements absents.");
 assert.ok(js.includes("data.length>220000") && js.includes("Image trop volumineuse après compression"), "Limite de taille des photos de galerie absente.");
 assert.ok(js.includes("profileGallery: [], unlockedProfileSlots: []"), "Sauvegarde des emplacements de galerie absente.");
-assert.ok(js.includes('enregistrerDecouverte("first-gallery-slot")') && js.includes('enregistrerDecouverte("first-gallery-photo")'), "Défis du Codex de galerie absents.");
+assert.ok(js.includes('enregistrerDecouverte("first-gallery-slot", false)') && js.includes('enregistrerDecouverte("first-gallery-photo")'), "Défis du Codex de galerie absents.");
 assert.ok(html.includes('data-shop-category="gallery"') && html.includes('id="profile-gallery-shop-grid"'), "Catégorie Galerie dans la Mega Store absente.");
 assert.ok(html.includes('id="profile-gallery-grid"') && html.includes('multiple onchange="importerPhotoProfil(event)"'), "Album photo multiple du profil absent.");
 assert.ok(enhancementCss.includes(".omni-profile-gallery-grid") && enhancementCss.includes(".omni-profile-gallery-card"), "Habillage responsive de la galerie absent.");
