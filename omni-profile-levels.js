@@ -128,8 +128,13 @@
     catch(error){return null;}
   }
   function celebrate(level){
+    if(typeof window.CustomEvent==="function"){
+      document.dispatchEvent(new window.CustomEvent("omni:profile-level-up",{
+        detail:{targetId:"omni-profile-level-home",level:level.level,name:level.name}
+      }));
+    }
     const motion=window.OMNI_MOTION_API;
-    [homePanel,pointsPanel].filter(Boolean).forEach(panel=>{if(motion&&typeof motion.play==="function")motion.play("reward",panel);});
+    if(pointsPanel&&motion&&typeof motion.play==="function")motion.play("wave",pointsPanel);
     const notifications=window.OMNI_NOTIFICATIONS_API;
     if(notifications&&typeof notifications.notify==="function"){
       notifications.notify({id:"profile-level-"+level.level,category:"achievement",title:"Nouveau niveau de profil",message:"Tu atteins le niveau "+level.level+" — "+level.name+". Ton XP de profil est décorative et ne change pas tes Points OMNI."});

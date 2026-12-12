@@ -1090,6 +1090,15 @@ for (const keyframe of ["omniFlipIn","omniWaveGlow","omniLevelUp","omniRippleWas
 }
 assert.ok(motionJs.includes('addEventListener("pointerdown"') && motionJs.includes("omni-motion-ripple-host"), "Le retour tactile/souris doit créer un ripple.");
 assert.ok(motionJs.includes("omni:mission-badge-unlocked") && motionJs.includes("omni:game-win") && motionJs.includes("omni:card-revealed") && motionJs.includes("omni:profile-level-up"), "Le moteur doit pouvoir animer les événements clés du jeu et de progression.");
+assert.ok(wordGameJs.includes("omni:game-win") && wordGameJs.includes("omni:game-complete") && wordGameJs.includes("omni:word-attempt"), "Mot Mystère doit célébrer uniquement une victoire réelle et animer ses tentatives.");
+assert.ok(mazeGameJs.includes("omni:game-win") && mazeGameJs.includes("omni:game-step") && mazeGameJs.includes("omni-maze-player"), "Labyrinthe doit animer les déplacements et la vraie sortie.");
+assert.ok(logicGameJs.includes("omni:game-win") && logicGameJs.includes("omni:game-complete"), "Puzzle Logique doit publier une victoire lors d'une grille résolue.");
+assert.ok(mathGameJs.includes("omni:game-answer") && mathGameJs.includes("omni:game-complete") && mathGameJs.includes("score === TOTAL_QUESTIONS"), "Calcul Mental doit animer les réponses et réserver les confettis au score parfait.");
+assert.ok(readFileSync("omni-profile-levels.js", "utf8").includes("omni:profile-level-up"), "Un niveau réellement atteint doit déclencher son événement d'animation.");
+const cardRevealSource = js.slice(js.indexOf("function revelerCarte"), js.indexOf("function reinitialiserBooster"));
+assert.ok(cardRevealSource.includes("omni:card-revealed"), "Une carte révélée après sauvegarde doit déclencher son animation.");
+assert.ok(cardRevealSource.indexOf("if (!sauvegarderDonnees())") < cardRevealSource.indexOf("omni:card-revealed"), "Une carte non sauvegardée ne doit jamais être célébrée comme révélée.");
+assert.ok(motionJs.includes("omni:game-complete") && motionJs.includes("omni:game-step") && motionJs.includes("omni:game-answer") && motionJs.includes("omni:word-attempt"), "Le moteur doit écouter les événements réels de jeu.");
 assert.ok(motionJs.includes("omni-game-") && motionJs.includes("wrappedEquip"), "L'ouverture de jeux et l'équipement cosmétique doivent être animés.");
 assert.ok(motionCss.includes("omni-motion-stagger") && motionCss.includes("@media(prefers-reduced-motion:reduce)") && motionCss.includes("body.omni-reduce-motion"), "Les apparitions décalées doivent respecter la réduction du mouvement.");
 assert.ok(accessibilityJs.includes("motionStyle") && accessibilityJs.includes("omniMotionStyle"), "Les préférences d’accessibilité doivent mémoriser le style d’animation.");
