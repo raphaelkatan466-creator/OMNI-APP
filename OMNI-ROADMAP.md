@@ -714,5 +714,7 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Étendre les animations d’ambiance, de survol, de navigation et de cartes, tout en respectant les préférences de réduction du mouvement et le mode discret.
 - [x] Éviter le déclenchement en double des particules de confettis lors d’une victoire.
 - [x] Ajouter des contrôles automatisés de solvabilité, mouvements légaux, statistiques, intégration et animations.
-- [ ] Réussir la validation GitHub Actions de cette branche.
+- [x] Réussir la validation GitHub Actions de cette branche (syntaxe JS et tests anti-régression).
+- [x] Remplacer le modèle générique de SECURITY.md par une procédure de signalement adaptée au dépôt et rappeler de garder les secrets hors du code.
+- [ ] Revue CodeQL de la branche.
 - [ ] Parcours manuel du nouveau jeu et de ses animations sur ordinateur et téléphone.
