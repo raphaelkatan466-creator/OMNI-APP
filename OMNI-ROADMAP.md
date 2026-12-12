@@ -108,7 +108,7 @@ Après développement :
 - [ ] Ajouter des arrière-plans et collections thématiques.
 - [ ] Ajouter des aperçus avant achat.
 - [ ] Ajouter catégories, recherche et filtres.
-- [ ] Ajouter favoris et liste de souhaits.
+- [x] Ajouter une liste de souhaits cosmétique privée, enregistrée localement, avec filtre par favoris dans la boutique.
 - [ ] Ajouter un historique des achats.
 - [ ] Enrichir l'inventaire des objets possédés/non équipés.
 - [ ] Permettre d'enregistrer plusieurs tenues.
