@@ -1283,12 +1283,13 @@ runInNewContext(omniMotionCoverageSource, omniMotionCoverageSandbox);
 const omniMotionCoverageApi = omniMotionCoverageSandbox.window.OMNI_MOTION_API;
 assert.ok(omniMotionCoverageApi && omniMotionCoverageApi.version === 2);
 assert.deepEqual(JSON.parse(JSON.stringify(omniMotionCoverageApi.effects)), [
-  "page","reveal","hover","tap","pop","pulse","glow","shake","float","shimmer","reward","sparkle","confetti","unlock"
+  "page","reveal","hover","tap","pop","pulse","glow","shake","float","shimmer","reward","sparkle","confetti","unlock",
+  "ripple","slide","flip","bounce","wave","orbit","streak","success","levelup","zoom"
 ]);
 assert.equal(omniMotionCoverageApi.effectDuration("page","soft"),420);
 assert.equal(omniMotionCoverageApi.effectDuration("float","dynamic"),3800);
-assert.equal(omniMotionCoverageApi.effectDuration("shimmer","cinematic"),1250);
-assert.equal(omniMotionCoverageApi.effectDuration("pop","dynamic"),540);
+assert.equal(omniMotionCoverageApi.effectDuration("shimmer","cinematic"),1350);
+assert.equal(omniMotionCoverageApi.effectDuration("pop","dynamic"),560);
 assert.equal(omniMotionCoverageApi.effectDuration("reward","soft"),780);
 assert.equal(omniMotionCoverageApi.isMotionReduced(true,false),true);
 assert.equal(omniMotionCoverageApi.isMotionReduced(false,true),true);
