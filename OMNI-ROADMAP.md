@@ -517,3 +517,8 @@ Les données affichées sont en lecture seule. Aucun prix, gain, récompense ou 
 ## Journal d'avancement — intégrité des sauvegardes
 
 La validation des fichiers de sauvegarde OMNI est centralisée dans `validerEnveloppeSauvegardeOMNI`, appelée par le vrai parcours d'import. Des tests isolés couvrent le format/version, les tableaux obligatoires, le pseudo, les nombres négatifs/non numériques, la limite de galerie et l'absence de mutation pendant la validation. Le parcours complet dans un navigateur (sélection de fichier, confirmation, écriture/annulation et restauration après rechargement) reste à tester manuellement ; le format de sauvegarde et les valeurs de progression ne sont pas modifiés.
+
+
+## Journal d'avancement — aperçu du profil
+
+Le compte OMNI dispose maintenant d’un aperçu en direct du pseudonyme, de la biographie, de l’avatar existant et du réglage de visibilité. Les saisies sont rendues avec `textContent`, la biographie est masquée dans l’aperçu communautaire lorsque le profil est privé, et un rappel invite à ne pas publier de coordonnées ou d’informations personnelles. L’aperçu ne sauvegarde rien à lui seul : le bouton d’enregistrement existant reste nécessaire. Les tests automatisés couvrent l’actualisation, la normalisation, les limites de longueur et le masquage privé ; un parcours navigateur réel reste à vérifier.
