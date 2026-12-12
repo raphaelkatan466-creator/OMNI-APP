@@ -7,10 +7,20 @@
     highContrast: false,
     reduceMotion: false,
     hideAmbience: false,
-    motionStyle: "dynamic"
+    motionStyle: "dynamic",
+    appearance: "system",
+    accentColor: "default"
   });
   const TEXT_SIZES = Object.freeze(["normal", "large", "xlarge"]);
   const MOTION_STYLES = Object.freeze(["soft", "dynamic", "cinematic"]);
+  const APPEARANCES = Object.freeze(["system", "dark", "light"]);
+  const ACCENT_COLORS = Object.freeze({
+    default: null,
+    cyan: Object.freeze({ primary:"#38bdf8", glow:"rgba(56,189,248,.28)", strong:"rgba(56,189,248,.48)" }),
+    violet: Object.freeze({ primary:"#a78bfa", glow:"rgba(167,139,250,.28)", strong:"rgba(167,139,250,.48)" }),
+    mint: Object.freeze({ primary:"#34d399", glow:"rgba(52,211,153,.26)", strong:"rgba(52,211,153,.46)" }),
+    amber: Object.freeze({ primary:"#fbbf24", glow:"rgba(251,191,36,.26)", strong:"rgba(251,191,36,.46)" })
+  });
 
   function normalizePreferences(candidate) {
     let source = candidate;
@@ -23,23 +33,57 @@
       highContrast: source.highContrast === true,
       reduceMotion: source.reduceMotion === true,
       hideAmbience: source.hideAmbience === true,
-      motionStyle: MOTION_STYLES.includes(source.motionStyle) ? source.motionStyle : DEFAULTS.motionStyle
+      motionStyle: MOTION_STYLES.includes(source.motionStyle) ? source.motionStyle : DEFAULTS.motionStyle,
+      appearance: APPEARANCES.includes(source.appearance) ? source.appearance : DEFAULTS.appearance,
+      accentColor: Object.prototype.hasOwnProperty.call(ACCENT_COLORS, source.accentColor) ? source.accentColor : DEFAULTS.accentColor
     };
+  }
+
+  function systemPrefersLight() {
+    try {
+      return Boolean(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function applyAccentColor(body, accentName) {
+    if (!body || !body.style) return;
+    const accent = ACCENT_COLORS[accentName] || null;
+    const properties = ["--neon-blue","--world-accent","--world-glow","--world-glow-strong"];
+    if (!accent) {
+      properties.forEach(name => body.style.removeProperty && body.style.removeProperty(name));
+      return;
+    }
+    body.style.setProperty("--neon-blue", accent.primary);
+    body.style.setProperty("--world-accent", accent.primary);
+    body.style.setProperty("--world-glow", accent.glow);
+    body.style.setProperty("--world-glow-strong", accent.strong);
   }
 
   function applyPreferences(preferences) {
     const safe = normalizePreferences(preferences);
     const root = document.documentElement;
     const body = document.body;
+    const lightMode = safe.appearance === "light" ||
+      (safe.appearance === "system" && systemPrefersLight());
     if (root) {
       root.dataset.omniTextSize = safe.textSize;
       root.dataset.omniMotionStyle = safe.motionStyle;
+      root.dataset.omniAppearance = safe.appearance;
+      root.dataset.omniAccent = safe.accentColor;
     }
     if (body && body.classList) {
       body.classList.toggle("omni-high-contrast", safe.highContrast);
       body.classList.toggle("omni-reduce-motion", safe.reduceMotion);
       body.classList.toggle("omni-hide-ambience", safe.hideAmbience);
+      body.classList.toggle("omni-light-mode", lightMode);
+      applyAccentColor(body, safe.accentColor);
     }
+    const themeColor = document.querySelector
+      ? document.querySelector('meta[name="theme-color"]')
+      : null;
+    if (themeColor) themeColor.setAttribute("content", lightMode ? "#f4f7fb" : "#0b1020");
     return safe;
   }
 
@@ -73,8 +117,10 @@
     const motion = document.getElementById("omni-accessibility-motion");
     const ambience = document.getElementById("omni-accessibility-ambience");
     const motionStyle = document.getElementById("omni-accessibility-motion-style");
+    const appearance = document.getElementById("omni-accessibility-appearance");
+    const accentColor = document.getElementById("omni-accessibility-accent");
     const status = document.getElementById("omni-accessibility-status");
-    if (!panel || !toggle || !size || !contrast || !motion || !ambience || !motionStyle) return;
+    if (!panel || !toggle || !size || !contrast || !motion || !ambience || !motionStyle || !appearance || !accentColor) return;
 
     let preferences = readStoredPreferences();
 
@@ -84,6 +130,8 @@
       motion.checked = preferences.reduceMotion;
       ambience.checked = preferences.hideAmbience;
       motionStyle.value = preferences.motionStyle;
+      appearance.value = preferences.appearance;
+      accentColor.value = preferences.accentColor;
     }
 
     function setPanelOpen(open) {
@@ -99,7 +147,9 @@
         highContrast: contrast.checked,
         reduceMotion: motion.checked,
         hideAmbience: ambience.checked,
-        motionStyle: motionStyle.value
+        motionStyle: motionStyle.value,
+        appearance: appearance.value,
+        accentColor: accentColor.value
       });
       applyPreferences(preferences);
       const saved = writeStoredPreferences(preferences);
@@ -119,9 +169,21 @@
       updateControls();
       saveFromControls();
     });
-    [size, contrast, motion, ambience, motionStyle].forEach(control => {
+    [size, contrast, motion, ambience, motionStyle, appearance, accentColor].forEach(control => {
       control.addEventListener("change", saveFromControls);
     });
+    try {
+      const media = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)");
+      if (media) {
+        const refreshSystemAppearance = () => {
+          if (preferences.appearance === "system") applyPreferences(preferences);
+        };
+        if (typeof media.addEventListener === "function") media.addEventListener("change", refreshSystemAppearance);
+        else if (typeof media.addListener === "function") media.addListener(refreshSystemAppearance);
+      }
+    } catch (error) {
+      console.warn("OMNI Apparence : suivi du thème système indisponible.", error);
+    }
     document.addEventListener("keydown", event => {
       if (event.key === "Escape" && !panel.hidden) setPanelOpen(false);
     });
@@ -133,6 +195,8 @@
     defaults: DEFAULTS,
     textSizes: TEXT_SIZES,
     motionStyles: MOTION_STYLES,
+    appearances: APPEARANCES,
+    accentColors: Object.freeze(Object.keys(ACCENT_COLORS)),
     normalizePreferences,
     applyPreferences
   });
