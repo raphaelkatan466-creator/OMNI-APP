@@ -3,6 +3,8 @@
   const STORAGE_KEY = "omni_universe_visited_v1";
   const ZONES = Object.freeze([
     { id:"home", tab:"home", name:"Portail central", icon:"🏠", region:"Noyau", description:"Le point de départ de ton aventure OMNI." },
+    { id:"profile", tab:"profile", name:"Mon profil", icon:"👤", region:"Quartier personnel", description:"Gère ton identité, ton compte cloud, ta galerie et tes sauvegardes." },
+    { id:"progression", tab:"progression", name:"Centre de progression", icon:"🏆", region:"Observatoire", description:"Retrouve tes missions, trophées, défis, niveaux et records." },
     { id:"clicker", tab:"clicker", name:"Four cosmique", icon:"🍕", region:"Quartier gourmand", description:"Développe ton empire pizza et tes améliorations." },
     { id:"arcade", tab:"arcade", name:"Arcade Nexus", icon:"🕹️", region:"District ludique", description:"Explore les mini-jeux, puzzles et défis." },
     { id:"cards", tab:"cards", name:"Archives stellaires", icon:"🎴", region:"Musée", description:"Découvre les cartes et leurs collections." },
@@ -11,12 +13,13 @@
     { id:"community", tab:"community", name:"Place communautaire", icon:"🌐", region:"Place publique", description:"Un espace social avec accès et protections contrôlés." },
     { id:"dilemme", tab:"dilemme", name:"Carrefour des choix", icon:"⚖️", region:"Croisée des chemins", description:"Découvre les dilemmes et leurs thèmes." },
     { id:"capsule", tab:"capsule", name:"Capsules temporelles", icon:"⏳", region:"Observatoire du temps", description:"Consulte tes capsules personnelles." },
-    { id:"secrets", tab:"secrets", name:"Archipel secret", icon:"🏝️", region:"Îles cachées", description:"Retrouve tes notes et les secrets à explorer." },
+    { id:"secrets", tab:"secrets", name:"Carnet personnel", icon:"📓", region:"Archives privées", description:"Retrouve tes notes et rappels personnels." },
     { id:"vent", tab:"vent", name:"Jardin du calme", icon:"🌿", region:"Zone de pause", description:"Profite des outils de pause et de détente." },
     { id:"shop", tab:"shop", name:"Marché cosmique", icon:"🛍️", region:"Marché", description:"Gère tes cosmétiques, souhaits et tenues." },
     { id:"codex", tab:"codex", name:"Grande bibliothèque", icon:"📖", region:"Archives", description:"Consulte tes découvertes et ton Codex." },
     { id:"wheel", tab:"wheel", name:"Station orbitale", icon:"🎡", region:"Orbite", description:"Retrouve la roue de récompenses virtuelle." },
-    { id:"points", tab:"points", name:"Observatoire des étoiles", icon:"⭐", region:"Observatoire", description:"Consulte le solde et l'historique des Points OMNI." }
+    { id:"points", tab:"points", name:"Observatoire des étoiles", icon:"⭐", region:"Observatoire", description:"Consulte le solde et l'historique des Points OMNI." },
+    { id:"notifications", tab:"notifications", name:"Centre des alertes", icon:"🔔", region:"Réseau", description:"Consulte tes notifications et règle leur affichage." }
   ]);
 
   function normalizeVisited(raw) {
