@@ -126,6 +126,7 @@
     maze.cells.forEach((row, rowIndex) => row.forEach((cell, colIndex) => {
       const node = document.createElement("div");
       node.className = "omni-maze-cell";
+      node.setAttribute("role", "gridcell");
       if (cell.walls.top) node.classList.add("wall-top");
       if (cell.walls.right) node.classList.add("wall-right");
       if (cell.walls.bottom) node.classList.add("wall-bottom");
@@ -140,7 +141,7 @@
         node.setAttribute("aria-label", "Arrivée");
       } else {
         node.textContent = "";
-        node.setAttribute("aria-hidden", "true");
+        node.setAttribute("aria-label", "Couloir, ligne " + (rowIndex + 1) + ", colonne " + (colIndex + 1));
       }
       grid.append(node);
     }));
