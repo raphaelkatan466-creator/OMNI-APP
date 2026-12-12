@@ -12,20 +12,23 @@ Ce document distingue les fonctions déjà présentes des évolutions qui demand
 - Six thèmes visuels, radio générée localement, effets Matrix, Rave et CRT.
 - Galerie de photos personnelle enregistrée dans le navigateur.
 - Trois contrats quotidiens locaux avec récompenses en Points OMNI.
-- Discussions publiques GitHub pour les échanges partagés.
-- Intégration de présence préparée, mais pas active avant configuration Supabase.
+- Base Supabase OMNI créée et cinq migrations appliquées (profils, sauvegardes privées, communauté, amis, défis, modération).
+- Client OMNI relié à Supabase : inscription/connexion, récupération de mot de passe, profils pseudonymes, notifications et choix explicite de synchronisation cloud.
+- Galerie photo privée transférable dans le bucket du compte ; les photos ne sont pas exposées publiquement.
+- Communauté intégrée dans l’interface, mais verrouillée côté serveur tant qu’un administrateur OMNI n’est pas désigné.
+- Compteur Realtime configuré pour compter des sessions de navigateur, à valider après déploiement.
 - Roue 2.0 avec six segments gagnants et un déblocage cosmétique/récompenses optionnel en monnaie virtuelle.
 
 ## Améliorations prioritaires
 
 ### 1. Comptes et sauvegarde multi-appareils
-**Avancée :** l’export/import local versionné est maintenant disponible dans le profil, avec copie de sécurité et annulation du dernier import. Il ne s’agit pas d’une sauvegarde cloud. Aujourd'hui, une grande partie de la progression reste dans le stockage local du navigateur. Ajouter un vrai compte et une synchronisation sécurisée permettrait de retrouver le profil, les Points OMNI, les achats, les records et l'album sur plusieurs appareils. Il faudrait prévoir export/import, restauration, conflits de sauvegarde et protection contre la triche.
+**Avancée :** le projet Supabase est créé, les migrations sont appliquées et le client du site propose l’inscription, la connexion, la récupération de mot de passe et la sauvegarde cloud après un choix explicite. La synchronisation automatique est activable par l’utilisateur, les conflits ne sont pas écrasés silencieusement et les photos sont transférées dans un bucket privé. Restent à valider : réglages Auth/SMTP, premier compte confirmé et tests réels de synchronisation entre appareils. Ajouter un vrai compte et une synchronisation sécurisée permettrait de retrouver le profil, les Points OMNI, les achats, les records et l'album sur plusieurs appareils. Il faudrait prévoir export/import, restauration, conflits de sauvegarde et protection contre la triche.
 
 ### 2. Communauté intégrée à OMNI
-Les conversations partagées utilisent pour l'instant GitHub Discussions en externe. Une vraie communauté intégrée demanderait une base de données, l'authentification, des pseudonymes, des salons, réponses, réactions, notifications, signalements, blocage et outils de modération. La messagerie privée ne devrait pas être ouverte sans règles de sécurité et de modération solides.
+**Avancée :** l’interface et la base sont préparées pour les salons, réponses, réactions, notifications, signalements, blocage, amis, défis et outils de modération. Les publications restent désactivées côté serveur tant qu’un administrateur actif n’a pas été explicitement désigné et que le parcours de modération n’a pas été vérifié. Aucun message privé n’est prévu dans cette première version.
 
 ### 3. Présence en direct réellement active
-Renseigner le projet Supabase et la clé publishable dans omni-presence-config.js, vérifier les règles Realtime et tester plusieurs navigateurs. Le compteur doit continuer à annoncer des sessions de navigateur, pas des personnes uniques garanties.
+**Avancée :** l’URL et la clé publishable sont configurées, et omni_messages est dans la publication Realtime. Le module compte des sessions de navigateur. Reste à vérifier le compteur en direct après déploiement dans plusieurs navigateurs ; il ne représente pas des personnes uniques garanties.
 
 ### 4. Classements et défis communautaires
 Ajouter des classements globaux uniquement après mise en place d'un serveur fiable, avec validation des scores, périodes claires, protection anti-triche et options de pseudonyme. Imaginer des défis hebdomadaires coopératifs et des records par mini-jeu.
@@ -50,12 +53,12 @@ Ajouter des tests de logique pour achats, récompenses, migrations de sauvegarde
 
 ## Ordre conseillé
 
-1. Configurer et tester la présence Realtime.
-2. Choisir l'architecture des comptes/sauvegardes multi-appareils.
-3. Développer une communauté intégrée, avec modération dès le départ.
-4. Mettre en place classements/défis coopératifs avec validation serveur.
+1. Finaliser les réglages Auth/SMTP, confirmer le compte propriétaire et effectuer les tests d’inscription/récupération.
+2. Vérifier l’export/import et la synchronisation cloud sur deux appareils, galerie privée comprise.
+3. Désigner explicitement l’administrateur OMNI, puis tester le flux communautaire et la modération avant ouverture.
+4. Vérifier la présence Realtime sur plusieurs sessions de navigateur.
 5. Ajouter des niveaux, événements et collections supplémentaires.
-6. Faire une campagne de tests multi-appareils et d'accessibilité.
+6. Mettre en place les classements officiels uniquement après validation serveur des scores, puis faire une campagne mobile/accessibilité.
 
 ## Limites à ne pas masquer
 
