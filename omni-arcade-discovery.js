@@ -28,7 +28,8 @@
     maze: "puzzle",
     math: "puzzle",
     logic: "puzzle",
-    slide: "puzzle"
+    slide: "puzzle",
+    "memory-pro": "memory"
   };
 
   function normalizeText(value) {
@@ -250,7 +251,7 @@
 
     const allowedIds = Object.keys(GAME_CATEGORIES);
     cards = [...grid.querySelectorAll(".omni-game-card")].map(card => {
-      const match = String(card.getAttribute("onclick") || "").match(/ouvrirMiniJeu\(['"]([a-z0-9]+)['"]\)/i);
+      const match = String(card.getAttribute("onclick") || "").match(/ouvrirMiniJeu\(['"]([a-z0-9-]+)['"]\)/i);
       if (!match) return null;
       const id = match[1].toLowerCase();
       if (!allowedIds.includes(id)) return null;
@@ -278,7 +279,12 @@
         const normalized = String(id || "").toLowerCase();
         const valid = ids.includes(normalized);
         const result = originalOpenGame.apply(this, arguments);
-        if (valid) recordRecent(normalized);
+        if (valid) {
+          recordRecent(normalized);
+          if (typeof window.CustomEvent === "function") {
+            document.dispatchEvent(new window.CustomEvent("omni:arcade-game-opened", { detail: { gameId: normalized } }));
+          }
+        }
         return result;
       };
     }
