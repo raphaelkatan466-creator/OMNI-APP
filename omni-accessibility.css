@@ -127,3 +127,196 @@ body.omni-hide-ambience .omni-radio-visualizer {
 
 .omni-accessibility-motion-style{display:grid;gap:7px;color:#f8fafc;font-weight:650}
 .omni-accessibility-motion-style select{min-height:42px;padding:8px 10px;border:1px solid #7dd3fc;border-radius:10px;background:#020817;color:#fff;font:inherit}
+
+
+/* Apparence claire et palettes d'accent, sans toucher aux cosmétiques ni aux sauvegardes. */
+body.omni-light-mode {
+  color-scheme: light;
+  background: #f3f6fb !important;
+  color: #1b2b42 !important;
+}
+body.omni-light-mode .app-container,
+body.omni-light-mode .content,
+body.omni-light-mode .page {
+  background: transparent !important;
+  color: #1b2b42 !important;
+}
+body.omni-light-mode header h1 {
+  text-shadow: none !important;
+}
+body.omni-light-mode .bottom-nav,
+body.omni-light-mode .more-menu,
+body.omni-light-mode .omni-utility-bar,
+body.omni-light-mode .omni-accessibility-panel,
+body.omni-light-mode .omni-radio-settings {
+  border-color: #d3deeb !important;
+  background: rgba(255,255,255,.97) !important;
+  color: #1c2f47 !important;
+  box-shadow: 0 12px 28px rgba(34,54,80,.12) !important;
+}
+body.omni-light-mode .card,
+body.omni-light-mode .omni-panel,
+body.omni-light-mode .omni-home-dashboard,
+body.omni-light-mode .omni-home-dashboard-card,
+body.omni-light-mode .omni-feature-card,
+body.omni-light-mode .omni-stat-card,
+body.omni-light-mode .omni-game-card,
+body.omni-light-mode .omni-game-stage,
+body.omni-light-mode .omni-game-panel,
+body.omni-light-mode .omni-radio-player,
+body.omni-light-mode .omni-shop-wallet,
+body.omni-light-mode .omni-shop-footer-card,
+body.omni-light-mode .omni-codex-overview,
+body.omni-light-mode .omni-codex-private-note,
+body.omni-light-mode .omni-subpage-banner,
+body.omni-light-mode .omni-page-banner,
+body.omni-light-mode .omni-hero,
+body.omni-light-mode .omni-seo-overview,
+body.omni-light-mode .omni-shop-cosmetic,
+body.omni-light-mode .omni-codex-stats article,
+body.omni-light-mode .omni-daily-mission-card,
+body.omni-light-mode .omni-periodic-goal,
+body.omni-light-mode .omni-periodic-history-card,
+body.omni-light-mode .omni-arcade-statistics,
+body.omni-light-mode .omni-arcade-stat-card,
+body.omni-light-mode .omni-arcade-stat-summary-card,
+body.omni-light-mode .omni-points-ledger,
+body.omni-light-mode .omni-points-ledger-stat,
+body.omni-light-mode .omni-points-transaction,
+body.omni-light-mode .omni-universe-zone,
+body.omni-light-mode .omni-notification-card,
+body.omni-light-mode .omni-logic-board,
+body.omni-light-mode .omni-saved-outfits,
+body.omni-light-mode .omni-outfit-card,
+body.omni-light-mode .omni-purchase-history,
+body.omni-light-mode .omni-profile-preview,
+body.omni-light-mode .omni-profile-preview-card,
+body.omni-light-mode .omni-arcade-guide,
+body.omni-light-mode .omni-accessibility-panel {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-color: #d6e0ec !important;
+  color: #20344d !important;
+  box-shadow: 0 8px 22px rgba(35,55,80,.08) !important;
+}
+body.omni-light-mode .omni-home-dashboard-balance,
+body.omni-light-mode .omni-shop-wallet-symbol,
+body.omni-light-mode .omni-arcade-stat-icon,
+body.omni-light-mode .omni-outfit-copy,
+body.omni-light-mode .omni-purchase-history-icon {
+  background: #edf4fb !important;
+  color: #26435f !important;
+}
+body.omni-light-mode h1,
+body.omni-light-mode h2,
+body.omni-light-mode h3,
+body.omni-light-mode h4,
+body.omni-light-mode .omni-feature-info h3,
+body.omni-light-mode .omni-home-dashboard-card h3,
+body.omni-light-mode .omni-subpage-banner h2,
+body.omni-light-mode .omni-arcade-title,
+body.omni-light-mode .omni-shop-toolbar h3 {
+  color: #172a43 !important;
+  text-shadow: none !important;
+}
+body.omni-light-mode .content p,
+body.omni-light-mode .content li,
+body.omni-light-mode .content small,
+body.omni-light-mode .content label,
+body.omni-light-mode .omni-home-dashboard-hint,
+body.omni-light-mode .omni-home-dashboard-empty,
+body.omni-light-mode .omni-periodic-goal-description,
+body.omni-light-mode .omni-periodic-history-card small,
+body.omni-light-mode .omni-arcade-statistics-note,
+body.omni-light-mode .omni-arcade-stat-detail,
+body.omni-light-mode .omni-profile-preview-note,
+body.omni-light-mode .omni-accessibility-field,
+body.omni-light-mode .omni-accessibility-check {
+  color: #465a72 !important;
+}
+body.omni-light-mode .omni-eyebrow,
+body.omni-light-mode .omni-section-label,
+body.omni-light-mode .omni-home-dashboard-card-label,
+body.omni-light-mode .omni-periodic-goal-progress-copy span {
+  color: var(--neon-blue, #2877ad) !important;
+}
+body.omni-light-mode input,
+body.omni-light-mode textarea,
+body.omni-light-mode select,
+body.omni-light-mode .omni-arcade-search,
+body.omni-light-mode .omni-arcade-category,
+body.omni-light-mode .omni-saved-outfits-form input {
+  border-color: #b9c9dc !important;
+  background: #ffffff !important;
+  color: #172a43 !important;
+  color-scheme: light;
+}
+body.omni-light-mode input::placeholder,
+body.omni-light-mode textarea::placeholder {
+  color: #70849b !important;
+}
+body.omni-light-mode .menu-btn,
+body.omni-light-mode .nav-item,
+body.omni-light-mode .omni-home-dashboard-shortcut,
+body.omni-light-mode .omni-home-dashboard-chip,
+body.omni-light-mode .omni-home-dashboard-link,
+body.omni-light-mode .omni-arcade-statistics-refresh,
+body.omni-light-mode .omni-arcade-reset,
+body.omni-light-mode .omni-arcade-recent-button,
+body.omni-light-mode .omni-periodic-missions button {
+  border-color: #c4d2e2 !important;
+  background: #edf3fa !important;
+  color: #203c5a !important;
+}
+body.omni-light-mode .omni-home-dashboard-primary,
+body.omni-light-mode .omni-save-current-outfit {
+  background: linear-gradient(110deg,#d9f3fb,#e9e4ff) !important;
+  border-color: #9dc9dc !important;
+  color: #16344d !important;
+}
+body.omni-light-mode .omni-wheel-machine-card,
+body.omni-light-mode .omni-wheel-mode-card,
+body.omni-light-mode .omni-wheel-daily-card {
+  color: #243a54 !important;
+}
+body.omni-light-mode .omni-periodic-goal.is-complete {
+  background: #fff9e8 !important;
+  border-color: #e6ca82 !important;
+}
+body.omni-light-mode .omni-periodic-goal-badge,
+body.omni-light-mode .omni-arcade-stat-record strong,
+body.omni-light-mode .omni-home-dashboard-balance strong {
+  color: #805a10 !important;
+}
+body.omni-light-mode .omni-accessibility-panel {
+  background: #ffffff !important;
+  color: #1b2b42 !important;
+}
+body.omni-light-mode .omni-accessibility-heading h2 {
+  color: #1d5e91 !important;
+}
+body.omni-light-mode #omni-accessibility-toggle {
+  background: #eaf1f8 !important;
+  color: #233e59 !important;
+}
+body.omni-light-mode .omni-feature-art,
+body.omni-light-mode .omni-subpage-banner-art,
+body.omni-light-mode .omni-hero-decoration {
+  filter: saturate(.88);
+}
+body.omni-light-mode #crt-overlay {
+  opacity: .18;
+}
+body.omni-light-mode #matrix-canvas-container {
+  opacity: .2;
+}
+body.omni-light-mode .omni-arcade-guide {
+  background: #f6f9fd !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.omni-light-mode *,
+  body.omni-light-mode *::before,
+  body.omni-light-mode *::after {
+    scroll-behavior: auto !important;
+  }
+}
