@@ -38,6 +38,7 @@
   <link rel="stylesheet" href="./omni-home-dashboard.css">
   <link rel="stylesheet" href="./omni-shop-wishlist.css">
   <link rel="stylesheet" href="./omni-saved-outfits.css">
+  <link rel="stylesheet" href="./omni-shop-history.css">
   <link rel="stylesheet" href="./omni-profile-preview.css">
   <link rel="stylesheet" href="./omni-accessibility.css">
   <link rel="stylesheet" href="./omni-arcade-guides.css">
@@ -1745,6 +1746,16 @@
   <div id="profile-gallery-shop-grid" class="shop-cosmetic-grid omni-shop-grid"></div>
  </section>
 
+ <section id="omni-purchase-history" class="omni-purchase-history" aria-labelledby="omni-purchase-history-title">
+  <div class="omni-purchase-history-heading">
+   <h3 id="omni-purchase-history-title">🧾 Historique des achats</h3>
+   <span id="omni-purchase-history-count" class="omni-purchase-history-count">0 / 40 achats</span>
+  </div>
+  <p class="omni-purchase-history-intro">Retrouve les cosmétiques et extensions que tu as réellement débloqués. Cet historique privé est local à cet appareil et ne modifie pas ton inventaire.</p>
+  <ul id="omni-purchase-history-list" class="omni-purchase-history-list" aria-live="polite"></ul>
+  <button id="omni-purchase-history-clear" class="omni-purchase-history-clear" type="button" disabled>Effacer l’historique</button>
+  <p id="omni-purchase-history-status" class="omni-purchase-history-status" role="status">Les rééquipements d’objets possédés ne sont pas enregistrés comme de nouveaux achats.</p>
+ </section>
  <div class="omni-shop-footer-card">
   <span>◈</span>
   <div><strong>Une collection qui évolue avec toi</strong><p>Les objets achetés restent enregistrés sur cet appareil. Tes découvertes et récompenses sont réunies dans le Codex OMNI.</p></div>
@@ -1888,6 +1899,7 @@
   <script src="omni-home-dashboard.js"></script>
   <script src="omni-shop-wishlist.js"></script>
 <script src="omni-saved-outfits.js"></script>
+<script src="omni-shop-history.js"></script>
 <script src="omni-profile-preview.js"></script>
 <script src="omni-accessibility.js"></script>
 <script src="omni-arcade-guides.js"></script>
