@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -22,6 +22,7 @@ const platformCommunityGate = readFileSync("supabase/migrations/20261212150442_o
 const platformStaffNotifications = readFileSync("supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "utf8");
 const platformPolicyConsolidation = readFileSync("supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "utf8");
 const platformIndexPrivacy = readFileSync("supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "utf8");
+const platformRlsHelper = readFileSync("supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "utf8");
 const platformJs = readFileSync("omni-platform.js", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
@@ -250,6 +251,8 @@ assert.ok(platformStaffNotifications.includes("omni_suspensions_staff_read") && 
 assert.ok(platformPolicyConsolidation.includes("omni_messages_update_policy"), "La consolidation des politiques de modification des messages est absente.");
 assert.ok(platformIndexPrivacy.includes("omni_friend_challenges_creator_idx") && platformIndexPrivacy.includes("omni_reports_reporter_idx"), "Les index des relations sociales ne sont pas inclus.");
 assert.ok(platformIndexPrivacy.includes("using (user_id = (select auth.uid()))") && platformIndexPrivacy.includes("omni_scores_read"), "Les scores non vérifiés et les inscriptions aux défis doivent rester privés par compte.");
+assert.ok(platformRlsHelper.includes("revoke execute on function public.rls_auto_enable() from public, anon, authenticated"), "L’exécution API du helper RLS système doit être révoquée.");
+
 assert.ok(presenceJs.includes("OMNI_SUPABASE_CLIENT_PROMISE") && presenceJs.includes("@2.120.0"), "La présence doit réutiliser le client Supabase commun et une version épinglée.");
 assert.ok(html.includes('id="omni-community-runtime-status"') && platformJs.includes("function setCommunityStatus"), "Le statut accessible du flux communautaire est absent.");
 assert.ok(enhancementCss.includes("omni-account-orb") && enhancementCss.includes("@keyframes omniCommunityEnter") && enhancementCss.includes("@media (prefers-reduced-motion: reduce)"), "Les animations du compte et de la communauté ou la réduction des mouvements sont absentes.");
