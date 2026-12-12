@@ -124,7 +124,12 @@
       ".omni-profile-level-panel", ".omni-profile-level-home", ".omni-profile-level-points",
       ".omni-arcade-guide", ".omni-wheel-machine-card", ".omni-wheel-rewards-card",
       ".omni-wheel-premium-card", ".omni-subpage-banner", ".omni-points-balance-card",
-      ".omni-codex-stats article"
+      ".omni-codex-stats article", ".omni-social-card", ".omni-community-topic-card",
+      ".omni-feature-info", ".omni-feature-art", ".omni-stat-card", ".omni-shop-panel",
+      ".omni-presence-panel", ".omni-community-access-card", ".omni-local-notice",
+      ".omni-account-empty", ".omni-game-stats", ".omni-game-status",
+      ".omni-periodic-section", ".omni-booster-side-card", ".omni-simon-score-card",
+      ".omni-maze-stat", ".omni-math-stat", ".omni-logic-stat"
     ].join(",");
     const items = [];
     if (root.matches && root.matches(selector)) items.push(root);
@@ -282,8 +287,8 @@
     document.addEventListener("omni:game-win", event => {
       const detail = event && event.detail || {};
       const target = typeof detail.targetId === "string" ? document.getElementById(detail.targetId.slice(0, 80)) : document.querySelector(".omni-game-panel.active") || document.getElementById("page-arcade");
+      // play("confetti") déclenche déjà les particules : ne pas doubler l’effet.
       play("confetti", target);
-      if (!isReduced()) emitParticles(target, "confetti");
     });
     document.addEventListener("omni:game-step", event => {
       const detail = event && event.detail || {};
