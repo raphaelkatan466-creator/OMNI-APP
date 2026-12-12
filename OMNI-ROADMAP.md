@@ -73,7 +73,7 @@ Après développement :
 - [ ] Moderniser le tableau de bord d'accueil sans retirer les raccourcis existants.
 - [ ] Afficher un message de bienvenue personnalisé.
 - [ ] Afficher profil, avatar et solde de Points OMNI.
-- [ ] Afficher les dernières activités.
+- [x] Afficher un historique local des activités importantes : jeux lancés, améliorations et achats confirmés, missions réclamées, découvertes, cartes, capsules, notes privées et mises à jour du profil.
 - [ ] Ajouter « Reprendre ma partie ».
 - [ ] Ajouter les nouveautés et annonces.
 - [ ] Ajouter les jeux populaires et favoris.
