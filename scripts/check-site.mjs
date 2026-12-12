@@ -287,6 +287,11 @@ function readLiteralDeclaration(name, kind = "array") {
   return JSON.parse(JSON.stringify(runInNewContext("(" + match[1] + ")", {})));
 }
 
+assert.ok(
+  js.includes('pizzas: 0, clickPower: 1, pizzasPerSec: 0, omniPoints: 0'),
+  "Les valeurs initiales du clicker et des Points OMNI doivent rester inchangées."
+);
+
 const expectedShopOffers = [
   [1,15,1,0],[2,50,0,1],[3,150,2,0],[4,500,0,5],
   [5,1200,6,0],[6,3200,0,15],[7,8000,25,0],[8,22000,0,70],
@@ -377,8 +382,8 @@ const dailyContractSource = js.slice(dailyContractStart, dailyContractEnd + 2);
 const createDailyContracts = runInNewContext("(" + dailyContractSource + ")", {});
 const dailyContracts = JSON.parse(JSON.stringify(createDailyContracts("2026-12-12")));
 assert.deepEqual(
-  dailyContracts.map(item => [item.id,item.reward]),
-  [["pizza",15],["dilemma",20],["explore",20]],
+  dailyContracts.map(item => [item.id,item.target,item.reward]),
+  [["pizza",20,15],["dilemma",1,20],["explore",3,20]],
   "Les récompenses des trois contrats quotidiens doivent rester à 15, 20 et 20 Points OMNI."
 );
 assert.ok(dailyContracts.every(item => Number.isSafeInteger(item.target) && item.target > 0), "Les objectifs quotidiens doivent rester positifs et entiers.");
