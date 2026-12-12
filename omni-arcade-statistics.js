@@ -114,7 +114,8 @@
     const grid=el("div","omni-arcade-statistics-grid");grid.setAttribute("aria-live","polite");
     const note=el("p","omni-arcade-statistics-note","");
     root.append(top,summary,grid,note);
-    heading.insertAdjacentElement("afterend",root);
+    const anchor=menu.querySelector(".omni-arcade-discovery")||heading;
+    anchor.insertAdjacentElement("afterend",root);
     function render(){
       const report=buildReport(safeRead);
       summary.replaceChildren();grid.replaceChildren();
