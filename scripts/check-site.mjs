@@ -17,10 +17,10 @@ const robots = readFileSync("robots.txt", "utf8");
 const sitemap = readFileSync("sitemap.xml", "utf8");
 const verification = readFileSync("googleb4eb5c2ae843f.html", "utf8").trim();
 
-const pageSectionIds = [...html.matchAll(/<section\\b[^>]*\\bid="(page-[a-z0-9-]+)"/g)].map(match => match[1]);
+const pageSectionIds = [...html.matchAll(/<section\b[^>]*\bid="(page-[a-z0-9-]+)"/g)].map(match => match[1]);
 assert.ok(pageSectionIds.length > 0, "Les pages principales doivent exister.");
 assert.equal(new Set(pageSectionIds).size, pageSectionIds.length, "Aucun identifiant de page principale ne doit être dupliqué.");
-const primaryNavigation = html.match(/<nav class="bottom-nav"[\\s\\S]*?<\\/nav>/);
+const primaryNavigation = html.match(/<nav class="bottom-nav"[\s\S]*?<\/nav>/);
 assert.ok(primaryNavigation, "La navigation principale doit exister.");
 const navigationIds = [...primaryNavigation[0].matchAll(/id="btn-([a-z0-9-]+)"/g)].map(match => "page-" + match[1]).sort();
 assert.deepEqual(navigationIds, [...pageSectionIds].sort(), "Chaque page doit apparaître une seule fois dans la navigation, sans lien orphelin ni page oubliée.");
@@ -28,7 +28,7 @@ assert.equal((html.match(/id="card-collection-grid"/g) || []).length, 0, "La gri
 assert.ok(html.includes("filtrerCodex('collection')") && html.includes("Ouvrir les collections"), "La page des boosters doit proposer un raccourci direct vers la collection centralisée du Codex.");
 assert.ok(html.includes("15 mini-jeux disponibles.") && !html.includes("14 mini-jeux disponibles."), "Le nombre de mini-jeux affiché doit être cohérent partout.");
 assert.equal((primaryNavigation[0].match(/class="omni-more-nav-group"/g) || []).length, 6, "Les autres rubriques doivent être rangées dans six familles compréhensibles.");
-assert.ok(html.includes("MON ESPACE PERSONNEL") || html.includes("Mon espace personnel"), "Le groupe de navigation personnel doit être explicite.");
+assert.ok(html.includes("Mon espace personnel"), "Le groupe de navigation personnel doit être explicite.");
 
 const platformMigration = readFileSync("supabase/migrations/20261212150124_omni_platform_v1.sql", "utf8");
 const platformMessageValidation = readFileSync("supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "utf8");
@@ -503,6 +503,13 @@ assert.ok(
   globalSearchApi.searchCatalog("sauvegarde cloud").some(item => item.id === "account"),
   "La recherche doit retrouver les raccourcis de compte et de sauvegarde."
 );
+const accountSearchEntry = globalSearchApi.searchCatalog("sauvegarde cloud").find(item => item.id === "account");
+assert.equal(accountSearchEntry.tab, "profile", "Le raccourci de compte doit ouvrir la page Profil, où se trouve le formulaire de compte.");
+const backupSearchEntry = globalSearchApi.catalog.find(item => item.id === "backup");
+assert.equal(backupSearchEntry.tab, "profile", "Le raccourci de sauvegarde doit ouvrir la page Profil.");
+const trophiesSearchEntry = globalSearchApi.catalog.find(item => item.id === "trophies");
+assert.equal(trophiesSearchEntry.tab, "progression", "Le raccourci trophées doit ouvrir la page Progression.");
+
 assert.ok(globalSearchApi.searchCatalog("mon profil").some(item => item.tab === "profile"), "La recherche doit ouvrir la page Mon profil.");
 assert.ok(globalSearchApi.searchCatalog("progression").some(item => item.tab === "progression"), "La recherche doit ouvrir la page Progression.");
 
