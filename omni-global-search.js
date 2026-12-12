@@ -9,7 +9,7 @@
     { type: "page", id: "clicker", tab: "clicker", title: "Pizza Clicker", icon: "🍕", description: "Clics, pizzas, améliorations et production.", keywords: "pizza cliquer boutique production upgrades" },
     { type: "page", id: "arcade", tab: "arcade", title: "Arcade Hub", icon: "🕹️", description: "Tous les mini-jeux et les défis.", keywords: "jeux jeux video jouer" },
     { type: "page", id: "community", tab: "community", title: "Communauté", icon: "🌐", description: "Espace communautaire et amis, accès protégé.", keywords: "amis messages salon social" },
-    { type: "page", id: "cards", tab: "cards", title: "Cartes rares", icon: "🎴", description: "Boosters et cartes à collectionner.", keywords: "collection cartes booster collectionneur" },
+    { type: "page", id: "cards", tab: "cards", title: "Boosters de cartes", icon: "🎴", description: "Ouvre un booster et choisis une nouvelle carte à ajouter au Codex.", keywords: "cartes rares collection cartes booster collectionneur" },
     { type: "page", id: "pets", tab: "pets", title: "Cyber-Bot", icon: "🤖", description: "Compagnon numérique en mode démonstration.", keywords: "robot assistant bot" },
     { type: "page", id: "sandbox", tab: "sandbox", title: "Créatif & Chill", icon: "🎨", description: "Pixel art, dessin et outils créatifs.", keywords: "dessin peinture graffiti pixel art création" },
     { type: "page", id: "dilemme", tab: "dilemme", title: "Dilemmes", icon: "⚖️", description: "Questions et choix amusants.", keywords: "question choix vote dilemme" },
