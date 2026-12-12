@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -46,6 +46,8 @@ const accessibilityJs = readFileSync("omni-accessibility.js", "utf8");
 const accessibilityCss = readFileSync("omni-accessibility.css", "utf8");
 const arcadeGuidesJs = readFileSync("omni-arcade-guides.js", "utf8");
 const arcadeGuidesCss = readFileSync("omni-arcade-guides.css", "utf8");
+const savedOutfitsJs = readFileSync("omni-saved-outfits.js", "utf8");
+const savedOutfitsCss = readFileSync("omni-saved-outfits.css", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -869,3 +871,73 @@ for (const id of Object.keys(guidesApi.guides)) {
   assert.ok(html.includes('id="omni-game-' + id + '"'), "Panneau de jeu absent pour le guide : " + id);
 }
 console.log("OMNI-APP : réglages de confort, historique des pages et douze guides Arcade vérifiés.");
+
+
+// TENUES SAUVEGARDÉES — combinaisons cosmétiques déjà possédées, sans achat ni monnaie.
+assert.ok(html.includes('href="./omni-saved-outfits.css"') && html.includes('<script src="omni-saved-outfits.js"></script>'), "Le module de tenues doit être chargé.");
+for (const id of ["omni-saved-outfits","omni-outfit-name","omni-save-current-outfit","omni-outfits-list","omni-outfits-status"]) assert.ok(html.includes('id="' + id + '"'), "Contrôle des tenues absent : " + id);
+assert.ok(savedOutfitsCss.includes(".omni-outfit-card") && savedOutfitsCss.includes("@media(max-width:560px)"), "Les tenues doivent être adaptées aux écrans mobiles.");
+assert.ok(!savedOutfitsJs.includes("omniPoints") && !savedOutfitsJs.includes("acheterCosmetique") && !savedOutfitsJs.includes("cost"), "Les tenues ne doivent ni acheter d’objets ni modifier les Points OMNI ou les prix.");
+assert.ok(!savedOutfitsJs.includes("innerHTML"), "Les noms des tenues doivent être rendus comme du texte.");
+
+const outfitsSandbox = { window: {}, document: { readyState: "loading", addEventListener() {}, getElementById() { return null; } } };
+runInNewContext(savedOutfitsJs, outfitsSandbox);
+const outfitsApi = outfitsSandbox.window.OMNI_SAVED_OUTFITS_API;
+assert.ok(outfitsApi && outfitsApi.version === 1 && outfitsApi.maxOutfits === 8, "L’API des tenues doit limiter la collection à huit éléments.");
+const ownedForOutfits = { unlockedSkins:["🍕","👑"], unlockedEffects:["cyan","fire"], unlockedThemes:["midnight","nebula"], unlockedAvatars:["🤖","🦊"] };
+const outfitsNormalized = outfitsApi.normalizeOutfits([
+  {id:"one",name:"  Neon  ",createdAt:123,cosmetics:{skins:"👑",effects:"fire",themes:"nebula",avatars:"🦊"}},
+  {id:"one",name:"Doublon",cosmetics:{skins:"🍕",effects:"cyan",themes:"midnight",avatars:"🤖"}},
+  {id:"bad",name:"Non débloqué",cosmetics:{skins:"locked",effects:"cyan",themes:"midnight",avatars:"🤖"}},
+  null
+], ownedForOutfits);
+assert.deepEqual(JSON.parse(JSON.stringify(outfitsNormalized)), [
+  {id:"one",name:"Neon",createdAt:123,cosmetics:{skins:"👑",effects:"fire",themes:"nebula",avatars:"🦊"}}
+], "Les tenues doivent être normalisées, dédupliquées et limitées aux objets possédés.");
+const outfitSnapshot = outfitsApi.createOutfitSnapshot({...ownedForOutfits,activeSkin:"👑",activeEffect:"fire",activeTheme:"nebula",userAvatar:"🦊"},"A".repeat(40),"outfit-123",456);
+assert.equal(outfitSnapshot.name.length,24);
+assert.equal(outfitSnapshot.cosmetics.avatars,"🦊");
+assert.equal(outfitsApi.createOutfitSnapshot({...ownedForOutfits,activeSkin:"locked",activeEffect:"fire",activeTheme:"nebula",userAvatar:"🦊"},"Invalid","outfit-invalid",456),null);
+const tooManyOutfits = Array.from({length:10},(_,i)=>({id:"outfit-"+i,name:"Tenue "+i,createdAt:i+1,cosmetics:{skins:"🍕",effects:"cyan",themes:"midnight",avatars:"🤖"}}));
+assert.equal(outfitsApi.normalizeOutfits(tooManyOutfits,ownedForOutfits).length,8,"La limite de huit tenues doit être respectée.");
+
+const applyCalls = [];
+const appState = {...ownedForOutfits,activeSkin:"🍕",activeEffect:"cyan",activeTheme:"midnight",userAvatar:"🤖",profileImage:"",lastSavedAt:1};
+outfitsSandbox.window.OMNI_STATE = appState;
+outfitsSandbox.window.equiperCosmetique = (category,id,persist) => {
+  applyCalls.push([category,id,persist]);
+  appState[({skins:"activeSkin",effects:"activeEffect",themes:"activeTheme",avatars:"userAvatar"})[category]] = id;
+  return true;
+};
+let outfitSaveCount = 0;
+outfitsSandbox.window.sauvegarderDonnees = () => { outfitSaveCount++; return true; };
+outfitsSandbox.window.appliquerThemeOMNI = () => {};
+outfitsSandbox.window.actualiserAvatarProfil = () => {};
+outfitsSandbox.window.actualiserGalerieProfil = () => {};
+outfitsSandbox.window.genererBoutiqueCosmetique = () => {};
+assert.equal(outfitsApi.applyOutfit(outfitSnapshot),true);
+assert.equal(appState.activeSkin,"👑");
+assert.equal(appState.activeEffect,"fire");
+assert.equal(appState.activeTheme,"nebula");
+assert.equal(appState.userAvatar,"🦊");
+assert.equal(outfitSaveCount,1,"Une tenue complète doit être sauvegardée en une seule opération.");
+
+const previousWindow = outfitsSandbox.window;
+const previousDocument = outfitsSandbox.document;
+const failedState = {...ownedForOutfits,activeSkin:"🍕",activeEffect:"cyan",activeTheme:"midnight",userAvatar:"🤖",profileImage:"",lastSavedAt:7};
+outfitsSandbox.window = {
+  OMNI_STATE: failedState,
+  equiperCosmetique(category,id) { this.OMNI_STATE[({skins:"activeSkin",effects:"activeEffect",themes:"activeTheme",avatars:"userAvatar"})[category]] = id; return true; },
+  sauvegarderDonnees() { return false; },
+  appliquerThemeOMNI() {}, actualiserAvatarProfil() {}, actualiserGalerieProfil() {}, genererBoutiqueCosmetique() {}
+};
+outfitsSandbox.document = {getElementById() {return null;}};
+assert.equal(outfitsApi.applyOutfit(outfitSnapshot),false,"Une tenue ne doit pas rester appliquée si la sauvegarde échoue.");
+assert.equal(failedState.activeSkin,"🍕");
+assert.equal(failedState.activeEffect,"cyan");
+assert.equal(failedState.activeTheme,"midnight");
+assert.equal(failedState.userAvatar,"🤖");
+outfitsSandbox.window = previousWindow;
+outfitsSandbox.document = previousDocument;
+
+console.log("OMNI-APP : tenues locales, validation des objets possédés et restauration après échec vérifiés.");
