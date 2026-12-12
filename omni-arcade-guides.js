@@ -79,6 +79,12 @@
       goal: "Éteins toutes les cases lumineuses de la grille.",
       controls: "Sélectionne une case : elle change d’état avec ses voisines orthogonales. Tu peux annuler ton dernier coup.",
       tip: "Regarde les rangées et colonnes encore allumées avant de choisir la prochaine case."
+    },
+    platformer: {
+      title: "OMNI Jump",
+      goal: "Récupère toutes les étoiles du niveau puis atteins le portail violet pour passer au niveau suivant.",
+      controls: "Utilise les flèches ou A et D pour te déplacer, Espace ou la flèche du haut pour sauter. Sur téléphone, maintiens les boutons tactiles gauche/droite et appuie sur saut.",
+      tip: "Observe la hauteur des plateformes et relâche le bouton de saut entre deux sauts pour éviter de repartir automatiquement."
     }
   });
 
