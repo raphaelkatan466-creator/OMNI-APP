@@ -192,7 +192,8 @@ Après développement :
 
 ## 6. Missions, défis et événements
 
-- [ ] Ajouter un calendrier des événements.
+- [x] Ajouter un calendrier local des défis hebdomadaires et mensuels, navigable sur six mois, avec activité archivée et dates de renouvellement.
+- [ ] Ajouter un calendrier d'événements spéciaux datés et d'annonces officielles.
 - [ ] Ajouter événements hebdomadaires et mensuels.
 - [ ] Ajouter défis individuels.
 - [ ] Ajouter défis communautaires après ouverture sécurisée de la communauté.
@@ -678,3 +679,14 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Profil : événement de niveau supérieur déclenché uniquement lorsqu'un nouveau niveau est effectivement atteint.
 - [x] Tests statiques ajoutés pour vérifier les événements, les cibles et l'ordre sauvegarde puis révélation.
 - [ ] Vérifier manuellement chaque effet sur navigateur, ordinateur et téléphone.
+
+
+## Journal d'avancement — calendrier des défis
+
+- [x] Ajout d'une vue mensuelle des périodes de défis hebdomadaires et mensuels sur l'accueil.
+- [x] Navigation entre le mois courant et les cinq mois précédents ; aucun affichage d'événement futur inventé.
+- [x] Marqueurs pour la semaine active, aujourd'hui, les périodes archivées et les badges déjà obtenus.
+- [x] Affichage des dates de renouvellement hebdomadaire et mensuel, calculées en heure locale.
+- [x] Le calendrier lit uniquement l'historique local des défis : il n'ajoute aucune récompense, aucun Point OMNI et aucun événement fictif.
+- [x] Tests automatisés des dates, limites de navigation, marqueurs historiques et renouvellements.
+- [ ] Vérifier manuellement le calendrier sur téléphone, tablette et ordinateur.
