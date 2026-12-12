@@ -4102,7 +4102,7 @@ window.addEventListener("pagehide", () => {
 ========================================== */
 
 // Jeux actuellement programmés
-const omniJeuxDisponibles = ["simon", "snake", "memory", "reflex", "pong", "2048", "morpion", "space", "quiz", "word", "maze", "math", "logic"];
+const omniJeuxDisponibles = ["simon", "snake", "memory", "reflex", "pong", "2048", "morpion", "space", "quiz", "word", "maze", "math", "logic", "slide"];
 
 
 
@@ -4160,6 +4160,7 @@ function ouvrirMiniJeu(nom) {
     dessinerSpaceDodger(false);
   }
   if (nom === "quiz") initialiserQuiz();
+  if (nom === "slide" && typeof window.initialiserPuzzleGlissant === "function") window.initialiserPuzzleGlissant();
 }
 
 

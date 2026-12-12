@@ -79,6 +79,12 @@
       goal: "Éteins toutes les cases lumineuses de la grille.",
       controls: "Sélectionne une case : elle change d’état avec ses voisines orthogonales. Tu peux annuler ton dernier coup.",
       tip: "Regarde les rangées et colonnes encore allumées avant de choisir la prochaine case."
+    },
+    slide: {
+      title: "Puzzle Glissant",
+      goal: "Range les tuiles de 1 au dernier nombre en laissant la case vide en bas à droite.",
+      controls: "Sélectionne une tuile voisine de la case vide ou utilise les flèches du clavier. La taille 3 × 3 est plus accessible que la grille 4 × 4.",
+      tip: "Garde les tuiles proches de leur position finale et évite de défaire plusieurs fois le même déplacement."
     }
   });
 

@@ -80,7 +80,7 @@ Après développement :
 - [ ] Ajouter les défis et événements en cours.
 - [ ] Ajouter les récompenses disponibles.
 - [ ] Ajouter des raccourcis personnalisables.
-- [x] Ajouter une recherche générale locale couvrant les pages, raccourcis et treize mini-jeux, avec navigation clavier et recherche sans service externe.
+- [x] Ajouter une recherche générale locale couvrant les pages, raccourcis et quatorze mini-jeux, avec navigation clavier et recherche sans service externe.
 - [x] Ajouter un historique local des pages visitées, avec raccourcis sur l’accueil et effacement à la demande.
 - [ ] Améliorer la navigation mobile et les menus.
 - [ ] Uniformiser le comportement du bouton retour et des changements d'onglet.
@@ -162,8 +162,8 @@ Après développement :
 - [ ] Créer une page regroupant tous les jeux.
 - [x] Ajouter recherche, catégories et favoris (recherche Arcade, filtres par catégorie et favoris locaux).
 - [x] Ajouter une liste d'accès rapide aux quatre derniers jeux lancés.
-- [x] Ajouter un tableau Arcade de records et statistiques locales pour les treize jeux, sans inventer de résultats lorsque le jeu ne suit pas encore ces données.
-- [x] Ajouter une aide contextuelle (objectif, commandes, astuce) pour chacun des treize mini-jeux Arcade.
+- [x] Ajouter un tableau Arcade de records et statistiques locales pour les quatorze jeux, sans inventer de résultats lorsque le jeu ne suit pas encore ces données.
+- [x] Ajouter une aide contextuelle (objectif, commandes, astuce) pour chacun des quatorze mini-jeux Arcade.
 - [ ] Ajouter sauvegarde et reprise fiables.
 - [ ] Ajouter animations de victoire.
 - [ ] Ajouter réglages de son par jeu.
@@ -702,3 +702,19 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Préférences enregistrées localement, avec validation et valeurs par défaut pour les horaires.
 - [x] Tests automatisés des plages nocturnes, limites horaires, plage inactive et horaires invalides.
 - [ ] Vérifier manuellement la bascule et les heures sur téléphone et ordinateur.
+
+
+## Journal d’avancement — tranche autonome « Arcade & effets vivants » (12 décembre 2026)
+
+- [x] Ajouter un quatorzième mini-jeu, Puzzle Glissant, avec grilles 3×3 et 4×4.
+- [x] Générer les grilles depuis une suite de déplacements légaux afin de garantir leur solvabilité.
+- [x] Ajouter commandes clavier, commandes tactiles via sélection de tuiles, compteur de coups, parties, victoires et records locaux.
+- [x] Relier le jeu au menu Arcade, à la recherche générale, aux favoris/récents, aux guides, aux défis périodiques et au tableau des statistiques.
+- [x] Garder le jeu sans achat, sans coût et sans récompense en Points OMNI.
+- [x] Étendre les animations d’ambiance, de survol, de navigation et de cartes, tout en respectant les préférences de réduction du mouvement et le mode discret.
+- [x] Éviter le déclenchement en double des particules de confettis lors d’une victoire.
+- [x] Ajouter des contrôles automatisés de solvabilité, mouvements légaux, statistiques, intégration et animations.
+- [x] Réussir la validation GitHub Actions de cette branche (syntaxe JS et tests anti-régression).
+- [x] Remplacer le modèle générique de SECURITY.md par une procédure de signalement adaptée au dépôt et rappeler de garder les secrets hors du code.
+- [ ] Revue CodeQL de la branche.
+- [ ] Parcours manuel du nouveau jeu et de ses animations sur ordinateur et téléphone.

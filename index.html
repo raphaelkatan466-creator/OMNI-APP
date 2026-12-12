@@ -42,6 +42,7 @@
   <link rel="stylesheet" href="./omni-points-ledger.css">
   <link rel="stylesheet" href="./omni-motion.css">
   <link rel="stylesheet" href="./omni-logic-game.css">
+  <link rel="stylesheet" href="./omni-slide-puzzle.css">
   <link rel="stylesheet" href="./omni-universe-map.css">
   <link rel="stylesheet" href="./omni-notifications.css">
   <link rel="stylesheet" href="./omni-periodic-missions.css">
@@ -926,7 +927,7 @@
     </div>
     <h2 class="omni-arcade-title">ARCADE <span>HUB</span></h2>
     <p class="omni-arcade-subtitle">
-  13 mini-jeux disponibles. Des défis. Des records. À toi de jouer !
+  14 mini-jeux disponibles. Des défis. Des records. À toi de jouer !
 </p>
   </div>
 
@@ -935,7 +936,7 @@
 
     <div class="omni-arcade-menu-heading">
       <h3>🎮 CHOISIS TON MINI-JEU</h3>
-      <span>13 JEUX DISPONIBLES</span>
+      <span>14 JEUX DISPONIBLES</span>
     </div>
 
     <div class="omni-game-grid">
@@ -1028,6 +1029,12 @@
         <strong>PUZZLE LOGIQUE</strong>
         <span>Éteins toutes les cases avec le moins de coups possible.</span>
         <small>LOGIQUE • PUZZLE</small>
+      </button>
+      <button class="omni-game-card" type="button" onclick="ouvrirMiniJeu('slide')">
+        <span class="omni-game-icon">🔢</span>
+        <strong>PUZZLE GLISSANT</strong>
+        <span>Range les tuiles dans l'ordre avec le moins de coups possible.</span>
+        <small>PUZZLE • RÉFLEXION</small>
       </button>
 
     </div>
@@ -1353,6 +1360,33 @@
       </div>
       <p class="omni-logic-note">Record conservé localement. Pas de chronomètre, pas d’achat, aucun Point OMNI gagné ou dépensé.</p>
     </div>
+
+      <div id="omni-game-slide" class="omni-game-panel omni-slide-panel" hidden>
+        <h3>🔢 PUZZLE GLISSANT</h3>
+        <p class="omni-slide-intro">Range les nombres dans l'ordre, de gauche à droite et de haut en bas. La case vide sert à déplacer les tuiles voisines. Chaque grille est créée par des déplacements légaux : elle possède toujours une solution.</p>
+        <div class="omni-slide-toolbar">
+          <label for="omni-slide-size">TAILLE DU PUZZLE
+            <select id="omni-slide-size">
+              <option value="3" selected>3 × 3 • découverte</option>
+              <option value="4">4 × 4 • défi</option>
+            </select>
+          </label>
+        </div>
+        <div class="omni-slide-scoreboard" aria-label="Statistiques du Puzzle Glissant">
+          <div class="omni-slide-stat"><span>COUPS</span><strong id="omni-slide-moves">0</strong></div>
+          <div class="omni-slide-stat"><span>PARTIES</span><strong id="omni-slide-played">0</strong></div>
+          <div class="omni-slide-stat"><span>VICTOIRES</span><strong id="omni-slide-wins">0</strong></div>
+          <div class="omni-slide-stat"><span>RECORD</span><strong id="omni-slide-best">—</strong></div>
+        </div>
+        <div class="omni-slide-board-frame">
+          <div id="omni-slide-grid" class="omni-slide-grid" role="group" tabindex="0" aria-label="Plateau du Puzzle Glissant. Utilise les flèches du clavier ou sélectionne une tuile voisine de la case vide."></div>
+        </div>
+        <p id="omni-slide-status" class="omni-slide-status" role="status" aria-live="polite">Ouvre le jeu pour générer ta première grille.</p>
+        <div class="omni-slide-actions">
+          <button id="omni-slide-new" class="music-btn" type="button">↻ Nouvelle grille</button>
+        </div>
+        <p class="omni-slide-note">Tes statistiques restent sur cet appareil. Aucun achat, aucun coût et aucun Point OMNI gagné ou dépensé.</p>
+      </div>
 
     </div>
 
@@ -2141,6 +2175,7 @@
 <script src="omni-points-ledger.js"></script>
 <script src="omni-motion.js"></script>
 <script src="omni-logic-game.js"></script>
+<script src="omni-slide-puzzle.js"></script>
 <script src="omni-universe-map.js"></script>
 <script src="omni-notifications.js"></script>
 <script src="omni-periodic-missions.js"></script>

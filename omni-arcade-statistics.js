@@ -13,9 +13,10 @@
     word:{key:"omni_word_game_stats_v1",title:"Mot Mystère",icon:"🔤",label:"Meilleure série",shape:"word"},
     maze:{key:"omni_maze_stats_v1",title:"Labyrinthe Cyber",icon:"🧭",label:"Meilleur parcours",shape:"maze",lower:true},
     math:{key:"omni_math_game_stats_v1",title:"Calcul Mental",icon:"🧮",label:"Meilleur score",shape:"math"},
-    logic:{key:"omni_logic_grid_stats_v1",title:"Puzzle Logique",icon:"💠",label:"Meilleurs parcours",shape:"logic",lower:true}
+    logic:{key:"omni_logic_grid_stats_v1",title:"Puzzle Logique",icon:"💠",label:"Meilleurs parcours",shape:"logic",lower:true},
+    slide:{key:"omni_slide_puzzle_stats_v1",title:"Puzzle Glissant",icon:"🔢",label:"Meilleur parcours",shape:"slide",lower:true}
   });
-  const GAME_IDS=Object.freeze(["simon","snake","memory","reflex","pong","2048","morpion","space","quiz","word","maze","math","logic"]);
+  const GAME_IDS=Object.freeze(["simon","snake","memory","reflex","pong","2048","morpion","space","quiz","word","maze","math","logic","slide"]);
   function count(value){
     const n=Number(value);
     return Number.isSafeInteger(n)&&n>=0?n:0;
@@ -51,6 +52,15 @@
     });
     return {played,wins,bestMoves};
   }
+  function normalizeSlideStats(raw){
+    const s=object(raw)||{},played={},wins={},bestMoves={};
+    [3,4].forEach(size=>{
+      played[size]=count(s.played&&s.played[size]);
+      wins[size]=Math.min(played[size],count(s.wins&&s.wins[size]));
+      bestMoves[size]=record(s.bestMoves&&s.bestMoves[size]);
+    });
+    return {played,wins,bestMoves};
+  }
   function buildReport(readValue){
     const read=typeof readValue==="function"?readValue:()=>null;
     function readRecord(key){if(!key)return null;try{return record(read(key));}catch{return null;}}
@@ -59,6 +69,7 @@
     const maze=normalizeMazeStats(readJson(SOURCES.maze.key));
     const math=normalizeMathStats(readJson(SOURCES.math.key));
     const logic=normalizeLogicStats(readJson(SOURCES.logic.key));
+    const slide=normalizeSlideStats(readJson(SOURCES.slide.key));
     const games=GAME_IDS.map(id=>{
       const source=SOURCES[id];
       let best=readRecord(source.key),played=null,wins=null,recordText="Aucun record enregistré";
@@ -71,12 +82,20 @@
       }else if(id==="logic"){
         const candidates=[logic.bestMoves[3],logic.bestMoves[5]].filter(v=>v!==null);
         best=candidates.length?Math.min(...candidates):null;
+      }else if(id==="slide"){
+        const candidates=[slide.bestMoves[3],slide.bestMoves[4]].filter(v=>v!==null);
+        best=candidates.length?Math.min(...candidates):null;
       }
       if(id==="logic"){
         const parts=[3,5].filter(n=>logic.bestMoves[n]!==null).map(n=>n+"×"+n+" : "+logic.bestMoves[n]+" coups");
         recordText=parts.length?parts.join(" • "):"Aucun record enregistré";
         played=logic.played[3]+logic.played[5];
         wins=logic.wins[3]+logic.wins[5];
+      }else if(id==="slide"){
+        const parts=[3,4].filter(n=>slide.bestMoves[n]!==null).map(n=>n+"×"+n+" : "+slide.bestMoves[n]+" coups");
+        recordText=parts.length?parts.join(" • "):"Aucun record enregistré";
+        played=slide.played[3]+slide.played[4];
+        wins=slide.wins[3]+slide.wins[4];
       }else if(best!==null&&source.format){recordText=source.format(best);}
       const hasData=best!==null||(played!==null&&played>0);
       return {
@@ -165,7 +184,7 @@
   }
   window.OMNI_ARCADE_STATISTICS_API=Object.freeze({
     version:1,gameIds:GAME_IDS,normalizeWordStats,normalizeMazeStats,
-    normalizeMathStats,normalizeLogicStats,buildReport
+    normalizeMathStats,normalizeLogicStats,normalizeSlideStats,buildReport
   });
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();

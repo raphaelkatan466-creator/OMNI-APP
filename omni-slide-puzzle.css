@@ -1,0 +1,25 @@
+/* OMNI-APP — styles du Puzzle Glissant. */
+.omni-slide-panel{--omni-slide-accent:var(--neon-blue,#65eaff)}
+.omni-slide-intro{max-width:760px;margin:0 auto 18px;color:var(--text-secondary,#a9b8d5);line-height:1.6;text-align:center}
+.omni-slide-toolbar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px auto}
+.omni-slide-toolbar label{display:grid;gap:7px;color:var(--omni-slide-accent);font-size:11px;font-weight:900;letter-spacing:.08em;text-align:left}
+.omni-slide-toolbar select{min-width:190px;padding:10px 12px;border:1px solid rgba(103,232,249,.35);border-radius:12px;background:rgba(9,18,38,.9);color:#eafaff;font:inherit}
+.omni-slide-scoreboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:720px;margin:16px auto}
+.omni-slide-stat{display:grid;gap:6px;min-width:0;padding:12px;border:1px solid rgba(103,232,249,.17);border-radius:15px;background:linear-gradient(145deg,rgba(16,31,59,.82),rgba(22,18,51,.72));text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.omni-slide-stat span{color:#8fa4c5;font-size:10px;font-weight:900;letter-spacing:.08em}
+.omni-slide-stat strong{overflow-wrap:anywhere;color:#f0fbff;font-size:clamp(16px,3vw,23px);font-variant-numeric:tabular-nums}
+.omni-slide-board-frame{width:min(92vw,460px);margin:18px auto;padding:clamp(9px,2.4vw,16px);border:1px solid rgba(103,232,249,.32);border-radius:23px;background:radial-gradient(circle at 20% 5%,rgba(56,189,248,.14),transparent 42%),linear-gradient(145deg,rgba(10,22,47,.94),rgba(22,14,49,.94));box-shadow:0 18px 55px rgba(0,0,0,.24),0 0 34px rgba(56,189,248,.08),inset 0 1px 0 rgba(255,255,255,.08);animation:omniSlideFrameIn .6s cubic-bezier(.2,.8,.2,1) both}
+.omni-slide-grid{display:grid;grid-template-columns:repeat(var(--omni-slide-size,3),minmax(0,1fr));gap:clamp(5px,1.3vw,10px);width:100%;aspect-ratio:1;outline:none}
+.omni-slide-grid:focus-visible{border-radius:15px;outline:3px solid rgba(103,232,249,.75);outline-offset:5px}
+.omni-slide-tile{display:grid;place-items:center;min-width:0;min-height:0;aspect-ratio:1;padding:0;border:1px solid rgba(183,242,255,.38);border-radius:clamp(9px,2vw,16px);background:linear-gradient(145deg,rgba(48,103,158,.98),rgba(43,54,123,.98) 58%,rgba(78,48,141,.98));color:#f3fdff;font-size:clamp(23px,6.6vw,43px);font-weight:1000;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px rgba(5,12,35,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 17px rgba(0,0,0,.22),0 0 14px rgba(56,189,248,.1);cursor:pointer;transform-style:preserve-3d;transition:transform .18s ease,filter .18s ease,box-shadow .22s ease;animation:omniSlideTileIn .34s cubic-bezier(.2,.85,.25,1) calc(var(--omni-slide-index,0)*15ms) both}
+.omni-slide-tile:not(:disabled):hover{z-index:1;transform:translateY(-3px) rotateX(5deg) scale(1.035);filter:brightness(1.2);box-shadow:0 12px 25px rgba(0,0,0,.28),0 0 22px rgba(103,232,249,.25)}
+.omni-slide-tile:not(:disabled):active{transform:scale(.94)}
+.omni-slide-tile.is-empty,.omni-slide-tile:disabled{border:1px dashed rgba(103,232,249,.16);background:rgba(5,12,27,.42);box-shadow:inset 0 0 20px rgba(0,0,0,.2);cursor:default;animation:none}
+.omni-slide-status{max-width:720px;min-height:48px;margin:12px auto;padding:13px 15px;border:1px solid rgba(103,232,249,.18);border-radius:14px;background:rgba(12,25,48,.65);color:#c8e9ff;text-align:center;line-height:1.5}
+.omni-slide-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px auto}
+.omni-slide-note{max-width:720px;margin:12px auto;color:#8499bb;font-size:12px;line-height:1.55;text-align:center}
+@keyframes omniSlideFrameIn{from{opacity:0;transform:translateY(12px) scale(.97);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes omniSlideTileIn{0%{opacity:.3;transform:translateY(8px) scale(.9) rotateX(-9deg)}70%{opacity:1;transform:translateY(-2px) scale(1.025)}100%{transform:translateY(0) scale(1)}}
+@media(max-width:560px){.omni-slide-scoreboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.omni-slide-stat{padding:10px}.omni-slide-board-frame{width:min(94vw,420px)}.omni-slide-tile{font-size:clamp(20px,8vw,38px)}}
+@media(prefers-reduced-motion:reduce){.omni-slide-board-frame,.omni-slide-tile{animation:none!important;transition:none!important}}
+body.omni-reduce-motion .omni-slide-board-frame,body.omni-reduce-motion .omni-slide-tile{animation:none!important;transition:none!important}
