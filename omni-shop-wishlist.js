@@ -3,6 +3,13 @@
   "use strict";
   const STORAGE_KEY = "omni_shop_wishlist_v1";
   const CATEGORIES = new Set(["skins","effects","themes","avatars","gallery"]);
+  const GRID_IDS = {
+    skins: "pizza-skins-grid",
+    effects: "click-effects-grid",
+    themes: "theme-shop-grid",
+    avatars: "avatar-shop-grid",
+    gallery: "profile-gallery-shop-grid"
+  };
   let wishlist = new Set();
   let currentCategory = "skins";
   let filterOnly = false;
@@ -112,8 +119,8 @@
 
   function enhanceCategory(category) {
     if (!CATEGORIES.has(category)) return;
-    const config = window.OMNI_SHOP_CATEGORIES && window.OMNI_SHOP_CATEGORIES[category];
-    const grid = config && document.getElementById(config.gridId);
+    const gridId = GRID_IDS[category];
+    const grid = gridId ? document.getElementById(gridId) : null;
     if (!grid) return;
     grid.querySelectorAll(".omni-shop-cosmetic").forEach(updateCard);
     applyFilter();
