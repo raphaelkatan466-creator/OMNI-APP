@@ -731,3 +731,17 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Respecter la réduction du mouvement et ne donner aucun Point OMNI.
 - [x] Ajouter des tests automatisés du paquet, des paires, du mélange, des statistiques et de l’intégration.
 - [ ] Vérifier manuellement une partie complète sur ordinateur et téléphone.
+
+
+## Journal d’avancement — réorganisation générale des pages OMNI
+
+- [x] Séparer l’accueil, le profil et la progression en trois pages autonomes.
+- [x] Regrouper identité locale, compte cloud, galerie et sauvegarde dans Mon profil.
+- [x] Regrouper missions quotidiennes, défis périodiques, trophées, niveau et records dans Progression.
+- [x] Déplacer les statistiques Arcade hors du menu des jeux.
+- [x] Déplacer l’atelier graffiti privé de la Communauté vers Créatif & Chill.
+- [x] Regrouper la navigation « Plus » par familles fonctionnelles et conserver la Communauté derrière son accès protégé.
+- [x] Relier les nouvelles pages à la recherche, à l’historique de navigation, aux défis d’exploration et à la carte Univers.
+- [x] Clarifier les libellés afin de distinguer défis communautaires, progression personnelle, améliorations du Clicker et boutique cosmétique.
+- [x] Ajouter des tests d’intégration qui vérifient les 19 pages, l’absence de contenu complet dupliqué, les cibles de navigation et les modules déplacés.
+- [ ] Parcours manuel de chaque page sur téléphone, tablette et ordinateur.
