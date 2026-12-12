@@ -12,6 +12,7 @@ Les cinq migrations suivantes sont appliquées sur le projet et conservées dans
 4. `20261212151303_omni_staff_and_friend_notifications.sql` — droits de lecture réservés au staff et notification d’acceptation d’ami.
 5. `20261212151321_omni_message_update_policy_consolidation.sql` — politique RLS unique pour les modifications de messages.
 6. `20261212152323_omni_index_and_private_member_rows.sql` — index de clés étrangères et confidentialité des inscriptions aux défis / scores.
+7. `20261212152424_omni_restrict_system_rls_event_helper.sql` — retrait de l’exécution API directe du déclencheur système RLS ; l’événement reste actif.
 
 La base comporte cinq salons initiaux et trois défis hebdomadaires. Les listes de membres de défis et les scores non vérifiés sont privés par compte ; les index de clés étrangères ont été ajoutés pour les parcours sociaux. Les tables de profils, sauvegardes et membres sont vides tant qu’aucun utilisateur ne crée un compte.
 
