@@ -1483,6 +1483,17 @@ body[data-omni-theme] .omni-profile-gallery-photo-actions button:disabled {
 .omni-auth-submit:hover {transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 12px 28px rgba(59,130,246,.28)}
 .omni-auth-submit:active {transform:translateY(0) scale(.985)}
 .omni-auth-form .omni-auth-submit {grid-column:1/-1}
+.omni-auth-provider-divider {display:flex;align-items:center;gap:12px;margin:2px 0;color:#7187a4;font-size:10px;font-weight:850;letter-spacing:.18em}
+.omni-auth-provider-divider:before,.omni-auth-provider-divider:after {content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(125,170,220,.28),transparent)}
+.omni-auth-google-btn {
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;padding:10px 14px;
+  border:1px solid rgba(148,163,184,.32);border-radius:11px;color:#e5efff;background:rgba(15,23,42,.72);
+  font-weight:800;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.omni-auth-google-btn:before {content:"G";display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#fff;color:#4285f4;font-size:15px;font-weight:950}
+.omni-auth-google-btn:not(:disabled):hover {transform:translateY(-2px);border-color:rgba(96,165,250,.7);background:rgba(30,58,138,.24);box-shadow:0 10px 24px rgba(37,99,235,.16)}
+.omni-auth-google-btn:disabled {opacity:.55;cursor:not-allowed;filter:saturate(.6)}
+.omni-auth-provider-note {margin:0;color:#859ab6;font-size:11px;line-height:1.55}
 .omni-auth-reset {border:0;padding:8px 0;color:#7dd3fc;background:transparent;font-size:12px;font-weight:750;cursor:pointer}
 .omni-auth-reset:hover {color:#e0f2fe;text-decoration:underline}
 .omni-account-status,.omni-storage-status {min-height:22px;margin:12px 0 0;color:#b8cce4;font-size:12px;line-height:1.55}
@@ -1726,6 +1737,8 @@ body[data-omni-theme] .omni-profile-gallery-photo-actions button:disabled {
   .omni-privacy-card {padding:16px}
 }
 @media(prefers-reduced-motion:reduce) {
+  .omni-auth-google-btn {transition:none!important}
+  .omni-auth-google-btn:not(:disabled):hover {transform:none}
   .omni-privacy-hero,.omni-privacy-card {animation:none!important;transition:none!important}
   .omni-privacy-card:hover {transform:none}
 }
