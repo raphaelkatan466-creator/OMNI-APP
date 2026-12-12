@@ -247,6 +247,42 @@ const OMNI_BACKUP_FORMAT = "omni-app-backup";
 const OMNI_BACKUP_VERSION = 1;
 const OMNI_BACKUP_ROLLBACK_KEY = "omni_app_backup_before_import";
 
+function validerEnveloppeSauvegardeOMNI(enveloppe) {
+  if (
+    !enveloppe ||
+    typeof enveloppe !== "object" ||
+    Array.isArray(enveloppe) ||
+    enveloppe.format !== OMNI_BACKUP_FORMAT ||
+    enveloppe.version !== OMNI_BACKUP_VERSION ||
+    enveloppe.app !== "OMNI-APP"
+  ) {
+    throw new Error("Ce fichier n’est pas une sauvegarde OMNI-APP reconnue.");
+  }
+
+  const sauvegarde = enveloppe.save;
+  const tableauxRequis = [
+    "unlockedAvatars", "unlockedSkins", "unlockedEffects",
+    "unlockedThemes", "discoveries", "secrets", "capsules",
+    "profileGallery", "unlockedProfileSlots"
+  ];
+  if (
+    !sauvegarde ||
+    typeof sauvegarde !== "object" ||
+    Array.isArray(sauvegarde) ||
+    typeof sauvegarde.username !== "string" ||
+    !Number.isFinite(Number(sauvegarde.pizzas)) ||
+    Number(sauvegarde.pizzas) < 0 ||
+    !Number.isFinite(Number(sauvegarde.omniPoints)) ||
+    Number(sauvegarde.omniPoints) < 0 ||
+    !tableauxRequis.every(cle => Array.isArray(sauvegarde[cle])) ||
+    sauvegarde.profileGallery.length > 6
+  ) {
+    throw new Error("La sauvegarde est incomplète ou contient des données invalides.");
+  }
+
+  return sauvegarde;
+}
+
 function afficherStatutSauvegardeOMNI(message, erreur = false) {
   const statut = document.getElementById("omni-backup-status");
   if (!statut) return;
@@ -306,35 +342,7 @@ async function importerSauvegardeOMNI(event) {
 
     const contenu = await fichier.text();
     const enveloppe = JSON.parse(contenu);
-    if (
-      !enveloppe ||
-      enveloppe.format !== OMNI_BACKUP_FORMAT ||
-      enveloppe.version !== OMNI_BACKUP_VERSION ||
-      enveloppe.app !== "OMNI-APP"
-    ) {
-      throw new Error("Ce fichier n’est pas une sauvegarde OMNI-APP reconnue.");
-    }
-
-    const sauvegarde = enveloppe.save;
-    const tableauxRequis = [
-      "unlockedAvatars", "unlockedSkins", "unlockedEffects",
-      "unlockedThemes", "discoveries", "secrets", "capsules",
-      "profileGallery", "unlockedProfileSlots"
-    ];
-    if (
-      !sauvegarde ||
-      typeof sauvegarde !== "object" ||
-      Array.isArray(sauvegarde) ||
-      typeof sauvegarde.username !== "string" ||
-      !Number.isFinite(Number(sauvegarde.pizzas)) ||
-      Number(sauvegarde.pizzas) < 0 ||
-      !Number.isFinite(Number(sauvegarde.omniPoints)) ||
-      Number(sauvegarde.omniPoints) < 0 ||
-      !tableauxRequis.every(cle => Array.isArray(sauvegarde[cle])) ||
-      sauvegarde.profileGallery.length > 6
-    ) {
-      throw new Error("La sauvegarde est incomplète ou contient des données invalides.");
-    }
+    const sauvegarde = validerEnveloppeSauvegardeOMNI(enveloppe);
 
     const confirmation = window.confirm(
       "Importer cette sauvegarde va remplacer la progression actuellement enregistrée sur cet appareil. La sauvegarde actuelle sera conservée pour permettre une annulation. Continuer ?"
