@@ -134,3 +134,85 @@ body.omni-reduce-motion .omni-motion-loading,
 body.omni-reduce-motion .omni-motion-loading-dots::after {
   animation: none !important;
 }
+
+
+/* OMNI MOTION FX — deuxième palette d'effets : ripple, flip, glissement et niveaux. */
+.omni-motion-page{animation:omniPageWelcome calc(560ms * var(--omni-motion-speed,1)) cubic-bezier(.16,.78,.2,1) both}
+.omni-motion-reveal{animation-delay:var(--omni-motion-stagger,0ms)}
+.omni-motion-ripple{animation:omniTapRipple calc(720ms * var(--omni-motion-speed,1)) ease-out both}
+.omni-motion-slide{animation:omniSlideIn calc(620ms * var(--omni-motion-speed,1)) cubic-bezier(.18,.78,.2,1) both}
+.omni-motion-flip{transform-style:preserve-3d;backface-visibility:hidden;animation:omniFlipIn calc(760ms * var(--omni-motion-speed,1)) cubic-bezier(.2,.8,.2,1) both}
+.omni-motion-bounce{animation:omniBounceIn calc(680ms * var(--omni-motion-speed,1)) cubic-bezier(.2,1.35,.35,1) both}
+.omni-motion-wave{animation:omniWaveGlow calc(980ms * var(--omni-motion-speed,1)) ease-in-out both}
+.omni-motion-orbit{animation:omniOrbitTurn calc(860ms * var(--omni-motion-speed,1)) cubic-bezier(.2,.7,.25,1) both}
+.omni-motion-streak{position:relative;overflow:hidden}
+.omni-motion-streak::after{content:"";position:absolute;inset:-55% auto -55% -65%;width:34%;pointer-events:none;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);animation:omniStreakSweep calc(1350ms * var(--omni-motion-speed,1)) ease-out both}
+.omni-motion-success{animation:omniSuccessGlow calc(920ms * var(--omni-motion-speed,1)) ease-out both}
+.omni-motion-levelup{animation:omniLevelUp calc(1380ms * var(--omni-motion-speed,1)) cubic-bezier(.16,.82,.22,1) both}
+.omni-motion-zoom{animation:omniZoomIn calc(620ms * var(--omni-motion-speed,1)) cubic-bezier(.2,.8,.2,1) both}
+.omni-motion-sparkle{animation:omniSparkleFlash calc(820ms * var(--omni-motion-speed,1)) ease-out both}
+.omni-motion-confetti{animation:omniConfettiPop calc(1050ms * var(--omni-motion-speed,1)) cubic-bezier(.2,.8,.2,1) both}
+.omni-motion-ripple-host{position:relative;isolation:isolate}
+.omni-motion-ripple-host::after{content:"";position:absolute;z-index:2;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--omni-ripple-x,50%) var(--omni-ripple-y,50%),rgba(255,255,255,.42) 0%,rgba(125,211,252,.22) 15%,transparent 42%);transform:scale(.72);animation:omniRippleWash 720ms ease-out both}
+body.omni-motion-ready .omni-periodic-goal,
+body.omni-motion-ready .omni-periodic-history-card,
+body.omni-motion-ready .omni-notification-card,
+body.omni-motion-ready .omni-profile-level-panel,
+body.omni-motion-ready .omni-profile-level-home,
+body.omni-motion-ready .omni-profile-level-points,
+body.omni-motion-ready .omni-arcade-guide,
+body.omni-motion-ready .omni-wheel-machine-card,
+body.omni-motion-ready .omni-wheel-rewards-card,
+body.omni-motion-ready .omni-wheel-premium-card,
+body.omni-motion-ready .omni-subpage-banner,
+body.omni-motion-ready .omni-points-balance-card,
+body.omni-motion-ready .omni-codex-stats article{transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .25s ease}
+body.omni-motion-ready .omni-periodic-goal:hover,
+body.omni-motion-ready .omni-notification-card:hover,
+body.omni-motion-ready .omni-wheel-machine-card:hover,
+body.omni-motion-ready .omni-wheel-rewards-card:hover,
+body.omni-motion-ready .omni-wheel-premium-card:hover,
+body.omni-motion-ready .omni-codex-stats article:hover{transform:translateY(calc(-1 * var(--omni-motion-lift,7px)));box-shadow:var(--omni-motion-glow)}
+body.omni-motion-ready .omni-periodic-goal-track>span,
+body.omni-motion-ready .omni-profile-level-track>span,
+body.omni-motion-ready .omni-codex-progress>span,
+body.omni-motion-ready .omni-universe-progress>span{transition:width 900ms cubic-bezier(.2,.8,.2,1),background-color .45s ease,filter .45s ease}
+body.omni-motion-ready .omni-periodic-goal-badge,
+body.omni-motion-ready .omni-profile-level-icon,
+body.omni-motion-ready .omni-universe-zone-marker{transition:transform .4s cubic-bezier(.2,1.35,.35,1),filter .3s ease}
+body.omni-motion-ready .omni-periodic-goal:hover .omni-periodic-goal-badge,
+body.omni-motion-ready .omni-universe-zone:hover .omni-universe-zone-marker{transform:translateY(-3px) rotate(7deg) scale(1.08);filter:drop-shadow(0 0 12px rgba(125,211,252,.38))}
+@keyframes omniTapRipple{0%{transform:scale(1);filter:brightness(1)}45%{transform:scale(.955);filter:brightness(1.2)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes omniSlideIn{from{opacity:0;transform:translateX(-22px) scale(.99);filter:blur(2px)}to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
+@keyframes omniFlipIn{0%{opacity:.35;transform:perspective(900px) rotateY(-72deg) scale(.94)}65%{opacity:1;transform:perspective(900px) rotateY(8deg) scale(1.015)}100%{transform:perspective(900px) rotateY(0) scale(1)}}
+@keyframes omniBounceIn{0%{opacity:.4;transform:translateY(12px) scale(.86)}62%{opacity:1;transform:translateY(-5px) scale(1.045)}82%{transform:translateY(2px) scale(.99)}100%{transform:translateY(0) scale(1)}}
+@keyframes omniWaveGlow{0%,100%{filter:saturate(1);box-shadow:0 0 0 rgba(125,211,252,0)}45%{filter:saturate(1.35);box-shadow:0 0 26px rgba(125,211,252,.24)}}
+@keyframes omniOrbitTurn{0%{transform:rotate(-8deg) scale(.94)}55%{transform:rotate(6deg) scale(1.045)}100%{transform:rotate(0) scale(1)}}
+@keyframes omniStreakSweep{0%{left:-65%;opacity:0}18%{opacity:.8}100%{left:135%;opacity:0}}
+@keyframes omniSuccessGlow{0%{box-shadow:0 0 0 rgba(34,197,94,0);filter:brightness(1)}45%{box-shadow:0 0 30px rgba(34,197,94,.34);filter:brightness(1.12)}100%{box-shadow:0 0 0 rgba(34,197,94,0);filter:brightness(1)}}
+@keyframes omniLevelUp{0%{transform:scale(.9) rotate(-2deg);filter:brightness(1)}36%{transform:scale(1.055) rotate(1deg);filter:brightness(1.28) drop-shadow(0 0 18px rgba(250,204,21,.55))}72%{transform:scale(.99) rotate(-.3deg);filter:brightness(1.1)}100%{transform:scale(1) rotate(0);filter:brightness(1)}}
+@keyframes omniZoomIn{from{opacity:0;transform:scale(.88);filter:blur(2px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes omniSparkleFlash{0%,100%{filter:brightness(1);text-shadow:0 0 0 transparent}42%{filter:brightness(1.5);text-shadow:0 0 18px rgba(250,204,21,.7)}}
+@keyframes omniConfettiPop{0%{transform:scale(.92)}42%{transform:scale(1.045)}100%{transform:scale(1)}}
+@keyframes omniRippleWash{0%{opacity:.72;transform:scale(.65)}100%{opacity:0;transform:scale(1.65)}}
+@media(prefers-reduced-motion:reduce){
+  .omni-motion-page,.omni-motion-ripple,.omni-motion-slide,.omni-motion-flip,
+  .omni-motion-bounce,.omni-motion-wave,.omni-motion-orbit,.omni-motion-streak,
+  .omni-motion-success,.omni-motion-levelup,.omni-motion-zoom,.omni-motion-sparkle,
+  .omni-motion-confetti,.omni-motion-ripple-host::after{animation:none!important;transition:none!important}
+  .omni-motion-ripple-host::after{display:none!important}
+}
+body.omni-reduce-motion .omni-motion-page,
+body.omni-reduce-motion .omni-motion-ripple,
+body.omni-reduce-motion .omni-motion-slide,
+body.omni-reduce-motion .omni-motion-flip,
+body.omni-reduce-motion .omni-motion-bounce,
+body.omni-reduce-motion .omni-motion-wave,
+body.omni-reduce-motion .omni-motion-orbit,
+body.omni-reduce-motion .omni-motion-streak,
+body.omni-reduce-motion .omni-motion-success,
+body.omni-reduce-motion .omni-motion-levelup,
+body.omni-reduce-motion .omni-motion-zoom,
+body.omni-reduce-motion .omni-motion-sparkle,
+body.omni-reduce-motion .omni-motion-confetti{animation:none!important;transition:none!important}
+body.omni-reduce-motion .omni-motion-ripple-host::after{display:none!important}
