@@ -512,3 +512,8 @@ Le module omni-home-dashboard.js lit les données déjà disponibles sans modifi
 - mise en page responsive, commandes clavier/focus visibles et respect de prefers-reduced-motion.
 
 Les données affichées sont en lecture seule. Aucun prix, gain, récompense ou comportement économique n'est modifié. Les tests de normalisation et de lecture des données sont ajoutés à scripts/check-site.mjs ; la validation GitHub Actions doit être exécutée sur la pull request avant intégration.
+
+
+## Journal d'avancement — intégrité des sauvegardes
+
+La validation des fichiers de sauvegarde OMNI est centralisée dans `validerEnveloppeSauvegardeOMNI`, appelée par le vrai parcours d'import. Des tests isolés couvrent le format/version, les tableaux obligatoires, le pseudo, les nombres négatifs/non numériques, la limite de galerie et l'absence de mutation pendant la validation. Le parcours complet dans un navigateur (sélection de fichier, confirmation, écriture/annulation et restauration après rechargement) reste à tester manuellement ; le format de sauvegarde et les valeurs de progression ne sont pas modifiés.
