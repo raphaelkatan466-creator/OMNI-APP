@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "style.css", "script.js", "supabase/migrations/202612120001_omni_platform.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -16,7 +16,12 @@ const manifest = JSON.parse(readFileSync("manifest.json", "utf8"));
 const robots = readFileSync("robots.txt", "utf8");
 const sitemap = readFileSync("sitemap.xml", "utf8");
 const verification = readFileSync("googleb4eb5c2ae843f.html", "utf8").trim();
-const platformMigration = readFileSync("supabase/migrations/202612120001_omni_platform.sql", "utf8");
+const platformMigration = readFileSync("supabase/migrations/20261212150124_omni_platform_v1.sql", "utf8");
+const platformHardening = readFileSync("supabase/migrations/20261212150336_omni_platform_hardening.sql", "utf8");
+const platformCommunityGate = readFileSync("supabase/migrations/20261212150442_omni_community_admin_gate.sql", "utf8");
+const platformStaffNotifications = readFileSync("supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "utf8");
+const platformPolicyConsolidation = readFileSync("supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "utf8");
+const platformJs = readFileSync("omni-platform.js", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -180,13 +185,13 @@ assert.ok(css.includes(".omni-click-effect.fx-fire") && css.includes(".omni-clic
 assert.ok(js.includes("function initialiserContratsQuotidiens(") && js.includes("function reclamerContratQuotidien("), "Les contrats quotidiens et leurs récompenses sont absents.");
 assert.ok(js.includes('ajouterProgressionContratOMNI("pizza")') && js.includes('ajouterProgressionContratOMNI("dilemma", dilemmeActuel.id)') && js.includes('ajouterProgressionContratOMNI("explore", tabId)'), "Les contrats ne suivent pas les actions de jeu.");
 assert.ok(html.includes('id="omni-daily-mission-grid"') && html.includes('id="omni-daily-mission-status"'), "Le panneau de contrats quotidiens est absent.");
-assert.ok(html.includes('id="page-community"') && html.includes('href="https://github.com/raphaelkatan466-creator/OMNI-APP/discussions"'), "La communauté publique partagée est absente.");
+assert.ok(html.includes('id="page-community"') && html.includes('id="omni-community-app"') && html.includes('id="omni-community-admin-gate"'), "La communauté intégrée ou son verrou de modération est absent.");
 const communitySection = html.slice(html.indexOf('<section id="page-community"'), html.indexOf("<!-- 8. DILEMMES"));
 assert.ok(!communitySection.includes('id="community-chat-box"') && !communitySection.includes("MODE DÉMO"), "Le faux chat local ne doit plus se présenter comme une vraie communauté.");
 assert.ok(html.includes("data-omni-online-count") && html.includes("data-omni-presence-status"), "Le compteur honnête de présence est absent.");
 assert.ok(presenceJs.includes("presenceState()") && presenceJs.includes("supabasePublishableKey") && presenceJs.includes("Sessions de navigateur"), "Le compteur ne repose pas sur une vraie présence Realtime ou n'explique pas son unité.");
 assert.ok(presenceJs.includes("Compteur non connecté") && presenceJs.includes("—"), "Le compteur ne doit afficher aucun chiffre inventé lorsqu'il est non configuré.");
-assert.ok(presenceConfig.includes('supabaseUrl: ""') && presenceConfig.includes('supabasePublishableKey: ""'), "La configuration de présence doit être vide tant que le projet n'est pas branché.");
+assert.ok(presenceConfig.includes('https://wmpzaxowjddwcwppjlcb.supabase.co') && presenceConfig.includes('sb_publishable_') && presenceConfig.includes('window.OMNI_SUPABASE_CONFIG'), "La configuration publique Supabase OMNI est absente ou incomplète.");
 assert.ok(communityRules.includes("public") && communityRules.includes("informations personnelles"), "Les règles de sécurité communautaire sont incomplètes.");
 assert.ok(presenceSetup.includes("publishable") && presenceSetup.includes("secret"), "La procédure de présence doit distinguer clé publique et clé secrète.");
 
@@ -214,10 +219,27 @@ assert.ok(js.includes('format: OMNI_BACKUP_FORMAT') && js.includes('version: OMN
 assert.ok(js.includes("fichier.size > 12 * 1024 * 1024") && js.includes("sauvegarde.profileGallery.length > 6"), "Les limites de taille et de galerie des sauvegardes ne sont pas vérifiées.");
 assert.ok(js.includes("function restaurerAvantImportOMNI()") && js.includes("actualiserBoutonRestaurationOMNI"), "L’annulation du dernier import est absente.");
 assert.ok(html.includes('id="omni-backup-file"') && html.includes('id="omni-backup-status"') && html.includes('id="omni-backup-undo-btn"'), "Le panneau de sauvegarde et ses contrôles sont incomplets.");
-assert.ok(html.includes("ne sont pas encore activées") && html.includes("Exporte tes pizzas"), "L’interface ne précise pas que la sauvegarde multi-appareils n’est pas encore active.");
+assert.ok(html.includes("Connecte ton compte OMNI") && html.includes("Exporte tes pizzas"), "L’interface ne distingue pas la sauvegarde locale de la synchronisation cloud.");
 
 assert.ok(platformMigration.includes("omni_guard_friend_request_update") && platformMigration.includes("omni_friend_request_update_guard"), "Les demandes d’amis doivent protéger leurs champs immuables.");
 assert.ok(platformMigration.includes("omni_guard_friend_challenge_update") && platformMigration.includes("omni_friend_challenge_update_guard"), "Les défis doivent protéger leurs paramètres contre les modifications non autorisées.");
 assert.ok(platformMigration.includes("omni_guard_notification_update") && platformMigration.includes("omni_notification_update_guard"), "Les notifications doivent protéger leur contenu et ne permettre que le marquage comme lu.");
 assert.ok(platformMigration.includes("not (select private.omni_is_blocked_between(opponent_id))"), "Un défi ne doit pas pouvoir être créé entre membres qui se bloquent.");
+assert.ok(html.includes('id="omni-auth-form"') && html.includes('id="omni-auth-email"') && html.includes('id="omni-auth-password"'), "Le formulaire sécurisé de compte OMNI est absent.");
+assert.ok(html.includes('id="omni-cloud-upload-btn"') && html.includes('id="omni-cloud-restore-btn"'), "Le choix explicite de synchronisation cloud est absent.");
+assert.ok(html.includes('id="omni-community-message-form"') && html.includes('id="omni-friend-search-form"') && html.includes('id="omni-moderation-panel"'), "Les contrôles de communauté, d’amis ou de modération sont incomplets.");
+assert.ok(js.includes("window.OMNI_STATE = state"), "Le pont de données contrôlé vers le module de compte est absent.");
+assert.ok(platformJs.includes("@supabase/supabase-js@2.120.0") && platformJs.includes("signUp(") && platformJs.includes("signInWithPassword("), "L’authentification Supabase versionnée est absente.");
+assert.ok(platformJs.includes("syncLocalToCloud") && platformJs.includes("downloadCloudSnapshot") && platformJs.includes("omni-profile-photos"), "La synchronisation et le transfert privé de galerie sont incomplets.");
+assert.ok(platformJs.includes("omni_community_ready") && platformJs.includes("omni_messages") && platformJs.includes("omni_reactions"), "Le flux communautaire réel et son verrou serveur sont absents.");
+assert.ok(platformJs.includes("omni_user_blocks") && platformJs.includes("omni_reports") && platformJs.includes("omni_friend_requests") && platformJs.includes("omni_friend_challenges"), "Les protections et fonctions sociales prévues ne sont pas reliées.");
+assert.ok(!platformJs.includes("innerHTML"), "Les contenus de la communauté ne doivent pas être insérés comme HTML non fiable.");
+assert.ok(platformJs.includes("textContent = message.content"), "Les messages de la communauté doivent être rendus comme du texte.");
+assert.ok(platformHardening.includes("omni_guard_message_update") && platformHardening.includes("omni_guard_report_update"), "Les contrôles de sécurité des messages et signalements sont absents.");
+assert.ok(platformCommunityGate.includes("omni_has_admin") && platformCommunityGate.includes("private.omni_has_admin()"), "Le verrou serveur de modération est absent.");
+assert.ok(platformStaffNotifications.includes("omni_suspensions_staff_read") && platformStaffNotifications.includes("omni_friend_accepted_notify"), "Les droits de modération ou notifications d’acceptation d’amis sont absents.");
+assert.ok(platformPolicyConsolidation.includes("omni_messages_update_policy"), "La consolidation des politiques de modification des messages est absente.");
+assert.ok(presenceJs.includes("OMNI_SUPABASE_CLIENT_PROMISE") && presenceJs.includes("@2.120.0"), "La présence doit réutiliser le client Supabase commun et une version épinglée.");
+assert.ok(html.includes('id="omni-community-runtime-status"') && platformJs.includes("function setCommunityStatus"), "Le statut accessible du flux communautaire est absent.");
+assert.ok(enhancementCss.includes("omni-account-orb") && enhancementCss.includes("@keyframes omniCommunityEnter") && enhancementCss.includes("@media (prefers-reduced-motion: reduce)"), "Les animations du compte et de la communauté ou la réduction des mouvements sont absentes.");
 console.log("OMNI-APP : contrôles statiques réussis (modules existants, missions, communauté, présence, roue 2.0, interactions globales, audio, thèmes, accessibilité et SEO).");
