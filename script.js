@@ -4102,7 +4102,7 @@ window.addEventListener("pagehide", () => {
 ========================================== */
 
 // Jeux actuellement programmés
-const omniJeuxDisponibles = ["simon", "snake", "memory", "reflex", "pong", "2048", "morpion", "space", "quiz", "word", "maze", "math", "logic"];
+const omniJeuxDisponibles = ["simon", "snake", "memory", "reflex", "pong", "2048", "morpion", "space", "quiz", "word", "maze", "math", "logic", "platformer"];
 
 
 
@@ -4199,6 +4199,9 @@ function arreterMiniJeuActif() {
   if (typeof arreterMemory === "function") {
     arreterMemory();
   }
+
+  // Arrêter OMNI Jump si un autre mini-jeu est ouvert.
+  if (window.OMNI_PLATFORMER_API && typeof window.OMNI_PLATFORMER_API.stop === "function") window.OMNI_PLATFORMER_API.stop();
 
   // Couper les animations et minuteries des autres mini-jeux
   if (typeof arreterReflexe === "function") arreterReflexe();
