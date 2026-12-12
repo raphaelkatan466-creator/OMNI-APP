@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "style.css", "script.js", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "manifest.json", "robots.txt",
+  "index.html", "style.css", "script.js", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -76,6 +76,10 @@ const enhancementCss = readFileSync("omni-enhancements.css", "utf8");
 assert.ok(enhancementCss.includes(".omni-dilemme-options.has-answer") && enhancementCss.includes("@keyframes omniDilemmeParticle"), "Animations de sélection des dilemmes absentes.");
 assert.ok(enhancementCss.includes(".omni-dilemme-versus { grid-column: 1; grid-row: auto; }"), "Disposition verticale des duels sur mobile absente.");
 const enhancements = readFileSync("omni-enhancements.js", "utf8");
+const presenceJs = readFileSync("omni-live-presence.js", "utf8");
+const presenceConfig = readFileSync("omni-presence-config.js", "utf8");
+const communityRules = readFileSync("COMMUNITY_RULES.md", "utf8");
+const presenceSetup = readFileSync("PRESENCE_SETUP.md", "utf8");
 assert.ok(enhancements.includes("window.voterDilemme = function"), "Animation et maintien des choix après validation absents.");
 assert.ok(enhancements.includes("synchroniserNavigation"), "Synchronisation accessible de la navigation absente.");
 assert.ok(enhancements.includes("CLAVIER : A / B OU 1 / 2"), "Aide clavier des dilemmes absente.");
@@ -170,4 +174,17 @@ assert.ok(js.includes("MIDNIGHT PULSE") && js.includes("QUANTUM BLOOM"), "Statio
 assert.ok(js.includes("function programmerKickRadio(") && js.includes("function programmerBruitRadio("), "Percussions synthétisées absentes.");
 assert.ok(js.includes("if (beat%2===0 && drums.hat>0)"), "Motif de charleston du séquenceur invalide.");
 assert.ok(css.includes(".omni-click-effect.fx-fire") && css.includes(".omni-click-effect.fx-rainbow"), "Effets de clic cosmétiques absents.");
-console.log("OMNI-APP : contrôles statiques réussis (fichiers, IDs, handlers, boutique, Codex, audio, keyframes, performances, tactile et SEO).");
+
+assert.ok(js.includes("function initialiserContratsQuotidiens(") && js.includes("function reclamerContratQuotidien("), "Les contrats quotidiens et leurs récompenses sont absents.");
+assert.ok(js.includes('ajouterProgressionContratOMNI("pizza")') && js.includes('ajouterProgressionContratOMNI("dilemma", dilemmeActuel.id)') && js.includes('ajouterProgressionContratOMNI("explore", tabId)'), "Les contrats ne suivent pas les actions de jeu.");
+assert.ok(html.includes('id="omni-daily-mission-grid"') && html.includes('id="omni-daily-mission-status"'), "Le panneau de contrats quotidiens est absent.");
+assert.ok(html.includes('id="page-community"') && html.includes('href="https://github.com/raphaelkatan466-creator/OMNI-APP/discussions"'), "La communauté publique partagée est absente.");
+assert.ok(!html.includes('id="community-chat-box"') && !html.includes("MODE DÉMO"), "Le faux chat local ne doit plus se présenter comme une vraie communauté.");
+assert.ok(html.includes("data-omni-online-count") && html.includes("data-omni-presence-status"), "Le compteur honnête de présence est absent.");
+assert.ok(presenceJs.includes("presenceState()") && presenceJs.includes("supabasePublishableKey") && presenceJs.includes("Sessions de navigateur"), "Le compteur ne repose pas sur une vraie présence Realtime ou n'explique pas son unité.");
+assert.ok(presenceJs.includes("Compteur non connecté") && presenceJs.includes("—"), "Le compteur ne doit afficher aucun chiffre inventé lorsqu'il est non configuré.");
+assert.ok(presenceConfig.includes('supabaseUrl: ""') && presenceConfig.includes('supabasePublishableKey: ""'), "La configuration de présence doit être vide tant que le projet n'est pas branché.");
+assert.ok(communityRules.includes("public") && communityRules.includes("informations personnelles"), "Les règles de sécurité communautaire sont incomplètes.");
+assert.ok(presenceSetup.includes("publishable") && presenceSetup.includes("secret"), "La procédure de présence doit distinguer clé publique et clé secrète.");
+
+console.log("OMNI-APP : contrôles statiques réussis (fichiers, IDs, handlers, boutique, Codex, missions quotidiennes, communauté réelle, présence, audio, thèmes, accessibilité et SEO).");
