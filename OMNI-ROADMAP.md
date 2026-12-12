@@ -80,7 +80,7 @@ Après développement :
 - [ ] Ajouter les défis et événements en cours.
 - [ ] Ajouter les récompenses disponibles.
 - [ ] Ajouter des raccourcis personnalisables.
-- [x] Ajouter une recherche générale locale couvrant les pages, raccourcis et onze mini-jeux, avec navigation clavier et recherche sans service externe.
+- [x] Ajouter une recherche générale locale couvrant les pages, raccourcis et treize mini-jeux, avec navigation clavier et recherche sans service externe.
 - [x] Ajouter un historique local des pages visitées, avec raccourcis sur l’accueil et effacement à la demande.
 - [ ] Améliorer la navigation mobile et les menus.
 - [ ] Uniformiser le comportement du bouton retour et des changements d'onglet.
@@ -138,7 +138,7 @@ Après développement :
 ### Nouveaux mini-jeux envisagés
 
 - [ ] Jeu de mémoire avancé.
-- [ ] Jeu de logique.
+- [x] Puzzle Logique de type grille lumineuse : tailles 3×3 et 5×5, annulation du dernier coup, records locaux et génération réversible ; aucun Point OMNI.
 - [ ] Quiz thématiques.
 - [x] Jeu de calcul mental à dix questions, avec additions, soustractions et multiplications, réponses multiples, niveaux progressifs et records locaux.
 - [x] Jeu de mots « Mot Mystère » ajouté à l’Arcade (mot de cinq lettres, six essais, gestion des lettres doubles et statistiques locales).
@@ -163,7 +163,7 @@ Après développement :
 - [x] Ajouter recherche, catégories et favoris (recherche Arcade, filtres par catégorie et favoris locaux).
 - [x] Ajouter une liste d'accès rapide aux quatre derniers jeux lancés.
 - [ ] Ajouter records et statistiques personnelles.
-- [x] Ajouter une aide contextuelle (objectif, commandes, astuce) pour chacun des douze mini-jeux Arcade.
+- [x] Ajouter une aide contextuelle (objectif, commandes, astuce) pour chacun des treize mini-jeux Arcade.
 - [ ] Ajouter sauvegarde et reprise fiables.
 - [ ] Ajouter animations de victoire.
 - [ ] Ajouter réglages de son par jeu.
@@ -562,3 +562,13 @@ Le compte OMNI dispose maintenant d’un aperçu en direct du pseudonyme, de la 
 - [x] Trois styles d’animation (doux, dynamique, cinématique) dans les réglages d’accessibilité ; la réduction manuelle ou système du mouvement reste prioritaire.
 - [x] Tests automatisés des montants dérivés, de la normalisation, du journal et du respect de la réduction du mouvement.
 - [ ] Parcours manuel du journal à partir d’un gain et d’une dépense réels, puis vérification des animations dans un navigateur.
+
+
+## Journal d'avancement — Puzzle Logique Arcade
+
+- [x] Ajout d'un mini-jeu de logique à cases lumineuses.
+- [x] Tailles de grille 3×3 et 5×5, bouton d'annulation et record de coups local par difficulté.
+- [x] Génération à partir d'une grille résolue via une suite de coups réversibles ; chaque grille produite reste solvable.
+- [x] Intégration dans l'Arcade, la recherche générale, les catégories, les favoris/récents et les guides.
+- [x] Tests automatisés des inversions, de la taille, de l'état résolu et de la normalisation des records.
+- [ ] Vérifier manuellement une partie complète sur ordinateur et téléphone.

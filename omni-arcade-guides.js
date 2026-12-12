@@ -73,6 +73,12 @@
       goal: "Résous les dix opérations de la partie. Les questions deviennent progressivement plus difficiles.",
       controls: "Choisis l’une des quatre réponses proposées pour chaque opération.",
       tip: "Lis bien le signe de l’opération avant de calculer."
+    },
+    logic: {
+      title: "Puzzle Logique",
+      goal: "Éteins toutes les cases lumineuses de la grille.",
+      controls: "Sélectionne une case : elle change d’état avec ses voisines orthogonales. Tu peux annuler ton dernier coup.",
+      tip: "Regarde les rangées et colonnes encore allumées avant de choisir la prochaine case."
     }
   });
 
