@@ -1,0 +1,27 @@
+.omni-game-stats-panel{display:grid;gap:12px;margin:18px 0 24px;padding:clamp(16px,3vw,22px);border:1px solid rgba(125,211,252,.25);border-radius:18px;background:linear-gradient(145deg,rgba(13,31,54,.96),rgba(8,18,35,.96));box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.omni-game-stats-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.omni-game-stats-heading h3{margin:5px 0 0;color:#f8fafc;font-size:1.15rem}
+.omni-game-stats-summary{display:flex;flex-wrap:wrap;gap:9px}
+.omni-game-stats-metric{display:grid;gap:3px;min-width:100px;padding:9px 12px;border:1px solid rgba(125,211,252,.2);border-radius:10px;background:rgba(15,23,42,.65)}
+.omni-game-stats-metric span{color:#9fb0c6;font-size:.65rem;letter-spacing:.08em}
+.omni-game-stats-metric strong{color:#bae6fd;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.omni-game-stats-most-played{margin:0;color:#c4b5fd;font-size:.86rem;font-weight:750}
+.omni-game-stats-list{display:grid;gap:8px}
+.omni-game-stats-row{display:grid;grid-template-columns:38px minmax(130px,1fr) minmax(70px,.8fr) 32px auto;align-items:center;gap:10px;padding:10px;border:1px solid rgba(148,163,184,.16);border-radius:11px;background:rgba(15,23,42,.62)}
+.omni-game-stats-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(56,189,248,.12);font-size:1.15rem}
+.omni-game-stats-copy{display:grid;gap:3px;min-width:0}
+.omni-game-stats-copy strong{color:#f8fafc;font-size:.87rem;overflow-wrap:anywhere}
+.omni-game-stats-copy small{color:#91a5bd;font-size:.72rem}
+.omni-game-stats-bar{height:8px;overflow:hidden;border-radius:99px;background:#1e3553}
+.omni-game-stats-bar-fill{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#22d3ee,#a78bfa);transition:width .6s ease}
+.omni-game-stats-count{color:#e0f2fe;text-align:right;font-size:.84rem;font-variant-numeric:tabular-nums}
+.omni-game-stats-replay,.omni-game-stats-reset{min-height:36px;padding:7px 10px;border:1px solid rgba(125,211,252,.3);border-radius:9px;background:rgba(14,116,144,.18);color:#e0f2fe;font:inherit;font-size:.78rem;font-weight:750;cursor:pointer}
+.omni-game-stats-reset{justify-self:start;border-color:rgba(248,113,113,.38);background:rgba(127,29,29,.12);color:#fee2e2}
+.omni-game-stats-status{margin:0;color:#9fb0c6;font-size:.8rem;line-height:1.5}
+.omni-game-stats-empty{margin:0;padding:16px;border:1px dashed rgba(125,211,252,.24);border-radius:10px;color:#a9bdd4;text-align:center;line-height:1.5}
+.omni-game-stats-replay:focus-visible,.omni-game-stats-reset:focus-visible{outline:3px solid #fde68a;outline-offset:3px}
+body.omni-high-contrast .omni-game-stats-panel,body.omni-high-contrast .omni-game-stats-row{border-color:#fff;background:#000;color:#fff}
+body.omni-high-contrast .omni-game-stats-copy small,body.omni-high-contrast .omni-game-stats-status{color:#fff}
+@media(max-width:720px){.omni-game-stats-row{grid-template-columns:36px minmax(0,1fr) 30px;gap:8px}.omni-game-stats-bar{grid-column:2/3}.omni-game-stats-count{grid-column:3/4;grid-row:1}.omni-game-stats-replay{grid-column:2/4;justify-self:start}}
+@media(max-width:480px){.omni-game-stats-heading{align-items:flex-start;flex-direction:column}.omni-game-stats-summary{width:100%}.omni-game-stats-metric{flex:1}}
+@media(prefers-reduced-motion:reduce){.omni-game-stats-bar-fill{transition:none}}
