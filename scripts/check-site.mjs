@@ -1094,7 +1094,7 @@ assert.ok(wordGameJs.includes("omni:game-win") && wordGameJs.includes("omni:game
 assert.ok(mazeGameJs.includes("omni:game-win") && mazeGameJs.includes("omni:game-step") && mazeGameJs.includes("omni-maze-player"), "Labyrinthe doit animer les déplacements et la vraie sortie.");
 assert.ok(logicGameJs.includes("omni:game-win") && logicGameJs.includes("omni:game-complete"), "Puzzle Logique doit publier une victoire lors d'une grille résolue.");
 assert.ok(mathGameJs.includes("omni:game-answer") && mathGameJs.includes("omni:game-complete") && mathGameJs.includes("score === TOTAL_QUESTIONS"), "Calcul Mental doit animer les réponses et réserver les confettis au score parfait.");
-assert.ok(profileLevelsJs.includes("omni:profile-level-up"), "Un niveau réellement atteint doit déclencher son événement d'animation.");
+assert.ok(readFileSync("omni-profile-levels.js", "utf8").includes("omni:profile-level-up"), "Un niveau réellement atteint doit déclencher son événement d'animation.");
 const cardRevealSource = js.slice(js.indexOf("function revelerCarte"), js.indexOf("function reinitialiserBooster"));
 assert.ok(cardRevealSource.includes("omni:card-revealed"), "Une carte révélée après sauvegarde doit déclencher son animation.");
 assert.ok(cardRevealSource.indexOf("if (!sauvegarderDonnees())") < cardRevealSource.indexOf("omni:card-revealed"), "Une carte non sauvegardée ne doit jamais être célébrée comme révélée.");
