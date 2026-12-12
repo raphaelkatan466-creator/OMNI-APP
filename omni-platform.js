@@ -674,6 +674,11 @@
     if (changedUser) {
       activeUserId = nextUserId;
       syncEnabled = false;
+      communityReady = false;
+      staffMode = false;
+      currentMessages = [];
+      currentFriends = [];
+      communityReplyTo = null;
       if (syncTimer) window.clearTimeout(syncTimer);
       if (communityChannel) {
         try { await supabase.removeChannel(communityChannel); } catch (error) {}
@@ -994,6 +999,12 @@
         if (!activeChannelId || !payload.new || !payload.new.channel_id || payload.new.channel_id === activeChannelId) {
           await loadCommunityMessages();
         }
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "omni_reactions" }, async () => {
+        if (activeChannelId) await loadCommunityMessages();
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "omni_notifications", filter: "user_id=eq." + session.user.id }, async () => {
+        await Promise.all([loadNotifications(), loadFriends(), loadFriendChallenges()]);
       })
       .subscribe(status => {
         if (status === "SUBSCRIBED") setCommunityStatus("Connecté au flux communautaire temps réel.");
