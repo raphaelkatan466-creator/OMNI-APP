@@ -27,7 +27,8 @@
     word: "puzzle",
     maze: "puzzle",
     math: "puzzle",
-    logic: "puzzle"
+    logic: "puzzle",
+    platformer: "arcade"
   };
 
   function normalizeText(value) {
