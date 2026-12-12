@@ -1,0 +1,61 @@
+/* OMNI-APP — Liste de souhaits boutique */
+#page-shop .omni-shop-wishlist-toolbar {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px 14px;
+  margin:12px 0 16px;
+  padding:13px 15px;
+  border:1px solid #facc1544;
+  border-radius:15px;
+  background:linear-gradient(120deg,#facc1510,#ffffff06);
+}
+#page-shop .omni-shop-wishlist-copy { display:grid; gap:3px; }
+#page-shop .omni-shop-wishlist-copy strong { color:#ffe28a; font-size:13px; }
+#page-shop .omni-shop-wishlist-copy small { color:#aab8cf; font-size:11px; }
+#page-shop .omni-shop-wishlist-filter {
+  min-height:40px;
+  padding:8px 13px;
+  border:1px solid #facc1566;
+  border-radius:11px;
+  background:#facc1512;
+  color:#fff1b8;
+  font-weight:850;
+  cursor:pointer;
+}
+#page-shop .omni-shop-wishlist-filter[aria-pressed="true"] { border-color:#facc15; background:#facc1527; }
+#page-shop .omni-shop-wishlist-status {
+  grid-column:1 / -1;
+  min-height:1em;
+  margin:0;
+  color:#9fb0c5;
+  font-size:10px;
+}
+#page-shop .omni-shop-wishlist-toggle {
+  width:100%;
+  min-height:40px;
+  margin-top:8px;
+  padding:8px 10px;
+  border:1px solid #facc1550;
+  border-radius:10px;
+  background:#facc150b;
+  color:#ffe28a;
+  font-size:12px;
+  font-weight:850;
+  cursor:pointer;
+}
+#page-shop .omni-shop-wishlist-toggle.is-saved {
+  border-color:#facc15;
+  background:#facc151f;
+  color:#fff0a8;
+}
+#page-shop .omni-shop-wishlist-toggle:focus-visible,
+#page-shop .omni-shop-wishlist-filter:focus-visible {
+  outline:3px solid #fde68a;
+  outline-offset:3px;
+}
+#page-shop .omni-shop-cosmetic[hidden] { display:none !important; }
+@media (max-width:480px) {
+  #page-shop .omni-shop-wishlist-toolbar { grid-template-columns:minmax(0,1fr); }
+  #page-shop .omni-shop-wishlist-filter { width:100%; }
+}
