@@ -399,7 +399,7 @@ if (document.readyState === "loading") {
 
 function reinitialiserTout() {
   const confirmation = confirm(
-    "Attention ! Tu vas supprimer toute ta progression OMNI-APP. Cette action est définitive. Continuer ?"
+    "Attention ! Cette action efface uniquement la progression locale de cet appareil. La sauvegarde cloud de ton compte OMNI, si elle existe, reste intacte et pourra être restaurée ensuite. Continuer ?"
   );
 
   if (!confirmation) {
@@ -1849,29 +1849,35 @@ function actualiserBoutiqueInterface() {
 // ============================================
 
 function acheterObjet(id) {
-
   const item = OFFRES_BOUTIQUE.find(i => i.id === id);
-
   if (!item) return;
   if (state.pizzas < item.cost) { jouerEffetSonore("error"); return; }
 
-  // Payer le prix
-  state.pizzas -= item.cost;
+  const previous = {
+    pizzas: state.pizzas,
+    clickPower: state.clickPower,
+    pizzasPerSec: state.pizzasPerSec,
+    cost: item.cost
+  };
 
-  // Ajouter les bonus
+  state.pizzas -= item.cost;
   state.clickPower += item.power;
   state.pizzasPerSec += item.cps;
-
-  // Augmenter le prix du prochain achat
   item.cost = Math.floor(item.cost * 1.25);
 
-  // Actualiser et sauvegarder
+  if (!sauvegarderDonnees()) {
+    state.pizzas = previous.pizzas;
+    state.clickPower = previous.clickPower;
+    state.pizzasPerSec = previous.pizzasPerSec;
+    item.cost = previous.cost;
+    rafraichirAffichagePizza();
+    afficherStatutSauvegardeOMNI("Achat annulé : la sauvegarde locale est indisponible. Aucun coût ni bonus n’a été appliqué.", true);
+    jouerEffetSonore("error");
+    return;
+  }
+
   rafraichirAffichagePizza();
-  sauvegarderDonnees();
-
-  // Son de réussite
   jouerEffetSonore("purchase");
-
 }
 
 
@@ -2009,11 +2015,26 @@ function revelerCarte(id) {
   if (!state.cardsCollection || typeof state.cardsCollection!=="object" || Array.isArray(state.cardsCollection)) {
     state.cardsCollection = {};
   }
-  const duplicate = Number(state.cardsCollection[card.id])>0;
-  state.cardsCollection[card.id] = (Number(state.cardsCollection[card.id])||0)+1;
+  const previousCount = Number(state.cardsCollection[card.id]) || 0;
+  const previousDiscoveries = Array.isArray(state.discoveries) ? [...state.discoveries] : [];
+  const duplicate = previousCount > 0;
+  state.cardsCollection[card.id] = previousCount + 1;
   enregistrerDecouverte("first-card");
   if (cardsList.every(item => Number(state.cardsCollection[item.id]) > 0)) {
     enregistrerDecouverte("full-card-set");
+  }
+  if (!sauvegarderDonnees()) {
+    if (previousCount > 0) state.cardsCollection[card.id] = previousCount;
+    else delete state.cardsCollection[card.id];
+    state.discoveries = previousDiscoveries;
+    document.querySelectorAll("[data-card-choice]").forEach(button => { button.disabled = false; });
+    icon.textContent = "⚠️";
+    icon.className = "omni-card-result-icon";
+    name.textContent = "Carte non attribuée";
+    rarity.textContent = "La sauvegarde locale a échoué. Ta collection est inchangée : tu peux réessayer.";
+    result.style.display = "grid";
+    result.classList.remove("is-revealing");
+    return;
   }
   if (selection) selection.style.display = "none";
 
@@ -2029,7 +2050,6 @@ function revelerCarte(id) {
   jouerEffetSonore(card.rarity==="LÉGENDAIRE"||card.rarity==="MYTHIQUE"?"legendary":duplicate?"coin":"success");
   afficherCollectionCartes();
   actualiserCodex();
-  sauvegarderDonnees();
 }
 
 function reinitialiserBooster() {
@@ -3161,9 +3181,18 @@ function reclamerContratQuotidien(id) {
   const mission = creerContratsQuotidiensOMNI(state.dailyContracts.date).find(item => item.id === id);
   if (!mission || state.dailyContracts.claimed.includes(id)) return;
   if (obtenirProgressionContratOMNI(mission) < mission.target) return;
+  const previousPoints = state.omniPoints;
   state.dailyContracts.claimed.push(id);
   state.omniPoints = Math.max(0, Number(state.omniPoints) || 0) + mission.reward;
-  sauvegarderDonnees();
+  if (!sauvegarderDonnees()) {
+    state.dailyContracts.claimed = state.dailyContracts.claimed.filter(claimedId => claimedId !== id);
+    state.omniPoints = previousPoints;
+    afficherStatutSauvegardeOMNI("Récompense non attribuée : la sauvegarde a échoué. La mission reste récupérable.", true);
+    rafraichirAffichagePizza();
+    actualiserContratsQuotidiens();
+    jouerEffetSonore("error");
+    return;
+  }
   rafraichirAffichagePizza();
   actualiserContratsQuotidiens();
   jouerEffetSonore("success");
@@ -3283,8 +3312,15 @@ function appliquerThemeOMNI() {
   if (shopTitle && omniShopCategory==="themes" && theme) shopTitle.textContent="Ambiance active : " + theme.name;
 }
 
-function equiperCosmetique(categorie,id) {
+function equiperCosmetique(categorie,id,persist=true) {
   if (!cosmetiquePossede(categorie,id)) return false;
+  const previous = {
+    activeSkin: state.activeSkin,
+    activeEffect: state.activeEffect,
+    activeTheme: state.activeTheme,
+    userAvatar: state.userAvatar,
+    profileImage: state.profileImage
+  };
   const changed=!cosmetiqueEquipe(categorie,id);
 
   if (categorie==="skins") {
@@ -3310,10 +3346,23 @@ function equiperCosmetique(categorie,id) {
     actualiserGalerieProfil();
   }
 
+  if (persist && !sauvegarderDonnees()) {
+    Object.assign(state, previous);
+    if (categorie === "skins") {
+      const pizza = document.getElementById("pizza-gigante");
+      if (pizza) pizza.textContent = state.activeSkin;
+    }
+    appliquerThemeOMNI();
+    actualiserAvatarProfil();
+    actualiserGalerieProfil();
+    genererBoutiqueCosmetique();
+    afficherRetourBoutique("Équipement annulé : la sauvegarde locale est indisponible.", "error");
+    jouerEffetSonore("error");
+    return false;
+  }
   if (changed) jouerEffetSonore("equip");
   afficherRetourBoutique(changed ? "✨ Objet équipé. Ton univers vient de changer !" : "Cet objet est déjà équipé.");
   genererBoutiqueCosmetique();
-  sauvegarderDonnees();
   return true;
 }
 
@@ -3332,6 +3381,7 @@ function acheterCosmetique(categorie,id) {
     return false;
   }
 
+  const previousState = JSON.parse(JSON.stringify(state));
   state.omniPoints-=item.cost;
   state[config.unlockedKey].push(id);
   if (categorie==="skins") enregistrerDecouverte("first-skin");
@@ -3340,10 +3390,22 @@ function acheterCosmetique(categorie,id) {
   if (categorie==="avatars") enregistrerDecouverte("first-avatar");
   if (categorie==="gallery") enregistrerDecouverte("first-gallery-slot");
 
+  equiperCosmetique(categorie,id,false);
+  if (!sauvegarderDonnees()) {
+    Object.keys(state).forEach(key => { if (!(key in previousState)) delete state[key]; });
+    Object.assign(state, previousState);
+    appliquerThemeOMNI();
+    actualiserAvatarProfil();
+    actualiserGalerieProfil();
+    rafraichirAffichagePizza();
+    genererBoutiqueCosmetique();
+    afficherRetourBoutique("Achat annulé : la sauvegarde est indisponible. Tes Points OMNI et ton inventaire n’ont pas changé.", "error");
+    jouerEffetSonore("error");
+    return false;
+  }
+
   jouerEffetSonore("purchase");
-  equiperCosmetique(categorie,id);
   afficherRetourBoutique("Débloqué : " + item.name + " ! Il est maintenant dans ton inventaire.","success");
-  sauvegarderDonnees();
   return true;
 }
 
