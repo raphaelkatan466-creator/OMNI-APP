@@ -183,60 +183,52 @@
 
     
 <nav class="bottom-nav" aria-label="Navigation principale">
-
-  <button id="btn-home" class="menu-btn nav-item active" onclick="switchTab('home')">
-    <span class="nav-icon">🏠</span>
-    <span>Accueil</span>
+  <button id="btn-home" class="menu-btn nav-item active" type="button" onclick="switchTab('home')">
+    <span class="nav-icon" aria-hidden="true">🏠</span><span>Accueil</span>
   </button>
-
-  <button id="btn-clicker" class="menu-btn nav-item" onclick="switchTab('clicker')">
-    <span class="nav-icon">🍕</span>
-    <span>Jouer</span>
+  <button id="btn-clicker" class="menu-btn nav-item" type="button" onclick="switchTab('clicker')">
+    <span class="nav-icon" aria-hidden="true">🍕</span><span>Clicker</span>
   </button>
-
-  <button id="btn-arcade" class="menu-btn nav-item" onclick="switchTab('arcade')">
-    <span class="nav-icon">🎮</span>
-    <span>Arcade</span>
+  <button id="btn-arcade" class="menu-btn nav-item" type="button" onclick="switchTab('arcade')">
+    <span class="nav-icon" aria-hidden="true">🎮</span><span>Arcade</span>
   </button>
-
-  <button id="btn-community" class="menu-btn nav-item" onclick="switchTab('community')">
-    <span class="nav-icon">🌐</span>
-    <span>Communauté</span>
+  <button id="btn-progression" class="menu-btn nav-item" type="button" onclick="switchTab('progression')">
+    <span class="nav-icon" aria-hidden="true">🏆</span><span>Progression</span>
   </button>
-
   <details class="more-nav">
     <summary class="nav-item more-toggle">
-      <span class="nav-icon">☰</span>
-      <span>Plus</span>
+      <span class="nav-icon" aria-hidden="true">☰</span><span>Plus</span>
     </summary>
-
-    <div class="more-menu">
-
-      <button id="btn-cards" class="menu-btn more-menu-item" onclick="switchTab('cards'); this.closest('details').open=false;">🎴 Cartes rares</button>
-      <button id="btn-codex" class="menu-btn more-menu-item" onclick="switchTab('codex'); this.closest('details').open=false;">◈ Codex OMNI</button>
-
-      <button id="btn-pets" class="menu-btn more-menu-item" onclick="switchTab('pets'); this.closest('details').open=false;">🤖 Cyber-Bot démo</button>
-
-      <button id="btn-sandbox" class="menu-btn more-menu-item" onclick="switchTab('sandbox'); this.closest('details').open=false;">🎨 Créatif & Chill</button>
-
-      <button id="btn-dilemme" class="menu-btn more-menu-item" onclick="switchTab('dilemme'); this.closest('details').open=false;">⚖️ Dilemmes</button>
-
-      <button id="btn-capsule" class="menu-btn more-menu-item" onclick="switchTab('capsule'); this.closest('details').open=false;">⏳ Capsule</button>
-
-      <button id="btn-secrets" class="menu-btn more-menu-item" onclick="switchTab('secrets'); this.closest('details').open=false;">🏝️ Secrets</button>
-
-      <button id="btn-vent" class="menu-btn more-menu-item" onclick="switchTab('vent'); this.closest('details').open=false;">🔥 Anti-Stress</button>
-
-      <button id="btn-shop" class="menu-btn more-menu-item" onclick="switchTab('shop'); this.closest('details').open=false;">🛍️ Boutique</button>
-
-      <button id="btn-wheel" class="menu-btn more-menu-item" onclick="switchTab('wheel'); this.closest('details').open=false;">🎡 Roue OMNI</button>
-      <button id="btn-points" class="menu-btn more-menu-item" onclick="switchTab('points'); this.closest('details').open=false;">⭐ Points OMNI</button>
-      <button id="btn-universe" class="menu-btn more-menu-item" onclick="switchTab('universe'); this.closest('details').open=false;">🌌 Univers OMNI</button>
-      <button id="btn-notifications" class="menu-btn more-menu-item" onclick="switchTab('notifications'); this.closest('details').open=false;">🔔 Notifications</button>
-
+    <div class="more-menu" aria-label="Autres rubriques OMNI">
+      <div class="omni-more-nav-group" aria-labelledby="omni-more-profile-title">
+        <h3 id="omni-more-profile-title" class="omni-more-nav-group-title">Mon espace</h3>
+        <button id="btn-profile" class="menu-btn more-menu-item" type="button" onclick="switchTab('profile'); this.closest('details').open=false;">👤 Mon profil</button>
+      </div>
+      <div class="omni-more-nav-group" aria-labelledby="omni-more-collection-title">
+        <h3 id="omni-more-collection-title" class="omni-more-nav-group-title">Collections & économie</h3>
+        <button id="btn-cards" class="menu-btn more-menu-item" type="button" onclick="switchTab('cards'); this.closest('details').open=false;">🎴 Cartes rares</button>
+        <button id="btn-codex" class="menu-btn more-menu-item" type="button" onclick="switchTab('codex'); this.closest('details').open=false;">◈ Codex OMNI</button>
+        <button id="btn-shop" class="menu-btn more-menu-item" type="button" onclick="switchTab('shop'); this.closest('details').open=false;">🛍️ Boutique</button>
+        <button id="btn-wheel" class="menu-btn more-menu-item" type="button" onclick="switchTab('wheel'); this.closest('details').open=false;">🎡 Roue OMNI</button>
+        <button id="btn-points" class="menu-btn more-menu-item" type="button" onclick="switchTab('points'); this.closest('details').open=false;">⭐ Points OMNI</button>
+      </div>
+      <div class="omni-more-nav-group" aria-labelledby="omni-more-discovery-title">
+        <h3 id="omni-more-discovery-title" class="omni-more-nav-group-title">Créer & découvrir</h3>
+        <button id="btn-sandbox" class="menu-btn more-menu-item" type="button" onclick="switchTab('sandbox'); this.closest('details').open=false;">🎨 Créatif & Chill</button>
+        <button id="btn-pets" class="menu-btn more-menu-item" type="button" onclick="switchTab('pets'); this.closest('details').open=false;">🤖 Cyber-Bot démo</button>
+        <button id="btn-dilemme" class="menu-btn more-menu-item" type="button" onclick="switchTab('dilemme'); this.closest('details').open=false;">⚖️ Dilemmes</button>
+        <button id="btn-capsule" class="menu-btn more-menu-item" type="button" onclick="switchTab('capsule'); this.closest('details').open=false;">⏳ Capsule temporelle</button>
+        <button id="btn-secrets" class="menu-btn more-menu-item" type="button" onclick="switchTab('secrets'); this.closest('details').open=false;">📓 Carnet personnel</button>
+        <button id="btn-vent" class="menu-btn more-menu-item" type="button" onclick="switchTab('vent'); this.closest('details').open=false;">🌿 Anti-Stress</button>
+        <button id="btn-universe" class="menu-btn more-menu-item" type="button" onclick="switchTab('universe'); this.closest('details').open=false;">🌌 Univers OMNI</button>
+      </div>
+      <div class="omni-more-nav-group" aria-labelledby="omni-more-network-title">
+        <h3 id="omni-more-network-title" class="omni-more-nav-group-title">Réseau & alertes</h3>
+        <button id="btn-community" class="menu-btn more-menu-item" type="button" onclick="switchTab('community'); this.closest('details').open=false;">🌐 Communauté</button>
+        <button id="btn-notifications" class="menu-btn more-menu-item" type="button" onclick="switchTab('notifications'); this.closest('details').open=false;">🔔 Notifications</button>
+      </div>
     </div>
   </details>
-
 </nav>
 
 
@@ -402,41 +394,8 @@
 </section>
 
 
-<section class="omni-daily-missions" aria-labelledby="omni-daily-title">
-  <div class="omni-daily-heading">
-    <div>
-      <span class="omni-section-label">✦ CONTRATS OMNI</span>
-      <h2 id="omni-daily-title">TES MISSIONS DU JOUR</h2>
-      <p>De petits objectifs facultatifs pour gagner des ⭐ Points OMNI.</p>
-    </div>
-    <span class="omni-daily-refresh">🔄 Renouvellement quotidien</span>
-  </div>
-  <div id="omni-daily-mission-grid" class="omni-daily-mission-grid" aria-live="polite">
-    <p class="omni-local-notice">Chargement de tes contrats…</p>
-  </div>
-  <p id="omni-daily-mission-status" class="omni-daily-mission-status" role="status">Ta progression est enregistrée localement. Aucune série ne se perd si tu fais une pause.</p>
-</section>
-<section id="omni-periodic-missions" class="omni-periodic-missions" aria-labelledby="omni-periodic-title">
- <div class="omni-periodic-heading">
-  <div>
-   <span class="omni-section-label">✦ OBJECTIFS & BADGES OMNI</span>
-   <h2 id="omni-periodic-title">TES DÉFIS DE LA SEMAINE ET DU MOIS</h2>
-   <p>Des objectifs facultatifs pour explorer les jeux et les rubriques. Les récompenses sont des badges décoratifs locaux : aucun Point OMNI n’est ajouté ou dépensé.</p>
-  </div>
-  <span class="omni-periodic-badge-count">🏅 <span id="omni-periodic-badge-count">0</span> badges obtenus sur les périodes actives</span>
- </div>
- <section class="omni-periodic-section" aria-labelledby="omni-weekly-title">
-  <div class="omni-periodic-section-heading"><h3 id="omni-weekly-title">📅 Défis hebdomadaires</h3><small id="omni-weekly-period-label">Semaine en cours</small></div>
-  <div id="omni-weekly-goals" class="omni-periodic-goals" aria-live="polite"></div>
-  <div id="omni-weekly-history" class="omni-periodic-history"></div>
- </section>
- <section class="omni-periodic-section" aria-labelledby="omni-monthly-title">
-  <div class="omni-periodic-section-heading"><h3 id="omni-monthly-title">🌙 Défis mensuels</h3><small id="omni-monthly-period-label">Mois en cours</small></div>
-  <div id="omni-monthly-goals" class="omni-periodic-goals" aria-live="polite"></div>
-  <div id="omni-monthly-history" class="omni-periodic-history"></div>
- </section>
- <p id="omni-periodic-missions-status" class="omni-periodic-missions-status" role="status" aria-live="polite">Progression locale et facultative. Pas de passe payant, pas de série punitive et pas de monnaie supplémentaire.</p>
-</section>
+
+
 <section class="omni-presence-panel" aria-label="Présence en direct sur OMNI-APP">
   <div class="omni-presence-symbol" aria-hidden="true">👥</div>
   <div class="omni-presence-copy">
@@ -476,6 +435,49 @@
 
 <!-- FIN DU NOUVEL ACCUEIL -->
 
+        
+        
+
+        
+        
+        <div class="card omni-profile-reset-panel" style="text-align:center;">
+          <p id="app-save-status" class="omni-storage-status" role="status" aria-live="polite">✅ Sauvegarde automatique locale activée sur cet appareil.</p>
+          <button class="btn" style="background:#ef4444; color:white; width:auto; max-width:350px;" onclick="reinitialiserTout()">🗑️ Réinitialiser ma partie</button>
+        </div>
+
+        <!-- Signature du créateur -->
+        <p style="text-align:center; margin-top:35px; color:#38bdf8; font-size:13px; letter-spacing:2px; text-shadow:0 0 8px #38bdf8;">
+          ✨ Créé par NEXOR ✨
+        </p>
+
+      </section>
+
+
+      
+<!-- =========================================
+     PIZZA CLICKER — NEXOR GAMING EDITION
+========================================= -->
+
+
+<section id="page-profile" class="page omni-subpage omni-profile-page">
+  <div class="omni-subpage-banner">
+    <div class="omni-subpage-banner-copy">
+      <span class="omni-eyebrow">OMNI ID • MY SPACE</span>
+      <h2>MON <span>PROFIL</span></h2>
+      <p>Rassemble ici ton identité de jeu, ton compte cloud, ta galerie personnelle et les outils de sauvegarde.</p>
+      <span class="omni-banner-tag">IDENTITÉ • COMPTE • GALERIE • SAUVEGARDE</span>
+    </div>
+    <div class="omni-subpage-banner-art" aria-hidden="true">
+      <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">👤</span><span class="omni-subpage-spark">✦</span>
+    </div>
+  </div>
+  <div class="omni-profile-page-layout">
+    <div class="omni-profile-page-primary">
+      <section class="omni-profile-organized-section" aria-labelledby="omni-local-profile-heading">
+        <div class="omni-profile-organized-heading">
+          <h3 id="omni-local-profile-heading">Identité de jeu</h3>
+          <p>Ton pseudonyme et ton avatar utilisés sur cet appareil.</p>
+        </div>
         <div class="card omni-profile-panel">
           <div class="omni-profile-avatar-column">
             <button type="button" id="profile-avatar" class="omni-profile-avatar" onclick="changerAvatar()" aria-label="Changer parmi les avatars OMNI débloqués" title="Clique pour faire défiler tes avatars débloqués">🤖</button>
@@ -493,7 +495,8 @@
             <p id="profile-photo-status" class="omni-profile-photo-status" role="status" aria-live="polite">Les emplacements de la galerie se débloquent dans la boutique avec tes ⭐ Points OMNI.</p>
           </div>
         </div>
-        <section class="card omni-account-panel" aria-labelledby="omni-account-title">
+      </section>
+      <section class="card omni-account-panel" aria-labelledby="omni-account-title">
           <div class="omni-account-heading">
             <div class="omni-account-orb" aria-hidden="true">◈</div>
             <div>
@@ -580,8 +583,9 @@
           <p class="omni-account-privacy-note">🔒 L'adresse e-mail et le mot de passe ne sont jamais affichés sur ton profil public. Aucun message privé n'est activé. Pour la création du compte et la gestion de l'adresse e-mail, fais-toi accompagner par un parent ou responsable.</p>
           <p class="omni-account-privacy-note"><a href="./privacy.html" target="_blank" rel="noopener noreferrer">Lire la politique de confidentialité et de sécurité OMNI ↗</a></p>
         </section>
-
-        <section class="omni-profile-gallery" aria-labelledby="profile-gallery-title">
+    </div>
+    <div class="omni-profile-page-secondary">
+      <section class="omni-profile-gallery" aria-labelledby="profile-gallery-title">
           <div class="omni-profile-gallery-heading">
             <div>
               <span class="omni-eyebrow">TES SOUVENIRS • TON STYLE</span>
@@ -598,7 +602,7 @@
             <button type="button" class="music-btn" onclick="switchTab('shop'); changerCategorieBoutique('gallery')">🪙 Débloquer des emplacements</button>
           </div>
         </section>
-        <section class="card omni-backup-panel" aria-labelledby="omni-backup-title">
+      <section class="card omni-backup-panel" aria-labelledby="omni-backup-title">
           <div>
             <span class="omni-eyebrow">PROTECTION DE TA PROGRESSION</span>
             <h3 id="omni-backup-title">💾 Sauvegarde et récupération</h3>
@@ -613,24 +617,61 @@
           <p id="omni-backup-status" class="omni-storage-status" role="status" aria-live="polite">La sauvegarde locale reste disponible. Connecte ton compte OMNI pour choisir explicitement la synchronisation multi-appareils.</p>
           <p class="omni-backup-note">L’import remplace la progression de cet appareil après confirmation. La progression précédente est conservée pour permettre une annulation.</p>
         </section>
-        <div class="card omni-profile-reset-panel" style="text-align:center;">
-          <p id="app-save-status" class="omni-storage-status" role="status" aria-live="polite">✅ Sauvegarde automatique locale activée sur cet appareil.</p>
-          <button class="btn" style="background:#ef4444; color:white; width:auto; max-width:350px;" onclick="reinitialiserTout()">🗑️ Réinitialiser ma partie</button>
-        </div>
+    </div>
+  </div>
+</section>
 
-        <!-- Signature du créateur -->
-        <p style="text-align:center; margin-top:35px; color:#38bdf8; font-size:13px; letter-spacing:2px; text-shadow:0 0 8px #38bdf8;">
-          ✨ Créé par NEXOR ✨
-        </p>
-
-      </section>
-
-
-      
-<!-- =========================================
-     PIZZA CLICKER — NEXOR GAMING EDITION
-========================================= -->
-
+<section id="page-progression" class="page omni-subpage omni-progression-page">
+  <div class="omni-subpage-banner">
+    <div class="omni-subpage-banner-copy">
+      <span class="omni-eyebrow">OMNI PLAYER JOURNEY</span>
+      <h2>TA <span>PROGRESSION</span></h2>
+      <p>Retrouve tes missions, tes défis, tes trophées, ton niveau et tes records dans un espace unique.</p>
+      <span class="omni-banner-tag">MISSIONS • BADGES • TROPHÉES • RECORDS</span>
+    </div>
+    <div class="omni-subpage-banner-art" aria-hidden="true">
+      <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">🏆</span><span class="omni-subpage-spark">✦</span>
+    </div>
+  </div>
+  <div id="omni-profile-level-anchor"></div>
+  <section class="omni-daily-missions" aria-labelledby="omni-daily-title">
+  <div class="omni-daily-heading">
+    <div>
+      <span class="omni-section-label">✦ CONTRATS OMNI</span>
+      <h2 id="omni-daily-title">TES MISSIONS DU JOUR</h2>
+      <p>De petits objectifs facultatifs pour gagner des ⭐ Points OMNI.</p>
+    </div>
+    <span class="omni-daily-refresh">🔄 Renouvellement quotidien</span>
+  </div>
+  <div id="omni-daily-mission-grid" class="omni-daily-mission-grid" aria-live="polite">
+    <p class="omni-local-notice">Chargement de tes contrats…</p>
+  </div>
+  <p id="omni-daily-mission-status" class="omni-daily-mission-status" role="status">Ta progression est enregistrée localement. Aucune série ne se perd si tu fais une pause.</p>
+</section>
+  <section id="omni-periodic-missions" class="omni-periodic-missions" aria-labelledby="omni-periodic-title">
+ <div class="omni-periodic-heading">
+  <div>
+   <span class="omni-section-label">✦ OBJECTIFS & BADGES OMNI</span>
+   <h2 id="omni-periodic-title">TES DÉFIS DE LA SEMAINE ET DU MOIS</h2>
+   <p>Des objectifs facultatifs pour explorer les jeux et les rubriques. Les récompenses sont des badges décoratifs locaux : aucun Point OMNI n’est ajouté ou dépensé.</p>
+  </div>
+  <span class="omni-periodic-badge-count">🏅 <span id="omni-periodic-badge-count">0</span> badges obtenus sur les périodes actives</span>
+ </div>
+ <section class="omni-periodic-section" aria-labelledby="omni-weekly-title">
+  <div class="omni-periodic-section-heading"><h3 id="omni-weekly-title">📅 Défis hebdomadaires</h3><small id="omni-weekly-period-label">Semaine en cours</small></div>
+  <div id="omni-weekly-goals" class="omni-periodic-goals" aria-live="polite"></div>
+  <div id="omni-weekly-history" class="omni-periodic-history"></div>
+ </section>
+ <section class="omni-periodic-section" aria-labelledby="omni-monthly-title">
+  <div class="omni-periodic-section-heading"><h3 id="omni-monthly-title">🌙 Défis mensuels</h3><small id="omni-monthly-period-label">Mois en cours</small></div>
+  <div id="omni-monthly-goals" class="omni-periodic-goals" aria-live="polite"></div>
+  <div id="omni-monthly-history" class="omni-periodic-history"></div>
+ </section>
+ <p id="omni-periodic-missions-status" class="omni-periodic-missions-status" role="status" aria-live="polite">Progression locale et facultative. Pas de passe payant, pas de série punitive et pas de monnaie supplémentaire.</p>
+</section>
+  <div id="omni-progression-statistics-anchor"></div>
+  <p class="omni-progression-note">Ta progression reste personnelle. Les trophées, badges et niveaux sont décoratifs ; les scores non vérifiés ne deviennent pas des classements publics.</p>
+</section>
 <section id="page-clicker" class="page">
 
   <!-- BANDEAU PRINCIPAL -->
@@ -1520,7 +1561,18 @@
           <p id="citation-display" style="font-style:italic; color:var(--neon-blue); min-height:40px; font-size:16px;">"Clique ci-dessous pour générer une citation rétro-futuriste infinie..."</p>
           <button class="btn" style="background:var(--neon-purple); color:white; width:auto;" onclick="genererCitationIA()">🔮 Générer avec l'IA</button>
         </div>
-      </section>
+      
+
+  <article class="card omni-community-graffiti-card">
+    <h3 style="color:var(--neon-green);">🎨 Atelier graffiti personnel</h3>
+    <p class="omni-local-notice">Ce tableau reste uniquement sur ton appareil : il n'est pas publié dans les discussions.</p>
+    <canvas id="graffiti-canvas" width="340" height="200" style="background:#090d16; border:2px solid var(--neon-blue); border-radius:10px; display:block; margin:0 auto; cursor:crosshair; touch-action:none;"></canvas>
+    <div class="omni-community-graffiti-footer">
+      <span>Ton dessin reste local jusqu'à ce que tu l'effaces ou quittes la page.</span>
+      <button class="menu-btn" onclick="effacerGraffiti()" style="padding:6px 12px; font-size:12px;">🗑️ Effacer</button>
+    </div>
+  </article>
+</section>
 
       <!-- 7. COMMUNAUTÉ -->
       <section id="page-community" class="page omni-subpage omni-theme-community">
@@ -1647,15 +1699,7 @@
     <p><a href="./privacy.html" target="_blank" rel="noopener noreferrer">Consulter la politique de confidentialité ↗</a></p>
   </article>
 
-  <article class="card omni-community-graffiti-card">
-    <h3 style="color:var(--neon-green);">🎨 Atelier graffiti personnel</h3>
-    <p class="omni-local-notice">Ce tableau reste uniquement sur ton appareil : il n'est pas publié dans les discussions.</p>
-    <canvas id="graffiti-canvas" width="340" height="200" style="background:#090d16; border:2px solid var(--neon-blue); border-radius:10px; display:block; margin:0 auto; cursor:crosshair; touch-action:none;"></canvas>
-    <div class="omni-community-graffiti-footer">
-      <span>Ton dessin reste local jusqu'à ce que tu l'effaces ou quittes la page.</span>
-      <button class="menu-btn" onclick="effacerGraffiti()" style="padding:6px 12px; font-size:12px;">🗑️ Effacer</button>
-    </div>
-  </article>
+  
 </section>
 
 <!-- 8. DILEMMES XL -->
