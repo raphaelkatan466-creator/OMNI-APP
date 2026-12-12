@@ -32,7 +32,8 @@
     { type: "game", id: "space", tab: "arcade", title: "Space Dodger", icon: "🚀", description: "Évite les obstacles dans l'espace.", keywords: "espace vaisseau obstacle esquive" },
     { type: "game", id: "quiz", tab: "arcade", title: "Quiz Cyber", icon: "💡", description: "Réponds aux questions.", keywords: "quiz connaissance question culture" },
     { type: "game", id: "word", tab: "arcade", title: "Mot Mystère", icon: "🔤", description: "Trouve le mot secret en six essais.", keywords: "mot lettre vocabulaire wordle puzzle" },
-    { type: "game", id: "maze", tab: "arcade", title: "Labyrinthe Cyber", icon: "🧭", description: "Trouve la sortie du labyrinthe.", keywords: "labyrinthe maze chemin sortie puzzle" }
+    { type: "game", id: "maze", tab: "arcade", title: "Labyrinthe Cyber", icon: "🧭", description: "Trouve la sortie du labyrinthe.", keywords: "labyrinthe maze chemin sortie puzzle" },
+    { type: "game", id: "math", tab: "arcade", title: "Calcul Mental", icon: "🧮", description: "Résous dix opérations et améliore ton record.", keywords: "calcul maths math opérations additions soustractions multiplication" }
   ]);
 
   function normalizeText(value) {
