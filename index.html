@@ -50,6 +50,7 @@
   <link rel="stylesheet" href="./omni-accessibility.css">
   <link rel="stylesheet" href="./omni-arcade-guides.css">
   <link rel="stylesheet" href="./omni-arcade-statistics.css">
+  <link rel="stylesheet" href="./omni-platformer.css">
   <link rel="stylesheet" href="./omni-math-game.css">
   <script type="application/ld+json">
   {
@@ -916,7 +917,7 @@
 
       
 
-<!-- 4. ARCADE HUB — 9 MINI-JEUX -->
+<!-- 4. ARCADE HUB — 14 MINI-JEUX -->
 <section id="page-arcade" class="page omni-arcade-page">
 
   <div class="omni-arcade-heading">
@@ -926,7 +927,7 @@
     </div>
     <h2 class="omni-arcade-title">ARCADE <span>HUB</span></h2>
     <p class="omni-arcade-subtitle">
-  13 mini-jeux disponibles. Des défis. Des records. À toi de jouer !
+  14 mini-jeux disponibles. Des défis. Des records. À toi de jouer !
 </p>
   </div>
 
@@ -935,7 +936,7 @@
 
     <div class="omni-arcade-menu-heading">
       <h3>🎮 CHOISIS TON MINI-JEU</h3>
-      <span>13 JEUX DISPONIBLES</span>
+      <span>14 JEUX DISPONIBLES</span>
     </div>
 
     <div class="omni-game-grid">
@@ -1028,6 +1029,12 @@
         <strong>PUZZLE LOGIQUE</strong>
         <span>Éteins toutes les cases avec le moins de coups possible.</span>
         <small>LOGIQUE • PUZZLE</small>
+      </button>
+      <button class="omni-game-card" type="button" onclick="ouvrirMiniJeu('platformer')">
+        <span class="omni-game-icon">🪂</span>
+        <strong>OMNI JUMP</strong>
+        <span>Saute de plateforme en plateforme, récupère les étoiles et rejoins le portail.</span>
+        <small>PLATEFORMES • EXPLORATION</small>
       </button>
 
     </div>
@@ -1328,6 +1335,8 @@
       <button id="math-next" class="music-btn" type="button" hidden>Question suivante →</button>
       <button id="math-restart" class="music-btn" type="button" hidden>↻ Recommencer</button>
       <p class="omni-math-note">Jeu de réflexion sans achat, sans Points OMNI et sans récompense de monnaie virtuelle.</p>
+    </div>
+
     <div id="omni-game-logic" class="omni-game-panel omni-logic-panel" hidden>
       <h3>💡 PUZZLE LOGIQUE</h3>
       <p class="omni-logic-intro">Éteins toutes les cases lumineuses. Quand tu touches une case, elle change d’état avec ses voisines du haut, du bas, de gauche et de droite. Chaque grille a une solution.</p>
@@ -1354,6 +1363,31 @@
       <p class="omni-logic-note">Record conservé localement. Pas de chronomètre, pas d’achat, aucun Point OMNI gagné ou dépensé.</p>
     </div>
 
+    <div id="omni-game-platformer" class="omni-game-panel omni-platformer-panel" hidden>
+      <h3>🪂 OMNI JUMP</h3>
+      <p class="omni-platformer-intro">Explore trois niveaux lumineux. Déplace le robot, saute, récupère toutes les étoiles de chaque niveau et rejoins le portail. Aucun chronomètre : avance à ton rythme.</p>
+      <div class="omni-platformer-stats" aria-label="Statistiques d’OMNI Jump">
+        <div class="omni-platformer-stat"><span>NIVEAU</span><strong id="omni-platformer-level">NIVEAU 1 / 3</strong></div>
+        <div class="omni-platformer-stat"><span>ÉTOILES</span><strong id="omni-platformer-stars">0 / 4 étoiles</strong></div>
+        <div class="omni-platformer-stat"><span>PARTIES</span><strong id="omni-platformer-played">0</strong></div>
+        <div class="omni-platformer-stat"><span>RECORD</span><strong id="omni-platformer-best">—</strong></div>
+      </div>
+      <div class="omni-platformer-canvas-wrap">
+        <canvas id="omni-platformer-canvas" width="640" height="360" tabindex="0" role="img" aria-label="OMNI Jump : flèches ou A et D pour bouger, Espace ou flèche haute pour sauter. Récupère les étoiles puis atteins le portail."></canvas>
+      </div>
+      <p id="omni-platformer-status" class="omni-platformer-status" role="status" aria-live="polite">Ouvre le jeu pour commencer ton exploration.</p>
+      <div class="omni-platformer-control-area">
+        <span class="omni-eyebrow">COMMANDES TACTILES</span>
+        <div id="omni-platformer-controls" class="omni-platformer-controls" aria-label="Commandes tactiles d’OMNI Jump">
+          <button id="omni-platformer-jump" type="button" data-omni-platformer-control="jump" aria-label="Sauter">↑</button>
+          <button id="omni-platformer-left" type="button" data-omni-platformer-control="left" aria-label="Aller à gauche">←</button>
+          <button id="omni-platformer-right" type="button" data-omni-platformer-control="right" aria-label="Aller à droite">→</button>
+        </div>
+      </div>
+      <div class="omni-platformer-actions">
+        <button id="omni-platformer-restart" class="music-btn" type="button">↻ Recommencer le parcours</button>
+      </div>
+      <p class="omni-platformer-note">Records privés enregistrés sur cet appareil. Aucun achat, Point OMNI ou récompense de monnaie virtuelle.</p>
     </div>
 
   </div>
@@ -2146,5 +2180,6 @@
 <script src="omni-periodic-missions.js"></script>
 <script src="omni-arcade-statistics.js"></script>
 <script src="omni-profile-levels.js"></script>
+<script src="omni-platformer.js"></script>
 </body>
 </html>
