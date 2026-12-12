@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-math-game.css", "omni-math-game.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -36,6 +36,8 @@ const mazeGameJs = readFileSync("omni-maze-game.js", "utf8");
 const mazeGameCss = readFileSync("omni-maze-game.css", "utf8");
 const globalSearchJs = readFileSync("omni-global-search.js", "utf8");
 const globalSearchCss = readFileSync("omni-global-search.css", "utf8");
+const homeDashboardJs = readFileSync("omni-home-dashboard.js", "utf8");
+const homeDashboardCss = readFileSync("omni-home-dashboard.css", "utf8");
 const mathGameJs = readFileSync("omni-math-game.js", "utf8");
 const mathGameCss = readFileSync("omni-math-game.css", "utf8");
 
@@ -583,3 +585,36 @@ assert.ok(dailyContracts.every(item => Number.isSafeInteger(item.target) && item
 console.log("OMNI-APP : baseline anti-régression des prix, bonus, cartes et récompenses vérifiée.");
 
 console.log("OMNI-APP : contrôles statiques réussis (modules existants, missions, communauté, présence, roue 2.0, interactions globales, audio, thèmes, accessibilité et SEO).");
+
+
+// TABLEAU DE BORD PERSONNEL — lecture seule des données de progression existantes.
+assert.ok(html.includes('href="./omni-home-dashboard.css"') && html.includes('src="omni-home-dashboard.js"'), "Le tableau de bord personnel doit être chargé.");
+assert.ok(homeDashboardCss.includes(".omni-home-dashboard-grid") && homeDashboardCss.includes("@media (prefers-reduced-motion:reduce)"), "Le tableau de bord doit rester responsive et respecter la réduction des animations.");
+const homeDashboardSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+runInNewContext(homeDashboardJs, homeDashboardSandbox);
+const homeDashboardApi = homeDashboardSandbox.window.OMNI_HOME_DASHBOARD_API;
+assert.ok(homeDashboardApi && homeDashboardApi.version === 1, "L'API du tableau de bord doit être disponible.");
+assert.deepEqual(
+  JSON.parse(JSON.stringify(homeDashboardApi.normalizeIds('["maze","snake","maze","unknown"]', ["maze","word","snake","math"], 4))),
+  ["maze","snake"],
+  "Les jeux récents doivent être validés et dédupliqués."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(homeDashboardApi.normalizeIds(["word","word","math","invalid"], ["maze","word","snake","math"], 2))),
+  ["word","math"],
+  "Les favoris doivent être validés, uniques et limités."
+);
+assert.equal(homeDashboardApi.normalizeTrophyCount('[{"id":"a"},{"id":"a"},{"id":"b"},null]'), 2, "Les trophées doivent être comptés une seule fois.");
+const dashboardSnapshot = homeDashboardApi.createSnapshot(
+  { username: "  Nexor  ", omniPoints: 123, pizzas: 456, dailyContracts: { claimed: ["pizza","dilemma"] } },
+  '["maze","math"]', '["word","math"]', '[{"id":"a"},{"id":"a"},{"id":"b"}]', ["maze","word","math"], 16
+);
+assert.equal(dashboardSnapshot.username, "Nexor");
+assert.equal(dashboardSnapshot.points, 123, "Le tableau de bord doit afficher le solde réel de Points OMNI.");
+assert.equal(dashboardSnapshot.pizzas, 456);
+assert.deepEqual(JSON.parse(JSON.stringify(dashboardSnapshot.recentGames)), ["maze","math"]);
+assert.deepEqual(JSON.parse(JSON.stringify(dashboardSnapshot.favouriteGames)), ["word","math"]);
+assert.equal(dashboardSnapshot.trophies, 2);
+assert.equal(dashboardSnapshot.totalTrophies, 16);
+assert.equal(dashboardSnapshot.claimedContracts, 2);
+assert.equal(homeDashboardApi.createSnapshot({ username: "Joueur", omniPoints: -20 }, "invalid", null, null, [], 0).points, 0);

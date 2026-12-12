@@ -1,0 +1,250 @@
+/* OMNI-APP — tableau de bord personnel, alimenté par les données locales existantes. */
+(function () {
+  "use strict";
+  const STORAGE_RECENT = "omni_arcade_recent_v1";
+  const STORAGE_FAVOURITES = "omni_arcade_favourites_v1";
+  const STORAGE_TROPHIES = "omni_achievements_unlocked_v1";
+
+  function normalizeIds(raw, allowedIds, limit) {
+    let candidate = raw;
+    if (typeof candidate === "string") {
+      try { candidate = JSON.parse(candidate); } catch { candidate = []; }
+    }
+    if (!Array.isArray(candidate)) return [];
+    const allowed = new Set(Array.isArray(allowedIds) ? allowedIds : []);
+    const maximum = Number.isFinite(Number(limit)) ? Math.max(0, Math.floor(Number(limit))) : 0;
+    return [...new Set(candidate.filter(id => typeof id === "string" && allowed.has(id)))].slice(0, maximum);
+  }
+  function normalizeTrophyCount(raw) {
+    let candidate = raw;
+    if (typeof candidate === "string") {
+      try { candidate = JSON.parse(candidate); } catch { candidate = []; }
+    }
+    if (!Array.isArray(candidate)) return 0;
+    return new Set(candidate.filter(item => item && typeof item.id === "string").map(item => item.id)).size;
+  }
+  function safeCounter(value) {
+    const number = Number(value);
+    return Number.isFinite(number) && number >= 0 ? number : 0;
+  }
+  function createSnapshot(state, recentRaw, favouritesRaw, trophiesRaw, allowedIds, totalTrophies) {
+    const safeState = state && typeof state === "object" && !Array.isArray(state) ? state : {};
+    const contracts = safeState.dailyContracts && typeof safeState.dailyContracts === "object" ? safeState.dailyContracts : {};
+    const nickname = typeof safeState.username === "string" ? safeState.username.trim().slice(0, 24) : "";
+    return {
+      username: nickname || "Joueur OMNI",
+      points: safeCounter(safeState.omniPoints),
+      pizzas: safeCounter(safeState.pizzas),
+      recentGames: normalizeIds(recentRaw, allowedIds, 4),
+      favouriteGames: normalizeIds(favouritesRaw, allowedIds, 4),
+      trophies: normalizeTrophyCount(trophiesRaw),
+      totalTrophies: safeCounter(totalTrophies),
+      claimedContracts: Array.isArray(contracts.claimed) ? contracts.claimed.length : 0
+    };
+  }
+  function safeGet(key) {
+    try { return window.localStorage.getItem(key); }
+    catch (error) {
+      console.warn("OMNI Tableau de bord : stockage local indisponible.", error);
+      return null;
+    }
+  }
+  function element(tag, className, content) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (content !== undefined) node.textContent = String(content);
+    return node;
+  }
+  function makeButton(label, className, action) {
+    const button = element("button", className || "omni-home-dashboard-button", label);
+    button.type = "button";
+    button.addEventListener("click", action);
+    return button;
+  }
+  function openTab(tab) {
+    if (typeof window.switchTab === "function") window.switchTab(tab);
+  }
+  function availableGames() {
+    return [...document.querySelectorAll("#omni-arcade-menu .omni-game-grid .omni-game-card")]
+      .filter(card => !card.disabled && card.dataset.omniGameId)
+      .map(card => card.dataset.omniGameId);
+  }
+  function gameDetails(id) {
+    const card = [...document.querySelectorAll("#omni-arcade-menu .omni-game-card")]
+      .find(item => item.dataset.omniGameId === id);
+    if (!card) return { id, title: id, icon: "🎮" };
+    const title = card.querySelector("strong");
+    const icon = card.querySelector(".omni-game-icon");
+    return { id, title: title ? title.textContent.trim() : id, icon: icon ? icon.textContent.trim() : "🎮" };
+  }
+  function openGame(id) {
+    openTab("arcade");
+    if (typeof window.ouvrirMiniJeu === "function") window.ouvrirMiniJeu(id);
+  }
+  function render() {
+    const root = document.getElementById("omni-home-dashboard");
+    if (!root) return;
+    const allowed = availableGames();
+    const achievementsApi = window.OMNI_ACHIEVEMENTS_API;
+    const total = achievementsApi && Array.isArray(achievementsApi.definitions) ? achievementsApi.definitions.length : 0;
+    const snapshot = createSnapshot(
+      window.OMNI_STATE, safeGet(STORAGE_RECENT), safeGet(STORAGE_FAVOURITES),
+      safeGet(STORAGE_TROPHIES), allowed, total
+    );
+    const welcome = root.querySelector("[data-omni-dashboard-name]");
+    if (welcome) welcome.textContent = "Bienvenue, " + snapshot.username;
+    const points = root.querySelector("[data-omni-dashboard-points]");
+    if (points) points.textContent = new Intl.NumberFormat("fr-FR").format(snapshot.points);
+    const pizzas = root.querySelector("[data-omni-dashboard-pizzas]");
+    if (pizzas) pizzas.textContent = new Intl.NumberFormat("fr-FR").format(snapshot.pizzas);
+    const trophyCount = root.querySelector("[data-omni-dashboard-trophies]");
+    if (trophyCount) trophyCount.textContent = snapshot.trophies + (snapshot.totalTrophies ? " / " + snapshot.totalTrophies : "");
+    const contractCount = root.querySelector("[data-omni-dashboard-contracts]");
+    if (contractCount) contractCount.textContent = String(snapshot.claimedContracts);
+    const lastGame = root.querySelector("[data-omni-dashboard-last-game]");
+    if (lastGame) {
+      lastGame.replaceChildren();
+      if (snapshot.recentGames.length) {
+        const first = gameDetails(snapshot.recentGames[0]);
+        lastGame.append(makeButton("▶ Reprendre " + first.icon + " " + first.title, "omni-home-dashboard-primary", () => openGame(first.id)));
+      } else {
+        const note = element("p", "omni-home-dashboard-empty", "Aucune partie récente pour le moment. Lance un mini-jeu : il apparaîtra ici automatiquement.");
+        lastGame.append(note, makeButton("Découvrir les jeux", "omni-home-dashboard-primary", () => openTab("arcade")));
+      }
+    }
+    const recent = root.querySelector("[data-omni-dashboard-recent]");
+    if (recent) {
+      recent.replaceChildren();
+      snapshot.recentGames.slice(1).forEach(id => {
+        const info = gameDetails(id);
+        recent.append(makeButton(info.icon + " " + info.title, "omni-home-dashboard-chip", () => openGame(id)));
+      });
+      recent.hidden = recent.childElementCount === 0;
+    }
+    const favourites = root.querySelector("[data-omni-dashboard-favourites]");
+    if (favourites) {
+      favourites.replaceChildren();
+      snapshot.favouriteGames.forEach(id => {
+        const info = gameDetails(id);
+        favourites.append(makeButton(info.icon + " " + info.title, "omni-home-dashboard-chip", () => openGame(id)));
+      });
+      if (!snapshot.favouriteGames.length) favourites.append(element("p", "omni-home-dashboard-empty", "Tes jeux favoris apparaîtront ici. Ajoute-les depuis l’Arcade."));
+    }
+  }
+  function buildUI() {
+    const home = document.getElementById("page-home");
+    const hero = home && home.querySelector(".omni-hero");
+    if (!home || !hero || document.getElementById("omni-home-dashboard")) return;
+    const root = element("section", "omni-home-dashboard");
+    root.id = "omni-home-dashboard";
+    root.setAttribute("aria-labelledby", "omni-home-dashboard-title");
+    const heading = element("div", "omni-home-dashboard-heading");
+    const copy = element("div", "omni-home-dashboard-copy");
+    copy.append(element("span", "omni-eyebrow", "OMNI NETWORK • TON ESPACE"));
+    const title = element("h2", "", "Ton tableau de bord");
+    title.id = "omni-home-dashboard-title";
+    copy.append(title, element("p", "", "Retrouve tes parties, tes raccourcis et ta progression."));
+    const welcome = element("strong", "omni-home-dashboard-welcome", "Bienvenue, Joueur OMNI");
+    welcome.dataset.omniDashboardName = "";
+    copy.append(welcome);
+    const balance = element("div", "omni-home-dashboard-balance");
+    balance.append(element("span", "", "TON SOLDE"));
+    const points = element("strong", "omni-home-dashboard-points", "0");
+    points.dataset.omniDashboardPoints = "";
+    balance.append(points, element("small", "", "⭐ Points OMNI"));
+    heading.append(copy, balance);
+
+    const grid = element("div", "omni-home-dashboard-grid");
+    const resumeCard = element("article", "omni-home-dashboard-card omni-home-dashboard-resume");
+    resumeCard.append(element("span", "omni-home-dashboard-card-label", "À REPRENDRE"), element("h3", "", "Reprendre ma partie"));
+    const lastGame = element("div", "omni-home-dashboard-last-game");
+    lastGame.dataset.omniDashboardLastGame = "";
+    resumeCard.append(lastGame);
+    const recent = element("div", "omni-home-dashboard-chips");
+    recent.dataset.omniDashboardRecent = "";
+    recent.setAttribute("aria-label", "Jeux récemment joués");
+    resumeCard.append(recent);
+
+    const shortcutCard = element("article", "omni-home-dashboard-card");
+    shortcutCard.append(element("span", "omni-home-dashboard-card-label", "ACCÈS RAPIDE"), element("h3", "", "Mes raccourcis"));
+    const shortcuts = element("div", "omni-home-dashboard-shortcuts");
+    [["🕹️ Arcade", "arcade"], ["🍕 Pizza Clicker", "clicker"], ["🎴 Cartes rares", "cards"], ["📖 Codex OMNI", "codex"]]
+      .forEach(([label, tab]) => shortcuts.append(makeButton(label, "omni-home-dashboard-shortcut", () => openTab(tab))));
+    shortcutCard.append(shortcuts, element("p", "omni-home-dashboard-hint", "Tes favoris Arcade servent aussi de raccourcis personnalisés."));
+
+    const favouriteCard = element("article", "omni-home-dashboard-card");
+    favouriteCard.append(element("span", "omni-home-dashboard-card-label", "PERSONNALISATION"), element("h3", "", "Mes jeux favoris"));
+    const favourites = element("div", "omni-home-dashboard-chips");
+    favourites.dataset.omniDashboardFavourites = "";
+    favourites.setAttribute("aria-label", "Raccourcis vers les jeux favoris");
+    favouriteCard.append(favourites, makeButton("Gérer mes favoris", "omni-home-dashboard-link", () => openTab("arcade")));
+
+    const activityCard = element("article", "omni-home-dashboard-card omni-home-dashboard-activity");
+    activityCard.append(element("span", "omni-home-dashboard-card-label", "TA PROGRESSION"), element("h3", "", "Activité récente"));
+    const stats = element("div", "omni-home-dashboard-stats");
+    const trophyStat = element("div", "omni-home-dashboard-stat");
+    trophyStat.append(element("strong", "", "🏆 "), element("span", "", "Trophées : "));
+    const trophyValue = element("b", "", "0");
+    trophyValue.dataset.omniDashboardTrophies = "";
+    trophyStat.append(trophyValue);
+    const contractStat = element("div", "omni-home-dashboard-stat");
+    contractStat.append(element("strong", "", "📋 "), element("span", "", "Contrats réclamés : "));
+    const contractValue = element("b", "", "0");
+    contractValue.dataset.omniDashboardContracts = "";
+    contractStat.append(contractValue);
+    const pizzaStat = element("div", "omni-home-dashboard-stat");
+    pizzaStat.append(element("strong", "", "🍕 "), element("span", "", "Pizzas : "));
+    const pizzaValue = element("b", "", "0");
+    pizzaValue.dataset.omniDashboardPizzas = "";
+    pizzaStat.append(pizzaValue);
+    stats.append(trophyStat, contractStat, pizzaStat);
+    activityCard.append(stats, element("p", "omni-home-dashboard-hint", "Ces chiffres lisent ta sauvegarde locale sans modifier tes gains ni tes dépenses."));
+
+    const newsCard = element("article", "omni-home-dashboard-card omni-home-dashboard-news");
+    newsCard.append(element("span", "omni-home-dashboard-card-label", "NOUVEAUTÉS"), element("h3", "", "De nouvelles choses à explorer"));
+    const newsList = element("ul", "omni-home-dashboard-news-list");
+    [
+      "Mot Mystère : un puzzle de lettres.",
+      "Labyrinthe Cyber : explore un parcours.",
+      "Salle des trophées : retrouve tes réussites.",
+      "Recherche générale : retrouve rapidement une activité."
+    ].forEach(item => newsList.append(element("li", "", item)));
+    newsCard.append(newsList, makeButton("Explorer l’Arcade", "omni-home-dashboard-link", () => openTab("arcade")));
+    grid.append(resumeCard, shortcutCard, favouriteCard, activityCard, newsCard);
+    root.append(heading, grid);
+    hero.insertAdjacentElement("afterend", root);
+  }
+  function installRefreshHooks() {
+    const originalSave = window.sauvegarderDonnees;
+    if (typeof originalSave === "function" && !originalSave.__omniDashboardWrapped) {
+      const wrappedSave = function () {
+        const result = originalSave.apply(this, arguments);
+        render();
+        return result;
+      };
+      wrappedSave.__omniDashboardWrapped = true;
+      window.sauvegarderDonnees = wrappedSave;
+    }
+    const originalOpenGame = window.ouvrirMiniJeu;
+    if (typeof originalOpenGame === "function" && !originalOpenGame.__omniDashboardWrapped) {
+      const wrappedOpenGame = function () {
+        const result = originalOpenGame.apply(this, arguments);
+        render();
+        return result;
+      };
+      wrappedOpenGame.__omniDashboardWrapped = true;
+      window.ouvrirMiniJeu = wrappedOpenGame;
+    }
+    window.addEventListener("storage", event => {
+      if ([STORAGE_RECENT, STORAGE_FAVOURITES, STORAGE_TROPHIES, "omni_app_full_save"].includes(event.key)) render();
+    });
+  }
+  function init() {
+    buildUI();
+    installRefreshHooks();
+    render();
+  }
+  window.OMNI_HOME_DASHBOARD_API = Object.freeze({ version: 1, normalizeIds, normalizeTrophyCount, createSnapshot });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})();
