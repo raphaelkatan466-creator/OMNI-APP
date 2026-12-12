@@ -233,6 +233,8 @@ assert.ok(platformJs.includes("@supabase/supabase-js@2.120.0") && platformJs.inc
 assert.ok(platformJs.includes("syncLocalToCloud") && platformJs.includes("downloadCloudSnapshot") && platformJs.includes("omni-profile-photos"), "La synchronisation et le transfert privé de galerie sont incomplets.");
 assert.ok(platformJs.includes("omni_community_ready") && platformJs.includes("omni_messages") && platformJs.includes("omni_reactions"), "Le flux communautaire réel et son verrou serveur sont absents.");
 assert.ok(platformJs.includes("omni_user_blocks") && platformJs.includes("omni_reports") && platformJs.includes("omni_friend_requests") && platformJs.includes("omni_friend_challenges"), "Les protections et fonctions sociales prévues ne sont pas reliées.");
+assert.ok(platformJs.includes("isCloudSyncEnabledForCurrentUser") && platformJs.includes("localStorage.getItem(localSyncKey) === session.user.id"), "La préférence de synchronisation doit être liée au compte, pas à tout le navigateur.");
+assert.ok(!platformJs.includes("service_role") && !platformJs.includes("sb_secret_"), "Aucune clé secrète Supabase ne doit être intégrée au client.");
 assert.ok(!platformJs.includes("innerHTML"), "Les contenus de la communauté ne doivent pas être insérés comme HTML non fiable.");
 assert.ok(platformJs.includes("textContent = message.content"), "Les messages de la communauté doivent être rendus comme du texte.");
 assert.ok(platformHardening.includes("omni_guard_message_update") && platformHardening.includes("omni_guard_report_update"), "Les contrôles de sécurité des messages et signalements sont absents.");
