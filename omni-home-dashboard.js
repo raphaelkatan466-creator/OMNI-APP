@@ -7,6 +7,8 @@
   const STORAGE_PAGE_HISTORY = "omni_navigation_history_v1";
   const PAGE_DETAILS = Object.freeze({
     clicker: { label: "Pizza Clicker", icon: "🍕" },
+    profile: { label: "Mon profil", icon: "👤" },
+    progression: { label: "Progression", icon: "🏆" },
     cards: { label: "Cartes rares", icon: "🎴" },
     arcade: { label: "Arcade", icon: "🕹️" },
     pets: { label: "Cyber-Bot", icon: "🤖" },
@@ -14,7 +16,7 @@
     community: { label: "Communauté", icon: "🌐" },
     dilemme: { label: "Dilemmes", icon: "⚖️" },
     capsule: { label: "Capsule", icon: "⏳" },
-    secrets: { label: "Secrets", icon: "🏝️" },
+    secrets: { label: "Carnet personnel", icon: "📓" },
     vent: { label: "Anti-Stress", icon: "🔥" },
     shop: { label: "Boutique", icon: "🛍️" },
     codex: { label: "Codex OMNI", icon: "📖" },
@@ -224,7 +226,7 @@
     const shortcutCard = element("article", "omni-home-dashboard-card");
     shortcutCard.append(element("span", "omni-home-dashboard-card-label", "ACCÈS RAPIDE"), element("h3", "", "Mes raccourcis"));
     const shortcuts = element("div", "omni-home-dashboard-shortcuts");
-    [["🕹️ Arcade", "arcade"], ["🍕 Pizza Clicker", "clicker"], ["🎴 Cartes rares", "cards"], ["📖 Codex OMNI", "codex"], ["⭐ Points OMNI", "points"], ["🌌 Univers OMNI", "universe"], ["🔔 Notifications", "notifications"]]
+    [["🕹️ Arcade", "arcade"], ["🍕 Pizza Clicker", "clicker"], ["🏆 Progression", "progression"], ["👤 Mon profil", "profile"], ["🎴 Cartes rares", "cards"], ["📖 Codex OMNI", "codex"], ["⭐ Points OMNI", "points"], ["🌌 Univers OMNI", "universe"], ["🔔 Notifications", "notifications"]]
       .forEach(([label, tab]) => shortcuts.append(makeButton(label, "omni-home-dashboard-shortcut", () => openTab(tab))));
     shortcutCard.append(shortcuts, element("p", "omni-home-dashboard-hint", "Tes favoris Arcade servent aussi de raccourcis personnalisés."));
 
