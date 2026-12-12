@@ -464,7 +464,7 @@
         const local = readLocalSnapshot();
         if (!local) throw new Error("Aucune progression locale à envoyer.");
         const old = await supabase.from("omni_player_saves")
-          .select("save_data")
+          .select("save_data,updated_at")
           .eq("user_id", session.user.id)
           .maybeSingle();
         if (old.error) throw old.error;
@@ -480,13 +480,34 @@
         }).eq("id", session.user.id);
         if (profileResult.error) throw profileResult.error;
 
-        const saveResult = await supabase.from("omni_player_saves").upsert({
-          user_id: session.user.id,
-          schema_version: 1,
-          save_data: built.snapshot,
-          updated_at: new Date().toISOString()
-        }, { onConflict: "user_id" });
-        if (saveResult.error) throw saveResult.error;
+        const nextUpdatedAt = new Date().toISOString();
+        let saveResult;
+        if (old.data) {
+          saveResult = await supabase.from("omni_player_saves")
+            .update({
+              schema_version: 1,
+              save_data: built.snapshot,
+              updated_at: nextUpdatedAt
+            })
+            .eq("user_id", session.user.id)
+            .eq("updated_at", old.data.updated_at)
+            .select("user_id")
+            .maybeSingle();
+          if (saveResult.error) throw saveResult.error;
+          if (!saveResult.data) {
+            syncEnabled = false;
+            storeCloudSyncPreference(false);
+            throw new Error("Une autre sauvegarde vient d’être enregistrée depuis un autre appareil. La synchronisation est mise en pause pour éviter d’écraser cette version. Actualise puis choisis explicitement la version à conserver.");
+          }
+        } else {
+          saveResult = await supabase.from("omni_player_saves").insert({
+            user_id: session.user.id,
+            schema_version: 1,
+            save_data: built.snapshot,
+            updated_at: nextUpdatedAt
+          });
+          if (saveResult.error) throw saveResult.error;
+        }
 
         const oldData = old.data && old.data.save_data || {};
         const oldPaths = [];
