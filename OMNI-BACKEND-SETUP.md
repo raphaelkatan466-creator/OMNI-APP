@@ -1,47 +1,68 @@
-# OMNI cloud backend - setup checklist
+# OMNI cloud backend — configuration et sécurité
 
-## What the backend prepares
+## Projet connecté
 
-This migration prepares Supabase Auth, private cross-device saves, private profile-photo storage, public pseudonymous community channels, replies, reactions, notifications, friend requests, blocks, reports, staff moderation, weekly challenges, friend challenges and recent community score submissions.
+Le projet Supabase OMNI-APP est créé dans la région Europe (Paris). Le dépôt utilise son URL de projet et sa clé publishable dans `omni-presence-config.js`. Cette clé est destinée au navigateur ; aucune clé secrète ou `service_role` ne doit être publiée.
 
-IMPORTANT: the repository is a static GitHub Pages app. The backend is not live until a Supabase project is connected, this migration is applied, Auth is configured, and the public project URL plus publishable key are added to the app configuration.
+Les cinq migrations suivantes sont appliquées sur le projet et conservées dans le dépôt dans le même ordre :
 
-## Before enabling sign-ups
+1. `20261212150124_omni_platform_v1.sql` — profils, Auth trigger, sauvegardes privées, galerie privée, salons et fonctionnalités sociales.
+2. `20261212150336_omni_platform_hardening.sql` — protections de modification, règles de modération et transitions contrôlées.
+3. `20261212150442_omni_community_admin_gate.sql` — verrouillage des publications jusqu’à la désignation d’un administrateur.
+4. `20261212151303_omni_staff_and_friend_notifications.sql` — droits de lecture réservés au staff et notification d’acceptation d’ami.
+5. `20261212151321_omni_message_update_policy_consolidation.sql` — politique RLS unique pour les modifications de messages.
 
-1. Connect the Supabase integration to ChatGPT, then select or create the OMNI Supabase project.
-2. Apply supabase/migrations/202612120001_omni_platform.sql to that project.
-3. Set the Site URL to https://raphaelkatan466-creator.github.io/OMNI-APP/.
-4. Add that same URL to the allowed Auth redirect URLs.
-5. Keep email confirmation enabled. Configure a reliable SMTP sender before inviting real users.
-6. Enable Realtime for omni_messages (the migration adds it to supabase_realtime when that publication exists).
-7. Review Database > Policies and run the Supabase database policy tests before inviting users.
-8. Add only the Project URL and the publishable key to omni-presence-config.js. Never add a secret key, service-role key, database password or admin token to browser code.
-9. Add the owner's user UUID to public.omni_staff_roles with role admin using the SQL Editor. Do not expose this role assignment in the browser.
+La base comporte cinq salons initiaux et trois défis hebdomadaires. Les tables de profils, sauvegardes et membres sont vides tant qu’aucun utilisateur ne crée un compte.
 
-## Auth and community safety
+## Réglages Auth à vérifier dans le Dashboard
 
-- Users sign in with email, but only their OMNI pseudonym and game-avatar emoji appear in community pages.
-- Email addresses are not displayed to other players.
-- Community messages are text-only, limited to 500 characters, and the database rejects obvious links and email addresses.
-- There is no direct/private messaging in this first community version.
-- Users can block accounts and report messages. Moderation tools are available only to explicitly assigned staff.
-- Profile photos remain private to the account owner and are stored in a private bucket.
-- Never publish names, addresses, schools, phone numbers, exact locations, passwords or private photos in community channels.
+Le client du site utilise Supabase Auth par e-mail et mot de passe, avec confirmation par e-mail et redirection vers le site OMNI. Avant de proposer l’inscription à d’autres personnes, un parent ou responsable doit vérifier ces réglages dans Supabase :
 
-## Score and currency honesty
+1. Auth → URL Configuration → Site URL : `https://raphaelkatan466-creator.github.io/OMNI-APP/`.
+2. Ajouter la même URL à la liste des redirections autorisées.
+3. Conserver la confirmation d’adresse e-mail activée.
+4. Configurer un expéditeur SMTP fiable pour les e-mails de confirmation et de récupération de mot de passe ; ne pas dépendre du service d’e-mail de test pour un lancement public.
 
-Score submissions from browser games are labelled UNVERIFIED. They do not award Points OMNI, unlock items or qualify as official records. Client-side game state can be edited. Official leaderboards and rewards require server-side score verification and a trusted game-result service.
+Ne partage jamais le mot de passe de ton compte, un jeton, une clé secrète ou une capture contenant ces éléments.
 
-## Local data and cloud conflict
+## Première désignation de l’administrateur OMNI
 
-The app offers an explicit choice when local and cloud saves both exist: keep the local device save in the cloud, or restore the cloud save to the current device. It must not overwrite one copy silently.
+La communauté reste volontairement verrouillée tant qu’un rôle `admin` actif n’existe pas dans `public.omni_staff_roles`. Le site appelle `omni_community_ready()` et n’affiche pas le flux tant que la réponse n’est pas vraie.
 
-## Not active until the project is configured
+Après création et confirmation du compte propriétaire, vérifie son UUID dans Auth > Users, puis un responsable doit l’ajouter depuis le SQL Editor :
 
-- Real sign-up/sign-in and email confirmation.
-- Cross-device save sync and private photo transfer.
-- Live community feeds, reactions, notifications, friends and challenges.
-- The live presence counter.
-- Staff moderation operations.
+```sql
+insert into public.omni_staff_roles(user_id, role, active)
+values ('UUID_DU_COMPTE_PROPRIETAIRE', 'admin', true)
+on conflict (user_id)
+do update set role = 'admin', active = true;
+```
 
-No UI should claim these functions are live while the configuration is empty or the backend has not been migrated.
+Remplace le texte d’exemple par l’UUID exact depuis le Dashboard. Ne demande jamais à un utilisateur de publier son e-mail ou son UUID dans un salon public. Ne désigne pas automatiquement le premier compte inscrit comme administrateur.
+
+## Ce qui est relié dans le client OMNI
+
+- Inscription, connexion, déconnexion et récupération de mot de passe.
+- Profils communautaires pseudonymes ; l’adresse e-mail n’est jamais affichée.
+- Sauvegarde cloud de la progression après choix explicite entre progression locale et cloud.
+- Restauration cloud après confirmation, en conservant une copie de sécurité locale.
+- Transfert des photos du profil vers un bucket privé appartenant au compte ; aucune URL publique n’est créée.
+- Salons, messages texte, réponses, réactions, notifications, signalements, blocage, amis, défis et événements, sous réserve du verrou de modération.
+- Compteur Realtime fondé sur les sessions de navigateur, pas sur les personnes uniques.
+
+## Règles de sécurité
+
+- Les messages publics sont limités à 500 caractères ; les liens et adresses e-mail évidentes sont bloqués.
+- Une limite de publication serveur réduit le spam.
+- Aucun message privé, upload d’image dans les discussions ou partage de localisation n’est activé.
+- Les scores des jeux soumis depuis le navigateur restent `unverified`. Ils ne donnent pas de Points OMNI et ne sont pas des classements officiels.
+- Les fonctions de modération sont réservées aux comptes staff explicitement attribués.
+- Les photos de profil sont privées par défaut.
+
+## Vérification et limites connues
+
+- Les migrations sont appliquées et répertoriées dans Supabase.
+- Les tables publiques ont RLS activée et les règles de sécurité ont été renforcées.
+- Le verrou de communauté répond actuellement `false` tant qu’aucun administrateur n’a été ajouté.
+- L’inscription, l’envoi SMTP, la confirmation e-mail, la synchronisation multi-appareils et le flux Realtime doivent encore être validés en conditions réelles avec un compte de test.
+- Les récompenses et Points OMNI demeurent gérés localement ; ne pas les présenter comme protégés contre la triche tant qu’un service serveur de validation n’existe pas.
