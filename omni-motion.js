@@ -271,15 +271,45 @@
       play("levelup", target || document.getElementById("page-home"));
       if (!isReduced()) emitParticles(target || document.getElementById("page-home"), "unlock");
     });
+    document.addEventListener("omni:game-complete", event => {
+      const detail = event && event.detail || {};
+      if (detail.won === true) return;
+      const target = typeof detail.targetId === "string"
+        ? document.getElementById(detail.targetId.slice(0, 80))
+        : document.querySelector(".omni-game-panel.active") || document.getElementById("page-arcade");
+      play("pulse", target);
+    });
     document.addEventListener("omni:game-win", event => {
       const detail = event && event.detail || {};
       const target = typeof detail.targetId === "string" ? document.getElementById(detail.targetId.slice(0, 80)) : document.querySelector(".omni-game-panel.active") || document.getElementById("page-arcade");
       play("confetti", target);
+      if (!isReduced()) emitParticles(target, "confetti");
+    });
+    document.addEventListener("omni:game-step", event => {
+      const detail = event && event.detail || {};
+      const target = typeof detail.targetId === "string" ? document.getElementById(detail.targetId.slice(0, 80)) : document.querySelector(".omni-game-panel.active");
+      play("slide", target);
+    });
+    document.addEventListener("omni:word-attempt", event => {
+      const detail = event && event.detail || {};
+      const target = typeof detail.targetId === "string" ? document.getElementById(detail.targetId.slice(0, 80)) : document.querySelector(".omni-word-board");
+      play("flip", target);
+    });
+    document.addEventListener("omni:game-answer", event => {
+      const detail = event && event.detail || {};
+      const target = typeof detail.targetId === "string" ? document.getElementById(detail.targetId.slice(0, 80)) : document.querySelector(".omni-math-answer");
+      play(detail.correct === true ? "success" : "shake", target);
     });
     document.addEventListener("omni:card-revealed", event => {
       const detail = event && event.detail || {};
       const target = typeof detail.targetId === "string" ? document.getElementById(detail.targetId.slice(0, 80)) : document.querySelector(".omni-card-grid");
-      play("flip", target);
+      const rare = ["LÉGENDAIRE", "MYTHIQUE"].includes(String(detail.rarity || "").toUpperCase());
+      if (rare) {
+        play("levelup", target);
+        if (!isReduced()) emitParticles(target, "unlock");
+      } else {
+        play(detail.duplicate === true ? "pop" : "flip", target);
+      }
     });
     document.addEventListener("omni:notification-added", () => {
       play("pop", document.getElementById("omni-notifications-button") || document.getElementById("omni-notifications-badge"));
