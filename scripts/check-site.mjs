@@ -280,6 +280,31 @@ assert.ok(arcadeDiscoveryJs.includes("function applyFilters()") && arcadeDiscove
 assert.ok(arcadeDiscoveryJs.includes("function renderFavouriteSettings()") && arcadeDiscoveryJs.includes("function recordRecent(id)"), "La gestion des favoris et l'historique des jeux récents sont absents.");
 assert.ok(arcadeDiscoveryJs.includes("aria-live") && arcadeDiscoveryCss.includes("@media (max-width: 480px)"), "Les commandes Arcade doivent être accessibles et adaptées aux petits écrans.");
 assert.ok(arcadeDiscoveryJs.includes("window.OMNI_ARCADE_DISCOVERY") && arcadeDiscoveryJs.includes("parseIdList"), "Les préférences Arcade doivent être normalisées et limitées aux mini-jeux connus.");
+const arcadeDiscoverySandbox = {
+  window: {},
+  document: { readyState: "loading", addEventListener() {} }
+};
+runInNewContext(arcadeDiscoveryJs, arcadeDiscoverySandbox);
+const arcadeDiscoveryApi = arcadeDiscoverySandbox.window.OMNI_ARCADE_DISCOVERY;
+assert.ok(arcadeDiscoveryApi && arcadeDiscoveryApi.version === 1, "Le module de découverte Arcade doit s'initialiser.");
+assert.deepEqual(
+  JSON.parse(JSON.stringify(arcadeDiscoveryApi.normalizeIds(
+    '["simon","snake","snake","unknown",7]',
+    ["simon","snake","memory"],
+    2
+  ))),
+  ["simon","snake"],
+  "La normalisation des favoris doit éliminer doublons, identifiants inconnus et valeurs invalides."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(arcadeDiscoveryApi.normalizeIds(
+    '["quiz","morpion","pong"]',
+    ["quiz","morpion","pong"],
+    2
+  ))),
+  ["quiz","morpion"],
+  "La liste des jeux récents doit respecter sa limite de quatre (ou moins si configurée)."
+);
 assert.ok(html.includes('id="omni-community-runtime-status"') && platformJs.includes("function setCommunityStatus"), "Le statut accessible du flux communautaire est absent.");
 assert.ok(enhancementCss.includes("omni-account-orb") && enhancementCss.includes("@keyframes omniCommunityEnter") && enhancementCss.includes("@media (prefers-reduced-motion: reduce)"), "Les animations du compte et de la communauté ou la réduction des mouvements sont absentes.");
 
