@@ -1,0 +1,70 @@
+/* OMNI-APP — Activité récente locale */
+#page-home .omni-activity-panel {
+  display: grid;
+  gap: 14px;
+  margin: 22px 0;
+  padding: clamp(15px, 3vw, 22px);
+  border: 1px solid #38e8ff35;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #13243b, #0a1221 82%);
+  box-shadow: 0 12px 30px #0003;
+}
+#page-home .omni-activity-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#page-home .omni-activity-heading h2 {
+  margin: 6px 0;
+  color: #fff;
+  font-size: clamp(19px, 3vw, 25px);
+}
+#page-home .omni-activity-heading p {
+  margin: 0;
+  color: #aabbd0;
+  font-size: 12px;
+}
+#page-home .omni-activity-clear {
+  min-height: 38px;
+  padding: 8px 11px;
+  border: 1px solid #71849c66;
+  border-radius: 10px;
+  background: #ffffff08;
+  color: #c7d2e0;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+#page-home .omni-activity-clear:disabled { opacity: .45; cursor: not-allowed; }
+#page-home .omni-activity-clear:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 3px; }
+#page-home .omni-activity-list { display: grid; gap: 8px; }
+#page-home .omni-activity-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 1px solid #ffffff17;
+  border-radius: 13px;
+  background: #ffffff07;
+}
+#page-home .omni-activity-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #38e8ff12;
+  font-size: 20px;
+}
+#page-home .omni-activity-copy { display: grid; min-width: 0; gap: 3px; }
+#page-home .omni-activity-copy strong { color: #f8fafc; font-size: 12px; }
+#page-home .omni-activity-copy small { color: #aabbd0; font-size: 11px; }
+#page-home .omni-activity-copy time { color: #71849c; font-size: 9px; }
+#page-home .omni-activity-empty,
+#page-home .omni-activity-status { margin: 0; color: #93a8c0; font-size: 11px; }
+@media (max-width: 480px) {
+  #page-home .omni-activity-panel { border-radius: 15px; }
+}
