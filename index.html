@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="./omni-shop-history.css">
   <link rel="stylesheet" href="./omni-points-ledger.css">
   <link rel="stylesheet" href="./omni-motion.css">
+  <link rel="stylesheet" href="./omni-logic-game.css">
   <link rel="stylesheet" href="./omni-profile-preview.css">
   <link rel="stylesheet" href="./omni-accessibility.css">
   <link rel="stylesheet" href="./omni-arcade-guides.css">
@@ -878,7 +879,7 @@
     </div>
     <h2 class="omni-arcade-title">ARCADE <span>HUB</span></h2>
     <p class="omni-arcade-subtitle">
-  12 mini-jeux disponibles. Des défis. Des records. À toi de jouer !
+  13 mini-jeux disponibles. Des défis. Des records. À toi de jouer !
 </p>
   </div>
 
@@ -887,7 +888,7 @@
 
     <div class="omni-arcade-menu-heading">
       <h3>🎮 CHOISIS TON MINI-JEU</h3>
-      <span>12 JEUX DISPONIBLES</span>
+      <span>13 JEUX DISPONIBLES</span>
     </div>
 
     <div class="omni-game-grid">
@@ -974,6 +975,12 @@
         <strong>CALCUL MENTAL</strong>
         <span>Résous dix opérations et améliore ton record.</span>
         <small>LOGIQUE & CALCUL</small>
+      </button>
+      <button class="omni-game-card" type="button" onclick="ouvrirMiniJeu('logic')">
+        <span class="omni-game-icon">💡</span>
+        <strong>PUZZLE LOGIQUE</strong>
+        <span>Éteins toutes les cases avec le moins de coups possible.</span>
+        <small>LOGIQUE • PUZZLE</small>
       </button>
 
     </div>
@@ -1274,6 +1281,32 @@
       <button id="math-next" class="music-btn" type="button" hidden>Question suivante →</button>
       <button id="math-restart" class="music-btn" type="button" hidden>↻ Recommencer</button>
       <p class="omni-math-note">Jeu de réflexion sans achat, sans Points OMNI et sans récompense de monnaie virtuelle.</p>
+    <div id="omni-game-logic" class="omni-game-panel omni-logic-panel" hidden>
+      <h3>💡 PUZZLE LOGIQUE</h3>
+      <p class="omni-logic-intro">Éteins toutes les cases lumineuses. Quand tu touches une case, elle change d’état avec ses voisines du haut, du bas, de gauche et de droite. Chaque grille a une solution.</p>
+      <div class="omni-logic-stats" aria-label="Statistiques du puzzle logique">
+        <div class="omni-logic-stat"><span>COUPS</span><strong id="logic-moves">0</strong></div>
+        <div class="omni-logic-stat"><span>PARTIES</span><strong id="logic-played">0</strong></div>
+        <div class="omni-logic-stat"><span>VICTOIRES</span><strong id="logic-wins">0</strong></div>
+        <div class="omni-logic-stat"><span>RECORD</span><strong id="logic-best">—</strong></div>
+      </div>
+      <div class="omni-logic-toolbar">
+        <label for="omni-logic-size">TAILLE DE LA GRILLE
+          <select id="omni-logic-size">
+            <option value="3">3 × 3 • découverte</option>
+            <option value="5" selected>5 × 5 • défi</option>
+          </select>
+        </label>
+      </div>
+      <div id="omni-logic-grid" class="omni-logic-grid" role="grid" aria-label="Grille de logique : sélectionne une case pour la retourner ainsi que ses voisines"></div>
+      <p id="omni-logic-status" class="omni-logic-status" role="status" aria-live="polite">Ouvre le jeu pour générer ta première grille.</p>
+      <div class="omni-logic-actions">
+        <button id="omni-logic-undo" class="music-btn" type="button" disabled>↶ Annuler le dernier coup</button>
+        <button id="omni-logic-new" class="music-btn" type="button">↻ Nouvelle grille</button>
+      </div>
+      <p class="omni-logic-note">Record conservé localement. Pas de chronomètre, pas d’achat, aucun Point OMNI gagné ou dépensé.</p>
+    </div>
+
     </div>
 
   </div>
@@ -1957,5 +1990,6 @@
 <script src="omni-arcade-guides.js"></script>
 <script src="omni-points-ledger.js"></script>
 <script src="omni-motion.js"></script>
+<script src="omni-logic-game.js"></script>
 </body>
 </html>
