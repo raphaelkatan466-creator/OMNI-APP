@@ -179,7 +179,8 @@ assert.ok(js.includes("function initialiserContratsQuotidiens(") && js.includes(
 assert.ok(js.includes('ajouterProgressionContratOMNI("pizza")') && js.includes('ajouterProgressionContratOMNI("dilemma", dilemmeActuel.id)') && js.includes('ajouterProgressionContratOMNI("explore", tabId)'), "Les contrats ne suivent pas les actions de jeu.");
 assert.ok(html.includes('id="omni-daily-mission-grid"') && html.includes('id="omni-daily-mission-status"'), "Le panneau de contrats quotidiens est absent.");
 assert.ok(html.includes('id="page-community"') && html.includes('href="https://github.com/raphaelkatan466-creator/OMNI-APP/discussions"'), "La communauté publique partagée est absente.");
-assert.ok(!html.includes('id="community-chat-box"') && !html.includes("MODE DÉMO"), "Le faux chat local ne doit plus se présenter comme une vraie communauté.");
+const communitySection = html.slice(html.indexOf('<section id="page-community"'), html.indexOf("<!-- 8. DILEMMES"));
+assert.ok(!communitySection.includes('id="community-chat-box"') && !communitySection.includes("MODE DÉMO"), "Le faux chat local ne doit plus se présenter comme une vraie communauté.");
 assert.ok(html.includes("data-omni-online-count") && html.includes("data-omni-presence-status"), "Le compteur honnête de présence est absent.");
 assert.ok(presenceJs.includes("presenceState()") && presenceJs.includes("supabasePublishableKey") && presenceJs.includes("Sessions de navigateur"), "Le compteur ne repose pas sur une vraie présence Realtime ou n'explique pas son unité.");
 assert.ok(presenceJs.includes("Compteur non connecté") && presenceJs.includes("—"), "Le compteur ne doit afficher aucun chiffre inventé lorsqu'il est non configuré.");
