@@ -273,4 +273,115 @@ assert.ok(platformRlsHelper.includes("revoke execute on function public.rls_auto
 assert.ok(presenceJs.includes("OMNI_SUPABASE_CLIENT_PROMISE") && presenceJs.includes("@2.120.0"), "La présence doit réutiliser le client Supabase commun et une version épinglée.");
 assert.ok(html.includes('id="omni-community-runtime-status"') && platformJs.includes("function setCommunityStatus"), "Le statut accessible du flux communautaire est absent.");
 assert.ok(enhancementCss.includes("omni-account-orb") && enhancementCss.includes("@keyframes omniCommunityEnter") && enhancementCss.includes("@media (prefers-reduced-motion: reduce)"), "Les animations du compte et de la communauté ou la réduction des mouvements sont absentes.");
+
+// BASELINE ANTI-RÉGRESSION — ÉCONOMIE ET RÉCOMPENSES OMNI
+// Ces valeurs constituent une référence de protection : ne pas les modifier
+// sans demande explicite. Les tests comparent les données réelles du jeu.
+
+function readLiteralDeclaration(name, kind = "array") {
+  const pattern = kind === "object"
+    ? new RegExp("const\\s+" + name + "\\s*=\\s*(\\{[\\s\\S]*?\\n\\});")
+    : new RegExp("const\\s+" + name + "\\s*=\\s*(\\[[\\s\\S]*?\\n\\]);");
+  const match = js.match(pattern);
+  assert.ok(match, "Déclaration économique absente : " + name);
+  return JSON.parse(JSON.stringify(runInNewContext("(" + match[1] + ")", {})));
+}
+
+const expectedShopOffers = [
+  [1,15,1,0],[2,50,0,1],[3,150,2,0],[4,500,0,5],
+  [5,1200,6,0],[6,3200,0,15],[7,8000,25,0],[8,22000,0,70],
+  [9,60000,150,0],[10,180000,0,450],[11,500000,900,0],
+  [12,1500000,0,3500],[13,5000000,8000,0],[14,18000000,0,45000],
+  [15,65000000,100000,0],[16,250000000,0,700000]
+];
+const shopOffers = readLiteralDeclaration("OFFRES_BOUTIQUE");
+assert.deepEqual(
+  shopOffers.map(item => [item.id,item.cost,item.power,item.cps]),
+  expectedShopOffers,
+  "Les 16 améliorations Pizza Clicker (prix et bonus initiaux) doivent rester inchangées."
+);
+assert.ok(
+  js.includes("item.cost = Math.floor(item.cost * 1.25)"),
+  "La progression de prix de la boutique Pizza Clicker doit conserver son multiplicateur actuel."
+);
+
+const protectedCatalogues = [
+  {
+    name: "SKINS_LIST",
+    expected: [["🍕",0],["👑",50],["🌌",100],["🤖",180],["🍩",260],["🐉",390],["💎",560],["🌋",800]]
+  },
+  {
+    name: "EFFECTS_LIST",
+    expected: [["cyan",0],["fire",40],["purple",90],["gold",140],["matrix",190],["rainbow",260]]
+  },
+  {
+    name: "THEMES_LIST",
+    expected: [["midnight",0],["aurora",90],["matrix",140],["sunset",190],["ocean",240],["nebula",320]]
+  },
+  {
+    name: "AVATARS_LIST",
+    expected: [["🤖",0],["👽",60],["👑",100],["🦊",140],["🥷",180],["🦁",230],["👾",290],["🐉",380]]
+  },
+  {
+    name: "PROFILE_GALLERY_SLOTS",
+    expected: [["profile-slot-1",40],["profile-slot-2",70],["profile-slot-3",110],["profile-slot-4",180],["profile-slot-5",260],["profile-slot-6",380]]
+  }
+];
+for (const catalogue of protectedCatalogues) {
+  const items = readLiteralDeclaration(catalogue.name);
+  assert.deepEqual(
+    items.map(item => [item.id,item.cost]),
+    catalogue.expected,
+    "Les prix du catalogue " + catalogue.name + " doivent rester inchangés."
+  );
+  assert.equal(new Set(items.map(item => item.id)).size, items.length, "Les identifiants doivent rester uniques dans " + catalogue.name + ".");
+}
+
+assert.equal(
+  Number((js.match(/const OMNI_PREMIUM_WHEEL_COST = (\\d+);/) || [])[1]),
+  180,
+  "Le déblocage cosmétique de la roue doit conserver son prix actuel de 180 Points OMNI."
+);
+const wheelTables = readLiteralDeclaration("WHEEL_REWARD_TABLES", "object");
+const simplifyWheel = table => table.map(item => [item.type,item.amount]);
+assert.deepEqual(
+  simplifyWheel(wheelTables.classic),
+  [["omni",25],["pizza",250],["omni",50],["pizza",350],["omni",100],["pizza",500]],
+  "Les récompenses de la roue classique doivent rester inchangées."
+);
+assert.deepEqual(
+  simplifyWheel(wheelTables.premium),
+  [["omni",50],["pizza",500],["omni",75],["pizza",800],["omni",120],["pizza",1200]],
+  "Les récompenses de la roue premium doivent rester inchangées."
+);
+assert.ok(wheelTables.classic.length === 6 && wheelTables.premium.length === 6, "Chaque roue doit conserver six segments.");
+assert.ok(
+  js.includes("Math.floor(Math.random() * rewards.length)"),
+  "Chaque segment de la roue doit conserver une probabilité uniforme."
+);
+
+const cards = readLiteralDeclaration("cardsList");
+assert.deepEqual(
+  cards.map(card => [card.id,card.weight]),
+  [
+    ["mini-bot-neon",38],["renard-pixel",27],["matrix-hacker",18],
+    ["soucoupe-neon",10],["dragon-cyber",5],["pizza-quantique",2]
+  ],
+  "Les poids de tirage des six cartes doivent rester inchangés."
+);
+assert.equal(cards.reduce((total,card) => total + card.weight, 0), 100, "Les poids des cartes doivent totaliser 100.");
+
+const dailyContractMatch = js.match(/function creerContratsQuotidiensOMNI\\(date\\) \\{[\\s\\S]*?\\n\\}/);
+assert.ok(dailyContractMatch, "La fonction des contrats quotidiens doit exister.");
+const createDailyContracts = runInNewContext("(" + dailyContractMatch[0] + ")", {});
+const dailyContracts = JSON.parse(JSON.stringify(createDailyContracts("2026-12-12")));
+assert.deepEqual(
+  dailyContracts.map(item => [item.id,item.reward]),
+  [["pizza",15],["dilemma",20],["explore",20]],
+  "Les récompenses des trois contrats quotidiens doivent rester à 15, 20 et 20 Points OMNI."
+);
+assert.ok(dailyContracts.every(item => Number.isSafeInteger(item.target) && item.target > 0), "Les objectifs quotidiens doivent rester positifs et entiers.");
+
+console.log("OMNI-APP : baseline anti-régression des prix, bonus, cartes et récompenses vérifiée.");
+
 console.log("OMNI-APP : contrôles statiques réussis (modules existants, missions, communauté, présence, roue 2.0, interactions globales, audio, thèmes, accessibilité et SEO).");
