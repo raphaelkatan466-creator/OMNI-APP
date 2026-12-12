@@ -499,3 +499,16 @@ La première étape de protection de l'économie n'a modifié aucun prix, gain o
 ## Définition de « terminé »
 
 Une fonction n'est terminée que si elle est implémentée, accessible dans l'interface, reliée aux données nécessaires, protégée, testée selon son usage, compatible avec les fonctionnalités existantes, documentée et disponible sans paiement obligatoire. Une idée, une maquette, un bouton désactivé ou une migration non testée ne comptent pas comme une fonctionnalité terminée.
+
+
+## Journal d'avancement — tableau de bord personnel
+
+Le module omni-home-dashboard.js lit les données déjà disponibles sans modifier la progression :
+- accueil personnalisé avec pseudonyme et solde réel de Points OMNI ;
+- reprise du dernier mini-jeu joué et raccourcis vers les pages principales ;
+- raccourcis des jeux favoris et liste des jeux récents ;
+- affichage des trophées débloqués, contrats réclamés et pizzas déjà possédées ;
+- bloc des nouveautés déjà présentes dans le dépôt ;
+- mise en page responsive, commandes clavier/focus visibles et respect de prefers-reduced-motion.
+
+Les données affichées sont en lecture seule. Aucun prix, gain, récompense ou comportement économique n'est modifié. Les tests de normalisation et de lecture des données sont ajoutés à scripts/check-site.mjs ; la validation GitHub Actions doit être exécutée sur la pull request avant intégration.
