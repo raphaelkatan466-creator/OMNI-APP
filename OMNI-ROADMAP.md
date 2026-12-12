@@ -162,7 +162,7 @@ Après développement :
 - [ ] Créer une page regroupant tous les jeux.
 - [x] Ajouter recherche, catégories et favoris (recherche Arcade, filtres par catégorie et favoris locaux).
 - [x] Ajouter une liste d'accès rapide aux quatre derniers jeux lancés.
-- [ ] Ajouter records et statistiques personnelles.
+- [x] Ajouter un tableau Arcade de records locaux pour les jeux qui les enregistrent, avec parties/victoires suivies uniquement là où ces données existent ; les autres jeux indiquent clairement l'absence de statistiques.
 - [x] Ajouter une aide contextuelle (objectif, commandes, astuce) pour chacun des treize mini-jeux Arcade.
 - [ ] Ajouter sauvegarde et reprise fiables.
 - [ ] Ajouter animations de victoire.
@@ -596,3 +596,13 @@ Le compte OMNI dispose maintenant d’un aperçu en direct du pseudonyme, de la 
 
 
 Précision technique : le centre de notifications locales utilise un stockage et un identifiant de liste distincts du flux de notifications de compte/Supabase déjà présent. Les deux voies restent séparées jusqu'à la validation complète de la synchronisation cloud.
+
+
+## Journal d’avancement — Records et statistiques Arcade
+
+- [x] Ajout d'un tableau central qui regroupe les records locaux disponibles des treize mini-jeux.
+- [x] Affichage des meilleures séquences, scores, temps, coups, parties et victoires lorsque les jeux enregistrent effectivement ces informations.
+- [x] Calcul des taux de victoire uniquement sur les jeux qui possèdent un compteur de parties et de victoires ; aucune valeur n'est inventée pour les jeux sans données.
+- [x] Rafraîchissement depuis l'Arcade et lors des changements de stockage entre onglets ; animations intégrées au système global.
+- [x] Tests automatisés des normalisations et d'un rapport représentatif couvrant les treize jeux.
+- [ ] Vérifier manuellement l'affichage avec de vraies sauvegardes locales de plusieurs jeux.
