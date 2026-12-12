@@ -163,6 +163,9 @@
     board = result.board;
     moves++;
     render();
+    if (gridNode && typeof gridNode.focus === "function") {
+      try { gridNode.focus({ preventScroll: true }); } catch { gridNode.focus(); }
+    }
     if (result.solved) finishGame();
     else {
       announce("Coup " + moves + " : continue à ranger les tuiles dans l'ordre.");
