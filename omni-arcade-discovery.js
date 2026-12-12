@@ -26,7 +26,8 @@
     quiz: "quiz",
     word: "puzzle",
     maze: "puzzle",
-    math: "puzzle"
+    math: "puzzle",
+    logic: "puzzle"
   };
 
   function normalizeText(value) {
