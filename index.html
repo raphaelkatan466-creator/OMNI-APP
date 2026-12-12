@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="./omni-global-search.css">
   <link rel="stylesheet" href="./omni-home-dashboard.css">
   <link rel="stylesheet" href="./omni-shop-wishlist.css">
+  <link rel="stylesheet" href="./omni-profile-preview.css">
   <link rel="stylesheet" href="./omni-math-game.css">
   <script type="application/ld+json">
   {
@@ -456,6 +457,20 @@
               <textarea id="omni-profile-bio" maxlength="120" rows="2" placeholder="120 caractères maximum. Ne mets pas d'informations personnelles."></textarea>
               <label class="omni-profile-privacy-toggle"><input id="omni-profile-public" type="checkbox" checked> Mon profil peut être trouvé dans la communauté</label>
               <button id="omni-profile-save" type="button" class="music-btn">Enregistrer mon profil public</button>
+              <section id="omni-profile-preview" class="omni-profile-preview" aria-label="Aperçu du profil" aria-live="polite">
+                <div class="omni-profile-preview-heading">
+                  <strong>APERÇU DE TON PROFIL</strong>
+                  <span class="omni-profile-preview-visibility" id="omni-profile-preview-visibility">Visible dans la communauté</span>
+                </div>
+                <div class="omni-profile-preview-card">
+                  <span id="omni-profile-preview-avatar" class="omni-profile-preview-avatar" aria-hidden="true">🤖</span>
+                  <div class="omni-profile-preview-copy">
+                    <strong id="omni-profile-preview-nickname">Joueur OMNI</strong>
+                    <p id="omni-profile-preview-bio" hidden></p>
+                  </div>
+                </div>
+                <p class="omni-profile-preview-note">L’aperçu se met à jour pendant ta saisie. Enregistre pour appliquer tes changements. Évite les noms complets, établissements scolaires, adresses, réseaux sociaux et coordonnées.</p>
+              </section>
             </div>
             <div class="omni-cloud-sync-card">
               <div><strong>☁️ Synchronisation de progression</strong><p id="omni-cloud-sync-status">Vérification de ta sauvegarde cloud…</p></div>
@@ -1836,5 +1851,6 @@
   <script src="omni-global-search.js"></script>
   <script src="omni-home-dashboard.js"></script>
   <script src="omni-shop-wishlist.js"></script>
+<script src="omni-profile-preview.js"></script>
 </body>
 </html>
