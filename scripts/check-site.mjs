@@ -640,6 +640,7 @@ const homeDashboardSandbox = { window: {}, document: { readyState: "loading", ad
 runInNewContext(homeDashboardJs, homeDashboardSandbox);
 const homeDashboardApi = homeDashboardSandbox.window.OMNI_HOME_DASHBOARD_API;
 assert.ok(homeDashboardApi && homeDashboardApi.version === 1, "L'API du tableau de bord doit être disponible.");
+assert.ok(homeDashboardJs.includes("Puzzle Glissant : range les tuiles dans l'ordre."), "Le tableau de bord doit annoncer le nouveau mini-jeu.");
 assert.deepEqual(
   JSON.parse(JSON.stringify(homeDashboardApi.normalizeIds('["maze","snake","maze","unknown"]', ["maze","word","snake","math"], 4))),
   ["maze","snake"],
