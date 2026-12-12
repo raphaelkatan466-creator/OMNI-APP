@@ -19,7 +19,7 @@ Ce document distingue les fonctions déjà présentes des évolutions qui demand
 ## Améliorations prioritaires
 
 ### 1. Comptes et sauvegarde multi-appareils
-Aujourd'hui, une grande partie de la progression reste dans le stockage local du navigateur. Ajouter un vrai compte et une synchronisation sécurisée permettrait de retrouver le profil, les Points OMNI, les achats, les records et l'album sur plusieurs appareils. Il faudrait prévoir export/import, restauration, conflits de sauvegarde et protection contre la triche.
+**Avancée :** l’export/import local versionné est maintenant disponible dans le profil, avec copie de sécurité et annulation du dernier import. Il ne s’agit pas d’une sauvegarde cloud. Aujourd'hui, une grande partie de la progression reste dans le stockage local du navigateur. Ajouter un vrai compte et une synchronisation sécurisée permettrait de retrouver le profil, les Points OMNI, les achats, les records et l'album sur plusieurs appareils. Il faudrait prévoir export/import, restauration, conflits de sauvegarde et protection contre la triche.
 
 ### 2. Communauté intégrée à OMNI
 Les conversations partagées utilisent pour l'instant GitHub Discussions en externe. Une vraie communauté intégrée demanderait une base de données, l'authentification, des pseudonymes, des salons, réponses, réactions, notifications, signalements, blocage et outils de modération. La messagerie privée ne devrait pas être ouverte sans règles de sécurité et de modération solides.
