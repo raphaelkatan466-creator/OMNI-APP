@@ -344,6 +344,8 @@ const slideOneMove = slidePuzzleApi.moveTile(slidePuzzleApi.makeSolvedBoard(3),7
 assert.equal(slideOneMove.moved,true);
 assert.equal(slideOneMove.solved,false);
 assert.equal(slidePuzzleApi.moveTile(slidePuzzleApi.makeSolvedBoard(3),0,3).moved,false, "Une tuile non voisine ne doit pas bouger.");
+const slidePuzzleSource = slidePuzzleJs;
+assert.ok(slidePuzzleSource.includes("gridNode.focus({ preventScroll: true })") && slidePuzzleSource.includes("ArrowUp: blank - size"), "Les commandes clavier doivent rester utilisables et suivre le sens des flèches.");
 assert.equal(slidePuzzleApi.isSolvable([1,2,3,4,5,6,8,7,0],3),false, "Une permutation impaire 3×3 doit être détectée comme impossible.");
 const slideStats = slidePuzzleApi.normalizeStats({played:{3:5,4:-2},wins:{3:8,4:7},bestMoves:{3:22,4:"bad"}});
 assert.deepEqual(JSON.parse(JSON.stringify(slideStats)), {played:{3:5,4:0},wins:{3:5,4:0},bestMoves:{3:22,4:null}});
