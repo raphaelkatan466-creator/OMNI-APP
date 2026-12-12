@@ -1,0 +1,167 @@
+/* OMNI-APP — Salle des trophées */
+#page-home .omni-achievements-panel {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid #facc1544;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 100% 0%, #facc1514, transparent 38%),
+    linear-gradient(145deg, #18233b, #0b1222 82%);
+  box-shadow: 0 14px 34px #0004;
+}
+
+#page-home .omni-achievements-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#page-home .omni-achievements-heading h2 {
+  margin: 6px 0;
+  color: #fff;
+  font-size: clamp(20px, 3vw, 27px);
+}
+
+#page-home .omni-achievements-heading p {
+  margin: 0;
+  color: #a9bad0;
+  font-size: 13px;
+}
+
+#page-home .omni-achievement-count {
+  padding: 8px 12px;
+  border: 1px solid #facc1555;
+  border-radius: 999px;
+  background: #facc1514;
+  color: #ffe28a;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+#page-home .omni-achievements-panel progress {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 99px;
+  background: #ffffff17;
+  accent-color: #facc15;
+}
+
+#page-home .omni-achievements-panel progress::-webkit-progress-bar {
+  border-radius: 99px;
+  background: #ffffff17;
+}
+#page-home .omni-achievements-panel progress::-webkit-progress-value {
+  border-radius: 99px;
+  background: linear-gradient(90deg, #eab308, #f8d66d);
+}
+#page-home .omni-achievements-panel progress::-moz-progress-bar {
+  border-radius: 99px;
+  background: linear-gradient(90deg, #eab308, #f8d66d);
+}
+
+#page-home .omni-achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#page-home .omni-achievement-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #ffffff20;
+  border-radius: 15px;
+  background: #ffffff08;
+}
+
+#page-home .omni-achievement-card.is-unlocked {
+  border-color: #facc154d;
+  background: linear-gradient(125deg, #facc1510, #ffffff08);
+}
+
+#page-home .omni-achievement-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: #facc1512;
+  font-size: 23px;
+}
+
+#page-home .omni-achievement-card.is-locked .omni-achievement-icon {
+  filter: grayscale(1);
+  opacity: .68;
+}
+
+#page-home .omni-achievement-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+#page-home .omni-achievement-copy small {
+  color: #f5d875;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+#page-home .omni-achievement-copy strong {
+  overflow-wrap: anywhere;
+  color: #f8fafc;
+  font-size: 13px;
+}
+
+#page-home .omni-achievement-copy p {
+  margin: 0;
+  color: #a9bad0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+#page-home .omni-achievement-date,
+#page-home .omni-achievement-locked-label {
+  grid-column: 2;
+  color: #a9bad0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+#page-home .omni-achievement-card.is-unlocked .omni-achievement-date {
+  color: #f5d875;
+}
+
+#page-home .omni-achievements-status {
+  min-height: 1.2em;
+  margin: 0;
+  color: #93a8c0;
+  font-size: 11px;
+}
+
+@media (max-width: 620px) {
+  #page-home .omni-achievement-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #page-home .omni-achievements-panel {
+    border-radius: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #page-home .omni-achievement-card,
+  #page-home .omni-achievements-panel {
+    animation: none !important;
+    transition: none !important;
+  }
+}
