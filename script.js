@@ -2019,9 +2019,9 @@ function revelerCarte(id) {
   const previousDiscoveries = Array.isArray(state.discoveries) ? [...state.discoveries] : [];
   const duplicate = previousCount > 0;
   state.cardsCollection[card.id] = previousCount + 1;
-  enregistrerDecouverte("first-card");
+  enregistrerDecouverte("first-card", false);
   if (cardsList.every(item => Number(state.cardsCollection[item.id]) > 0)) {
-    enregistrerDecouverte("full-card-set");
+    enregistrerDecouverte("full-card-set", false);
   }
   if (!sauvegarderDonnees()) {
     if (previousCount > 0) state.cardsCollection[card.id] = previousCount;
@@ -3039,12 +3039,12 @@ let omniShopCategory = "skins";
 let omniCodexFilter = "all";
 let omniCodexSearch = "";
 
-function enregistrerDecouverte(id) {
+function enregistrerDecouverte(id, persist = true) {
   if (typeof id!=="string" || !/^[a-z0-9-]{1,48}$/.test(id)) return;
   if (!Array.isArray(state.discoveries)) state.discoveries=[];
   if (state.discoveries.includes(id)) return;
   state.discoveries.push(id);
-  sauvegarderDonnees();
+  if (persist) sauvegarderDonnees();
   if (document.getElementById("codex-grid")) actualiserCodex();
 }
 
@@ -3384,11 +3384,11 @@ function acheterCosmetique(categorie,id) {
   const previousState = JSON.parse(JSON.stringify(state));
   state.omniPoints-=item.cost;
   state[config.unlockedKey].push(id);
-  if (categorie==="skins") enregistrerDecouverte("first-skin");
-  if (categorie==="effects") enregistrerDecouverte("first-effect");
-  if (categorie==="themes") enregistrerDecouverte("first-theme");
-  if (categorie==="avatars") enregistrerDecouverte("first-avatar");
-  if (categorie==="gallery") enregistrerDecouverte("first-gallery-slot");
+  if (categorie==="skins") enregistrerDecouverte("first-skin", false);
+  if (categorie==="effects") enregistrerDecouverte("first-effect", false);
+  if (categorie==="themes") enregistrerDecouverte("first-theme", false);
+  if (categorie==="avatars") enregistrerDecouverte("first-avatar", false);
+  if (categorie==="gallery") enregistrerDecouverte("first-gallery-slot", false);
 
   equiperCosmetique(categorie,id,false);
   if (!sauvegarderDonnees()) {
