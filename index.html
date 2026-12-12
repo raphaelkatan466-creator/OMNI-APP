@@ -44,6 +44,7 @@
   <link rel="stylesheet" href="./omni-logic-game.css">
   <link rel="stylesheet" href="./omni-slide-puzzle.css">
   <link rel="stylesheet" href="./omni-memory-galaxy.css">
+  <link rel="stylesheet" href="./omni-navigation.css">
   <link rel="stylesheet" href="./omni-universe-map.css">
   <link rel="stylesheet" href="./omni-notifications.css">
   <link rel="stylesheet" href="./omni-periodic-missions.css">
@@ -196,34 +197,40 @@
     <span class="nav-icon" aria-hidden="true">🏆</span><span>Progression</span>
   </button>
   <details class="more-nav">
-    <summary class="nav-item more-toggle">
+    <summary class="nav-item more-toggle" aria-label="Ouvrir les autres rubriques">
       <span class="nav-icon" aria-hidden="true">☰</span><span>Plus</span>
     </summary>
-    <div class="more-menu" aria-label="Autres rubriques OMNI">
-      <div class="omni-more-nav-group" aria-labelledby="omni-more-profile-title">
-        <h3 id="omni-more-profile-title" class="omni-more-nav-group-title">Mon espace</h3>
+    <div class="more-menu" aria-label="Toutes les autres rubriques OMNI">
+      <div class="omni-more-nav-group" aria-labelledby="omni-more-personal-title">
+        <h3 id="omni-more-personal-title" class="omni-more-nav-group-title">Mon espace personnel</h3>
         <button id="btn-profile" class="menu-btn more-menu-item" type="button" onclick="switchTab('profile'); this.closest('details').open=false;">👤 Mon profil</button>
-      </div>
-      <div class="omni-more-nav-group" aria-labelledby="omni-more-collection-title">
-        <h3 id="omni-more-collection-title" class="omni-more-nav-group-title">Collections & économie</h3>
-        <button id="btn-cards" class="menu-btn more-menu-item" type="button" onclick="switchTab('cards'); this.closest('details').open=false;">🎴 Cartes rares</button>
-        <button id="btn-codex" class="menu-btn more-menu-item" type="button" onclick="switchTab('codex'); this.closest('details').open=false;">◈ Codex OMNI</button>
-        <button id="btn-shop" class="menu-btn more-menu-item" type="button" onclick="switchTab('shop'); this.closest('details').open=false;">🛍️ Boutique</button>
-        <button id="btn-wheel" class="menu-btn more-menu-item" type="button" onclick="switchTab('wheel'); this.closest('details').open=false;">🎡 Roue OMNI</button>
-        <button id="btn-points" class="menu-btn more-menu-item" type="button" onclick="switchTab('points'); this.closest('details').open=false;">⭐ Points OMNI</button>
-      </div>
-      <div class="omni-more-nav-group" aria-labelledby="omni-more-discovery-title">
-        <h3 id="omni-more-discovery-title" class="omni-more-nav-group-title">Créer & découvrir</h3>
-        <button id="btn-sandbox" class="menu-btn more-menu-item" type="button" onclick="switchTab('sandbox'); this.closest('details').open=false;">🎨 Créatif & Chill</button>
-        <button id="btn-pets" class="menu-btn more-menu-item" type="button" onclick="switchTab('pets'); this.closest('details').open=false;">🤖 Cyber-Bot démo</button>
-        <button id="btn-dilemme" class="menu-btn more-menu-item" type="button" onclick="switchTab('dilemme'); this.closest('details').open=false;">⚖️ Dilemmes</button>
         <button id="btn-capsule" class="menu-btn more-menu-item" type="button" onclick="switchTab('capsule'); this.closest('details').open=false;">⏳ Capsule temporelle</button>
         <button id="btn-secrets" class="menu-btn more-menu-item" type="button" onclick="switchTab('secrets'); this.closest('details').open=false;">📓 Carnet personnel</button>
-        <button id="btn-vent" class="menu-btn more-menu-item" type="button" onclick="switchTab('vent'); this.closest('details').open=false;">🌿 Anti-Stress</button>
-        <button id="btn-universe" class="menu-btn more-menu-item" type="button" onclick="switchTab('universe'); this.closest('details').open=false;">🌌 Univers OMNI</button>
+      </div>
+      <div class="omni-more-nav-group" aria-labelledby="omni-more-collection-title">
+        <h3 id="omni-more-collection-title" class="omni-more-nav-group-title">Collections & cosmétiques</h3>
+        <button id="btn-cards" class="menu-btn more-menu-item" type="button" onclick="switchTab('cards'); this.closest('details').open=false;">🎴 Boosters de cartes</button>
+        <button id="btn-codex" class="menu-btn more-menu-item" type="button" onclick="switchTab('codex'); this.closest('details').open=false;">◈ Codex & collections</button>
+        <button id="btn-shop" class="menu-btn more-menu-item" type="button" onclick="switchTab('shop'); this.closest('details').open=false;">🛍️ Boutique</button>
+      </div>
+      <div class="omni-more-nav-group" aria-labelledby="omni-more-economy-title">
+        <h3 id="omni-more-economy-title" class="omni-more-nav-group-title">Récompenses & économie</h3>
+        <button id="btn-wheel" class="menu-btn more-menu-item" type="button" onclick="switchTab('wheel'); this.closest('details').open=false;">🎡 Roue des récompenses</button>
+        <button id="btn-points" class="menu-btn more-menu-item" type="button" onclick="switchTab('points'); this.closest('details').open=false;">⭐ Solde & historique des Points</button>
+      </div>
+      <div class="omni-more-nav-group" aria-labelledby="omni-more-tools-title">
+        <h3 id="omni-more-tools-title" class="omni-more-nav-group-title">Outils, création & détente</h3>
+        <button id="btn-sandbox" class="menu-btn more-menu-item" type="button" onclick="switchTab('sandbox'); this.closest('details').open=false;">🎨 Studio créatif</button>
+        <button id="btn-pets" class="menu-btn more-menu-item" type="button" onclick="switchTab('pets'); this.closest('details').open=false;">🤖 Cyber-Bot (démo)</button>
+        <button id="btn-dilemme" class="menu-btn more-menu-item" type="button" onclick="switchTab('dilemme'); this.closest('details').open=false;">⚖️ Tribunal des dilemmes</button>
+        <button id="btn-vent" class="menu-btn more-menu-item" type="button" onclick="switchTab('vent'); this.closest('details').open=false;">🌿 Espace détente</button>
+      </div>
+      <div class="omni-more-nav-group" aria-labelledby="omni-more-world-title">
+        <h3 id="omni-more-world-title" class="omni-more-nav-group-title">Explorer l’univers</h3>
+        <button id="btn-universe" class="menu-btn more-menu-item" type="button" onclick="switchTab('universe'); this.closest('details').open=false;">🌌 Carte de l’Univers</button>
       </div>
       <div class="omni-more-nav-group" aria-labelledby="omni-more-network-title">
-        <h3 id="omni-more-network-title" class="omni-more-nav-group-title">Réseau & alertes</h3>
+        <h3 id="omni-more-network-title" class="omni-more-nav-group-title">Communauté & notifications</h3>
         <button id="btn-community" class="menu-btn more-menu-item" type="button" onclick="switchTab('community'); this.closest('details').open=false;">🌐 Communauté</button>
         <button id="btn-notifications" class="menu-btn more-menu-item" type="button" onclick="switchTab('notifications'); this.closest('details').open=false;">🔔 Notifications</button>
       </div>
@@ -233,7 +240,7 @@
 
 
    <main class="content" id="main-content" tabindex="-1">
-      <!-- 1. PROFIL -->
+      <!-- 1. ACCUEIL -->
       <section id="page-home" class="page active">
        
 <!-- ==================================
@@ -873,8 +880,8 @@
           <div class="omni-subpage-banner-copy">
             <span class="omni-eyebrow">OMNI COLLECTION SYSTEM</span>
             <h2>CARTES <span>RARES</span></h2>
-            <p>Ouvre tes boosters cosmiques, découvre de nouvelles cartes et construis ta collection.</p>
-            <span class="omni-banner-tag">COLLECTION COSMIQUE • 3 CARTES À CHOISIR</span>
+            <p>Ouvre tes boosters cosmiques et choisis une carte parmi trois propositions. Toutes tes cartes obtenues sont centralisées dans le Codex OMNI.</p>
+            <span class="omni-banner-tag">BOOSTER COSMIQUE • 3 CARTES À CHOISIR</span>
           </div>
           <div class="omni-subpage-banner-art" aria-hidden="true">
             <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">🎴</span><span class="omni-subpage-spark">✦</span>
@@ -927,12 +934,12 @@
           </div>
 
           <aside class="omni-booster-side">
-            <div class="omni-booster-side-card">
-              <span class="omni-booster-side-icon">💎</span>
-              <span class="omni-eyebrow">TA PROGRESSION</span>
-              <strong id="card-collection-count">0 / 6</strong>
-              <p>Cartes différentes découvertes</p>
-              <div class="omni-collection-progress"><span id="card-collection-progress"></span></div>
+            <div class="omni-booster-side-card omni-booster-codex-link">
+              <span class="omni-booster-side-icon">📚</span>
+              <span class="omni-eyebrow">TON CODEX</span>
+              <strong>Ta collection complète</strong>
+              <p>Cartes découvertes, cartes à trouver et détails des raretés : tout est regroupé dans le Codex OMNI.</p>
+              <button type="button" class="music-btn" onclick="switchTab('codex'); filtrerCodex('collection')">Ouvrir les collections ↗</button>
             </div>
             <div class="omni-booster-side-card omni-rarity-guide">
               <span class="omni-eyebrow">ÉCHELLE DE RARETÉ</span>
@@ -945,21 +952,12 @@
           </aside>
         </div>
 
-        <section class="omni-collection-panel">
-          <div class="omni-collection-heading">
-            <div>
-              <span class="omni-eyebrow">YOUR COSMIC INVENTORY</span>
-              <h3>Ma collection</h3>
-            </div>
-            <span class="omni-collection-badge">🎴 CARTES OBTENUES</span>
-          </div>
-          <div id="card-collection-grid" class="omni-collection-grid" aria-live="polite"></div>
-        </section>
+
       </section>
 
       
 
-<!-- 4. ARCADE HUB — 9 MINI-JEUX -->
+<!-- ARCADE HUB — 15 MINI-JEUX -->
 <section id="page-arcade" class="page omni-arcade-page">
 
   <div class="omni-arcade-heading">
@@ -969,7 +967,7 @@
     </div>
     <h2 class="omni-arcade-title">ARCADE <span>HUB</span></h2>
     <p class="omni-arcade-subtitle">
-  14 mini-jeux disponibles. Des défis. Des records. À toi de jouer !
+  15 mini-jeux disponibles. Des défis. Des records. À toi de jouer !
 </p>
   </div>
 
@@ -1966,8 +1964,8 @@
   <div class="omni-subpage-banner-copy">
    <span class="omni-eyebrow">OMNI ARCHIVE SYSTEM</span>
    <h2>CODEX <span>OMNI</span></h2>
-   <p>Retrouve les secrets découverts, les objets gagnés, les collections et les défis accomplis.</p>
-   <span class="omni-banner-tag">TON HISTOIRE • TES TROPHÉES • TES SECRETS</span>
+   <p>Retrouve les secrets découverts, les cartes obtenues, les objets débloqués et les défis d’exploration.</p>
+   <span class="omni-banner-tag">TES DÉCOUVERTES • TES OBJETS • TES SECRETS</span>
   </div>
   <div class="omni-subpage-banner-art" aria-hidden="true">
    <span class="omni-subpage-orbit"></span>
