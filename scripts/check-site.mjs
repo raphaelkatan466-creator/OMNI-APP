@@ -230,7 +230,7 @@ assert.ok(html.includes('href="./privacy.html"'), "La page de confidentialité d
 const privacyPage = readFileSync("privacy.html", "utf8");
 assert.ok(privacyPage.includes("Données locales") && privacyPage.includes("Compte et sauvegarde cloud") && privacyPage.includes("Communauté et modération"), "La page de confidentialité doit expliquer les données locales, le cloud et la communauté.");
 assert.ok(privacyPage.includes("ne possède pas encore de bouton de suppression complète"), "La limite actuelle sur la suppression du compte doit être expliquée.");
-assert.ok(css.includes("omni-privacy-card") && css.includes("@media(prefers-reduced-motion:reduce)"), "Le style responsive et accessible de la page confidentialité est absent.");
+assert.ok(enhancementCss.includes("omni-privacy-card") && enhancementCss.includes("@media(prefers-reduced-motion:reduce)"), "Le style responsive et accessible de la page confidentialité est absent.");
 assert.ok(html.includes('id="omni-auth-form"') && html.includes('id="omni-auth-email"') && html.includes('id="omni-auth-password"'), "Le formulaire sécurisé de compte OMNI est absent.");
 assert.ok(html.includes('id="omni-cloud-upload-btn"') && html.includes('id="omni-cloud-restore-btn"'), "Le choix explicite de synchronisation cloud est absent.");
 assert.ok(html.includes('id="omni-community-message-form"') && html.includes('id="omni-friend-search-form"') && html.includes('id="omni-moderation-panel"'), "Les contrôles de communauté, d’amis ou de modération sont incomplets.");
