@@ -224,7 +224,7 @@ assert.ok(js.includes("const previousPoints = state.omniPoints") && js.includes(
 assert.ok(js.includes("Achat annulé : la sauvegarde locale est indisponible") && js.includes("item.cost = previous.cost"), "Les achats Pizza Clicker doivent revenir à leur état antérieur si la sauvegarde échoue.");
 assert.ok(js.includes("Achat annulé : la sauvegarde est indisponible") && js.includes("equiperCosmetique(categorie,id,false)"), "Les achats cosmétiques doivent être atomiques sans changer les prix.");
 assert.ok(js.includes("Carte non attribuée") && js.includes("previousDiscoveries"), "Une carte ne doit être révélée que si sa sauvegarde réussit.");
-assert.ok(js.includes("La sauvegarde cloud de ton compte OMNI") && js.includes('"omni_local_save_owner_v1"') && js.includes("function reinitialiserTout()"), "La réinitialisation locale doit préserver le cloud et libérer le lien local du compte.");
+assert.ok(js.includes("La sauvegarde cloud de ton compte OMNI") && js.includes('"omni_local_save_owner_v1"') && js.includes('"omni_cloud_sync_enabled_v1"') && js.includes("function reinitialiserTout()"), "La réinitialisation locale doit préserver le cloud et arrêter la synchronisation locale.");
 assert.ok(js.includes('format: OMNI_BACKUP_FORMAT') && js.includes('version: OMNI_BACKUP_VERSION') && js.includes('OMNI_BACKUP_ROLLBACK_KEY'), "Le format versionné ou la copie de sécurité avant import est absent.");
 assert.ok(js.includes("fichier.size > 12 * 1024 * 1024") && js.includes("sauvegarde.profileGallery.length > 6"), "Les limites de taille et de galerie des sauvegardes ne sont pas vérifiées.");
 assert.ok(js.includes("function restaurerAvantImportOMNI()") && js.includes("actualiserBoutonRestaurationOMNI"), "L’annulation du dernier import est absente.");
@@ -246,9 +246,11 @@ assert.ok(enhancementCss.includes("omni-privacy-card") && enhancementCss.include
 assert.ok(html.includes('id="omni-auth-form"') && html.includes('id="omni-auth-email"') && html.includes('id="omni-auth-password"'), "Le formulaire sécurisé de compte OMNI est absent.");
 assert.ok(html.includes('id="omni-auth-google-btn"') && html.includes('id="omni-auth-google-note"'), "Le bouton Google OAuth préparé et son état de configuration sont absents.");
 assert.ok(platformJs.includes('signInWithOAuth') && platformJs.includes('provider: "google"') && platformJs.includes('configureOAuthButtons'), "La connexion OAuth Google contrôlée n'est pas reliée.");
+assert.ok(platformJs.includes('/auth/v1/settings') && platformJs.includes('settings.external.google === true') && platformJs.includes('renderGoogleOAuthState(false, true)'), "La disponibilité de Google doit être détectée depuis la configuration Auth réelle.");
+assert.ok(html.includes('id="omni-auth-free-limit-note"') && html.includes('2 e-mails par heure'), "La limite d’envoi e-mail du plan gratuit doit être visible dans le formulaire.");
 assert.ok(platformJs.includes("function localSaveBelongsToCurrentUser()") && platformJs.includes("omni_local_save_owner_v1") && platformJs.includes("claimLocalSaveForCurrentUser"), "Une progression locale ne doit pas être synchronisée vers un compte différent."); 
 assert.ok(platformJs.includes('.eq("updated_at", old.data.updated_at)') && platformJs.includes("Une autre sauvegarde vient d’être enregistrée depuis un autre appareil"), "La synchronisation cloud doit détecter les écritures concurrentes entre appareils.");
-assert.ok(presenceConfig.includes('oauthProviders: { google: false }'), "Google doit rester désactivé tant que le fournisseur OAuth n'est pas configuré.");
+assert.ok(!presenceConfig.includes('oauthProviders'), "La détection du fournisseur Google ne doit pas dépendre d’un commutateur manuel dans le dépôt.");
 assert.ok(html.includes('id="omni-cloud-upload-btn"') && html.includes('id="omni-cloud-restore-btn"'), "Le choix explicite de synchronisation cloud est absent.");
 assert.ok(html.includes('id="omni-community-message-form"') && html.includes('id="omni-friend-search-form"') && html.includes('id="omni-moderation-panel"'), "Les contrôles de communauté, d’amis ou de modération sont incomplets.");
 assert.ok(js.includes("window.OMNI_STATE = state"), "Le pont de données contrôlé vers le module de compte est absent.");
