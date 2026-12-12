@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="./omni-word-game.css">
   <link rel="stylesheet" href="./omni-maze-game.css">
   <link rel="stylesheet" href="./omni-global-search.css">
+  <link rel="stylesheet" href="./omni-math-game.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -825,7 +826,7 @@
     </div>
     <h2 class="omni-arcade-title">ARCADE <span>HUB</span></h2>
     <p class="omni-arcade-subtitle">
-  11 mini-jeux disponibles. Des défis. Des records. À toi de jouer !
+  12 mini-jeux disponibles. Des défis. Des records. À toi de jouer !
 </p>
   </div>
 
@@ -834,7 +835,7 @@
 
     <div class="omni-arcade-menu-heading">
       <h3>🎮 CHOISIS TON MINI-JEU</h3>
-      <span>11 JEUX DISPONIBLES</span>
+      <span>12 JEUX DISPONIBLES</span>
     </div>
 
     <div class="omni-game-grid">
@@ -914,6 +915,13 @@
         <strong>LABYRINTHE CYBER</strong>
         <span>Trouve la sortie dans un labyrinthe nouveau.</span>
         <small>PUZZLE & EXPLORATION</small>
+      </button>
+
+      <button class="omni-game-card" type="button" onclick="ouvrirMiniJeu('math')">
+        <span class="omni-game-icon">🧮</span>
+        <strong>CALCUL MENTAL</strong>
+        <span>Résous dix opérations et améliore ton record.</span>
+        <small>LOGIQUE & CALCUL</small>
       </button>
 
     </div>
@@ -1193,6 +1201,27 @@
       </div>
       <button id="omni-maze-reset" class="music-btn" type="button">↻ Nouveau labyrinthe</button>
       <p class="omni-maze-note">Le labyrinthe est généré localement. Aucun achat ni Point OMNI n'est utilisé.</p>
+    </div>
+
+    <!-- 12. CALCUL MENTAL -->
+    <div id="omni-game-math" class="omni-game-panel omni-math-panel" hidden>
+      <h3>🧮 CALCUL MENTAL</h3>
+      <p class="omni-math-intro">Résous dix opérations de difficulté progressive. Choisis la bonne réponse parmi quatre propositions.</p>
+      <div class="omni-math-stats" aria-label="Statistiques de calcul mental">
+        <div class="omni-math-stat"><span>QUESTION</span><strong id="math-question-number">0 / 10</strong></div>
+        <div class="omni-math-stat"><span>SCORE</span><strong id="math-score">0</strong></div>
+        <div class="omni-math-stat"><span>PARTIES</span><strong id="math-played">0</strong></div>
+        <div class="omni-math-stat"><span>RECORD</span><strong id="math-best">0 / 10</strong></div>
+      </div>
+      <div class="omni-math-question-card">
+        <span id="math-level" class="omni-math-level">NIVEAU 1</span>
+        <strong id="math-question" class="omni-math-question" aria-live="polite">Prêt à calculer ?</strong>
+      </div>
+      <div id="math-answer-grid" class="omni-math-answer-grid" role="group" aria-label="Quatre réponses possibles"></div>
+      <p id="math-status" class="omni-math-status" role="status" aria-live="polite">Tu peux aussi utiliser les touches 1, 2, 3 et 4.</p>
+      <button id="math-next" class="music-btn" type="button" hidden>Question suivante →</button>
+      <button id="math-restart" class="music-btn" type="button" hidden>↻ Recommencer</button>
+      <p class="omni-math-note">Jeu de réflexion sans achat, sans Points OMNI et sans récompense de monnaie virtuelle.</p>
     </div>
 
   </div>
@@ -1799,6 +1828,7 @@
   <script src="omni-live-presence.js"></script>
   <script src="omni-word-game.js"></script>
   <script src="omni-maze-game.js"></script>
+  <script src="omni-math-game.js"></script>
   <script src="omni-arcade-discovery.js"></script>
   <script src="omni-achievements.js"></script>
   <script src="omni-global-search.js"></script>
