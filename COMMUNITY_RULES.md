@@ -10,7 +10,7 @@ Les échanges sur GitHub Discussions sont publics et peuvent être consultés pa
 
 - Ton nom complet, ton adresse, ton numéro de téléphone, ton établissement ou ta localisation précise.
 - Des mots de passe, codes de connexion, identifiants privés ou informations permettant de te retrouver.
-- Des photos personnelles, des documents privés ou des informations sur une autre personne sans son accord.
+- Des photos personnelles, des documents privés, des informations personnelles ou des informations sur une autre personne sans son accord.
 
 ## Comportement attendu
 
