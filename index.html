@@ -43,6 +43,7 @@
   <link rel="stylesheet" href="./omni-motion.css">
   <link rel="stylesheet" href="./omni-logic-game.css">
   <link rel="stylesheet" href="./omni-universe-map.css">
+  <link rel="stylesheet" href="./omni-notifications.css">
   <link rel="stylesheet" href="./omni-profile-preview.css">
   <link rel="stylesheet" href="./omni-accessibility.css">
   <link rel="stylesheet" href="./omni-arcade-guides.css">
@@ -72,6 +73,7 @@
   <div class="omni-utility-bar" aria-label="Effets visuels">
     <button id="crt-toggle-btn" class="music-btn" aria-pressed="false" onclick="toggleCRTMode()">📺 Filtre CRT</button>
     <button id="rave-btn" class="music-btn" aria-pressed="false" onclick="toggleRaveMode()">🔴 Mode Rave : OFF</button>
+    <button id="omni-notifications-button" class="music-btn omni-notifications-button" type="button" aria-label="Notifications">🔔 <span>Notifications</span> <span id="omni-notifications-badge" class="omni-notifications-badge" hidden>0</span></button>
   </div>
   <button id="omni-accessibility-toggle" class="music-btn omni-accessibility-toggle" type="button" aria-expanded="false" aria-controls="omni-accessibility-panel">♿ Confort & accessibilité</button>
   <aside id="omni-accessibility-panel" class="omni-accessibility-panel" aria-label="Réglages de confort et d’accessibilité" hidden>
@@ -207,6 +209,7 @@
       <button id="btn-wheel" class="menu-btn more-menu-item" onclick="switchTab('wheel'); this.closest('details').open=false;">🎡 Roue OMNI</button>
       <button id="btn-points" class="menu-btn more-menu-item" onclick="switchTab('points'); this.closest('details').open=false;">⭐ Points OMNI</button>
       <button id="btn-universe" class="menu-btn more-menu-item" onclick="switchTab('universe'); this.closest('details').open=false;">🌌 Univers OMNI</button>
+      <button id="btn-notifications" class="menu-btn more-menu-item" onclick="switchTab('notifications'); this.closest('details').open=false;">🔔 Notifications</button>
 
     </div>
   </details>
@@ -2001,6 +2004,55 @@
   <button id="omni-universe-reset" class="omni-universe-reset" type="button">Réinitialiser la carte</button>
  </div>
 </section>
+<section id="page-notifications" class="page omni-subpage omni-notifications-page">
+ <div class="omni-subpage-banner">
+  <div class="omni-subpage-banner-copy">
+   <span class="omni-eyebrow">OMNI ALERT CENTER</span>
+   <h2>CENTRE DES <span>NOTIFICATIONS</span></h2>
+   <p>Retrouve les réussites et activités importantes enregistrées sur cet appareil.</p>
+   <span class="omni-banner-tag">TROPHÉES • RÉCOMPENSES • BOUTIQUE</span>
+  </div>
+  <div class="omni-subpage-banner-art" aria-hidden="true">
+   <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">🔔</span><span class="omni-subpage-spark">✦</span>
+  </div>
+ </div>
+ <section class="omni-notifications-hero">
+  <div>
+   <span class="omni-eyebrow">TON HISTORIQUE LOCAL</span>
+   <h3>Les nouvelles de ton univers</h3>
+   <p>Les alertes sont générées uniquement après des actions confirmées. Aucun message privé, aucune donnée d'amis ou alerte sociale n'est activé ici.</p>
+  </div>
+  <strong id="omni-notifications-count" class="omni-notifications-count">0 / 100 notifications</strong>
+ </section>
+ <div class="omni-notifications-tools">
+  <label for="omni-notifications-filter">Afficher
+   <select id="omni-notifications-filter">
+    <option value="all">Toutes</option>
+    <option value="unread">Non lues</option>
+    <option value="achievement">Trophées</option>
+    <option value="reward">Récompenses</option>
+    <option value="shop">Boutique</option>
+    <option value="event">Événements</option>
+    <option value="system">Application</option>
+   </select>
+  </label>
+  <div class="omni-notifications-actions">
+   <button id="omni-notifications-mark-all" type="button">✓ Tout marquer comme lu</button>
+   <button id="omni-notifications-clear" class="omni-notifications-clear" type="button">Effacer l’historique</button>
+  </div>
+ </div>
+ <div id="omni-local-notifications-list" class="omni-local-notifications-list" aria-live="polite"></div>
+ <section class="omni-notifications-settings" aria-labelledby="omni-notifications-settings-title">
+  <h3 id="omni-notifications-settings-title">Préférences de notifications</h3>
+  <label class="omni-notification-preference"><input id="omni-notifications-pref-achievement" type="checkbox" checked> <span>Trophées et réussites</span></label>
+  <label class="omni-notification-preference"><input id="omni-notifications-pref-reward" type="checkbox" checked> <span>Contrats et récompenses</span></label>
+  <label class="omni-notification-preference"><input id="omni-notifications-pref-shop" type="checkbox" checked> <span>Achats cosmétiques</span></label>
+  <label class="omni-notification-preference"><input id="omni-notifications-pref-event" type="checkbox" checked> <span>Événements (lorsqu'ils seront disponibles)</span></label>
+  <label class="omni-notification-preference"><input id="omni-notifications-pref-system" type="checkbox" checked> <span>Nouveautés de l'application</span></label>
+  <p class="omni-notifications-status" id="omni-notifications-status" role="status">Les préférences sont enregistrées localement. Pas de son automatique.</p>
+ </section>
+ <p class="omni-notifications-status">La communauté reste protégée : les notifications d'amis et de messages ne seront ajoutées qu'après validation de l'ouverture et de la modération.</p>
+</section>
     </main>
   </div>
 
@@ -2028,5 +2080,6 @@
 <script src="omni-motion.js"></script>
 <script src="omni-logic-game.js"></script>
 <script src="omni-universe-map.js"></script>
+<script src="omni-notifications.js"></script>
 </body>
 </html>

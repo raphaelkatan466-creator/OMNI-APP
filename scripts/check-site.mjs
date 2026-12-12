@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-universe-map.css", "omni-universe-map.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-universe-map.css", "omni-universe-map.js", "omni-notifications.css", "omni-notifications.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -58,6 +58,8 @@ const logicGameJs = readFileSync("omni-logic-game.js", "utf8");
 const logicGameCss = readFileSync("omni-logic-game.css", "utf8");
 const universeMapJs = readFileSync("omni-universe-map.js", "utf8");
 const universeMapCss = readFileSync("omni-universe-map.css", "utf8");
+const notificationsJs = readFileSync("omni-notifications.js", "utf8");
+const notificationsCss = readFileSync("omni-notifications.css", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -104,7 +106,7 @@ assert.ok(html.includes('id="dilemme-question-emoji"'), "Emoji de thème de la q
 assert.ok(css.includes(".omni-dilemme-choice-picture") && css.includes(".omni-dilemme-choice-art"), "Style des illustrations dans les choix absent.");
 
 
-for (const page of ["home","clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel","points","universe"]) {
+for (const page of ["home","clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel","points","universe","notifications"]) {
   assert.ok(html.includes(`id="page-${page}"`), `Module absent : page-${page}`);
 }
 const canonical = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
@@ -841,7 +843,7 @@ assert.equal(appliedPreferences.highContrast, true);
 // HISTORIQUE DES RUBRIQUES — navigation récente privée, bornée et effaçable.
 assert.ok(homeDashboardJs.includes("omni_navigation_history_v1") && homeDashboardJs.includes("data-omni-dashboard-pages"), "L’historique des pages doit être stocké et affiché sur l’accueil.");
 assert.ok(homeDashboardJs.includes("Effacer l’historique"), "L’utilisateur doit pouvoir effacer son historique local.");
-const validPageIds = ["clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel","points","universe"];
+const validPageIds = ["clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel","points","universe","notifications"];
 const dashboardPagesSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
 runInNewContext(homeDashboardJs, dashboardPagesSandbox);
 const dashboardPagesApi = dashboardPagesSandbox.window.OMNI_HOME_DASHBOARD_API;
@@ -1129,3 +1131,58 @@ assert.equal(universeSnapshot.zones.find(zone => zone.tab === "arcade").visited,
 assert.equal(universeSnapshot.zones.find(zone => zone.tab === "shop").visited, false);
 assert.ok(universeSnapshot.zones.every(zone => html.includes('id="page-' + zone.tab + '"')), "Chaque lieu doit pointer vers une page existante.");
 console.log("OMNI-APP : carte Univers OMNI, exploration locale et liens de destinations vérifiés.");
+
+
+// CENTRE DE NOTIFICATIONS — événements locaux confirmés, historique privé et préférences.
+assert.ok(html.includes('id="page-notifications"') && html.includes('id="btn-notifications"') && html.includes('id="omni-notifications-button"'), "Le centre de notifications doit être accessible dans la navigation et par le bouton cloche.");
+assert.ok(html.includes('href="./omni-notifications.css"') && html.includes('<script src="omni-notifications.js"></script>'), "Le module de notifications doit être chargé.");
+assert.ok(html.includes('id="omni-notifications-list"'), "Le conteneur des notifications de compte doit conserver son identifiant Supabase.");
+for (const id of [
+  "omni-notifications-badge","omni-notifications-filter","omni-local-notifications-list",
+  "omni-notifications-mark-all","omni-notifications-clear","omni-notifications-status",
+  "omni-notifications-pref-achievement","omni-notifications-pref-reward",
+  "omni-notifications-pref-shop","omni-notifications-pref-event","omni-notifications-pref-system"
+]) assert.ok(html.includes('id="' + id + '"'), "Contrôle du centre de notifications absent : " + id);
+assert.ok(homeDashboardJs.includes('["🔔 Notifications", "notifications"]'), "Le tableau de bord doit proposer les notifications.");
+assert.ok(globalSearchJs.includes('id: "notifications", tab: "notifications"'), "La recherche générale doit trouver les notifications.");
+assert.ok(achievementsJs.includes('new window.CustomEvent("omni:achievement-unlocked"'), "Les trophées doivent signaler les nouveaux déblocages au centre de notifications.");
+assert.ok(notificationsJs.includes('document.addEventListener("omni:achievement-unlocked"'), "Le centre doit écouter les événements de trophées.");
+assert.ok(notificationsJs.includes("wrapDailyContracts") && notificationsJs.includes("wrapPurchase") && notificationsJs.includes("observeWheel"), "Le centre doit écouter les contrats, les achats et la roue.");
+assert.ok(!notificationsJs.includes("omniPoints") && !notificationsJs.includes("sendMessage") && !notificationsJs.includes("supabase"), "Le centre local ne doit modifier ni la monnaie ni envoyer de messages ou données vers un serveur.");
+assert.ok(html.includes("aucune donnée d'amis ou alerte sociale n'est activé ici") && html.includes("La communauté reste protégée"), "L’interface doit expliquer les limites des notifications sociales.");
+assert.ok(notificationsCss.includes(".omni-notification-card.is-unread") && notificationsCss.includes("@media(max-width:620px)"), "Le centre doit distinguer les non-lues et être adapté au mobile.");
+const notificationsSandbox={window:{},document:{readyState:"loading",addEventListener(){}}};
+runInNewContext(notificationsJs,notificationsSandbox);
+const notificationsApi=notificationsSandbox.window.OMNI_NOTIFICATIONS_API;
+assert.ok(notificationsApi && notificationsApi.version===1 && notificationsApi.maxNotifications===100);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(notificationsApi.normalizePreferences({achievement:false,reward:true,shop:false}))),
+  {achievement:false,reward:true,shop:false,event:true,system:true}
+);
+const sampleNotification=notificationsApi.createNotification({
+  id:"notif-test-1",category:"achievement",title:"Premier trophée",
+  message:"Une réussite vient d'être débloquée.",createdAt:123,readAt:0
+});
+assert.deepEqual(JSON.parse(JSON.stringify(sampleNotification)),{
+  id:"notif-test-1",category:"achievement",title:"Premier trophée",
+  message:"Une réussite vient d'être débloquée.",createdAt:123,readAt:0
+});
+assert.equal(notificationsApi.createNotification({
+  id:"invalid id",category:"shop",title:"Bad",message:"Bad",createdAt:123
+}),null);
+const normalizedNotifications=notificationsApi.normalizeNotifications([
+  sampleNotification,
+  {...sampleNotification,title:"Doublon"},
+  {id:"bad-cat",category:"social",title:"Social",message:"Non autorisé",createdAt:456},
+  {id:"notif-test-2",category:"reward",title:"Contrat",message:"Réclamé",createdAt:456,readAt:400}
+]);
+assert.deepEqual(JSON.parse(JSON.stringify(normalizedNotifications)),[
+  JSON.parse(JSON.stringify(sampleNotification)),
+  {id:"notif-test-2",category:"reward",title:"Contrat",message:"Réclamé",createdAt:456,readAt:400}
+]);
+const manyNotifications=Array.from({length:115},(_,i)=>({
+  id:"notif-"+i,category:"system",title:"Info "+i,message:"Test",createdAt:i+1,readAt:0
+}));
+assert.equal(notificationsApi.normalizeNotifications(manyNotifications).length,100);
+assert.equal(notificationsApi.unreadCount(),0,"L'API doit fournir un compteur sans données chargées dans le contexte de test.");
+console.log("OMNI-APP : centre de notifications local, catégories, préférences, limites et événements vérifiés.");
