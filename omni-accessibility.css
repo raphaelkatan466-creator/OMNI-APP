@@ -124,3 +124,6 @@ body.omni-hide-ambience .omni-radio-visualizer {
 @media (max-width: 480px) {
   .omni-accessibility-panel { top: 52px; right: 8px; width: calc(100vw - 16px); padding: 14px; }
 }
+
+.omni-accessibility-motion-style{display:grid;gap:7px;color:#f8fafc;font-weight:650}
+.omni-accessibility-motion-style select{min-height:42px;padding:8px 10px;border:1px solid #7dd3fc;border-radius:10px;background:#020817;color:#fff;font:inherit}
