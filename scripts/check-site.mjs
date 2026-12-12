@@ -641,3 +641,81 @@ assert.deepEqual(
   ["skins|🍕","gallery|profile-slot-1","themes|nebula"],
   "La liste de souhaits doit éliminer les doublons et les catégories/identifiants invalides."
 );
+
+
+// VALIDATION DE SAUVEGARDE — vérification pure du format et des champs obligatoires.
+const backupValidatorStart = js.indexOf("function validerEnveloppeSauvegardeOMNI(enveloppe)");
+const backupValidatorEnd = backupValidatorStart < 0 ? -1 : js.indexOf("\n}", backupValidatorStart);
+assert.ok(backupValidatorStart >= 0 && backupValidatorEnd > backupValidatorStart, "La fonction de validation des sauvegardes doit exister.");
+const backupValidatorSource = js.slice(backupValidatorStart, backupValidatorEnd + 2);
+const validateBackupEnvelope = runInNewContext("(" + backupValidatorSource + ")", {
+  OMNI_BACKUP_FORMAT: "omni-app-backup",
+  OMNI_BACKUP_VERSION: 1
+});
+const validBackupSave = {
+  username: "Joueur OMNI",
+  pizzas: 250,
+  omniPoints: 120,
+  unlockedAvatars: [],
+  unlockedSkins: ["🍕"],
+  unlockedEffects: ["cyan"],
+  unlockedThemes: ["midnight"],
+  discoveries: [],
+  secrets: [],
+  capsules: [],
+  profileGallery: [],
+  unlockedProfileSlots: []
+};
+const validBackupEnvelope = {
+  format: "omni-app-backup",
+  version: 1,
+  app: "OMNI-APP",
+  exportedAt: "2026-12-12T00:00:00.000Z",
+  save: validBackupSave
+};
+const validBackupBefore = JSON.stringify(validBackupEnvelope);
+const checkedBackup = validateBackupEnvelope(validBackupEnvelope);
+assert.equal(checkedBackup.username, "Joueur OMNI");
+assert.equal(checkedBackup.pizzas, 250);
+assert.equal(checkedBackup.omniPoints, 120);
+assert.equal(JSON.stringify(validBackupEnvelope), validBackupBefore, "La validation ne doit modifier aucune donnée de la sauvegarde.");
+
+function assertBackupRejected(candidate, expectedMessage) {
+  let actualMessage = "";
+  try {
+    validateBackupEnvelope(candidate);
+  } catch (error) {
+    actualMessage = String(error && error.message || error);
+  }
+  assert.ok(actualMessage.includes(expectedMessage), "La sauvegarde invalide devait être refusée : " + expectedMessage);
+}
+assertBackupRejected(null, "sauvegarde OMNI-APP reconnue");
+assertBackupRejected({ ...validBackupEnvelope, format: "other-format" }, "sauvegarde OMNI-APP reconnue");
+assertBackupRejected({ ...validBackupEnvelope, version: 99 }, "sauvegarde OMNI-APP reconnue");
+assertBackupRejected({ ...validBackupEnvelope, app: "OTHER" }, "sauvegarde OMNI-APP reconnue");
+assertBackupRejected({ ...validBackupEnvelope, save: null }, "incomplète ou contient des données invalides");
+assertBackupRejected({ ...validBackupEnvelope, save: [] }, "incomplète ou contient des données invalides");
+assertBackupRejected({
+  ...validBackupEnvelope,
+  save: { ...validBackupSave, username: 5 }
+}, "incomplète ou contient des données invalides");
+assertBackupRejected({
+  ...validBackupEnvelope,
+  save: { ...validBackupSave, pizzas: -1 }
+}, "incomplète ou contient des données invalides");
+assertBackupRejected({
+  ...validBackupEnvelope,
+  save: { ...validBackupSave, omniPoints: -1 }
+}, "incomplète ou contient des données invalides");
+assertBackupRejected({
+  ...validBackupEnvelope,
+  save: { ...validBackupSave, omniPoints: "NaN" }
+}, "incomplète ou contient des données invalides");
+const incompleteBackup = { ...validBackupSave };
+delete incompleteBackup.unlockedThemes;
+assertBackupRejected({ ...validBackupEnvelope, save: incompleteBackup }, "incomplète ou contient des données invalides");
+assertBackupRejected({
+  ...validBackupEnvelope,
+  save: { ...validBackupSave, profileGallery: Array.from({ length: 7 }, (_, index) => ({ id: index })) }
+}, "incomplète ou contient des données invalides");
+assert.ok(js.includes("const sauvegarde = validerEnveloppeSauvegardeOMNI(enveloppe);"), "L'import réel doit utiliser la même validation testée ici.");
