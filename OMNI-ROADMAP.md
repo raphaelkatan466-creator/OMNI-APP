@@ -80,7 +80,7 @@ Après développement :
 - [ ] Ajouter les défis et événements en cours.
 - [ ] Ajouter les récompenses disponibles.
 - [ ] Ajouter des raccourcis personnalisables.
-- [x] Ajouter une recherche générale locale couvrant les pages, raccourcis et treize mini-jeux, avec navigation clavier et recherche sans service externe.
+- [x] Ajouter une recherche générale locale couvrant les pages, raccourcis et quatorze mini-jeux, avec navigation clavier et recherche sans service externe.
 - [x] Ajouter un historique local des pages visitées, avec raccourcis sur l’accueil et effacement à la demande.
 - [ ] Améliorer la navigation mobile et les menus.
 - [ ] Uniformiser le comportement du bouton retour et des changements d'onglet.
@@ -162,8 +162,8 @@ Après développement :
 - [ ] Créer une page regroupant tous les jeux.
 - [x] Ajouter recherche, catégories et favoris (recherche Arcade, filtres par catégorie et favoris locaux).
 - [x] Ajouter une liste d'accès rapide aux quatre derniers jeux lancés.
-- [x] Ajouter un tableau Arcade de records et statistiques locales pour les treize jeux, sans inventer de résultats lorsque le jeu ne suit pas encore ces données.
-- [x] Ajouter une aide contextuelle (objectif, commandes, astuce) pour chacun des treize mini-jeux Arcade.
+- [x] Ajouter un tableau Arcade de records et statistiques locales pour les quatorze jeux, sans inventer de résultats lorsque le jeu ne suit pas encore ces données.
+- [x] Ajouter une aide contextuelle (objectif, commandes, astuce) pour chacun des quatorze mini-jeux Arcade.
 - [ ] Ajouter sauvegarde et reprise fiables.
 - [ ] Ajouter animations de victoire.
 - [ ] Ajouter réglages de son par jeu.
