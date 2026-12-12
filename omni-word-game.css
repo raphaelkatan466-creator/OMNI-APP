@@ -1,0 +1,25 @@
+/* OMNI-APP — Mot Mystère */
+#page-arcade .omni-word-panel { display:grid; justify-items:center; gap:14px; max-width:700px; margin:0 auto; padding:clamp(16px,3vw,26px); border:1px solid #38e8ff44; border-radius:22px; background:linear-gradient(145deg,#13223b,#080f1d 80%); }
+#page-arcade .omni-word-panel h3 { margin:0; color:#fff; text-align:center; }
+#page-arcade .omni-word-intro { max-width:520px; margin:0; color:#adbed2; text-align:center; font-size:13px; line-height:1.5; }
+#page-arcade .omni-word-stats { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+#page-arcade .omni-word-stat { min-width:92px; padding:8px 12px; border:1px solid #ffffff20; border-radius:12px; background:#ffffff08; text-align:center; }
+#page-arcade .omni-word-stat span { display:block; color:#9fb3ca; font-size:9px; font-weight:900; letter-spacing:1px; }
+#page-arcade .omni-word-stat strong { display:block; margin-top:3px; color:#fff; font-size:17px; }
+#page-arcade .omni-word-board { display:grid; gap:7px; width:min(100%,290px); margin:4px auto; }
+#page-arcade .omni-word-row { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; }
+#page-arcade .omni-word-tile { display:grid; place-items:center; aspect-ratio:1; border:1px solid #71849c88; border-radius:9px; background:#0a1324; color:#fff; font-size:clamp(14px,3.5vw,22px); font-weight:950; }
+#page-arcade .omni-word-tile.is-correct { border-color:#22c55e; background:#166534; }
+#page-arcade .omni-word-tile.is-present { border-color:#eab308; background:#854d0e; }
+#page-arcade .omni-word-tile.is-absent { border-color:#475569; background:#334155; color:#d7e0eb; }
+#page-arcade .omni-word-tile.is-empty { background:#ffffff05; color:#6b7b90; }
+#page-arcade .omni-word-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 16px; color:#c5d3e2; font-size:11px; }
+#page-arcade .omni-word-legend strong { color:#fff; }
+#page-arcade .omni-word-entry { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; width:100%; }
+#page-arcade .omni-word-entry label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+#page-arcade .omni-word-entry input { width:min(220px,60%); min-height:46px; padding:10px 14px; border:1px solid #38e8ff70; border-radius:12px; background:#060d19; color:#fff; font-size:20px; font-weight:900; letter-spacing:5px; text-align:center; text-transform:uppercase; }
+#page-arcade .omni-word-entry input:focus-visible, #page-arcade .omni-word-entry button:focus-visible, #page-arcade #omni-word-reset:focus-visible { outline:3px solid #7dd3fc; outline-offset:3px; }
+#page-arcade .omni-word-status { min-height:1.5em; max-width:540px; margin:0; color:#d8e8f7; text-align:center; font-size:13px; }
+#page-arcade .omni-word-status.is-error { color:#fca5a5; }
+#page-arcade .omni-word-note { margin:0; color:#8398b1; font-size:10px; text-align:center; }
+@media (max-width:480px) { #page-arcade .omni-word-panel { border-radius:16px; } #page-arcade .omni-word-row { gap:5px; } #page-arcade .omni-word-entry { flex-direction:column; align-items:stretch; } #page-arcade .omni-word-entry input { width:100%; } }
