@@ -1149,7 +1149,7 @@ assert.ok(achievementsJs.includes('new window.CustomEvent("omni:achievement-unlo
 assert.ok(notificationsJs.includes('document.addEventListener("omni:achievement-unlocked"'), "Le centre doit écouter les événements de trophées.");
 assert.ok(notificationsJs.includes("wrapDailyContracts") && notificationsJs.includes("wrapPurchase") && notificationsJs.includes("observeWheel"), "Le centre doit écouter les contrats, les achats et la roue.");
 assert.ok(!notificationsJs.includes("omniPoints") && !notificationsJs.includes("sendMessage") && !notificationsJs.includes("supabase"), "Le centre local ne doit modifier ni la monnaie ni envoyer de messages ou données vers un serveur.");
-assert.ok(html.includes("Les alertes sociales ne sont pas activées") && html.includes("La communauté reste protégée"), "L’interface doit expliquer les limites des notifications sociales.");
+assert.ok(html.includes("aucune donnée d'amis ou alerte sociale n'est activé ici") && html.includes("La communauté reste protégée"), "L’interface doit expliquer les limites des notifications sociales.");
 assert.ok(notificationsCss.includes(".omni-notification-card.is-unread") && notificationsCss.includes("@media(max-width:620px)"), "Le centre doit distinguer les non-lues et être adapté au mobile.");
 const notificationsSandbox={window:{},document:{readyState:"loading",addEventListener(){}}};
 runInNewContext(notificationsJs,notificationsSandbox);
