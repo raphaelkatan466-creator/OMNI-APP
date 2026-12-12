@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -48,6 +48,8 @@ const arcadeGuidesJs = readFileSync("omni-arcade-guides.js", "utf8");
 const arcadeGuidesCss = readFileSync("omni-arcade-guides.css", "utf8");
 const savedOutfitsJs = readFileSync("omni-saved-outfits.js", "utf8");
 const savedOutfitsCss = readFileSync("omni-saved-outfits.css", "utf8");
+const shopHistoryJs = readFileSync("omni-shop-history.js", "utf8");
+const shopHistoryCss = readFileSync("omni-shop-history.css", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -942,3 +944,42 @@ outfitsSandbox.window = previousWindow;
 outfitsSandbox.document = previousDocument;
 
 console.log("OMNI-APP : tenues locales, validation des objets possédés et restauration après échec vérifiés.");
+
+
+// HISTORIQUE BOUTIQUE — seuls les déblocages réellement réussis sont journalisés.
+assert.ok(html.includes('href="./omni-shop-history.css"') && html.includes('<script src="omni-shop-history.js"></script>'), "L’historique boutique doit être chargé.");
+for (const id of ["omni-purchase-history","omni-purchase-history-list","omni-purchase-history-clear","omni-purchase-history-status"]) assert.ok(html.includes('id="' + id + '"'), "Contrôle d’historique manquant : " + id);
+assert.ok(shopHistoryJs.includes("window.acheterCosmetique") && shopHistoryJs.includes("shouldRecordPurchase"), "L’historique doit s’intégrer à la fonction d’achat existante.");
+assert.ok(!shopHistoryJs.includes("sauvegarderDonnees") && !shopHistoryJs.includes("omniPoints") && !shopHistoryJs.includes("cost"), "L’historique ne doit modifier ni sauvegarde de progression, ni monnaie, ni coûts.");
+assert.ok(!shopHistoryJs.includes("innerHTML"), "Les informations d’achat doivent être rendues comme du texte.");
+assert.ok(shopHistoryCss.includes(".omni-purchase-history-entry"), "Les entrées d’historique doivent être stylées.");
+
+const historySandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+runInNewContext(shopHistoryJs, historySandbox);
+const shopHistoryApi = historySandbox.window.OMNI_SHOP_HISTORY_API;
+assert.ok(shopHistoryApi && shopHistoryApi.version === 1 && shopHistoryApi.maxHistory === 40);
+const beforeBuy = { unlockedSkins:["🍕"] };
+const afterBuy = { unlockedSkins:["🍕","👑"] };
+assert.equal(shopHistoryApi.shouldRecordPurchase(beforeBuy,afterBuy,"skins","👑",true),true);
+assert.equal(shopHistoryApi.shouldRecordPurchase(beforeBuy,afterBuy,"skins","👑",false),false,"Un achat refusé ne doit pas être enregistré.");
+assert.equal(shopHistoryApi.shouldRecordPurchase(afterBuy,afterBuy,"skins","👑",true),false,"Un simple rééquipement ne doit pas être enregistré.");
+assert.equal(shopHistoryApi.shouldRecordPurchase(beforeBuy,afterBuy,"unknown","👑",true),false);
+const purchaseRecord = shopHistoryApi.createPurchaseRecord("themes","nebula","Nebula Violet",123,"purchase-1");
+assert.deepEqual(JSON.parse(JSON.stringify(purchaseRecord)),{
+  id:"purchase-1",category:"themes",categoryLabel:"Thème",itemId:"nebula",
+  itemName:"Nebula Violet",purchasedAt:123
+});
+assert.equal(shopHistoryApi.createPurchaseRecord("bad","item","Item",123,"purchase-2"),null);
+const purchaseHistory = shopHistoryApi.normalizePurchaseHistory([
+  purchaseRecord,
+  {...purchaseRecord,itemName:"Doublon"},
+  {id:"bad-category",category:"bad",itemId:"x",itemName:"x",purchasedAt:12},
+  {id:"purchase-2",category:"avatars",itemId:"🦊",itemName:"Renard Pixel",purchasedAt:456}
+]);
+assert.deepEqual(JSON.parse(JSON.stringify(purchaseHistory)),[
+  purchaseRecord,
+  {id:"purchase-2",category:"avatars",categoryLabel:"Avatar",itemId:"🦊",itemName:"Renard Pixel",purchasedAt:456}
+]);
+const manyPurchases=Array.from({length:45},(_,i)=>({id:"purchase-"+i,category:"skins",itemId:"🍕",itemName:"Skin",purchasedAt:i+1}));
+assert.equal(shopHistoryApi.normalizePurchaseHistory(manyPurchases).length,40,"L’historique doit rester borné à quarante entrées.");
+console.log("OMNI-APP : historique local des achats et exclusion des rééquipements vérifiés.");
