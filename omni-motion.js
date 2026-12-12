@@ -257,8 +257,7 @@
     document.addEventListener("omni:achievement-unlocked", event => {
       const toast = document.getElementById("omni-achievement-toast");
       const panel = document.getElementById("omni-achievements-panel") || document.getElementById("page-home");
-      play("reward", toast || panel);
-      if (!isReduced()) emitParticles(toast || panel, "unlock");
+      play("unlock", toast || panel);
     });
     document.addEventListener("omni:mission-badge-unlocked", () => {
       const target = document.getElementById("omni-profile-level-panel") ||
