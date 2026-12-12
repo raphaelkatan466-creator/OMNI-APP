@@ -85,9 +85,11 @@
       const kind = entry.kind;
       if (kind !== "week" && kind !== "month") return;
       const periodId = typeof entry.periodId === "string" ? entry.periodId : "";
-      const validPeriod = kind === "week"
-        ? /^\\d{4}-\\d{2}-\\d{2}$/.test(periodId)
-        : /^\\d{4}-\\d{2}$/.test(periodId);
+      const parts = periodId.split("-");
+      const expectedLengths = kind === "week" ? [4,2,2] : [4,2];
+      const validPeriod = parts.length === expectedLengths.length &&
+        parts.every((part,index) => part.length === expectedLengths[index] &&
+          [...part].every(character => character >= "0" && character <= "9"));
       if (!validPeriod || typeof entry.goalId !== "string") return;
       const goal = GOALS[kind].find(item => item.id === entry.goalId);
       if (!goal) return;
