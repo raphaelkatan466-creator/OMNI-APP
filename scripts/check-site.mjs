@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -54,6 +54,8 @@ const pointsLedgerJs = readFileSync("omni-points-ledger.js", "utf8");
 const pointsLedgerCss = readFileSync("omni-points-ledger.css", "utf8");
 const motionJs = readFileSync("omni-motion.js", "utf8");
 const motionCss = readFileSync("omni-motion.css", "utf8");
+const logicGameJs = readFileSync("omni-logic-game.js", "utf8");
+const logicGameCss = readFileSync("omni-logic-game.css", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -866,8 +868,8 @@ const guidesApi = guidesSandbox.window.OMNI_ARCADE_GUIDES_API;
 assert.ok(guidesApi && guidesApi.version === 1, "L’API des guides Arcade doit être disponible.");
 assert.deepEqual(
   JSON.parse(JSON.stringify(Object.keys(guidesApi.guides).sort())),
-  ["2048","math","maze","memory","morpion","pong","quiz","reflex","simon","snake","space","word"].sort(),
-  "Les douze mini-jeux doivent disposer de leur propre guide."
+  ["2048","logic","math","maze","memory","morpion","pong","quiz","reflex","simon","snake","space","word"].sort(),
+  "Les treize mini-jeux doivent disposer de leur propre guide."
 );
 assert.ok(Object.values(guidesApi.guides).every(guide =>
   typeof guide.goal === "string" && guide.goal.length > 20 &&
@@ -1053,3 +1055,49 @@ assert.equal(motionApi.isMotionReduced(false,true),true);
 assert.equal(motionApi.isMotionReduced(false,false),false);
 assert.ok(accessibilityJs.includes("motionStyle") && accessibilityJs.includes("omniMotionStyle"), "Les préférences d’accessibilité doivent mémoriser le style d’animation.");
 console.log("OMNI-APP : page Points OMNI, historique des variations et système global d’animations vérifiés.");
+
+
+// PUZZLE LOGIQUE — grilles 3x3 et 5x5, coups réversibles, record local sans monnaie.
+assert.ok(html.includes('id="omni-game-logic"') && html.includes('onclick="ouvrirMiniJeu(\'logic\')"'), "Le Puzzle Logique doit être accessible dans l’Arcade.");
+assert.ok(html.includes('href="./omni-logic-game.css"') && html.includes('<script src="omni-logic-game.js"></script>'), "Le module Puzzle Logique doit être chargé.");
+for (const id of ["omni-logic-size","omni-logic-grid","omni-logic-status","omni-logic-undo","omni-logic-new","logic-moves","logic-played","logic-wins","logic-best"]) {
+  assert.ok(html.includes('id="' + id + '"'), "Contrôle du Puzzle Logique absent : " + id);
+}
+assert.ok(!logicGameJs.includes("omniPoints") && !logicGameJs.includes("sauvegarderDonnees"), "Le Puzzle Logique ne doit ni modifier la monnaie ni toucher à la sauvegarde du jeu.");
+assert.ok(logicGameCss.includes(".omni-logic-cell.is-lit") && logicGameCss.includes("@media(max-width:520px)"), "Le Puzzle Logique doit avoir des cases lumineuses et une mise en page mobile.");
+assert.ok(arcadeDiscoveryJs.includes('logic: "puzzle"') && globalSearchJs.includes('id: "logic", tab: "arcade"'), "Le Puzzle Logique doit être indexé dans la recherche et les catégories.");
+assert.ok(js.includes('"logic"'), "Le jeu doit être autorisé par le moteur Arcade existant.");
+const logicSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+runInNewContext(logicGameJs, logicSandbox);
+const logicApi = logicSandbox.window.OMNI_LOGIC_GAME_API;
+assert.ok(logicApi && logicApi.version === 1);
+assert.deepEqual(JSON.parse(JSON.stringify(logicApi.allowedSizes)),[3,5]);
+assert.equal(logicApi.normalizeSize(3),3);
+assert.equal(logicApi.normalizeSize(4),5);
+const baseGrid = Array.from({length:3},()=>Array(3).fill(false));
+const centerToggle = logicApi.toggleCell(baseGrid,1,1);
+assert.equal(centerToggle[1][1],true);
+assert.equal(centerToggle[0][1],true);
+assert.equal(centerToggle[2][1],true);
+assert.equal(centerToggle[1][0],true);
+assert.equal(centerToggle[1][2],true);
+assert.equal(centerToggle[0][0],false);
+assert.equal(logicApi.isSolved(logicApi.toggleCell(centerToggle,1,1)),true,"Un coup appliqué deux fois doit annuler son effet.");
+const generated3 = logicApi.generatePuzzle(3,()=>0,8);
+const generated5 = logicApi.generatePuzzle(5,()=>0,8);
+assert.equal(generated3.length,3);
+assert.equal(generated5.length,5);
+assert.ok(!logicApi.isSolved(generated3) && !logicApi.isSolved(generated5),"La grille générée ne doit pas être déjà résolue.");
+const safeLogicStats = logicApi.normalizeStats({
+  version:1,
+  played:{3:8,5:-1},
+  wins:{3:3,5:"oops"},
+  bestMoves:{3:7,5:0}
+});
+assert.equal(safeLogicStats.played[3],8);
+assert.equal(safeLogicStats.played[5],0);
+assert.equal(safeLogicStats.wins[3],3);
+assert.equal(safeLogicStats.wins[5],0);
+assert.equal(safeLogicStats.bestMoves[3],7);
+assert.equal(safeLogicStats.bestMoves[5],null);
+console.log("OMNI-APP : Puzzle Logique, grilles 3x3/5x5, annulation et records locaux vérifiés.");
