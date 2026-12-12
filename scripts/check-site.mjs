@@ -328,6 +328,9 @@ assert.ok(achievementsCss.includes(".omni-achievement-grid") && achievementsCss.
 assert.ok(html.includes("14 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('word')") && html.includes('id="omni-game-word"') && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"') && html.includes("ouvrirMiniJeu('logic')") && html.includes('id="omni-game-logic"') && html.includes("ouvrirMiniJeu('slide')") && html.includes('id="omni-game-slide"'), "Les quatorze mini-jeux doivent être intégrés au menu et à leurs panneaux.");
 assert.ok(html.includes('href="./omni-slide-puzzle.css"') && html.includes('<script src="omni-slide-puzzle.js"></script>'), "Le Puzzle Glissant doit charger ses fichiers dédiés.");
 assert.ok(slidePuzzleCss.includes(".omni-slide-grid") && slidePuzzleCss.includes("@media(max-width:560px)") && slidePuzzleCss.includes("@keyframes omniSlideTileIn"), "Le Puzzle Glissant doit être stylé, animé et responsive.");
+for (const id of ["omni-game-slide","omni-slide-size","omni-slide-moves","omni-slide-played","omni-slide-wins","omni-slide-best","omni-slide-grid","omni-slide-status","omni-slide-new"]) {
+  assert.ok(html.includes('id="' + id + '"'), "Contrôle HTML du Puzzle Glissant absent : " + id);
+}
 assert.ok(js.includes('"slide"') && arcadeDiscoveryJs.includes('slide: "puzzle"') && globalSearchJs.includes('id: "slide"') && achievementsJs.includes('"logic", "slide"'), "Le Puzzle Glissant doit être relié à la navigation, la recherche, aux favoris et aux trophées.");
 const slidePuzzleSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
 runInNewContext(slidePuzzleJs, slidePuzzleSandbox);
