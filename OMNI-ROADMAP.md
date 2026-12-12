@@ -260,7 +260,8 @@ Après développement :
 - [x] Ajouter catégories et filtres.
 - [x] Ajouter préférences individuelles locales par catégorie.
 - [x] Ajouter historique local borné à 100 entrées.
-- [ ] Ajouter notifications discrètes et réglages de fréquence.
+- [x] Ajouter un mode discret local et des heures silencieuses configurables ; le compteur est masqué mais l’historique reste conservé.
+- [ ] Ajouter des réglages de fréquence plus fins par catégorie.
 - [x] Éviter les notifications sonores automatiques et signaler uniquement les événements confirmés.
 
 ## 10. Classements et compétitions
@@ -690,3 +691,14 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Le calendrier lit uniquement l'historique local des défis : il n'ajoute aucune récompense, aucun Point OMNI et aucun événement fictif.
 - [x] Tests automatisés des dates, limites de navigation, marqueurs historiques et renouvellements.
 - [ ] Vérifier manuellement le calendrier sur téléphone, tablette et ordinateur.
+
+
+## Journal d'avancement — mode discret et heures silencieuses
+
+- [x] Ajout d'un mode discret qui masque uniquement le compteur de notifications non lues ; le centre et l'historique restent accessibles.
+- [x] Ajout d'une plage silencieuse quotidienne configurable avec début/fin, y compris les plages qui traversent minuit.
+- [x] Conservation de chaque notification locale pendant les heures silencieuses ; aucun message n'est supprimé ou envoyé ailleurs.
+- [x] Réévaluation du compteur à l'ouverture, au retour sur la page et lors de nouvelles notifications, sans minuterie permanente.
+- [x] Préférences enregistrées localement, avec validation et valeurs par défaut pour les horaires.
+- [x] Tests automatisés des plages nocturnes, limites horaires, plage inactive et horaires invalides.
+- [ ] Vérifier manuellement la bascule et les heures sur téléphone et ordinateur.
