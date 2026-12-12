@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const STORAGE_KEY = "omni_periodic_missions_v1";
-  const GAME_IDS = Object.freeze(["simon","snake","memory","reflex","pong","2048","morpion","space","quiz","word","maze","math","logic","slide"]);
+  const GAME_IDS = Object.freeze(["simon","snake","memory","reflex","pong","2048","morpion","space","quiz","word","maze","math","logic","slide","memory-pro"]);
   const PAGE_IDS = Object.freeze(["home","clicker","cards","arcade","pets","sandbox","dilemme","capsule","secrets","vent","shop","codex","wheel","points","universe","notifications"]);
   const GOALS = Object.freeze({
     week: Object.freeze([
