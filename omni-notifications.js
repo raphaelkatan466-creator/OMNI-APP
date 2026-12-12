@@ -15,7 +15,11 @@
     reward: true,
     shop: true,
     event: true,
-    system: true
+    system: true,
+    quietMode: false,
+    quietHoursEnabled: false,
+    quietStart: "22:00",
+    quietEnd: "08:00"
   });
   let notifications = [];
   let preferences = { ...DEFAULT_PREFERENCES };
@@ -37,10 +41,37 @@
     if(typeof source==="string"){try{source=JSON.parse(source);}catch{source=null;}}
     if(!source||typeof source!=="object"||Array.isArray(source))source={};
     const result={};
-    Object.keys(DEFAULT_PREFERENCES).forEach(key=>{
+    Object.keys(CATEGORIES).forEach(key=>{
       result[key]=source[key]===undefined?DEFAULT_PREFERENCES[key]:source[key]===true;
     });
+    result.quietMode=source.quietMode===true;
+    result.quietHoursEnabled=source.quietHoursEnabled===true;
+    result.quietStart=normalizeClock(source.quietStart,DEFAULT_PREFERENCES.quietStart);
+    result.quietEnd=normalizeClock(source.quietEnd,DEFAULT_PREFERENCES.quietEnd);
     return result;
+  }
+  function normalizeClock(value,fallback) {
+    const clock=String(value||"");
+    return /^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(clock)?clock:fallback;
+  }
+  function clockMinutes(value) {
+    const parts=String(value).split(":").map(Number);
+    return parts.length===2&&Number.isInteger(parts[0])&&Number.isInteger(parts[1])
+      ? parts[0]*60+parts[1]
+      : null;
+  }
+  function isQuietNow(raw,nowValue=new Date()) {
+    const prefs=normalizePreferences(raw);
+    if(prefs.quietMode)return true;
+    if(!prefs.quietHoursEnabled)return false;
+    const start=clockMinutes(prefs.quietStart);
+    const end=clockMinutes(prefs.quietEnd);
+    if(start===null||end===null||start===end)return false;
+    const now=nowValue instanceof Date&&Number.isFinite(nowValue.getTime())?nowValue:new Date();
+    const current=now.getHours()*60+now.getMinutes();
+    return start<end
+      ? current>=start&&current<end
+      : current>=start||current<end;
   }
   function createNotification(entry) {
     if(!entry||typeof entry!=="object"||Array.isArray(entry))return null;
@@ -81,12 +112,16 @@
   }
   function updateBadge() {
     const unread=unreadCount();
+    const quiet=isQuietNow(preferences,new Date());
     if(badgeNode){
       badgeNode.textContent=unread>99?"99+":String(unread);
-      badgeNode.hidden=unread===0;
+      badgeNode.hidden=unread===0||quiet;
     }
     const button=document.getElementById("omni-notifications-button");
-    if(button)button.setAttribute("aria-label",unread+" notification"+(unread>1?"s":"")+" non lue"+(unread>1?"s":""));
+    if(button){
+      const quietLabel=quiet?" • affichage discret actif":"";
+      button.setAttribute("aria-label",unread+" notification"+(unread>1?"s":"")+" non lue"+(unread>1?"s":"")+quietLabel);
+    }
     if(countNode)countNode.textContent=notifications.length+" / "+MAX_NOTIFICATIONS+" notifications";
   }
   function saveNotifications() {
@@ -193,6 +228,38 @@
       persistPreferences();
     });
   }
+  function bindQuietPreferences() {
+    const quietMode=document.getElementById("omni-notifications-quiet-mode");
+    const quietHoursEnabled=document.getElementById("omni-notifications-quiet-hours-enabled");
+    const quietStart=document.getElementById("omni-notifications-quiet-start");
+    const quietEnd=document.getElementById("omni-notifications-quiet-end");
+    if(!quietMode||!quietHoursEnabled||!quietStart||!quietEnd)return;
+
+    function syncControls() {
+      quietMode.checked=preferences.quietMode;
+      quietHoursEnabled.checked=preferences.quietHoursEnabled;
+      quietStart.value=preferences.quietStart;
+      quietEnd.value=preferences.quietEnd;
+      quietStart.disabled=!preferences.quietHoursEnabled;
+      quietEnd.disabled=!preferences.quietHoursEnabled;
+    }
+    function saveQuietControls() {
+      preferences=normalizePreferences({
+        ...preferences,
+        quietMode:quietMode.checked,
+        quietHoursEnabled:quietHoursEnabled.checked,
+        quietStart:quietStart.value,
+        quietEnd:quietEnd.value
+      });
+      syncControls();
+      persistPreferences();
+      updateBadge();
+    }
+    [quietMode,quietHoursEnabled,quietStart,quietEnd].forEach(control=>{
+      control.addEventListener("change",saveQuietControls);
+    });
+    syncControls();
+  }
   function wrapPurchase() {
     const original=window.acheterCosmetique;
     if(typeof original!=="function"||original.__omniNotificationsWrapped)return;
@@ -283,6 +350,7 @@
     bindPreference("omni-notifications-pref-shop","shop");
     bindPreference("omni-notifications-pref-event","event");
     bindPreference("omni-notifications-pref-system","system");
+    bindQuietPreferences();
     const openButton=document.getElementById("omni-notifications-button");
     if(openButton)openButton.addEventListener("click",()=>window.switchTab&&window.switchTab("notifications"));
     const markPageOpen=window.switchTab;
@@ -298,8 +366,12 @@
     wrapPurchase();
     wrapDailyContracts();
     observeWheel();
+    window.addEventListener("focus",updateBadge);
+    document.addEventListener("visibilitychange",()=>{
+      if(!document.hidden)updateBadge();
+    });
     render();
-    setStatus("Notifications locales : trophées, contrats, achats et roue. Les alertes sociales ne sont pas activées.");
+    setStatus("Notifications locales : trophées, contrats, achats et roue. Le mode discret masque le badge sans supprimer l’historique ; aucun son automatique.");
   }
 
   // Achievement events are observed immediately, before the DOM-ready initializers run.
@@ -314,7 +386,7 @@
   });
 
   window.OMNI_NOTIFICATIONS_API=Object.freeze({
-    version:1,
+    version:2,
     storageKey:STORAGE_KEY,
     preferencesKey:PREFERENCES_KEY,
     maxNotifications:MAX_NOTIFICATIONS,
@@ -322,6 +394,8 @@
     createNotification,
     normalizeNotifications,
     normalizePreferences,
+    normalizeClock,
+    isQuietNow,
     unreadCount,
     notify,
     markRead,
