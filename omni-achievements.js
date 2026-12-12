@@ -3,7 +3,7 @@
   "use strict";
 
   const STORAGE_KEY = "omni_achievements_unlocked_v1";
-  const KNOWN_GAMES = ["simon", "snake", "memory", "reflex", "pong", "2048", "morpion", "space", "quiz"];
+  const KNOWN_GAMES = ["simon", "snake", "memory", "reflex", "pong", "2048", "morpion", "space", "quiz", "word"];
 
   const definitions = [
     { id: "first-click", icon: "🍕", title: "Premier clic", category: "Pizza Clicker", description: "Effectue ton tout premier clic dans Pizza Clicker.", test: state => number(state.pizzaClicks) >= 1 },

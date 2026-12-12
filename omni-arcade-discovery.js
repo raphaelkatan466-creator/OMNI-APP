@@ -23,7 +23,8 @@
     "2048": "puzzle",
     morpion: "strategy",
     space: "arcade",
-    quiz: "quiz"
+    quiz: "quiz",
+    word: "puzzle"
   };
 
   function normalizeText(value) {

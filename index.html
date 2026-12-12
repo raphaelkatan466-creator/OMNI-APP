@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="./omni-world-themes.css">
   <link rel="stylesheet" href="./omni-arcade-discovery.css">
   <link rel="stylesheet" href="./omni-achievements.css">
+  <link rel="stylesheet" href="./omni-word-game.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -822,7 +823,7 @@
     </div>
     <h2 class="omni-arcade-title">ARCADE <span>HUB</span></h2>
     <p class="omni-arcade-subtitle">
-  9 mini-jeux disponibles. Des défis. Des records. À toi de jouer !
+  10 mini-jeux disponibles. Des défis. Des records. À toi de jouer !
 </p>
   </div>
 
@@ -831,7 +832,7 @@
 
     <div class="omni-arcade-menu-heading">
       <h3>🎮 CHOISIS TON MINI-JEU</h3>
-      <span>9 JEUX DISPONIBLES</span>
+      <span>10 JEUX DISPONIBLES</span>
     </div>
 
     <div class="omni-game-grid">
@@ -897,6 +898,13 @@
         <strong>QUIZ CYBER</strong>
         <span>Réponds aux questions et cumule des points.</span>
         <small>QUIZ</small>
+      </button>
+
+      <button class="omni-game-card" type="button" onclick="ouvrirMiniJeu('word')">
+        <span class="omni-game-icon">🔤</span>
+        <strong>MOT MYSTÈRE</strong>
+        <span>Trouve le mot secret en six essais.</span>
+        <small>JEU DE MOTS</small>
       </button>
 
     </div>
@@ -1133,6 +1141,27 @@
       <h4 id="quiz-question">Prêt à relever le défi ?</h4>
       <div id="quiz-answers" class="omni-quiz-answers"></div>
       <button id="quiz-start" class="btn" onclick="demarrerQuiz()">▶ COMMENCER LE QUIZ</button>
+    </div>
+
+    <!-- 10. MOT MYSTÈRE -->
+    <div id="omni-game-word" class="omni-game-panel omni-word-panel" hidden>
+      <h3>🔤 MOT MYSTÈRE</h3>
+      <p class="omni-word-intro">Trouve le mot caché de cinq lettres en six essais. Chaque partie utilise un mot choisi dans le dictionnaire du jeu.</p>
+      <div class="omni-word-stats" aria-label="Statistiques du Mot Mystère">
+        <div class="omni-word-stat"><span>PARTIES</span><strong id="word-played">0</strong></div>
+        <div class="omni-word-stat"><span>VICTOIRES</span><strong id="word-wins">0</strong></div>
+        <div class="omni-word-stat"><span>MEILLEURE SÉRIE</span><strong id="word-best-streak">0</strong></div>
+      </div>
+      <div id="omni-word-board" class="omni-word-board" aria-label="Tes six tentatives"></div>
+      <div class="omni-word-legend" aria-label="Légende des lettres"><span><strong>✓</strong> bonne place</span><span><strong>•</strong> ailleurs</span><span><strong>×</strong> absente</span></div>
+      <form id="omni-word-form" class="omni-word-entry">
+        <label for="omni-word-input">Mot de cinq lettres</label>
+        <input id="omni-word-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="5" minlength="5" pattern="[A-Za-zÀ-ÿ]{5}" spellcheck="false" aria-label="Saisis un mot de cinq lettres">
+        <button id="omni-word-submit" class="btn" type="submit">Valider</button>
+      </form>
+      <p id="omni-word-status" class="omni-word-status" role="status" aria-live="polite">Un mot de cinq lettres est choisi. Tu as six essais.</p>
+      <button id="omni-word-reset" class="music-btn" type="button" hidden>↻ Nouvelle partie</button>
+      <p class="omni-word-note">Jeu de réflexion sans achat, sans Points OMNI et sans récompense aléatoire.</p>
     </div>
 
   </div>
@@ -1737,6 +1766,7 @@
   <script src="omni-presence-config.js"></script>
   <script src="omni-platform.js"></script>
   <script src="omni-live-presence.js"></script>
+  <script src="omni-word-game.js"></script>
   <script src="omni-arcade-discovery.js"></script>
   <script src="omni-achievements.js"></script>
 </body>

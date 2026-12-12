@@ -141,7 +141,7 @@ Après développement :
 - [ ] Jeu de logique.
 - [ ] Quiz thématiques.
 - [ ] Jeu de calcul.
-- [ ] Jeu de mots.
+- [x] Jeu de mots « Mot Mystère » ajouté à l’Arcade (mot de cinq lettres, six essais, gestion des lettres doubles et statistiques locales).
 - [ ] Jeu de réflexes.
 - [ ] Puzzles.
 - [ ] Labyrinthes.
