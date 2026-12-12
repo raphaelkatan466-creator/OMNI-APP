@@ -250,7 +250,7 @@
       });
       if (!response.ok) throw new Error("Auth settings status " + response.status);
       const settings = await response.json();
-      renderGoogleOAuthState(Boolean(settings && settings.external && settings.external.google === true));
+      renderGoogleOAuthState(Boolean(supabase && settings && settings.external && settings.external.google === true));
     } catch (error) {
       console.warn("OMNI could not verify Google OAuth availability:", error);
       renderGoogleOAuthState(false, true);
@@ -1592,9 +1592,10 @@
 
   async function initialize() {
     bindEvents();
-    configureOAuthButtons();
+    renderGoogleOAuthState(false);
     setAuthMode("signup");
     if (!validConfig) {
+      renderGoogleOAuthState(false, true);
       show($("omni-account-connection"), true);
       setAccountStatus("Compte cloud non configuré. Le stockage local et l’export restent disponibles.", true);
       setText("omni-account-connection", "NON CONFIGURÉ");
@@ -1603,10 +1604,12 @@
     setText("omni-account-connection", "CONNEXION…");
     supabase = await clientPromise;
     if (!supabase) {
+      renderGoogleOAuthState(false, true);
       setAccountStatus("Impossible de charger le service de compte. Vérifie ta connexion internet puis actualise OMNI.", true);
       setText("omni-account-connection", "SERVICE INDISPONIBLE");
       return;
     }
+    await configureOAuthButtons();
     window.OMNI_SUPABASE_CLIENT = supabase;
     wrapLocalSave();
     wrapProfileSave();
