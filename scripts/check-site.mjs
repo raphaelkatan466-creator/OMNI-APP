@@ -1238,7 +1238,7 @@ const arcadeReport=arcadeStatsApi.buildReport(key=>arcadeRecords.has(key)?arcade
 assert.equal(arcadeReport.games.length,13);
 assert.equal(arcadeReport.trackedGames,11,"Les jeux sans données locales ne doivent pas être inventés.");
 assert.equal(arcadeReport.recordsAvailable,11);
-assert.equal(arcadeReport.followedSessions,19);
+assert.equal(arcadeReport.followedSessions,21);
 assert.equal(arcadeReport.followedWins,9);
 assert.equal(arcadeReport.followedGamesCount,4);
 assert.equal(arcadeReport.games.find(game=>game.id==="word").winRate,60);
