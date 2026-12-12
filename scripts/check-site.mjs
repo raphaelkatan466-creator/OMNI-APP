@@ -977,7 +977,7 @@ const purchaseHistory = shopHistoryApi.normalizePurchaseHistory([
   {id:"purchase-2",category:"avatars",itemId:"🦊",itemName:"Renard Pixel",purchasedAt:456}
 ]);
 assert.deepEqual(JSON.parse(JSON.stringify(purchaseHistory)),[
-  purchaseRecord,
+  JSON.parse(JSON.stringify(purchaseRecord)),
   {id:"purchase-2",category:"avatars",categoryLabel:"Avatar",itemId:"🦊",itemName:"Renard Pixel",purchasedAt:456}
 ]);
 const manyPurchases=Array.from({length:45},(_,i)=>({id:"purchase-"+i,category:"skins",itemId:"🍕",itemName:"Skin",purchasedAt:i+1}));
