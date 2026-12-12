@@ -198,9 +198,9 @@
   }
 
   function buildUI() {
-    const home = document.getElementById("page-home");
-    const anchor = home && home.querySelector(".omni-daily-missions");
-    if (!home || home.querySelector(".omni-achievements-panel")) return;
+    const progression = document.getElementById("page-progression");
+    const anchor = progression && progression.querySelector(".omni-periodic-missions");
+    if (!progression || progression.querySelector(".omni-achievements-panel")) return;
     root = document.createElement("section");
     root.className = "omni-achievements-panel";
     root.setAttribute("aria-labelledby", "omni-achievements-title");
@@ -237,7 +237,7 @@
 
     root.append(heading, progress, grid, status);
     if (anchor) anchor.insertAdjacentElement("afterend", root);
-    else home.append(root);
+    else progression.append(root);
   }
 
   function installRefreshHooks() {
