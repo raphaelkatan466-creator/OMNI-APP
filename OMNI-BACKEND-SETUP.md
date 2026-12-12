@@ -4,7 +4,7 @@
 
 Le projet Supabase OMNI-APP est créé dans la région Europe (Paris). Le dépôt utilise son URL de projet et sa clé publishable dans `omni-presence-config.js`. Cette clé est destinée au navigateur ; aucune clé secrète ou `service_role` ne doit être publiée.
 
-Les sept migrations suivantes sont appliquées sur le projet et conservées dans le dépôt dans le même ordre :
+Les huit migrations suivantes sont appliquées sur le projet et conservées dans le dépôt dans le même ordre :
 
 1. `20261212150124_omni_platform_v1.sql` — profils, Auth trigger, sauvegardes privées, galerie privée, salons et fonctionnalités sociales.
 2. `20261212150336_omni_platform_hardening.sql` — protections de modification, règles de modération et transitions contrôlées.
@@ -13,6 +13,7 @@ Les sept migrations suivantes sont appliquées sur le projet et conservées dans
 5. `20261212151321_omni_message_update_policy_consolidation.sql` — politique RLS unique pour les modifications de messages.
 6. `20261212152323_omni_index_and_private_member_rows.sql` — index de clés étrangères et confidentialité des inscriptions aux défis / scores.
 7. `20261212152424_omni_restrict_system_rls_event_helper.sql` — retrait de l’exécution API directe du déclencheur système RLS ; l’événement reste actif.
+8. `20261212155301_omni_message_url_validation_fix.sql` — correction du filtre serveur pour les URL et adresses e-mail dans les messages publics.
 
 La base comporte cinq salons initiaux et trois défis hebdomadaires. Les listes de membres de défis et les scores non vérifiés sont privés par compte ; les index de clés étrangères ont été ajoutés pour les parcours sociaux. Le projet contient actuellement un utilisateur Auth et son profil. Aucun rôle staff n’est attribué, donc la communauté reste verrouillée. Les sauvegardes cloud et les photos doivent encore être validées en conditions réelles ; aucun score envoyé par le navigateur n’est certifié.
 
