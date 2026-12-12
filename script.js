@@ -2325,33 +2325,6 @@ function effacerGraffiti() {
   gCtx.clearRect(0,0,gCanvas.width,gCanvas.height);
 }
 
-function envoyerChatCommunautaire() {
-  const input = document.getElementById("community-input");
-  const chatBox = document.getElementById("community-chat-box");
-  if (!input || !chatBox) return;
-
-  const text = input.value.trim().slice(0, 250);
-  if (!text) return;
-
-  const msg = document.createElement("div");
-  msg.style.cssText = "background:#1e293b; padding:8px 10px; border-radius:8px; font-size:13px; overflow-wrap:anywhere;";
-  const auteur = document.createElement("strong");
-  auteur.style.color = "#22c55e";
-  auteur.textContent = "Moi : ";
-  const contenu = document.createElement("span");
-  contenu.textContent = text;
-  msg.append(auteur, contenu);
-  chatBox.appendChild(msg);
-  jouerEffetSonore("message");
-  input.value = "";
-  chatBox.scrollTop = chatBox.scrollHeight;
-}
-
-function voterHumeur(humeur) {
-  const statut = document.getElementById("mood-status");
-  if (statut) statut.textContent = "Humeur choisie sur cet appareil : " + humeur + " (démo locale).";
-  jouerEffetSonore("success");
-}
 
 // CITATIONS & DILEMMES
 
