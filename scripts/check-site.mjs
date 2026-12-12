@@ -885,12 +885,13 @@ runInNewContext(savedOutfitsJs, outfitsSandbox);
 const outfitsApi = outfitsSandbox.window.OMNI_SAVED_OUTFITS_API;
 assert.ok(outfitsApi && outfitsApi.version === 1 && outfitsApi.maxOutfits === 8, "L’API des tenues doit limiter la collection à huit éléments.");
 const ownedForOutfits = { unlockedSkins:["🍕","👑"], unlockedEffects:["cyan","fire"], unlockedThemes:["midnight","nebula"], unlockedAvatars:["🤖","🦊"] };
+const ownedSetsForOutfits = outfitsApi.getOwnedSets(ownedForOutfits);
 const outfitsNormalized = outfitsApi.normalizeOutfits([
   {id:"one",name:"  Neon  ",createdAt:123,cosmetics:{skins:"👑",effects:"fire",themes:"nebula",avatars:"🦊"}},
   {id:"one",name:"Doublon",cosmetics:{skins:"🍕",effects:"cyan",themes:"midnight",avatars:"🤖"}},
   {id:"bad",name:"Non débloqué",cosmetics:{skins:"locked",effects:"cyan",themes:"midnight",avatars:"🤖"}},
   null
-], ownedForOutfits);
+], ownedSetsForOutfits);
 assert.deepEqual(JSON.parse(JSON.stringify(outfitsNormalized)), [
   {id:"one",name:"Neon",createdAt:123,cosmetics:{skins:"👑",effects:"fire",themes:"nebula",avatars:"🦊"}}
 ], "Les tenues doivent être normalisées, dédupliquées et limitées aux objets possédés.");
@@ -899,7 +900,7 @@ assert.equal(outfitSnapshot.name.length,24);
 assert.equal(outfitSnapshot.cosmetics.avatars,"🦊");
 assert.equal(outfitsApi.createOutfitSnapshot({...ownedForOutfits,activeSkin:"locked",activeEffect:"fire",activeTheme:"nebula",userAvatar:"🦊"},"Invalid","outfit-invalid",456),null);
 const tooManyOutfits = Array.from({length:10},(_,i)=>({id:"outfit-"+i,name:"Tenue "+i,createdAt:i+1,cosmetics:{skins:"🍕",effects:"cyan",themes:"midnight",avatars:"🤖"}}));
-assert.equal(outfitsApi.normalizeOutfits(tooManyOutfits,ownedForOutfits).length,8,"La limite de huit tenues doit être respectée.");
+assert.equal(outfitsApi.normalizeOutfits(tooManyOutfits,ownedSetsForOutfits).length,8,"La limite de huit tenues doit être respectée.");
 
 const applyCalls = [];
 const appState = {...ownedForOutfits,activeSkin:"🍕",activeEffect:"cyan",activeTheme:"midnight",userAvatar:"🤖",profileImage:"",lastSavedAt:1};
