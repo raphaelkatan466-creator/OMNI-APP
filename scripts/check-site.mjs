@@ -95,7 +95,7 @@ assert.ok(profileMarkup.includes("omni-account-title") && profileMarkup.includes
 assert.ok(progressionMarkup.includes("omni-daily-title") && progressionMarkup.includes("omni-periodic-missions") && progressionMarkup.includes("omni-profile-level-anchor") && progressionMarkup.includes("omni-progression-statistics-anchor"), "Les missions, défis, niveaux et records doivent être réunis dans Progression.");
 assert.ok(sandboxMarkup.includes("omni-community-graffiti-card") && !communityMarkup.includes("omni-community-graffiti-card"), "L’atelier graffiti privé doit être dans Créatif et non dans la Communauté.");
 assert.ok(communityMarkup.includes("omni-community-app") && communityMarkup.includes("omni-community-safety-card"), "La Communauté doit rester dédiée aux espaces sociaux et à leur sécurité.");
-assert.ok(html.includes('id="btn-profile"') && html.includes('id="btn-progression"') && html.includes("Mon espace personnel") && html.includes("Collections & cosmétiques") && html.includes("Récompenses & économie") && html.includes("Outils, création & détente") && html.includes("Explorer l’univers") && html.includes("Communauté & notifications"), "Le menu Plus doit regrouper les rubriques par fonction.");
+assert.ok(html.includes('id="btn-profile"') && html.includes('id="btn-progression"') && html.includes("Mon espace personnel") && html.includes("Collections & cosmétiques") && html.includes("Récompenses & économie") && html.includes("Expériences, création & détente") && html.includes("Explorer l’univers") && html.includes("Communauté & notifications"), "Le menu Plus doit regrouper les rubriques par fonction.");
 const routeTargets = [...html.matchAll(/switchTab\(['"]([a-z0-9-]+)['"]\)/g)].map(match => match[1]);
 assert.ok(routeTargets.every(tab => pageIds.includes(tab)), "Aucun raccourci de navigation ne doit pointer vers une page absente.");
 assert.ok(globalSearchJs.includes('id: "profile", tab: "profile"') && globalSearchJs.includes('id: "progression", tab: "progression"'), "La recherche doit ouvrir les deux nouvelles pages.");
@@ -509,6 +509,10 @@ const backupSearchEntry = globalSearchApi.catalog.find(item => item.id === "back
 assert.equal(backupSearchEntry.tab, "profile", "Le raccourci de sauvegarde doit ouvrir la page Profil.");
 const trophiesSearchEntry = globalSearchApi.catalog.find(item => item.id === "trophies");
 assert.equal(trophiesSearchEntry.tab, "progression", "Le raccourci trophées doit ouvrir la page Progression.");
+assert.equal(globalSearchApi.catalog.every(item => pageSectionIds.includes("page-" + item.tab)), true, "Chaque résultat de recherche doit cibler une page qui existe.");
+assert.ok(html.includes('data-codex-filter="collection"'), "Le Codex doit conserver la vue centralisée des cartes.");
+assert.ok(html.includes("Expériences, création & détente"), "Le groupe des outils et expériences doit être clairement nommé.");
+
 
 assert.ok(globalSearchApi.searchCatalog("mon profil").some(item => item.tab === "profile"), "La recherche doit ouvrir la page Mon profil.");
 assert.ok(globalSearchApi.searchCatalog("progression").some(item => item.tab === "progression"), "La recherche doit ouvrir la page Progression.");
