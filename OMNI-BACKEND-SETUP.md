@@ -16,7 +16,7 @@ La base comporte cinq salons initiaux et trois défis hebdomadaires. Les tables 
 
 ## Réglages Auth à vérifier dans le Dashboard
 
-Le client du site utilise Supabase Auth par e-mail et mot de passe, avec confirmation par e-mail et redirection vers le site OMNI. Avant de proposer l’inscription à d’autres personnes, un parent ou responsable doit vérifier ces réglages dans Supabase :
+Le client du site propose Supabase Auth par e-mail et mot de passe et gère le retour après confirmation e-mail. Les réglages Auth du projet n’ont pas pu être vérifiés automatiquement. Avant de proposer l’inscription à d’autres personnes, un parent ou responsable doit vérifier et configurer ces réglages dans Supabase :
 
 1. Auth → URL Configuration → Site URL : `https://raphaelkatan466-creator.github.io/OMNI-APP/`.
 2. Ajouter la même URL à la liste des redirections autorisées.
