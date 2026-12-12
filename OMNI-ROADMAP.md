@@ -702,3 +702,17 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Préférences enregistrées localement, avec validation et valeurs par défaut pour les horaires.
 - [x] Tests automatisés des plages nocturnes, limites horaires, plage inactive et horaires invalides.
 - [ ] Vérifier manuellement la bascule et les heures sur téléphone et ordinateur.
+
+
+## Journal d’avancement — tranche autonome « Arcade & effets vivants » (12 décembre 2026)
+
+- [x] Ajouter un quatorzième mini-jeu, Puzzle Glissant, avec grilles 3×3 et 4×4.
+- [x] Générer les grilles depuis une suite de déplacements légaux afin de garantir leur solvabilité.
+- [x] Ajouter commandes clavier, commandes tactiles via sélection de tuiles, compteur de coups, parties, victoires et records locaux.
+- [x] Relier le jeu au menu Arcade, à la recherche générale, aux favoris/récents, aux guides, aux défis périodiques et au tableau des statistiques.
+- [x] Garder le jeu sans achat, sans coût et sans récompense en Points OMNI.
+- [x] Étendre les animations d’ambiance, de survol, de navigation et de cartes, tout en respectant les préférences de réduction du mouvement et le mode discret.
+- [x] Éviter le déclenchement en double des particules de confettis lors d’une victoire.
+- [x] Ajouter des contrôles automatisés de solvabilité, mouvements légaux, statistiques, intégration et animations.
+- [ ] Réussir la validation GitHub Actions de cette branche.
+- [ ] Parcours manuel du nouveau jeu et de ses animations sur ordinateur et téléphone.
