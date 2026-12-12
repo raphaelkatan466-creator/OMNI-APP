@@ -424,8 +424,28 @@ Ce chantier ne doit pas être oublié ni recommencé depuis zéro.
 
 # Ordre de réalisation
 
+## Phase 0 — Journal d'avancement au 12 décembre 2026
+
+**Terminé et vérifié :**
+- [x] Ajout de contrôles anti-régression sur les prix et bonus initiaux des 16 améliorations Pizza Clicker.
+- [x] Ajout de contrôles anti-régression sur les prix des skins, effets, thèmes, avatars et emplacements de galerie.
+- [x] Ajout de contrôles sur le déblocage de la roue, ses récompenses, les poids des cartes et les récompenses/objectifs des contrats quotidiens.
+- [x] Ajout de contrôles de validité sur les prix, récompenses et poids (entiers positifs ou nuls lorsque gratuit).
+- [x] Ajout de `.github/workflows/validate.yml` : les pull requests vers `main` exécutent la vérification de syntaxe JavaScript et `scripts/check-site.mjs`, sans déployer le site.
+- [x] Le workflow « Validate OMNI-APP » a réussi sur la PR n° 5 : syntaxe JavaScript et contrôles statiques/économie terminés avec succès.
+
+**Encore à faire :**
+- [ ] Étendre la couverture aux comportements réels des jeux, achats, contrats, roue et sauvegardes, au-delà des assertions statiques.
+- [ ] Tester export, import, restauration et conflits de sauvegarde.
+- [ ] Tester les parcours de compte et de synchronisation cloud sur plusieurs navigateurs/appareils.
+- [ ] Tester manuellement sur téléphone, tablette et ordinateur.
+- [ ] Documenter les résultats et les limites de chaque test.
+
+Aucun prix, gain, solde, donnée utilisateur ou comportement de production n'a été changé dans cette première étape : elle ajoute uniquement de la documentation et des protections de test.
+
 ## Phase 0 — Inventaire, stabilité et protection de l'existant
-- [ ] Établir une base de tests complète pour les fonctionnalités existantes.
+- [x] Établir une première base de tests anti-régression pour les prix, bonus, cartes et récompenses existants.
+- [ ] Étendre cette base à l'ensemble des comportements réels et parcours utilisateur.
 - [ ] Vérifier localement les économies, prix, contrats, cartes, roue et sauvegardes.
 - [ ] Corriger les régressions et problèmes bloquants avant d'ajouter des modules.
 - [ ] Mettre à jour les statuts de documentation.
