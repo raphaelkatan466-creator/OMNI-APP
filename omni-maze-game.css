@@ -6,7 +6,7 @@
 #page-arcade .omni-maze-stat { min-width:85px; padding:8px 11px; border:1px solid #ffffff20; border-radius:11px; background:#ffffff08; text-align:center; }
 #page-arcade .omni-maze-stat span { display:block; color:#aab8cf; font-size:9px; font-weight:900; letter-spacing:1px; }
 #page-arcade .omni-maze-stat strong { display:block; margin-top:3px; color:#fff; font-size:17px; }
-#page-arcade .omni-maze-grid { display:grid; width:min(100%,360px); aspect-ratio:1; overflow:hidden; border:2px solid #a78bfa; border-radius:8px; background:#090e1b; touch-action:pan-y; }
+#page-arcade .omni-maze-grid { display:grid; width:min(100%,360px); aspect-ratio:1; overflow:hidden; border:2px solid #a78bfa; border-radius:8px; background:#090e1b; touch-action:pan-y; grid-auto-rows:1fr; }
 #page-arcade .omni-maze-cell { display:grid; place-items:center; min-width:0; min-height:0; background:#121b30; font-size:clamp(9px,2.5vw,19px); }
 #page-arcade .omni-maze-cell.wall-top { border-top:2px solid #9ca3af; }
 #page-arcade .omni-maze-cell.wall-right { border-right:2px solid #9ca3af; }
