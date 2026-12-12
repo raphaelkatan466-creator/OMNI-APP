@@ -37,7 +37,8 @@
     { type: "game", id: "word", tab: "arcade", title: "Mot Mystère", icon: "🔤", description: "Trouve le mot secret en six essais.", keywords: "mot lettre vocabulaire wordle puzzle" },
     { type: "game", id: "maze", tab: "arcade", title: "Labyrinthe Cyber", icon: "🧭", description: "Trouve la sortie du labyrinthe.", keywords: "labyrinthe maze chemin sortie puzzle" },
     { type: "game", id: "math", tab: "arcade", title: "Calcul Mental", icon: "🧮", description: "Résous dix opérations et améliore ton record.", keywords: "calcul maths math opérations additions soustractions multiplication" },
-    { type: "game", id: "logic", tab: "arcade", title: "Puzzle Logique", icon: "💡", description: "Éteins toutes les cases lumineuses et améliore ton record.", keywords: "jeu logique puzzle lights out grille cases réflexion" }
+    { type: "game", id: "logic", tab: "arcade", title: "Puzzle Logique", icon: "💡", description: "Éteins toutes les cases lumineuses et améliore ton record.", keywords: "jeu logique puzzle lights out grille cases réflexion" },
+    { type: "game", id: "platformer", tab: "arcade", title: "OMNI Jump", icon: "🪂", description: "Saute entre les plateformes, récupère les étoiles et explore trois niveaux.", keywords: "platformer plateformes saut sauter étoiles étoile robot parcours arcade niveaux" }
   ]);
 
   function normalizeText(value) {
