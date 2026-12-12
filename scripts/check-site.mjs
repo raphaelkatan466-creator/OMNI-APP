@@ -232,6 +232,7 @@ assert.ok(/aurora[^\n]*cost:90/.test(themesBlock) && /matrix[^\n]*cost:140/.test
 assert.ok(js.includes("omni-shop-theme-preview preview-"), "Aperçus des thèmes absents de la boutique.");
 assert.ok(js.includes('document.dispatchEvent(new CustomEvent("omni:themechange"'), "Synchronisation des aperçus de thèmes absente.");
 assert.ok(js.includes("function actualiserCodex("), "Inventaire Codex absent.");
+assert.ok(js.includes("function afficherCollectionCartes() {\n  // La collection unique est affichée dans le Codex"), "La page des boosters doit renvoyer vers la collection unique du Codex.");
 assert.ok(js.includes("function filtrerCodex(") && js.includes("function rechercherCodex("), "Filtres/recherche Codex absents.");
 assert.ok(js.includes('enregistrerDecouverte("matrix-hacker")'), "Découverte Matrix silencieuse absente.");
 assert.ok(js.includes("function dessinerFondMatrixStatique()"), "Rendu Matrix statique pour les préférences de mouvement réduit absent.");
