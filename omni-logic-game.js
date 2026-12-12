@@ -111,8 +111,14 @@
     setStatus(isBest
       ?"✨ Grille résolue en "+moves+" coups ! Nouveau record personnel."
       :"✨ Grille résolue en "+moves+" coups. Bien joué !");
-    const motion=window.OMNI_MOTION_API;
-    if(motion&&typeof motion.play==="function")motion.play("confetti",elements.grid);
+    if(typeof window.CustomEvent==="function"){
+      document.dispatchEvent(new window.CustomEvent("omni:game-complete",{
+        detail:{targetId:"omni-game-logic",gameId:"logic",won:true,score:moves}
+      }));
+      document.dispatchEvent(new window.CustomEvent("omni:game-win",{
+        detail:{targetId:"omni-game-logic",gameId:"logic",score:moves}
+      }));
+    }
   }
   function playMove(row,col) {
     if(finished||!board.length)return;
