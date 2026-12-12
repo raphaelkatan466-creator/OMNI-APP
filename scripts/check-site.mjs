@@ -1177,7 +1177,7 @@ const normalizedNotifications=notificationsApi.normalizeNotifications([
   {id:"notif-test-2",category:"reward",title:"Contrat",message:"Réclamé",createdAt:456,readAt:400}
 ]);
 assert.deepEqual(JSON.parse(JSON.stringify(normalizedNotifications)),[
-  sampleNotification,
+  JSON.parse(JSON.stringify(sampleNotification)),
   {id:"notif-test-2",category:"reward",title:"Contrat",message:"Réclamé",createdAt:456,readAt:400}
 ]);
 const manyNotifications=Array.from({length:115},(_,i)=>({
