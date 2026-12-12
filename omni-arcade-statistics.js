@@ -137,9 +137,9 @@
   function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n;}
   function animate(node,effect){const api=window.OMNI_MOTION_API;if(api&&typeof api.play==="function")api.play(effect,node);}
   function init(){
-    const menu=document.getElementById("omni-arcade-menu");
-    const heading=menu&&menu.querySelector(".omni-arcade-menu-heading");
-    if(!menu||!heading||menu.querySelector(".omni-arcade-statistics"))return;
+    const progression=document.getElementById("page-progression");
+    const anchor=progression&&progression.querySelector("#omni-progression-statistics-anchor");
+    if(!progression||!anchor||progression.querySelector(".omni-arcade-statistics"))return;
     const root=el("section","omni-arcade-statistics");
     root.setAttribute("aria-labelledby","omni-arcade-statistics-title");
     const top=el("div","omni-arcade-statistics-top");
@@ -152,7 +152,7 @@
     const grid=el("div","omni-arcade-statistics-grid");grid.setAttribute("aria-live","polite");
     const note=el("p","omni-arcade-statistics-note","");
     root.append(top,summary,grid,note);
-    heading.insertAdjacentElement("afterend",root);
+    anchor.insertAdjacentElement("afterend",root);
     function render(){
       const report=buildReport(safeRead);
       summary.replaceChildren();grid.replaceChildren();
@@ -195,7 +195,7 @@
     refresh.addEventListener("click",render);
     const originalSwitch=window.switchTab;
     if(typeof originalSwitch==="function"&&!originalSwitch.__omniArcadeStatisticsWrapped){
-      const wrapped=function(tab){const result=originalSwitch.apply(this,arguments);if(tab==="arcade")render();return result;};
+      const wrapped=function(tab){const result=originalSwitch.apply(this,arguments);if(tab==="progression")render();return result;};
       wrapped.__omniArcadeStatisticsWrapped=true;window.switchTab=wrapped;
     }
     window.addEventListener("storage",event=>{if(event.key&&event.key.startsWith("omni_")&&/best|stats|score/.test(event.key))render();});
