@@ -1661,3 +1661,71 @@ body[data-omni-theme] .omni-profile-gallery-photo-actions button:disabled {
     animation:none!important;transition:none!important;transform:none!important;box-shadow:none!important;
   }
 }
+
+
+/* OMNI TRUST CENTER — privacy page */
+.omni-privacy-page {
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(14,165,233,.16),transparent 38%),
+    radial-gradient(ellipse at 100% 30%,rgba(124,58,237,.13),transparent 44%),
+    #070d1b;
+}
+.omni-privacy-shell {width:min(1120px,calc(100% - 30px));margin:0 auto;padding:24px 0 52px}
+.omni-privacy-back {
+  display:inline-flex;align-items:center;gap:8px;margin:6px 0 22px;
+  color:#7dd3fc;text-decoration:none;font-weight:800;font-size:13px;
+}
+.omni-privacy-back:hover {color:#e0f2fe;text-decoration:underline}
+.omni-privacy-hero {
+  position:relative;overflow:hidden;padding:clamp(22px,5vw,44px);
+  border:1px solid rgba(103,232,249,.25);border-radius:24px;
+  background:linear-gradient(130deg,rgba(8,47,73,.72),rgba(30,27,75,.64),rgba(8,15,32,.92));
+  box-shadow:0 20px 55px rgba(0,0,0,.26);
+  animation:omniPrivacyEnter .5s ease both;
+}
+.omni-privacy-hero:after {
+  content:"◈";position:absolute;right:5%;top:50%;transform:translateY(-50%) rotate(16deg);
+  color:rgba(103,232,249,.07);font-size:clamp(100px,18vw,220px);pointer-events:none;
+}
+.omni-privacy-hero h1 {position:relative;z-index:1;margin:10px 0;color:#f0f9ff;font-size:clamp(30px,5vw,48px)}
+.omni-privacy-hero h1 span {color:#7dd3fc}
+.omni-privacy-hero p {position:relative;z-index:1;max-width:760px;color:#c3d3e8;line-height:1.7}
+.omni-privacy-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.omni-privacy-card {
+  position:relative;overflow:hidden;padding:20px;
+  border:1px solid rgba(125,170,220,.19);border-radius:17px;
+  background:linear-gradient(145deg,rgba(15,27,50,.92),rgba(8,15,30,.97));
+  box-shadow:0 12px 30px rgba(0,0,0,.15);
+  animation:omniPrivacyEnter .38s ease both;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.omni-privacy-card:hover {transform:translateY(-3px);border-color:rgba(103,232,249,.34);box-shadow:0 18px 34px rgba(0,0,0,.2),0 0 22px rgba(56,189,248,.06)}
+.omni-privacy-card h2 {margin:8px 0;color:#e0f2fe;font-size:18px}
+.omni-privacy-card p {color:#b4c6de;font-size:13px;line-height:1.7}
+.omni-privacy-icon {
+  display:grid;place-items:center;width:42px;height:42px;border-radius:13px;
+  border:1px solid rgba(103,232,249,.2);background:rgba(8,145,178,.13);font-size:21px;
+}
+.omni-privacy-warning {border-color:rgba(251,191,36,.28);background:linear-gradient(145deg,rgba(78,54,23,.32),rgba(8,15,30,.97))}
+.omni-privacy-warning h2 {color:#fde68a}
+.omni-privacy-footer {
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  margin-top:18px;padding:17px;border:1px solid rgba(125,170,220,.15);border-radius:15px;
+  background:rgba(8,15,30,.68);
+}
+.omni-privacy-footer p {margin:0;color:#8fa4bf;font-size:12px}
+.omni-privacy-footer .omni-auth-submit {text-decoration:none}
+@keyframes omniPrivacyEnter {
+  from {opacity:0;transform:translateY(10px)}
+  to {opacity:1;transform:translateY(0)}
+}
+@media(max-width:700px) {
+  .omni-privacy-grid {grid-template-columns:minmax(0,1fr)}
+  .omni-privacy-shell {width:min(100% - 22px,1120px);padding-top:14px}
+  .omni-privacy-card {padding:16px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .omni-privacy-hero,.omni-privacy-card {animation:none!important;transition:none!important}
+  .omni-privacy-card:hover {transform:none}
+}
