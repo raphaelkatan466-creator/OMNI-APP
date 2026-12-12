@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-universe-map.css", "omni-universe-map.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -56,6 +56,8 @@ const motionJs = readFileSync("omni-motion.js", "utf8");
 const motionCss = readFileSync("omni-motion.css", "utf8");
 const logicGameJs = readFileSync("omni-logic-game.js", "utf8");
 const logicGameCss = readFileSync("omni-logic-game.css", "utf8");
+const universeMapJs = readFileSync("omni-universe-map.js", "utf8");
+const universeMapCss = readFileSync("omni-universe-map.css", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -102,7 +104,7 @@ assert.ok(html.includes('id="dilemme-question-emoji"'), "Emoji de thème de la q
 assert.ok(css.includes(".omni-dilemme-choice-picture") && css.includes(".omni-dilemme-choice-art"), "Style des illustrations dans les choix absent.");
 
 
-for (const page of ["home","clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel","points"]) {
+for (const page of ["home","clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel","points","universe"]) {
   assert.ok(html.includes(`id="page-${page}"`), `Module absent : page-${page}`);
 }
 const canonical = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
@@ -839,7 +841,7 @@ assert.equal(appliedPreferences.highContrast, true);
 // HISTORIQUE DES RUBRIQUES — navigation récente privée, bornée et effaçable.
 assert.ok(homeDashboardJs.includes("omni_navigation_history_v1") && homeDashboardJs.includes("data-omni-dashboard-pages"), "L’historique des pages doit être stocké et affiché sur l’accueil.");
 assert.ok(homeDashboardJs.includes("Effacer l’historique"), "L’utilisateur doit pouvoir effacer son historique local.");
-const validPageIds = ["clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel","points"];
+const validPageIds = ["clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel","points","universe"];
 const dashboardPagesSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
 runInNewContext(homeDashboardJs, dashboardPagesSandbox);
 const dashboardPagesApi = dashboardPagesSandbox.window.OMNI_HOME_DASHBOARD_API;
@@ -1101,3 +1103,29 @@ assert.equal(safeLogicStats.wins[5],0);
 assert.equal(safeLogicStats.bestMoves[3],7);
 assert.equal(safeLogicStats.bestMoves[5],null);
 console.log("OMNI-APP : Puzzle Logique, grilles 3x3/5x5, annulation et records locaux vérifiés.");
+
+
+// UNIVERS OMNI — carte interactive, liens vers les pages et progression locale uniquement.
+assert.ok(html.includes('id="page-universe"') && html.includes('id="btn-universe"'), "La carte Univers OMNI doit être accessible dans la navigation.");
+assert.ok(html.includes('href="./omni-universe-map.css"') && html.includes('<script src="omni-universe-map.js"></script>'), "Le module Univers OMNI doit être chargé.");
+for (const id of ["omni-universe-zones","omni-universe-count","omni-universe-progress","omni-universe-percent","omni-universe-status","omni-universe-reset"]) {
+  assert.ok(html.includes('id="' + id + '"'), "Composant de carte absent : " + id);
+}
+assert.ok(homeDashboardJs.includes('["🌌 Univers OMNI", "universe"]'), "Le tableau de bord doit proposer un raccourci vers l’univers.");
+assert.ok(globalSearchJs.includes('id: "universe", tab: "universe"'), "La recherche générale doit trouver la carte de l’univers.");
+assert.ok(!universeMapJs.includes("omniPoints") && !universeMapJs.includes("sauvegarderDonnees"), "La découverte de lieux ne doit ni modifier la monnaie ni la sauvegarde de progression.");
+assert.ok(universeMapCss.includes(".omni-universe-zone:hover") && universeMapCss.includes("@media(max-width:580px)"), "La carte doit avoir des effets visuels et une version mobile.");
+const universeSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+runInNewContext(universeMapJs, universeSandbox);
+const universeApi = universeSandbox.window.OMNI_UNIVERSE_API;
+assert.ok(universeApi && universeApi.version === 1);
+assert.equal(universeApi.zones.length, 15);
+assert.deepEqual(JSON.parse(JSON.stringify(universeApi.normalizeVisited(["arcade","shop","arcade","bad","points"]))), ["arcade","shop","points"]);
+const universeSnapshot = universeApi.createSnapshot(["home","arcade","codex"]);
+assert.equal(universeSnapshot.visited, 3);
+assert.equal(universeSnapshot.total, 15);
+assert.equal(universeSnapshot.percentage, 20);
+assert.equal(universeSnapshot.zones.find(zone => zone.tab === "arcade").visited, true);
+assert.equal(universeSnapshot.zones.find(zone => zone.tab === "shop").visited, false);
+assert.ok(universeSnapshot.zones.every(zone => html.includes('id="page-' + zone.tab + '"')), "Chaque lieu doit pointer vers une page existante.");
+console.log("OMNI-APP : carte Univers OMNI, exploration locale et liens de destinations vérifiés.");
