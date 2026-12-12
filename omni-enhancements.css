@@ -798,3 +798,212 @@ body[data-omni-theme] .omni-profile-gallery-photo-actions button:disabled {
   .omni-profile-gallery-footer { align-items:flex-start; flex-direction:column; }
   .omni-profile-gallery-footer button { width:100%; min-height:42px; }
 }
+
+
+/* DAILY OMNI CONTRACTS */
+.omni-daily-missions {
+  margin: 28px 0 24px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid rgba(86, 164, 232, .34);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(12, 24, 43, .96), rgba(17, 26, 48, .82));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .18);
+}
+.omni-daily-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.omni-daily-heading h2 {
+  margin: 5px 0 7px;
+  color: #e8f4ff;
+  font-size: clamp(20px, 3vw, 27px);
+  letter-spacing: .04em;
+}
+.omni-daily-heading p,
+.omni-daily-mission-card p,
+.omni-daily-mission-status {
+  color: #b8c8db;
+  line-height: 1.55;
+}
+.omni-daily-refresh {
+  padding: 8px 12px;
+  border: 1px solid rgba(120, 183, 238, .35);
+  border-radius: 999px;
+  color: #bde2ff;
+  font-size: 12px;
+  font-weight: 800;
+}
+.omni-daily-mission-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.omni-daily-mission-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid rgba(108, 160, 212, .25);
+  border-radius: 17px;
+  background: rgba(5, 13, 27, .7);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.omni-daily-mission-card.is-complete { border-color: rgba(74, 222, 128, .65); }
+.omni-daily-mission-card.is-claimed { border-color: rgba(125, 211, 252, .5); opacity: .88; }
+.omni-daily-mission-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.omni-daily-mission-icon { font-size: 27px; }
+.omni-daily-mission-reward {
+  color: #f5d477;
+  font-size: 12px;
+  font-weight: 900;
+}
+.omni-daily-mission-card h3 {
+  margin: 0;
+  color: #f5f8ff;
+  font-size: 17px;
+}
+.omni-daily-mission-card p { margin: 0; min-height: 44px; font-size: 13px; }
+.omni-daily-mission-progress-copy {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #9fb3ca;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+.omni-daily-mission-progress-copy strong { color: #e7f2ff; font-size: 12px; letter-spacing: 0; }
+.omni-daily-mission-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(100, 116, 139, .25);
+}
+.omni-daily-mission-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #39bdf8, #67e8a5);
+  transition: width .25s ease;
+}
+.omni-daily-mission-claim {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid rgba(87, 173, 235, .45);
+  border-radius: 11px;
+  background: rgba(27, 105, 163, .25);
+  color: #e7f5ff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.omni-daily-mission-claim:disabled { opacity: .58; cursor: default; }
+.omni-daily-mission-card.is-complete .omni-daily-mission-claim:not(:disabled) {
+  border-color: rgba(74, 222, 128, .65);
+  background: rgba(22, 126, 78, .35);
+}
+.omni-daily-mission-status { margin: 15px 0 0; font-size: 12px; }
+
+/* REAL PRESENCE — NEVER DISPLAY A GUESS */
+.omni-presence-panel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0;
+  padding: 16px 19px;
+  border: 1px solid rgba(95, 183, 232, .3);
+  border-radius: 17px;
+  background: rgba(8, 20, 37, .88);
+}
+.omni-presence-symbol { font-size: 28px; }
+.omni-presence-copy { flex: 1; min-width: 0; }
+.omni-presence-copy strong { display: block; color: #edf7ff; margin: 3px 0; }
+.omni-presence-copy p { margin: 0; color: #a8bbd0; font-size: 12px; line-height: 1.45; }
+.omni-presence-count {
+  min-width: 55px;
+  color: #72dcff;
+  font-size: 28px;
+  font-weight: 950;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.omni-presence-panel-community { margin: 0 0 18px; }
+
+/* SHARED COMMUNITY DISCUSSIONS */
+.omni-community-main-card {
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid rgba(93, 179, 238, .42);
+}
+.omni-community-main-card h3 {
+  margin: 8px 0 10px;
+  color: #f3f8ff;
+  font-size: clamp(21px, 3vw, 28px);
+}
+.omni-community-main-card > p,
+.omni-community-safety-card p { color: #b8c9dc; line-height: 1.65; }
+.omni-community-open-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 18px 0 10px;
+  padding: 14px 19px;
+  border: 1px solid rgba(90, 206, 255, .72);
+  border-radius: 13px;
+  background: linear-gradient(110deg, rgba(20, 100, 155, .52), rgba(77, 65, 155, .38));
+  color: #f5fbff;
+  font-weight: 900;
+  text-decoration: none;
+  transition: transform .18s ease, border-color .18s ease;
+}
+.omni-community-open-link:hover { transform: translateY(-2px); border-color: #9be4ff; }
+.omni-community-external-note { margin: 8px 0 0; font-size: 12px; }
+.omni-community-topics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.omni-community-topic-card {
+  padding: 16px;
+  border: 1px solid rgba(113, 144, 182, .3);
+  border-radius: 15px;
+  background: rgba(11, 23, 41, .78);
+}
+.omni-community-topic-card > span { font-size: 25px; }
+.omni-community-topic-card h3 { margin: 7px 0; color: #e7f2ff; font-size: 15px; }
+.omni-community-topic-card p { margin: 0; color: #aebfd2; font-size: 12px; line-height: 1.55; }
+.omni-community-safety-card { border-color: rgba(74, 222, 128, .35); }
+.omni-community-safety-card h3 { color: #9af0c1; }
+.omni-community-safety-card a { color: #8bdcff; font-weight: 800; }
+.omni-community-graffiti-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+.omni-community-graffiti-footer span { color: #94a3b8; font-size: 12px; }
+@media (max-width: 900px) {
+  .omni-community-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .omni-daily-mission-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .omni-presence-panel { gap: 10px; padding: 13px; }
+  .omni-presence-count { min-width: 40px; font-size: 24px; }
+  .omni-community-topics { grid-template-columns: 1fr 1fr; }
+  .omni-community-graffiti-footer { align-items: flex-start; }
+  .omni-community-open-link { width: 100%; box-sizing: border-box; }
+}
