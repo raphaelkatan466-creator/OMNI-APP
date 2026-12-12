@@ -1,21 +1,26 @@
-# Security Policy
+# Politique de sécurité OMNI-APP
 
-## Supported Versions
+## Versions prises en charge
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Les corrections de sécurité concernent la dernière version publiée depuis la branche `main`.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| Version | Prise en charge |
+| --- | --- |
+| Dernière version publiée depuis `main` | ✅ |
+| Anciennes versions et copies non maintenues | ❌ |
 
-## Reporting a Vulnerability
+## Signaler une vulnérabilité
 
-Use this section to tell people how to report a vulnerability.
+Merci de ne pas publier de détails exploitables, de données personnelles, de mots de passe, de jetons ou de clés dans une discussion ou une issue publique.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+1. Si le dépôt propose le signalement privé des vulnérabilités GitHub (« Report a vulnerability »), utilise ce canal.
+2. Si ce canal n'est pas disponible, demande à un parent ou à un responsable du projet d'organiser un contact privé avec le mainteneur avant de partager des détails techniques.
+3. Ne teste jamais une hypothèse de sécurité sur le compte ou les données d'une autre personne. Utilise uniquement un environnement et des comptes de test autorisés.
+
+Ne transmets jamais un mot de passe, une clé `service_role`, un secret OAuth, un jeton JWT ou une clé privée. Les secrets ne doivent jamais être ajoutés au dépôt.
+
+## Périmètre et limites
+
+OMNI-APP est une application web statique avec des services Supabase. Une correction du code client ne remplace pas une règle de sécurité côté serveur. Les fonctions communautaires restent fermées tant que les rôles, les permissions et la modération n'ont pas été vérifiés.
+
+Les signalements sont examinés au mieux des possibilités du mainteneur ; aucun délai de réponse ni correctif immédiat ne peut être garanti.
