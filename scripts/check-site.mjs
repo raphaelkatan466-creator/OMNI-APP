@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "style.css", "script.js", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "style.css", "script.js", "supabase/migrations/202612120001_omni_platform.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -16,6 +16,7 @@ const manifest = JSON.parse(readFileSync("manifest.json", "utf8"));
 const robots = readFileSync("robots.txt", "utf8");
 const sitemap = readFileSync("sitemap.xml", "utf8");
 const verification = readFileSync("googleb4eb5c2ae843f.html", "utf8").trim();
+const platformMigration = readFileSync("supabase/migrations/202612120001_omni_platform.sql", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -215,4 +216,8 @@ assert.ok(js.includes("function restaurerAvantImportOMNI()") && js.includes("act
 assert.ok(html.includes('id="omni-backup-file"') && html.includes('id="omni-backup-status"') && html.includes('id="omni-backup-undo-btn"'), "Le panneau de sauvegarde et ses contrôles sont incomplets.");
 assert.ok(html.includes("ne sont pas encore activées") && html.includes("Exporte tes pizzas"), "L’interface ne précise pas que la sauvegarde multi-appareils n’est pas encore active.");
 
+assert.ok(platformMigration.includes("omni_guard_friend_request_update") && platformMigration.includes("omni_friend_request_update_guard"), "Les demandes d’amis doivent protéger leurs champs immuables.");
+assert.ok(platformMigration.includes("omni_guard_friend_challenge_update") && platformMigration.includes("omni_friend_challenge_update_guard"), "Les défis doivent protéger leurs paramètres contre les modifications non autorisées.");
+assert.ok(platformMigration.includes("omni_guard_notification_update") && platformMigration.includes("omni_notification_update_guard"), "Les notifications doivent protéger leur contenu et ne permettre que le marquage comme lu.");
+assert.ok(platformMigration.includes("not (select private.omni_is_blocked_between(opponent_id))"), "Un défi ne doit pas pouvoir être créé entre membres qui se bloquent.");
 console.log("OMNI-APP : contrôles statiques réussis (modules existants, missions, communauté, présence, roue 2.0, interactions globales, audio, thèmes, accessibilité et SEO).");
