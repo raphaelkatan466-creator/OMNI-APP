@@ -283,6 +283,27 @@ create table if not exists public.omni_notifications (
   is_read boolean not null default false,
   created_at timestamptz not null default now()
 );
+
+create or replace function private.omni_guard_notification_update()
+returns trigger language plpgsql set search_path = ''
+as $
+begin
+  if (new.id,new.user_id,new.kind,new.title,new.body,new.reference_id,new.created_at)
+     is distinct from
+     (old.id,old.user_id,old.kind,old.title,old.body,old.reference_id,old.created_at) then
+    raise exception 'Le contenu d’une notification ne peut pas être modifié.';
+  end if;
+  if old.is_read and not new.is_read then
+    raise exception 'Une notification déjà lue ne peut pas redevenir non lue.';
+  end if;
+  return new;
+end;
+$;
+revoke all on function private.omni_guard_notification_update() from public,anon,authenticated;
+drop trigger if exists omni_notification_update_guard on public.omni_notifications;
+create trigger omni_notification_update_guard
+before update on public.omni_notifications
+for each row execute function private.omni_guard_notification_update();
 create index if not exists omni_notifications_user_created_idx on public.omni_notifications(user_id,created_at desc);
 alter table public.omni_notifications enable row level security;
 revoke all on public.omni_notifications from anon,authenticated;
@@ -401,6 +422,29 @@ create table if not exists public.omni_friend_requests (
   check(requester_id<>recipient_id),
   unique(requester_id,recipient_id)
 );
+
+create or replace function private.omni_guard_friend_request_update()
+returns trigger language plpgsql set search_path = ''
+as $
+begin
+  if new.id is distinct from old.id
+    or new.requester_id is distinct from old.requester_id
+    or new.recipient_id is distinct from old.recipient_id
+    or new.created_at is distinct from old.created_at then
+    raise exception 'Les participants et la date d’une demande sont immuables.';
+  end if;
+  if old.status <> 'pending' or new.status not in ('accepted','declined') then
+    raise exception 'Seule une demande en attente peut être acceptée ou refusée.';
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$;
+revoke all on function private.omni_guard_friend_request_update() from public,anon,authenticated;
+drop trigger if exists omni_friend_request_update_guard on public.omni_friend_requests;
+create trigger omni_friend_request_update_guard
+before update on public.omni_friend_requests
+for each row execute function private.omni_guard_friend_request_update();
 create index if not exists omni_friend_requests_recipient_idx on public.omni_friend_requests(recipient_id,status,created_at desc);
 alter table public.omni_friend_requests enable row level security;
 revoke all on public.omni_friend_requests from anon,authenticated;
@@ -505,6 +549,32 @@ create table if not exists public.omni_friend_challenges (
   ends_at timestamptz not null default now()+interval '7 days',
   check(creator_id<>opponent_id)
 );
+
+create or replace function private.omni_guard_friend_challenge_update()
+returns trigger language plpgsql set search_path = ''
+as $
+begin
+  if new.id is distinct from old.id
+    or new.creator_id is distinct from old.creator_id
+    or new.opponent_id is distinct from old.opponent_id
+    or new.game_id is distinct from old.game_id
+    or new.title is distinct from old.title
+    or new.target_score is distinct from old.target_score
+    or new.created_at is distinct from old.created_at
+    or new.ends_at is distinct from old.ends_at then
+    raise exception 'Les paramètres d’un défi sont immuables après sa création.';
+  end if;
+  if old.status <> 'pending' or new.status not in ('accepted','declined') then
+    raise exception 'Seul un défi en attente peut être accepté ou refusé.';
+  end if;
+  return new;
+end;
+$;
+revoke all on function private.omni_guard_friend_challenge_update() from public,anon,authenticated;
+drop trigger if exists omni_friend_challenge_update_guard on public.omni_friend_challenges;
+create trigger omni_friend_challenge_update_guard
+before update on public.omni_friend_challenges
+for each row execute function private.omni_guard_friend_challenge_update();
 alter table public.omni_friend_challenges enable row level security;
 revoke all on public.omni_friend_challenges from anon,authenticated;
 grant select,insert,update on public.omni_friend_challenges to authenticated;
@@ -513,12 +583,14 @@ create policy omni_friend_challenges_read on public.omni_friend_challenges for s
 using(creator_id=(select auth.uid()) or opponent_id=(select auth.uid()));
 drop policy if exists omni_friend_challenges_create on public.omni_friend_challenges;
 create policy omni_friend_challenges_create on public.omni_friend_challenges for insert to authenticated
-with check(creator_id=(select auth.uid()) and exists(
- select 1 from public.omni_friend_requests f
- where f.status='accepted' and
- ((f.requester_id=(select auth.uid()) and f.recipient_id=opponent_id)
-  or (f.recipient_id=(select auth.uid()) and f.requester_id=opponent_id))
-));
+with check(creator_id=(select auth.uid())
+  and not (select private.omni_is_blocked_between(opponent_id))
+  and exists(
+    select 1 from public.omni_friend_requests f
+    where f.status='accepted' and
+    ((f.requester_id=(select auth.uid()) and f.recipient_id=opponent_id)
+      or (f.recipient_id=(select auth.uid()) and f.requester_id=opponent_id))
+  ));
 drop policy if exists omni_friend_challenges_answer on public.omni_friend_challenges;
 create policy omni_friend_challenges_answer on public.omni_friend_challenges for update to authenticated
 using(opponent_id=(select auth.uid()) and status='pending')
