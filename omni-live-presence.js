@@ -47,14 +47,16 @@
 
     try {
       updateStatus("Connexion au service de présence…");
-      const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
-      const client = createClient(url, key, {
-        auth: {
-          persistSession: false,
-          autoRefreshToken: false,
-          detectSessionInUrl: false
-        }
-      });
+      let client = window.OMNI_SUPABASE_CLIENT_PROMISE
+        ? await window.OMNI_SUPABASE_CLIENT_PROMISE
+        : null;
+      if (!client) {
+        const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm");
+        client = createClient(url, key, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        });
+      }
+      if (!client) throw new Error("Client Supabase indisponible.");
       const browserKey = getBrowserPresenceKey();
       const channel = client.channel("omni-presence-global", {
         config: { presence: { key: browserKey } }
