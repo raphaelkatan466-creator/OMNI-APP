@@ -1,65 +1,475 @@
-# Feuille de route OMNI-APP
+# OMNI-APP — Programme complet de développement
 
-Dernière révision : décembre 2026.
+Dernière révision : 12 décembre 2026.
 
-Ce document distingue les fonctions déjà présentes des évolutions qui demanderaient encore du développement ou une configuration externe.
+Ce document est le cahier des charges vivant d'OMNI-APP. Il reprend l'intégralité des objectifs retenus pour faire évoluer la plateforme. Une case non cochée signifie que la fonctionnalité n'est pas encore considérée comme terminée et vérifiée.
 
-## Déjà présents dans le projet
+## Engagements non négociables
 
-- Accueil, profil, inventaire/Codex, secrets, capsules et réglages visuels.
-- Pizza Clicker, boutique de cosmétiques et Points OMNI.
-- Arcade avec plusieurs mini-jeux, records locaux, cartes à collectionner et dilemmes.
-- Six thèmes visuels, radio générée localement, effets Matrix, Rave et CRT.
-- Galerie de photos personnelle enregistrée dans le navigateur.
-- Trois contrats quotidiens locaux avec récompenses en Points OMNI.
-- Base Supabase OMNI créée et cinq migrations appliquées (profils, sauvegardes privées, communauté, amis, défis, modération).
-- Client OMNI relié à Supabase : inscription/connexion, récupération de mot de passe, profils pseudonymes, notifications et choix explicite de synchronisation cloud.
-- Galerie photo privée transférable dans le bucket du compte ; les photos ne sont pas exposées publiquement.
-- Communauté intégrée dans l’interface, mais verrouillée côté serveur tant qu’un administrateur OMNI n’est pas désigné.
-- Compteur Realtime configuré pour compter des sessions de navigateur, à valider après déploiement.
-- Roue 2.0 avec six segments gagnants et un déblocage cosmétique/récompenses optionnel en monnaie virtuelle.
+- **0 € obligatoire** : aucune carte bancaire, aucun abonnement, aucune mise à niveau payante, aucun service payant indispensable. Toute option susceptible d'entraîner des frais est écartée.
+- **Zéro régression** : conserver les jeux, les avatars, les prix déjà définis, les Points OMNI, les récompenses, les collections, les sauvegardes et les préférences existantes.
+- **Pas de modification économique implicite** : ne jamais changer les prix des avatars/cosmétiques, les gains des jeux ou les récompenses en Points OMNI sans décision explicite.
+- **Sécurité d'abord** : protéger les comptes, les sauvegardes, les photos, les données personnelles et les espaces communautaires.
+- **Vérification réelle** : distinguer tests statiques, tests automatisés, tests manuels et parcours non testés. Ne jamais présenter une simple compilation comme un test utilisateur.
+- **Progression par étapes** : inventorier, développer une partie isolée, tester, relire les changements, puis intégrer. Les fonctionnalités risquées ne sont pas ouvertes avant validation.
+- **Accessibilité et confort** : prévoir téléphone, tablette, ordinateur, navigation clavier, lisibilité et réduction des animations.
 
-## Améliorations prioritaires
+## État connu du projet au 12 décembre 2026
 
-### 1. Comptes et sauvegarde multi-appareils
-**Avancée :** le projet Supabase est créé, les migrations sont appliquées et le client du site propose l’inscription, la connexion, la récupération de mot de passe et la sauvegarde cloud après un choix explicite. La synchronisation automatique est activable par l’utilisateur, les conflits ne sont pas écrasés silencieusement et les photos sont transférées dans un bucket privé. Restent à valider : réglages Auth/SMTP, premier compte confirmé et tests réels de synchronisation entre appareils. Ajouter un vrai compte et une synchronisation sécurisée permettrait de retrouver le profil, les Points OMNI, les achats, les records et l'album sur plusieurs appareils. Il faudrait prévoir export/import, restauration, conflits de sauvegarde et protection contre la triche.
+### Déjà présent dans le site
 
-### 2. Communauté intégrée à OMNI
-**Avancée :** l’interface et la base sont préparées pour les salons, réponses, réactions, notifications, signalements, blocage, amis, défis et outils de modération. Les publications restent désactivées côté serveur tant qu’un administrateur actif n’a pas été explicitement désigné et que le parcours de modération n’a pas été vérifié. Aucun message privé n’est prévu dans cette première version.
+Les sections principales repérées dans `index.html` sont : Accueil, Pizza Clicker, Cartes rares, Arcade, Cyber-Bot démo, Créatif & Chill, Communauté, Dilemmes, Capsule, Secrets, Anti-Stress, Boutique, Codex OMNI et Roue OMNI.
 
-### 3. Présence en direct réellement active
-**Avancée :** l’URL et la clé publishable sont configurées, et omni_messages est dans la publication Realtime. Le module compte des sessions de navigateur. Reste à vérifier le compteur en direct après déploiement dans plusieurs navigateurs ; il ne représente pas des personnes uniques garanties.
+Les fonctions déjà présentes repérées dans le code comprennent notamment :
+- Pizza Clicker, pizzas, puissance de clic, production automatique et boutique.
+- Avatars, profil, galerie photo locale et cosmétiques.
+- Points OMNI, contrats quotidiens, historique/progression locale et récompenses.
+- Cartes cosmiques, boosters et collection.
+- Codex, secrets, capsules et dilemmes.
+- Roue OMNI et roue cosmétique.
+- Arcade avec Snake, Memory, Simon, Pong, 2048, Morpion et Space Dodger (ainsi que leurs commandes et records prévus dans le code).
+- Radio générant des boucles originales dans le navigateur, effets sonores, Matrix, Rave et filtre CRT.
+- Thèmes visuels, réglages et sauvegardes locales.
 
-### 4. Classements et défis communautaires
-Ajouter des classements globaux uniquement après mise en place d'un serveur fiable, avec validation des scores, périodes claires, protection anti-triche et options de pseudonyme. Imaginer des défis hebdomadaires coopératifs et des records par mini-jeu.
+### Backend et statut d'exploitation connus
 
-### 5. Plus de profondeur dans les jeux
-Ajouter des niveaux et variantes à Snake, Memory, Simon, Pong, 2048 et Space Dodger ; des objectifs de score, tutoriels rapides, difficulté réglable, contrôles mobiles uniformes et statistiques locales/exportables.
+- Dépôt : `raphaelkatan466-creator/OMNI-APP`, branche principale `main`.
+- Hébergement statique : GitHub Pages.
+- Projet Supabase : `wmpzaxowjddwcwppjlcb`, région `eu-west-3` (Paris), dernier état API observé : `ACTIVE_HEALTHY`.
+- Neuf migrations Supabase étaient appliquées au dernier audit.
+- Le code du site utilise l'URL Supabase et une clé publishable publique. Aucune clé `service_role` ou clé secrète ne doit être publiée.
+- Le client propose l'inscription/connexion e-mail, la récupération de mot de passe, le profil, des notifications, les sauvegardes cloud et la connexion Google conditionnelle.
+- La synchronisation cloud est volontaire et conçue pour éviter les remplacements silencieux en cas de conflit.
+- Le bucket de photos de profil est privé.
+- La communauté dispose d'une base et d'une interface préparées, mais reste verrouillée tant qu'un administrateur OMNI n'a pas été désigné de façon explicite et que les parcours de modération n'ont pas été vérifiés.
+- Derniers chiffres de base connus : 1 utilisateur Auth, 1 profil, 0 administrateur actif, 0 message communautaire, 0 sauvegarde cloud et 0 événement actif.
+- Les tests automatisés et le déploiement GitHub Pages ont réussi sur le dernier workflow connu. Ils ne remplacent pas des tests manuels complets de connexion, communauté et synchronisation.
+- La connexion Google/Supabase reste **en attente** : les identifiants OAuth ont été renseignés par l'utilisateur dans le fournisseur Google, mais la configuration finale des URL et le test réel n'ont pas été validés. Le tableau de bord Supabase a affiché une erreur de vérification JWT lors de la récupération des autorisations. Ne pas recréer le projet ni supprimer les identifiants ; reprendre ce diagnostic séparément.
+- La protection Supabase contre les mots de passe compromis est une fonctionnalité payante signalée comme indisponible sur le forfait Free ; ne pas proposer une mise à niveau payante. Rechercher des protections gratuites équivalentes côté application lorsque cela est possible, sans prétendre remplacer cette protection serveur.
 
-### 6. Progression et collections
-Donner plus d'objectifs au Codex, ajouter des séries de collections et récompenses clairement décrites, mieux relier les découvertes aux mini-jeux et prévoir des événements saisonniers sans séries punitives ni fausses urgences.
+## Règles de réalisation pour chaque fonctionnalité
 
-### 7. Profil et identité
-Ajouter des badges de profil non sensibles, des statistiques partageables choisies par le joueur et des contrôles de visibilité. Garder les photos privées par défaut et expliquer précisément ce qui est local ou public.
+Avant développement :
+- [ ] Repérer les fichiers et fonctions touchés.
+- [ ] Identifier les données et fonctionnalités existantes à préserver.
+- [ ] Définir les états vide, chargement, erreur, succès et hors connexion pertinents.
+- [ ] Vérifier que la solution reste gratuite.
+- [ ] Prévoir les contrôles d'accès et les données personnelles concernées.
 
-### 8. Qualité, accessibilité et performance
-Tester réellement sur petits téléphones, tablettes et ordinateurs ; améliorer navigation clavier, contrastes, tailles de boutons tactiles, réduction des animations, vitesse de chargement, gestion des erreurs de sauvegarde et compatibilité des navigateurs.
+Après développement :
+- [ ] Vérifier la syntaxe et les contrôles automatisés.
+- [ ] Vérifier les identifiants HTML, les handlers et les liens concernés.
+- [ ] Tester les cas normaux, les erreurs, les limites et les retours arrière.
+- [ ] Vérifier qu'aucun prix, gain ou solde existant n'a changé sans autorisation.
+- [ ] Vérifier téléphone, tablette et ordinateur lorsque l'interface est touchée.
+- [ ] Documenter précisément ce qui a été testé et ce qui reste à tester.
 
-### 9. Confidentialité et modération
-Ajouter une page confidentialité/conditions, expliquer les données locales et les services tiers, proposer un signalement clair et faire relire les règles de la communauté. Ne pas publier de coordonnées, de photos privées ou de données personnelles dans les espaces publics.
+---
 
-### 10. Fiabilité technique
-Ajouter des tests de logique pour achats, récompenses, migrations de sauvegarde, changement de date et progression quotidienne ; vérifier les liens morts, les identifiants HTML, les erreurs console et les parcours utilisateur après chaque grosse modification.
+# Backlog complet
 
-## Ordre conseillé
+## 1. Accueil et navigation
 
-1. Finaliser les réglages Auth/SMTP, confirmer le compte propriétaire et effectuer les tests d’inscription/récupération.
-2. Vérifier l’export/import et la synchronisation cloud sur deux appareils, galerie privée comprise.
-3. Désigner explicitement l’administrateur OMNI, puis tester le flux communautaire et la modération avant ouverture.
-4. Vérifier la présence Realtime sur plusieurs sessions de navigateur.
-5. Ajouter des niveaux, événements et collections supplémentaires.
-6. Mettre en place les classements officiels uniquement après validation serveur des scores, puis faire une campagne mobile/accessibilité.
+- [ ] Moderniser le tableau de bord d'accueil sans retirer les raccourcis existants.
+- [ ] Afficher un message de bienvenue personnalisé.
+- [ ] Afficher profil, avatar et solde de Points OMNI.
+- [ ] Afficher les dernières activités.
+- [ ] Ajouter « Reprendre ma partie ».
+- [ ] Ajouter les nouveautés et annonces.
+- [ ] Ajouter les jeux populaires et favoris.
+- [ ] Ajouter les défis et événements en cours.
+- [ ] Ajouter les récompenses disponibles.
+- [ ] Ajouter des raccourcis personnalisables.
+- [ ] Ajouter une recherche générale.
+- [ ] Ajouter un historique des pages visitées.
+- [ ] Améliorer la navigation mobile et les menus.
+- [ ] Uniformiser le comportement du bouton retour et des changements d'onglet.
 
-## Limites à ne pas masquer
+## 2. Profils et personnalisation
 
-Les données locales ne sont pas automatiquement partagées entre appareils. Les Discussions GitHub sont publiques et externes à OMNI. Un compteur de sessions navigateur ne garantit pas un nombre exact de personnes physiques. Les achats et récompenses stockés uniquement côté navigateur ne résistent pas à une modification locale ou à une réinitialisation.
+- [ ] Enrichir la page de profil.
+- [ ] Ajouter une biographie facultative, courte et modérée.
+- [ ] Ajouter une bannière de profil.
+- [ ] Ajouter des cadres et fonds de profil.
+- [ ] Ajouter des badges et titres visibles.
+- [ ] Ajouter un niveau général et des statistiques.
+- [ ] Afficher les jeux favoris et les succès choisis.
+- [ ] Ajouter des options de visibilité et un profil privé.
+- [ ] Ajouter un aperçu avant validation.
+- [ ] Ajouter des animations de profil avec option de réduction.
+- [ ] Ajouter un historique des modifications.
+- [ ] Conserver les photos privées par défaut et ne jamais exposer de lien public involontaire.
+
+## 3. Avatars, inventaire et boutique
+
+- [ ] Ajouter de nouveaux styles d'avatars.
+- [ ] Ajouter vêtements, accessoires, effets visuels et poses.
+- [ ] Ajouter des animations d'avatar.
+- [ ] Ajouter des arrière-plans et collections thématiques.
+- [ ] Ajouter des aperçus avant achat.
+- [ ] Ajouter catégories, recherche et filtres.
+- [ ] Ajouter favoris et liste de souhaits.
+- [ ] Ajouter un historique des achats.
+- [ ] Enrichir l'inventaire des objets possédés/non équipés.
+- [ ] Permettre d'enregistrer plusieurs tenues.
+- [ ] Ajouter des objets saisonniers et cosmétiques d'événement.
+- [ ] Vérifier les achats avec transaction/annulation en cas d'échec de sauvegarde.
+- [ ] **Préserver tous les prix existants et l'économie actuelle** : aucun changement sans validation explicite.
+
+## 4. Jeux et mini-jeux
+
+### Jeux existants à préserver et approfondir
+
+- [ ] Faire un audit fonctionnel de Pizza Clicker.
+- [ ] Faire un audit de Snake.
+- [ ] Faire un audit de Memory.
+- [ ] Faire un audit de Simon.
+- [ ] Faire un audit de Pong.
+- [ ] Faire un audit de 2048.
+- [ ] Faire un audit de Morpion.
+- [ ] Faire un audit de Space Dodger.
+- [ ] Vérifier l'ensemble des records et sauvegardes.
+- [ ] Ajouter niveaux et variantes là où cela améliore réellement le jeu.
+- [ ] Ajouter des objectifs de score et tutoriels courts.
+- [ ] Ajouter une difficulté réglable lorsque pertinente.
+- [ ] Uniformiser les contrôles tactiles et clavier.
+- [ ] Ajouter statistiques et reprise de partie lorsque techniquement fiable.
+
+### Nouveaux mini-jeux envisagés
+
+- [ ] Jeu de mémoire avancé.
+- [ ] Jeu de logique.
+- [ ] Quiz thématiques.
+- [ ] Jeu de calcul.
+- [ ] Jeu de mots.
+- [ ] Jeu de réflexes.
+- [ ] Puzzles.
+- [ ] Labyrinthes.
+- [ ] Jeu de plateformes.
+- [ ] Jeu de cartes supplémentaire.
+- [ ] Jeu de stratégie au tour par tour.
+- [ ] Jeu de construction.
+- [ ] Gestion de magasin.
+- [ ] Gestion de restaurant.
+- [ ] Jeu de collection.
+- [ ] Aventure avec missions.
+- [ ] Parcours à niveaux.
+- [ ] Jeu quotidien renouvelé.
+- [ ] Mode entraînement et mode sans chronomètre.
+
+### Hub et qualité des jeux
+
+- [ ] Créer une page regroupant tous les jeux.
+- [ ] Ajouter recherche, catégories et favoris.
+- [ ] Ajouter records et statistiques personnelles.
+- [ ] Ajouter tutoriels et aides.
+- [ ] Ajouter sauvegarde et reprise fiables.
+- [ ] Ajouter animations de victoire.
+- [ ] Ajouter réglages de son par jeu.
+- [ ] Prévoir une option de réduction des animations.
+- [ ] Vérifier que les jeux ne se chevauchent pas lorsqu'on change de page.
+
+## 5. Points OMNI et progression
+
+- [ ] Créer une page centrale des Points OMNI.
+- [ ] Afficher l'historique des gains.
+- [ ] Afficher l'historique des dépenses.
+- [ ] Expliquer la raison de chaque transaction.
+- [ ] Afficher les récompenses obtenues.
+- [ ] Ajouter des objectifs individuels de progression.
+- [ ] Ajouter des niveaux généraux.
+- [ ] Ajouter des succès secrets non intrusifs.
+- [ ] Ajouter des récompenses de fidélité.
+- [ ] Ajouter des récompenses de collection.
+- [ ] Ajouter des objectifs hebdomadaires et mensuels.
+- [ ] Ajouter des récompenses de participation aux événements.
+- [ ] Ajouter des animations de récompenses.
+- [ ] Ajouter un historique des récompenses réclamées.
+- [ ] Vérifier l'intégrité des transactions et prévenir les doubles attributions.
+- [ ] **Ne modifier aucun montant de gain, coût, solde ou règle économique existante sans accord explicite.**
+
+## 6. Missions, défis et événements
+
+- [ ] Ajouter un calendrier des événements.
+- [ ] Ajouter événements hebdomadaires et mensuels.
+- [ ] Ajouter défis individuels.
+- [ ] Ajouter défis communautaires après ouverture sécurisée de la communauté.
+- [ ] Ajouter missions spéciales et missions secrètes.
+- [ ] Ajouter objectifs de collection.
+- [ ] Ajouter récompenses de participation clairement décrites.
+- [ ] Ajouter une page d'événements passés.
+- [ ] Ajouter compte à rebours et horaires explicites.
+- [ ] Ajouter annonces de lancement.
+- [ ] Ajouter thèmes temporaires.
+- [ ] Ajouter événements en plusieurs étapes.
+- [ ] Ajouter récompenses cosmétiques.
+- [ ] Ajouter événements anniversaire d'OMNI-APP.
+- [ ] Éviter les fausses urgences, mécanismes punitifs et notifications excessives.
+- [ ] Garder une progression entièrement gratuite, sans passe payant.
+
+## 7. Cartes, collections et Codex
+
+- [ ] Ajouter de nouvelles collections de cartes.
+- [ ] Ajouter catégories et détails de chaque carte.
+- [ ] Ajouter illustrations originales.
+- [ ] Ajouter des niveaux de rareté clairement expliqués.
+- [ ] Ajouter animations de découverte accessibles.
+- [ ] Ajouter des collections complètes à obtenir.
+- [ ] Ajouter statistiques et progression par collection.
+- [ ] Ajouter récompenses de collection complète sans modifier l'économie existante sans accord.
+- [ ] Ajouter cartes d'événement.
+- [ ] Ajouter historique des découvertes.
+- [ ] Ajouter pages secrètes au Codex.
+- [ ] Ajouter découvertes liées aux mini-jeux.
+- [ ] Ajouter objets à découvrir en explorant le site.
+
+## 8. Amis, communauté et interactions
+
+- [ ] Améliorer la liste d'amis.
+- [ ] Ajouter demandes d'amis et invitations contrôlées.
+- [ ] Ajouter statut de disponibilité facultatif.
+- [ ] Ajouter profils des amis et activités récentes selon leurs réglages de visibilité.
+- [ ] Ajouter réactions aux messages et publications.
+- [ ] Ajouter salons thématiques modérés.
+- [ ] Ajouter annonces officielles.
+- [ ] Ajouter publications et commentaires, après validation de la modération.
+- [ ] Ajouter mentions sûres et notifications sociales contrôlables.
+- [ ] Ajouter groupes de joueurs.
+- [ ] Ajouter défis entre amis.
+- [ ] Ajouter classements entre amis.
+- [ ] Ajouter événements communautaires.
+- [ ] Ajouter paramètres de confidentialité.
+- [ ] Ajouter signalement de contenu et d'utilisateur.
+- [ ] Ajouter blocage d'utilisateur.
+- [ ] Ajouter modération, limites anti-spam et protections contre les abus.
+- [ ] Ajouter règles visibles et procédure d'appel.
+- [ ] Empêcher la publication de données personnelles sensibles.
+- [ ] Conserver les salons fermés tant que l'administrateur responsable et la modération ne sont pas validés.
+- [ ] Ne pas ajouter de messagerie privée, partage de localisation ou partage de photos sans analyse de sécurité distincte.
+
+## 9. Notifications
+
+- [ ] Ajouter un centre de notifications.
+- [ ] Gérer notifications d'amis et de messages.
+- [ ] Gérer notifications d'événements et de récompenses.
+- [ ] Gérer notifications de succès et de nouveautés.
+- [ ] Ajouter « tout marquer comme lu ».
+- [ ] Ajouter catégories et filtres.
+- [ ] Ajouter préférences individuelles.
+- [ ] Ajouter historique.
+- [ ] Ajouter notifications discrètes et réglages de fréquence.
+- [ ] Éviter les notifications inutiles et les notifications sonores automatiques.
+
+## 10. Classements et compétitions
+
+- [ ] Ajouter classement général.
+- [ ] Ajouter classements par jeu.
+- [ ] Ajouter classements hebdomadaires et mensuels.
+- [ ] Ajouter classements entre amis.
+- [ ] Ajouter records personnels.
+- [ ] Ajouter statistiques publiques facultatives.
+- [ ] Ajouter distinctions pour les résultats.
+- [ ] Ajouter classements par catégorie.
+- [ ] Ajouter historique des classements.
+- [ ] Détecter les scores anormaux.
+- [ ] Valider les scores côté serveur avant tout classement officiel.
+- [ ] Séparer les données réelles des données de démonstration.
+- [ ] Ne pas présenter comme officiel un classement qui repose uniquement sur le stockage local.
+
+## 11. Design, animations et ambiance
+
+- [ ] Améliorer le thème sombre.
+- [ ] Ajouter thème clair.
+- [ ] Ajouter thèmes colorés et saisonniers.
+- [ ] Ajouter fonds animés légers.
+- [ ] Ajouter transitions cohérentes entre pages.
+- [ ] Ajouter effets de récompenses.
+- [ ] Ajouter animations de chargement.
+- [ ] Moderniser boutons, icônes, menus et fenêtres.
+- [ ] Ajouter réglage de couleurs.
+- [ ] Ajouter effets sonores réglables.
+- [ ] Permettre de désactiver animations et effets.
+- [ ] Préserver radio originale, Matrix, Rave, CRT et thèmes existants.
+- [ ] Éviter les animations lourdes qui ralentissent les appareils modestes.
+
+## 12. Sécurité, comptes et sauvegardes
+
+- [ ] Finaliser le parcours d'inscription.
+- [ ] Finaliser le parcours de connexion.
+- [ ] Vérifier la déconnexion et l'expiration des sessions.
+- [ ] Finaliser la récupération de compte.
+- [ ] Vérifier les sessions multi-appareils.
+- [ ] Ajouter protections contre les connexions abusives.
+- [ ] Fiabiliser sauvegardes locales.
+- [ ] Fiabiliser sauvegardes cloud.
+- [ ] Tester export et import.
+- [ ] Tester restauration.
+- [ ] Tester conflits entre appareils.
+- [ ] Tester transfert de la galerie privée.
+- [ ] Ajouter confirmation avant opérations sensibles.
+- [ ] Ajouter historique des changements importants.
+- [ ] Ajouter export des données personnelles.
+- [ ] Ajouter parcours sûr de suppression de compte et de ses fichiers.
+- [ ] Vérifier permissions, RLS et accès de chaque table et bucket.
+- [ ] Vérifier que les secrets serveur ne sont jamais envoyés au navigateur.
+- [ ] Vérifier qu'aucune donnée personnelle n'apparaît dans les journaux publics.
+- [ ] Documenter clairement les données locales, cloud et publiques.
+
+## 13. Administration et modération
+
+- [ ] Améliorer le tableau de bord administrateur.
+- [ ] Ajouter liste et recherche des utilisateurs avec accès restreint.
+- [ ] Ajouter file de signalements.
+- [ ] Ajouter outils de modération des publications.
+- [ ] Ajouter gestion des événements et annonces.
+- [ ] Ajouter gestion des collections et thèmes.
+- [ ] Ajouter gestion des récompenses avec journal et confirmation.
+- [ ] Ajouter journaux d'administration.
+- [ ] Ajouter historique des sanctions.
+- [ ] Ajouter gestion précise des rôles et permissions.
+- [ ] Ajouter confirmation pour les actions sensibles.
+- [ ] Ajouter outils de détection d'abus.
+- [ ] Conserver l'attribution des rôles privilégiés sous contrôle du propriétaire/responsable du projet.
+- [ ] Ne jamais promouvoir automatiquement le premier compte en administrateur.
+
+## 14. Performance et compatibilité
+
+- [ ] Optimiser temps de chargement.
+- [ ] Optimiser les images et ressources.
+- [ ] Réduire les scripts et calculs inutiles.
+- [ ] Vérifier téléphones, tablettes et ordinateurs.
+- [ ] Améliorer les petits écrans.
+- [ ] Vérifier tous les boutons et liens.
+- [ ] Éviter pages blanches et états bloqués.
+- [ ] Améliorer messages d'erreur et états de chargement.
+- [ ] Ajouter états vides utiles.
+- [ ] Tester connexions lentes et interruptions réseau.
+- [ ] Tester redémarrage navigateur et persistance.
+- [ ] Vérifier mises à jour et service worker/PWA.
+
+## 15. Accessibilité et confort
+
+- [ ] Ajouter taille de texte réglable.
+- [ ] Améliorer contrastes.
+- [ ] Ajouter focus clavier visible.
+- [ ] Vérifier navigation entièrement au clavier.
+- [ ] Ajouter réduction du mouvement.
+- [ ] Éviter effets lumineux agressifs.
+- [ ] Ajouter libellés accessibles aux icônes.
+- [ ] Rendre les erreurs compréhensibles.
+- [ ] Uniformiser les traductions.
+- [ ] Préparer une autre langue si cela devient utile.
+- [ ] Permettre de masquer les éléments décoratifs.
+- [ ] Améliorer lisibilité et zones tactiles.
+
+## 16. Univers original OMNI
+
+- [ ] Créer une mascotte officielle.
+- [ ] Définir l'identité visuelle et l'histoire de l'univers.
+- [ ] Créer des personnages récurrents.
+- [ ] Ajouter un monde/carte interactive à explorer.
+- [ ] Ajouter un musée des cartes, avatars et trophées.
+- [ ] Ajouter une salle des trophées.
+- [ ] Ajouter des aventures avec histoire et missions.
+- [ ] Ajouter un laboratoire de découvertes.
+- [ ] Ajouter une station événementielle.
+- [ ] Ajouter des secrets et easter eggs accessibles.
+- [ ] Ajouter des collections temporaires.
+- [ ] Ajouter une salle des records.
+- [ ] Ajouter un musée des anciennes saisons.
+- [ ] Ajouter un journal des nouveautés.
+- [ ] Ajouter objets et indices cachés dans différentes pages.
+
+## 17. Qualité technique et maintenance
+
+- [ ] Ajouter tests de logique pour achats et récompenses.
+- [ ] Ajouter tests de migration des sauvegardes.
+- [ ] Ajouter tests de changement de date et contrats quotidiens.
+- [ ] Vérifier les doublons d'identifiants HTML.
+- [ ] Vérifier les handlers d'événements.
+- [ ] Vérifier les liens et ressources manquants.
+- [ ] Vérifier les erreurs console.
+- [ ] Vérifier les parcours utilisateurs après chaque gros changement.
+- [ ] Garder les migrations SQL versionnées et documentées.
+- [ ] Garder les workflows CI actifs.
+- [ ] Faire une revue de sécurité avant toute ouverture de fonction sociale.
+- [ ] Mettre à jour la documentation après chaque livraison.
+
+---
+
+# Dossier conservé en attente : Google OAuth et Supabase
+
+Ce chantier ne doit pas être oublié ni recommencé depuis zéro.
+
+- [x] Client OAuth Google créé.
+- [x] Origine JavaScript autorisée renseignée.
+- [x] URI de callback Supabase renseignée dans Google Cloud.
+- [x] Client ID obtenu.
+- [x] Nouveau Client Secret généré après fermeture de la première fenêtre.
+- [x] Identifiants renseignés dans le fournisseur Google de Supabase selon les indications utilisateur.
+- [ ] Confirmer que le fournisseur Google est bien enregistré et activé.
+- [ ] Résoudre l'erreur JWT du tableau de bord Supabase (« Failed to fetch permissions / JWT failed verification »).
+- [ ] Vérifier et enregistrer le Site URL.
+- [ ] Ajouter l'URL complète du site OMNI-APP à la liste Redirect URLs.
+- [ ] Vérifier l'URL de callback Google et la liste de redirections.
+- [ ] Vérifier que le site détecte Google comme activé.
+- [ ] Tester une vraie connexion Google avec un compte autorisé.
+- [ ] Vérifier le retour sur le bon chemin GitHub Pages.
+- [ ] Vérifier création du profil, session, déconnexion et reconnexion.
+- [ ] Vérifier synchronisation cloud et conflits après consentement explicite.
+
+**Consignes de reprise :** ne pas supprimer le projet, les migrations, le fournisseur, ni les identifiants existants. Ne jamais demander ou afficher le Client Secret, un mot de passe, un jeton JWT ou une clé privée. La configuration du compte Google Cloud et les rôles privilégiés doivent être gérés par le parent/responsable du projet. Si une demande de carte ou de paiement apparaît, arrêter : le projet doit rester à 0 €.
+
+---
+
+# Ordre de réalisation
+
+## Phase 0 — Inventaire, stabilité et protection de l'existant
+- [ ] Établir une base de tests complète pour les fonctionnalités existantes.
+- [ ] Vérifier localement les économies, prix, contrats, cartes, roue et sauvegardes.
+- [ ] Corriger les régressions et problèmes bloquants avant d'ajouter des modules.
+- [ ] Mettre à jour les statuts de documentation.
+
+## Phase 1 — Comptes, sauvegardes et fiabilité
+- [ ] Reprendre le dossier Google/Supabase.
+- [ ] Tester export/import/restauration.
+- [ ] Tester sauvegarde cloud sur plusieurs navigateurs/appareils.
+- [ ] Vérifier confidentialité et permissions.
+
+## Phase 2 — Accueil, navigation, profil et boutique
+- [ ] Améliorer accueil et navigation.
+- [ ] Enrichir profil et inventaire.
+- [ ] Améliorer boutique et aperçus sans toucher aux prix existants.
+
+## Phase 3 — Mini-jeux et progression
+- [ ] Tester et enrichir les jeux existants.
+- [ ] Ajouter le hub de jeux.
+- [ ] Ajouter les nouveaux mini-jeux par lots.
+- [ ] Ajouter succès, statistiques et progression.
+
+## Phase 4 — Collections, Codex, événements et univers
+- [ ] Enrichir cartes et Codex.
+- [ ] Ajouter calendrier, missions et événements.
+- [ ] Construire la mascotte et les premières zones de l'univers OMNI.
+
+## Phase 5 — Communauté et notifications
+- [ ] Valider rôle administrateur sous contrôle du propriétaire.
+- [ ] Finaliser signalement, blocage et modération.
+- [ ] Tester la communauté avant toute ouverture.
+- [ ] Déployer les notifications et fonctionnalités sociales progressivement.
+
+## Phase 6 — Classements et administration
+- [ ] Créer validation serveur des scores.
+- [ ] Déployer classements officiels après protection anti-triche.
+- [ ] Finaliser outils d'administration et journaux.
+
+## Phase 7 — Finalisation
+- [ ] Campagne complète mobile/tablette/ordinateur.
+- [ ] Campagne accessibilité.
+- [ ] Audit sécurité et confidentialité.
+- [ ] Vérification de toutes les pages et sauvegardes.
+- [ ] Publication seulement après réussite des vérifications et documentation des limites.
+
+## Définition de « terminé »
+
+Une fonction n'est terminée que si elle est implémentée, accessible dans l'interface, reliée aux données nécessaires, protégée, testée selon son usage, compatible avec les fonctionnalités existantes, documentée et disponible sans paiement obligatoire. Une idée, une maquette, un bouton désactivé ou une migration non testée ne comptent pas comme une fonctionnalité terminée.
