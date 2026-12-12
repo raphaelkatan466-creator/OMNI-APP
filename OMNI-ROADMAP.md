@@ -281,14 +281,14 @@ Après développement :
 ## 11. Design, animations et ambiance
 
 - [ ] Améliorer le thème sombre.
-- [ ] Ajouter thème clair.
+- [x] Ajouter un thème clair, un thème sombre et un mode automatique selon les préférences système, avec réglage local.
 - [ ] Ajouter thèmes colorés et saisonniers.
 - [x] Ajouter des fonds et éléments décoratifs animés légers, avec styles doux, dynamiques et cinématiques.
 - [x] Ajouter des transitions cohérentes entre pages et révélations progressives des cartes.
 - [x] Ajouter des effets de récompenses, particules, confettis et déblocages.
 - [ ] Ajouter animations de chargement.
 - [x] Moderniser boutons, icônes, menus et fenêtres avec micro-interactions et retours de focus.
-- [ ] Ajouter réglage de couleurs.
+- [x] Ajouter un réglage local de couleur d’accent gratuit (cyan, violet, menthe, ambre ou couleur du thème actuel).
 - [ ] Ajouter effets sonores réglables.
 - [x] Permettre de réduire ou désactiver les animations par réglage local ou préférence système.
 - [ ] Préserver radio originale, Matrix, Rave, CRT et thèmes existants.
@@ -632,3 +632,14 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Aucune récompense en Points OMNI, aucun coût, aucun passe payant et aucune modification des contrats quotidiens.
 - [x] Tests automatisés des périodes, données, limites, historique et objectifs.
 - [ ] Vérifier manuellement la progression en jouant une partie, en changeant de page et en réclamant un contrat quotidien.
+
+
+## Journal d'avancement — apparence claire et couleurs
+
+- [x] Ajout d'un choix d'apparence système/sombre/claire dans le panneau Confort & accessibilité.
+- [x] Le mode système suit la préférence de couleur de l'appareil et se met à jour lors d'un changement système.
+- [x] Ajout de quatre palettes d'accent gratuites, sans achat ni monnaie virtuelle.
+- [x] Mise à jour de la couleur du navigateur (meta theme-color) lorsque l'apparence change.
+- [x] Préférences d'apparence et de couleur stockées dans la clé locale d'accessibilité, séparée des sauvegardes de progression.
+- [x] Tests automatisés des valeurs autorisées, des valeurs invalides, de l'application de l'apparence et des couleurs.
+- [ ] Vérifier manuellement l'ensemble des pages et des mini-jeux en thème clair sur téléphone, tablette et ordinateur.
