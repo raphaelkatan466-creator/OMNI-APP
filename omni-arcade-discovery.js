@@ -25,7 +25,8 @@
     space: "arcade",
     quiz: "quiz",
     word: "puzzle",
-    maze: "puzzle"
+    maze: "puzzle",
+    math: "puzzle"
   };
 
   function normalizeText(value) {
