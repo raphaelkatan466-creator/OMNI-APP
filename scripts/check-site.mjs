@@ -299,7 +299,7 @@ assert.ok(wordGameJs.includes("function scoreGuess(answer, guess)") && wordGameJ
 assert.ok(wordGameJs.includes("omni_word_game_stats_v1") && wordGameJs.includes("six essais") && wordGameJs.includes("window.OMNI_WORD_GAME_API"), "Le Mot Mystère doit avoir six essais, des statistiques locales et une API de test.");
 assert.ok(wordGameCss.includes(".omni-word-tile.is-correct") && wordGameCss.includes(".omni-word-tile.is-present") && wordGameCss.includes("@media (max-width:480px)"), "Le plateau du Mot Mystère doit être lisible sur mobile.");
 
-const wordGameSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+const wordGameSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} }, console: { warn() {} } };
 runInNewContext(wordGameJs, wordGameSandbox);
 const wordGameApi = wordGameSandbox.window.OMNI_WORD_GAME_API;
 assert.ok(wordGameApi && wordGameApi.answers.length >= 20, "Le dictionnaire de mots du mini-jeu est incomplet.");
