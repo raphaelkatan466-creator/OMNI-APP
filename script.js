@@ -41,6 +41,7 @@ const state = {
   profileGallery: [], unlockedProfileSlots: [],
   pizzas: 0, clickPower: 1, pizzasPerSec: 0, omniPoints: 0,
   pizzaClicks: 0,
+  dailyContracts: null,
   activeSkin: "🍕", unlockedSkins: ["🍕"],
   cardsCollection: {},
   activeEffect: "cyan", unlockedEffects: ["cyan"],
@@ -1347,6 +1348,7 @@ function afficherEffetClicPizza(e) {
 
 function cliquerPizza(e) {
   state.pizzaClicks = Math.max(0,Number(state.pizzaClicks)||0)+1;
+  ajouterProgressionContratOMNI("pizza");
   if (state.pizzaClicks >= 100) enregistrerDecouverte("pizza-centurion");
 
   // Ajouter les pizzas gagnées
@@ -2631,6 +2633,7 @@ function changerThemeDilemme(themeId) {
 function voterDilemme(choix) {
   if (!dilemmeActuel || (choix !== 1 && choix !== 2)) return;
   jouerEffetSonore("choice");
+  ajouterProgressionContratOMNI("dilemma", dilemmeActuel.id);
 
   const choixTexte = choix === 1 ? dilemmeActuel.o1 : dilemmeActuel.o2;
   const options = document.getElementById("dilemme-options");
@@ -2890,6 +2893,148 @@ function enregistrerDecouverte(id) {
   sauvegarderDonnees();
   if (document.getElementById("codex-grid")) actualiserCodex();
 }
+
+
+
+// CONTRATS QUOTIDIENS OMNI — OPTIONNELS, LOCAUX ET SANS PERTE DE SÉRIE
+function obtenirDateContratsOMNI() {
+  const now = new Date();
+  const annee = now.getFullYear();
+  const mois = String(now.getMonth() + 1).padStart(2, "0");
+  const jour = String(now.getDate()).padStart(2, "0");
+  return annee + "-" + mois + "-" + jour;
+}
+
+function creerContratsQuotidiensOMNI(date) {
+  const seed = Number(String(date).replace(/-/g, "")) || 0;
+  const pizzaTarget = 15 + (seed % 3) * 5;
+  const dilemmaTarget = 1 + (seed % 2);
+  const exploreTarget = 2 + ((seed + 1) % 2);
+  return [
+    { id: "pizza", icon: "🍕", title: "Four en fusion", description: "Effectue " + pizzaTarget + " clics dans Pizza Clicker.", target: pizzaTarget, reward: 15 },
+    { id: "dilemma", icon: "⚖️", title: "Le grand choix", description: "Réponds à " + dilemmaTarget + " dilemme(s) différent(s).", target: dilemmaTarget, reward: 20 },
+    { id: "explore", icon: "🧭", title: "Explorateur OMNI", description: "Visite " + exploreTarget + " univers de jeu différents.", target: exploreTarget, reward: 20 }
+  ];
+}
+
+function normaliserDonneesContratsOMNI() {
+  if (!state.dailyContracts || typeof state.dailyContracts !== "object" || Array.isArray(state.dailyContracts)) {
+    state.dailyContracts = null;
+    return;
+  }
+  const progress = state.dailyContracts.progress && typeof state.dailyContracts.progress === "object"
+    ? state.dailyContracts.progress
+    : {};
+  state.dailyContracts.progress = {
+    pizza: Number.isSafeInteger(progress.pizza) ? Math.max(0, Math.min(100000, progress.pizza)) : 0,
+    dilemmas: Array.isArray(progress.dilemmas)
+      ? [...new Set(progress.dilemmas.filter(id => typeof id === "string").slice(0, 100))]
+      : [],
+    explore: Array.isArray(progress.explore)
+      ? [...new Set(progress.explore.filter(id => typeof id === "string" && /^[a-z0-9-]{1,32}$/.test(id)).slice(0, 30))]
+      : []
+  };
+  state.dailyContracts.claimed = Array.isArray(state.dailyContracts.claimed)
+    ? [...new Set(state.dailyContracts.claimed.filter(id => ["pizza", "dilemma", "explore"].includes(id)))]
+    : [];
+}
+
+function initialiserContratsQuotidiens() {
+  const date = obtenirDateContratsOMNI();
+  normaliserDonneesContratsOMNI();
+  if (!state.dailyContracts || state.dailyContracts.date !== date) {
+    state.dailyContracts = {
+      date,
+      progress: { pizza: 0, dilemmas: [], explore: [] },
+      claimed: []
+    };
+    sauvegarderDonnees();
+  }
+  actualiserContratsQuotidiens();
+}
+
+function obtenirProgressionContratOMNI(mission) {
+  const progress = state.dailyContracts.progress;
+  if (mission.id === "pizza") return Math.min(mission.target, progress.pizza);
+  if (mission.id === "dilemma") return Math.min(mission.target, progress.dilemmas.length);
+  return Math.min(mission.target, progress.explore.length);
+}
+
+function actualiserContratsQuotidiens() {
+  const grid = document.getElementById("omni-daily-mission-grid");
+  if (!grid) return;
+  if (!state.dailyContracts || state.dailyContracts.date !== obtenirDateContratsOMNI()) {
+    initialiserContratsQuotidiens();
+    return;
+  }
+  const missions = creerContratsQuotidiensOMNI(state.dailyContracts.date);
+  grid.innerHTML = missions.map(mission => {
+    const progress = obtenirProgressionContratOMNI(mission);
+    const claimed = state.dailyContracts.claimed.includes(mission.id);
+    const complete = progress >= mission.target;
+    const percent = Math.round(progress / mission.target * 100);
+    const actionLabel = claimed ? "✓ Récompense récupérée" : complete ? "Récupérer +" + mission.reward + " Points OMNI" : "En cours";
+    return '<article class="omni-daily-mission-card' + (claimed ? " is-claimed" : complete ? " is-complete" : "") + '">' +
+      '<div class="omni-daily-mission-top"><span class="omni-daily-mission-icon">' + mission.icon + '</span><span class="omni-daily-mission-reward">⭐ ' + mission.reward + ' pts</span></div>' +
+      '<h3>' + mission.title + '</h3><p>' + mission.description + '</p>' +
+      '<div class="omni-daily-mission-progress-copy"><span>PROGRESSION</span><strong>' + progress + ' / ' + mission.target + '</strong></div>' +
+      '<div class="omni-daily-mission-track" role="progressbar" aria-label="' + mission.title + '" aria-valuemin="0" aria-valuemax="' + mission.target + '" aria-valuenow="' + progress + '"><span style="width:' + percent + '%"></span></div>' +
+      '<button type="button" class="omni-daily-mission-claim" ' + (!complete || claimed ? "disabled" : "") + ' onclick="reclamerContratQuotidien(\'' + mission.id + '\')">' + actionLabel + '</button>' +
+      '</article>';
+  }).join("");
+  const status = document.getElementById("omni-daily-mission-status");
+  if (status) {
+    const total = state.dailyContracts.claimed.length;
+    status.textContent = total === 3
+      ? "✨ Les trois contrats du jour sont terminés. Bien joué !"
+      : total + " / 3 récompenses récupérées • Contrats facultatifs, sans série à maintenir.";
+  }
+}
+
+function ajouterProgressionContratOMNI(type, valeur) {
+  if (!state.dailyContracts || state.dailyContracts.date !== obtenirDateContratsOMNI()) {
+    initialiserContratsQuotidiens();
+  }
+  const progress = state.dailyContracts.progress;
+  let changed = false;
+  if (type === "pizza") {
+    progress.pizza = Math.min(100000, progress.pizza + 1);
+    changed = true;
+  } else if (type === "dilemma" && typeof valeur === "string" && valeur.length <= 100) {
+    if (!progress.dilemmas.includes(valeur)) {
+      progress.dilemmas.push(valeur);
+      progress.dilemmas = progress.dilemmas.slice(-100);
+      changed = true;
+    }
+  } else if (type === "explore" && typeof valeur === "string" &&
+      /^[a-z0-9-]{1,32}$/.test(valeur) && !["home", "community"].includes(valeur)) {
+    if (!progress.explore.includes(valeur)) {
+      progress.explore.push(valeur);
+      progress.explore = progress.explore.slice(-30);
+      changed = true;
+    }
+  }
+  if (changed) {
+    sauvegarderDonnees();
+    actualiserContratsQuotidiens();
+  }
+}
+
+function reclamerContratQuotidien(id) {
+  if (!state.dailyContracts || state.dailyContracts.date !== obtenirDateContratsOMNI()) {
+    initialiserContratsQuotidiens();
+  }
+  const mission = creerContratsQuotidiensOMNI(state.dailyContracts.date).find(item => item.id === id);
+  if (!mission || state.dailyContracts.claimed.includes(id)) return;
+  if (obtenirProgressionContratOMNI(mission) < mission.target) return;
+  state.dailyContracts.claimed.push(id);
+  state.omniPoints = Math.max(0, Number(state.omniPoints) || 0) + mission.reward;
+  sauvegarderDonnees();
+  rafraichirAffichagePizza();
+  actualiserContratsQuotidiens();
+  jouerEffetSonore("success");
+}
+
 
 function echapperHTMLOMNI(value) {
   return String(value).replace(/[&<>"']/g,char => ({
@@ -3384,6 +3529,7 @@ function switchTab(tabId, mettreAJourURL = true) {
   const page = document.getElementById("page-" + tabId);
   if (!page) return;
 
+  ajouterProgressionContratOMNI("explore", tabId);
   jouerEffetSonore("nav");
   const moreMenu = document.querySelector(".more-nav");
   if (moreMenu) moreMenu.open = false;
@@ -3402,6 +3548,7 @@ function switchTab(tabId, mettreAJourURL = true) {
 
 window.onload = () => {
   chargerDonnees();
+  initialiserContratsQuotidiens();
     // Restaurer le profil sauvegardé
   const usernameInput = document.getElementById("username-input");
   const profileAvatar = document.getElementById("profile-avatar");
