@@ -30,6 +30,7 @@
 
   const $ = id => document.getElementById(id);
   const localSyncKey = "omni_cloud_sync_enabled_v1";
+  const localOwnerKey = "omni_local_save_owner_v1";
   const rollbackKey = "omni_app_backup_before_import";
 
   function storeCloudSyncPreference(enabled) {
@@ -53,6 +54,28 @@
       return false;
     }
   }
+
+  function localSaveBelongsToCurrentUser() {
+    if (!session || !session.user || !session.user.id) return false;
+    try {
+      const owner = window.localStorage.getItem(localOwnerKey) || window.localStorage.getItem(localSyncKey) || "";
+      return !owner || owner === session.user.id;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function claimLocalSaveForCurrentUser() {
+    if (!session || !session.user || !session.user.id) return false;
+    try {
+      window.localStorage.setItem(localOwnerKey, session.user.id);
+      return true;
+    } catch (error) {
+      console.warn("OMNI local save ownership could not be stored:", error);
+      return false;
+    }
+  }
+
   const photoBucket = "omni-profile-photos";
   const googleOAuthEnabled = Boolean(config.oauthProviders && config.oauthProviders.google === true);
   let supabase = null;
@@ -329,7 +352,7 @@
     const upload = $("omni-cloud-upload-btn");
     const restore = $("omni-cloud-restore-btn");
     if (upload) {
-      upload.hidden = !localExists;
+      upload.hidden = !localExists || !localSaveBelongsToCurrentUser();
       upload.textContent = hasCloud ? "⬆️ Remplacer le cloud par cette progression" : "⬆️ Envoyer cette progression au cloud";
     }
     if (restore) restore.hidden = !hasCloud;
@@ -352,6 +375,11 @@
     cloudSaveExists = Boolean(cloud && cloud.save_data);
     cloudSaveUpdatedAt = cloud && cloud.updated_at || "";
     if (!cloudSaveExists) {
+      if (local && !localSaveBelongsToCurrentUser()) {
+        setCloudStatus("Une progression locale semble appartenir à un autre compte OMNI. Elle ne sera pas envoyée à ce compte. Exporte-la ou restaure d’abord la sauvegarde de ce compte.", true);
+        displaySyncChoices(false, true);
+        return;
+      }
       if (syncEnabled && local) {
         setCloudStatus("Aucune sauvegarde cloud n’existe encore. Envoi de ta progression locale…");
         await syncLocalToCloud(true);
@@ -380,7 +408,10 @@
       }
     } else {
       const time = cloud.updated_at ? new Date(cloud.updated_at).toLocaleString("fr-FR") : "date inconnue";
-      setCloudStatus("Sauvegarde cloud disponible (" + time + "). Choisis de la restaurer ou d’envoyer la progression de cet appareil.");
+      const localAllowed = Boolean(local) && localSaveBelongsToCurrentUser();
+      setCloudStatus(local && !localAllowed
+        ? "Sauvegarde cloud disponible (" + time + "). La progression locale appartient à un autre compte : seule la restauration de ce compte est proposée."
+        : "Sauvegarde cloud disponible (" + time + "). Choisis de la restaurer ou d’envoyer la progression de cet appareil.");
       displaySyncChoices(true, Boolean(local));
     }
   }
@@ -453,6 +484,12 @@
 
   async function syncLocalToCloud(silent) {
     if (!session || !syncEnabled) return;
+    if (!localSaveBelongsToCurrentUser()) {
+      syncEnabled = false;
+      storeCloudSyncPreference(false);
+      setCloudStatus("Synchronisation mise en pause : la progression locale appartient à un autre compte OMNI.", true);
+      return;
+    }
     if (syncBusy) {
       syncQueued = true;
       return;
@@ -520,8 +557,9 @@
           const removed = await supabase.storage.from(photoBucket).remove(stale);
           if (removed.error) console.warn("Old OMNI private photos could not be removed:", removed.error);
         }
+        claimLocalSaveForCurrentUser();
         cloudSaveExists = true;
-        cloudSaveUpdatedAt = new Date().toISOString();
+        cloudSaveUpdatedAt = nextUpdatedAt;
         setCloudStatus("✅ Progression synchronisée avec ton compte OMNI.");
         if (!silent) setAccountStatus("✅ Ta progression est maintenant sauvegardée sur ton compte OMNI.");
       } while (syncQueued && session);
@@ -593,6 +631,7 @@
       const current = window.localStorage.getItem("omni_app_full_save");
       if (current) window.localStorage.setItem(rollbackKey, current);
       if (!writeLocalSnapshot(restored)) throw new Error("Le navigateur n’a pas pu enregistrer la sauvegarde restaurée.");
+      claimLocalSaveForCurrentUser();
       syncEnabled = storeCloudSyncPreference(true);
       setCloudStatus(syncEnabled
         ? "✅ Restauration prête. OMNI va recharger ta progression."
@@ -605,6 +644,10 @@
 
   async function enableCloudFromLocal() {
     if (!session) return;
+    if (!localSaveBelongsToCurrentUser()) {
+      setCloudStatus("Cette progression locale appartient à un autre compte OMNI. Elle ne sera pas envoyée. Restaure la sauvegarde du compte connecté ou utilise un export séparé.", true);
+      return;
+    }
     if (!storeCloudSyncPreference(true)) {
       setCloudStatus("Impossible d’enregistrer le choix de synchronisation sur cet appareil. Rien n’a été envoyé.", true);
       return;
