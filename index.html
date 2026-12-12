@@ -46,6 +46,7 @@
   <link rel="stylesheet" href="./omni-notifications.css">
   <link rel="stylesheet" href="./omni-periodic-missions.css">
   <link rel="stylesheet" href="./omni-profile-levels.css">
+  <link rel="stylesheet" href="./omni-rewards-history.css">
   <link rel="stylesheet" href="./omni-profile-preview.css">
   <link rel="stylesheet" href="./omni-accessibility.css">
   <link rel="stylesheet" href="./omni-arcade-guides.css">
@@ -2011,6 +2012,32 @@
  </div>
  <div id="omni-points-transactions" class="omni-points-transactions" aria-live="polite"></div>
  <p id="omni-points-status" class="omni-points-ledger-note" role="status">Historique local privé : seules les variations confirmées par une sauvegarde réussie sont affichées.</p>
+
+ <section id="omni-rewards-history" class="omni-rewards-history" aria-labelledby="omni-rewards-history-title">
+  <div class="omni-rewards-heading">
+   <div>
+    <span class="omni-eyebrow">OMNI REWARD ARCHIVE</span>
+    <h3 id="omni-rewards-history-title">🎁 Historique des récompenses</h3>
+    <p>Retrouve les trophées et badges débloqués ainsi que les gains de Points OMNI confirmés. Les anciennes récompenses sans date fiable restent indiquées sans date.</p>
+   </div>
+   <span id="omni-rewards-count" class="omni-rewards-count">0 récompense(s)</span>
+  </div>
+  <div id="omni-rewards-summary" class="omni-rewards-summary" aria-live="polite"></div>
+  <div class="omni-rewards-tools">
+   <label for="omni-rewards-filter">Afficher
+    <select id="omni-rewards-filter">
+     <option value="all">Toutes les récompenses</option>
+     <option value="points">Gains de Points OMNI</option>
+     <option value="trophies">Trophées</option>
+     <option value="badges">Badges de mission</option>
+    </select>
+   </label>
+   <strong id="omni-rewards-total-points">0 ⭐</strong>
+   <button id="omni-rewards-refresh" class="omni-rewards-refresh" type="button">↻ Actualiser</button>
+  </div>
+  <div id="omni-rewards-list" class="omni-rewards-list" aria-live="polite"></div>
+  <p id="omni-rewards-status" class="omni-rewards-status" role="status">Historique local privé, en lecture seule. Les dépenses et montants de la boutique ne sont pas modifiés.</p>
+ </section>
 </section>
 <section id="page-universe" class="page omni-subpage omni-universe-page">
  <div class="omni-subpage-banner">
@@ -2126,5 +2153,6 @@
 <script src="omni-periodic-missions.js"></script>
 <script src="omni-arcade-statistics.js"></script>
 <script src="omni-profile-levels.js"></script>
+<script src="omni-rewards-history.js"></script>
 </body>
 </html>
