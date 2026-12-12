@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -32,6 +32,8 @@ const achievementsJs = readFileSync("omni-achievements.js", "utf8");
 const achievementsCss = readFileSync("omni-achievements.css", "utf8");
 const wordGameJs = readFileSync("omni-word-game.js", "utf8");
 const wordGameCss = readFileSync("omni-word-game.css", "utf8");
+const mazeGameJs = readFileSync("omni-maze-game.js", "utf8");
+const mazeGameCss = readFileSync("omni-maze-game.css", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -88,6 +90,7 @@ assert.ok(html.includes('href="./style.css"'), "Feuille de style absente.");
 assert.ok(html.includes('href="./omni-arcade-discovery.css"') && html.includes('src="omni-arcade-discovery.js"'), "Les commandes de recherche et de favoris de l'Arcade doivent être chargées.");
 assert.ok(html.includes('href="./omni-achievements.css"') && html.includes('src="omni-achievements.js"'), "La salle des trophées doit être chargée.");
 assert.ok(html.includes('href="./omni-word-game.css"') && html.includes('src="omni-word-game.js"'), "Le jeu Mot Mystère doit être chargé.");
+assert.ok(html.includes('href="./omni-maze-game.css"') && html.includes('src="omni-maze-game.js"'), "Le Labyrinthe Cyber doit être chargé.");
 assert.ok(html.includes('href="./omni-enhancements.css"'), "Couche de finition visuelle absente.");
 assert.ok(html.includes('src="omni-enhancements.js"'), "Interactions de finition absentes.");
 assert.ok(html.includes('id="main-content"') && html.includes("omni-skip-link"), "Lien d’accès direct au contenu absent.");
@@ -292,7 +295,7 @@ assert.ok(achievementsJs.includes("function evaluate(state, recentGames = [])") 
 assert.ok(achievementsJs.includes("ne modifient pas les Points OMNI") && achievementsJs.includes("sauvegarderDonnees"), "Les trophées doivent rester décoratifs et se rafraîchir après les sauvegardes.");
 assert.ok(achievementsCss.includes(".omni-achievement-grid") && achievementsCss.includes("@media (prefers-reduced-motion: reduce)"), "La salle des trophées doit être responsive et respecter la réduction des animations.");
 
-assert.ok(html.includes("10 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('word')") && html.includes('id="omni-game-word"'), "Mot Mystère doit être intégré au menu et à la zone des mini-jeux.");
+assert.ok(html.includes("11 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('word')") && html.includes('id="omni-game-word"') && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"'), "Mot Mystère et Labyrinthe Cyber doivent être intégrés au menu et à la zone des mini-jeux.");
 assert.ok(arcadeDiscoveryJs.includes('word: "puzzle"'), "Mot Mystère doit être présent dans le filtre et l'historique de l'Arcade.");
 assert.ok(achievementsJs.includes('"quiz", "word"'), "Mot Mystère doit être reconnu dans les activités récentes des trophées.");
 assert.ok(wordGameJs.includes("function scoreGuess(answer, guess)") && wordGameJs.includes("function normalizeWord(value)"), "Les règles de lettres du Mot Mystère sont absentes.");
@@ -315,6 +318,29 @@ assert.deepEqual(
   "Un mot exact doit afficher cinq lettres correctement placées."
 );
 assert.equal(wordGameApi.scoreGuess("POMME", "MOT").length, 0, "Les propositions qui ne font pas cinq lettres doivent être rejetées.");
+
+assert.ok(html.includes("11 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"'), "Labyrinthe Cyber doit être intégré au menu et à la zone des mini-jeux.");
+assert.ok(arcadeDiscoveryJs.includes('maze: "puzzle"') && achievementsJs.includes('"word", "maze"'), "Labyrinthe Cyber doit être relié aux filtres Arcade et aux trophées.");
+assert.ok(mazeGameJs.includes("function generateMaze(") && mazeGameJs.includes("function hasPathToGoal("), "La génération et le contrôle de connectivité du labyrinthe sont absents.");
+assert.ok(mazeGameJs.includes('setAttribute("role", "gridcell")') && mazeGameJs.includes('setAttribute("aria-label", "Couloir'), "Les cellules du labyrinthe doivent être nommées pour les lecteurs d'écran.");
+assert.ok(mazeGameJs.includes("omni_maze_stats_v1") && mazeGameJs.includes("data-omni-maze-direction"), "Les statistiques locales ou les commandes tactiles du labyrinthe sont absentes.");
+assert.ok(mazeGameCss.includes(".omni-maze-cell.wall-top") && mazeGameCss.includes("@media (max-width:480px)"), "Le plateau du labyrinthe doit être responsive et dessiner ses murs.");
+
+const mazeSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} }, console: { warn() {} } };
+runInNewContext(mazeGameJs, mazeSandbox);
+const mazeApi = mazeSandbox.window.OMNI_MAZE_API;
+assert.ok(mazeApi && mazeApi.version === 1, "L'API du Labyrinthe Cyber doit être disponible.");
+const testMaze = mazeApi.generateMaze(8, 7, () => 0.5);
+assert.equal(testMaze.cells.length, 8, "Le générateur doit créer le nombre de lignes demandé.");
+assert.equal(testMaze.cells[0].length, 7, "Le générateur doit créer le nombre de colonnes demandé.");
+assert.equal(mazeApi.hasPathToGoal(testMaze), true, "Chaque labyrinthe généré doit avoir un chemin vers la sortie.");
+for (let row = 0; row < testMaze.rows; row += 1) {
+  for (let col = 0; col < testMaze.cols; col += 1) {
+    const cell = testMaze.cells[row][col];
+    if (col < testMaze.cols - 1) assert.equal(cell.walls.right, testMaze.cells[row][col + 1].walls.left, "Les murs entre deux cellules doivent être symétriques.");
+    if (row < testMaze.rows - 1) assert.equal(cell.walls.bottom, testMaze.cells[row + 1][col].walls.top, "Les murs entre deux cellules doivent être symétriques.");
+  }
+}
 const achievementsSandbox = {
   window: { OMNI_STATE: {} },
   document: { readyState: "loading", addEventListener() {} }

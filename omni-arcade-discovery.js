@@ -24,7 +24,8 @@
     morpion: "strategy",
     space: "arcade",
     quiz: "quiz",
-    word: "puzzle"
+    word: "puzzle",
+    maze: "puzzle"
   };
 
   function normalizeText(value) {

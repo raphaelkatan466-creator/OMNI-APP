@@ -144,7 +144,7 @@ Après développement :
 - [x] Jeu de mots « Mot Mystère » ajouté à l’Arcade (mot de cinq lettres, six essais, gestion des lettres doubles et statistiques locales).
 - [ ] Jeu de réflexes.
 - [ ] Puzzles.
-- [ ] Labyrinthes.
+- [x] Labyrinthe généré procéduralement, avec sortie garantie, commandes tactiles/clavier et statistiques locales.
 - [ ] Jeu de plateformes.
 - [ ] Jeu de cartes supplémentaire.
 - [ ] Jeu de stratégie au tour par tour.

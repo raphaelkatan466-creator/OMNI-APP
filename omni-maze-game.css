@@ -1,0 +1,27 @@
+/* OMNI-APP — Labyrinthe cyber */
+#page-arcade .omni-maze-panel { display:grid; justify-items:center; gap:13px; max-width:620px; margin:0 auto; padding:clamp(14px,3vw,24px); border:1px solid #a78bfa55; border-radius:20px; background:linear-gradient(145deg,#1d1b3c,#090f20 80%); }
+#page-arcade .omni-maze-panel h3 { margin:0; color:#fff; text-align:center; }
+#page-arcade .omni-maze-intro { max-width:500px; margin:0; color:#b9c3d6; font-size:13px; line-height:1.5; text-align:center; }
+#page-arcade .omni-maze-stats { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+#page-arcade .omni-maze-stat { min-width:85px; padding:8px 11px; border:1px solid #ffffff20; border-radius:11px; background:#ffffff08; text-align:center; }
+#page-arcade .omni-maze-stat span { display:block; color:#aab8cf; font-size:9px; font-weight:900; letter-spacing:1px; }
+#page-arcade .omni-maze-stat strong { display:block; margin-top:3px; color:#fff; font-size:17px; }
+#page-arcade .omni-maze-grid { display:grid; width:min(100%,360px); aspect-ratio:1; overflow:hidden; border:2px solid #a78bfa; border-radius:8px; background:#090e1b; touch-action:pan-y; grid-auto-rows:1fr; }
+#page-arcade .omni-maze-cell { display:grid; place-items:center; min-width:0; min-height:0; background:#121b30; font-size:clamp(9px,2.5vw,19px); }
+#page-arcade .omni-maze-cell.wall-top { border-top:2px solid #9ca3af; }
+#page-arcade .omni-maze-cell.wall-right { border-right:2px solid #9ca3af; }
+#page-arcade .omni-maze-cell.wall-bottom { border-bottom:2px solid #9ca3af; }
+#page-arcade .omni-maze-cell.wall-left { border-left:2px solid #9ca3af; }
+#page-arcade .omni-maze-cell.is-player { background:#0e7490; box-shadow:inset 0 0 0 2px #67e8f9; }
+#page-arcade .omni-maze-cell.is-goal { background:#166534; box-shadow:inset 0 0 0 2px #86efac; }
+#page-arcade .omni-maze-grid:focus-visible { outline:3px solid #c4b5fd; outline-offset:4px; }
+#page-arcade .omni-maze-status { min-height:1.4em; margin:0; color:#e0e7ff; text-align:center; font-size:13px; }
+#page-arcade .omni-maze-controls { display:grid; grid-template-columns:repeat(3,48px); grid-template-rows:repeat(2,44px); justify-content:center; gap:5px; }
+#page-arcade .omni-maze-controls button { border:1px solid #a78bfa66; border-radius:10px; background:#8b5cf620; color:#fff; font-size:19px; font-weight:900; cursor:pointer; }
+#page-arcade .omni-maze-controls button:focus-visible, #page-arcade #omni-maze-reset:focus-visible { outline:3px solid #c4b5fd; outline-offset:3px; }
+#page-arcade .omni-maze-controls [data-omni-maze-direction="up"] { grid-column:2; grid-row:1; }
+#page-arcade .omni-maze-controls [data-omni-maze-direction="left"] { grid-column:1; grid-row:2; }
+#page-arcade .omni-maze-controls [data-omni-maze-direction="down"] { grid-column:2; grid-row:2; }
+#page-arcade .omni-maze-controls [data-omni-maze-direction="right"] { grid-column:3; grid-row:2; }
+#page-arcade .omni-maze-note { margin:0; color:#899bb7; font-size:10px; text-align:center; }
+@media (max-width:480px) { #page-arcade .omni-maze-panel { border-radius:15px; } #page-arcade .omni-maze-grid { width:min(100%,320px); } }
