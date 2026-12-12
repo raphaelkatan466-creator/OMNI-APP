@@ -2057,6 +2057,16 @@ function revelerCarte(id) {
   result.classList.remove("is-revealing");
   void result.offsetWidth;
   result.classList.add("is-revealing");
+  if (typeof window.CustomEvent === "function") {
+    document.dispatchEvent(new window.CustomEvent("omni:card-revealed", {
+      detail: {
+        targetId: "card-result",
+        cardId: card.id,
+        rarity: card.rarity,
+        duplicate
+      }
+    }));
+  }
 
   jouerEffetSonore(card.rarity==="LÉGENDAIRE"||card.rarity==="MYTHIQUE"?"legendary":duplicate?"coin":"success");
   afficherCollectionCartes();
