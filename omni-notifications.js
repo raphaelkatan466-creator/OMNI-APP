@@ -52,7 +52,7 @@
   }
   function normalizeClock(value,fallback) {
     const clock=String(value||"");
-    return /^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(clock)?clock:fallback;
+    return /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(clock)?clock:fallback;
   }
   function clockMinutes(value) {
     const parts=String(value).split(":").map(Number);
@@ -67,7 +67,7 @@
     const start=clockMinutes(prefs.quietStart);
     const end=clockMinutes(prefs.quietEnd);
     if(start===null||end===null||start===end)return false;
-    const now=nowValue instanceof Date&&Number.isFinite(nowValue.getTime())?nowValue:new Date();
+    const now=nowValue&&typeof nowValue.getTime==="function"&&Number.isFinite(nowValue.getTime())?nowValue:new Date();
     const current=now.getHours()*60+now.getMinutes();
     return start<end
       ? current>=start&&current<end
