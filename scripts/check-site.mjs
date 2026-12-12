@@ -195,7 +195,7 @@ assert.ok(js.includes("const OMNI_PREMIUM_WHEEL_COST = 180") && js.includes("fun
 assert.ok(js.includes("premiumWheelUnlocked: false") && js.includes('activeWheelTheme: "classic"'), "La migration de la roue premium n'est pas initialisée.");
 assert.ok(js.includes("state.omniPoints = balance - OMNI_PREMIUM_WHEEL_COST"), "Le prix de l'upgrade ne passe pas par les Points OMNI.");
 assert.ok(js.includes("omniStorageSet(OMNI_WHEEL_DATE_KEY, dateLocaleActuelle())"), "La tentative quotidienne n'est pas sauvegardée.");
-assert.ok(js.includes("La récompense n'a pas été attribuée") && js.includes("sauvegardeDonnees()"), "Le traitement des erreurs de sauvegarde de la roue est absent.");
+assert.ok(js.includes("La récompense n'a pas été attribuée") && js.includes("sauvegarderDonnees()"), "Le traitement des erreurs de sauvegarde de la roue est absent.");
 assert.ok(!js.includes('alert("🎉 Bravo ! Tu remportes') && !js.includes('alert("😢 Pas de récompense'), "La roue ne doit plus utiliser d'alertes.");
 assert.ok(js.includes("function afficherResultatRoue(") && js.includes("function dessinerRoue("), "Affichage du résultat et dessin de la roue absents.");
 assert.ok(html.includes('id="wheel-reward-list"') && html.includes('id="wheel-odds-note"'), "La liste transparente des récompenses est absente.");
