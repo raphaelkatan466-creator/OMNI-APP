@@ -132,6 +132,7 @@
       if (cell.walls.bottom) node.classList.add("wall-bottom");
       if (cell.walls.left) node.classList.add("wall-left");
       if (player.row === rowIndex && player.col === colIndex) {
+        node.id = "omni-maze-player";
         node.classList.add("is-player");
         node.textContent = "🤖";
         node.setAttribute("aria-label", "Joueur, ligne " + (rowIndex + 1) + ", colonne " + (colIndex + 1));
@@ -155,6 +156,14 @@
     saveStats();
     updateStats();
     setStatus("🏁 Bravo ! Tu as trouvé la sortie en " + moves + " déplacements. Lance un nouveau labyrinthe pour rejouer.");
+    if (typeof window.CustomEvent === "function") {
+      document.dispatchEvent(new window.CustomEvent("omni:game-complete", {
+        detail: { targetId: "omni-game-maze", gameId: "maze", won: true, score: moves }
+      }));
+      document.dispatchEvent(new window.CustomEvent("omni:game-win", {
+        detail: { targetId: "omni-game-maze", gameId: "maze", score: moves }
+      }));
+    }
   }
 
   function move(directionName) {
@@ -172,6 +181,11 @@
     moves += 1;
     renderMaze();
     updateStats();
+    if (typeof window.CustomEvent === "function") {
+      document.dispatchEvent(new window.CustomEvent("omni:game-step", {
+        detail: { targetId: "omni-maze-player", gameId: "maze", moves }
+      }));
+    }
     if (player.row === maze.rows - 1 && player.col === maze.cols - 1) finishMaze();
     else setStatus("Continue ! " + moves + " déplacement" + (moves > 1 ? "s" : "") + ".");
   }
