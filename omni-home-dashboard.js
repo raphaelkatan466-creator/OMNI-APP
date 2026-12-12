@@ -276,6 +276,7 @@
       "Mot Mystère : un puzzle de lettres.",
       "Labyrinthe Cyber : explore un parcours.",
       "Puzzle Glissant : range les tuiles dans l'ordre.",
+      "Memory Galaxy : retrouve 8 ou 18 paires cosmiques.",
       "Salle des trophées : retrouve tes réussites.",
       "Recherche générale : retrouve rapidement une activité."
     ].forEach(item => newsList.append(element("li", "", item)));
