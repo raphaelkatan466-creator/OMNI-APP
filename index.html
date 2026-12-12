@@ -416,6 +416,21 @@
             <button type="button" class="music-btn" onclick="switchTab('shop'); changerCategorieBoutique('gallery')">🪙 Débloquer des emplacements</button>
           </div>
         </section>
+        <section class="card omni-backup-panel" aria-labelledby="omni-backup-title">
+          <div>
+            <span class="omni-eyebrow">PROTECTION DE TA PROGRESSION</span>
+            <h3 id="omni-backup-title">💾 Sauvegarde et récupération</h3>
+            <p>Exporte tes pizzas, Points OMNI, achats, avatars, thèmes, records, découvertes et photos. Le fichier reste sur ton appareil : conserve-le dans un endroit sûr.</p>
+          </div>
+          <div class="omni-backup-actions">
+            <button type="button" class="music-btn" onclick="exporterSauvegardeOMNI()">⬇️ Télécharger ma sauvegarde</button>
+            <label class="music-btn omni-backup-import-label" for="omni-backup-file">⬆️ Importer une sauvegarde</label>
+            <input id="omni-backup-file" type="file" accept=".json,application/json" onchange="importerSauvegardeOMNI(event)" hidden>
+            <button id="omni-backup-undo-btn" type="button" class="music-btn" onclick="restaurerAvantImportOMNI()" hidden>↩ Annuler le dernier import</button>
+          </div>
+          <p id="omni-backup-status" class="omni-storage-status" role="status" aria-live="polite">La sauvegarde en ligne et la synchronisation entre appareils ne sont pas encore activées.</p>
+          <p class="omni-backup-note">L’import remplace la progression de cet appareil après confirmation. La progression précédente est conservée pour permettre une annulation.</p>
+        </section>
         <div class="card omni-profile-reset-panel" style="text-align:center;">
           <p id="app-save-status" class="omni-storage-status" role="status" aria-live="polite">✅ Sauvegarde automatique locale activée sur cet appareil.</p>
           <button class="btn" style="background:#ef4444; color:white; width:auto; max-width:350px;" onclick="reinitialiserTout()">🗑️ Réinitialiser ma partie</button>
