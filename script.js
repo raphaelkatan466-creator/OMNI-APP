@@ -2027,6 +2027,7 @@ function revelerCarte(id) {
     if (previousCount > 0) state.cardsCollection[card.id] = previousCount;
     else delete state.cardsCollection[card.id];
     state.discoveries = previousDiscoveries;
+    actualiserCodex();
     document.querySelectorAll("[data-card-choice]").forEach(button => { button.disabled = false; });
     icon.textContent = "⚠️";
     icon.className = "omni-card-result-icon";
@@ -3150,6 +3151,7 @@ function ajouterProgressionContratOMNI(type, valeur) {
     initialiserContratsQuotidiens();
   }
   const progress = state.dailyContracts.progress;
+  const previousProgress = JSON.parse(JSON.stringify(progress));
   let changed = false;
   if (type === "pizza") {
     progress.pizza = Math.min(100000, progress.pizza + 1);
@@ -3169,7 +3171,12 @@ function ajouterProgressionContratOMNI(type, valeur) {
     }
   }
   if (changed) {
-    sauvegarderDonnees();
+    if (!sauvegarderDonnees()) {
+      state.dailyContracts.progress = previousProgress;
+      afficherStatutSauvegardeOMNI("Progression du contrat non enregistrée. Réessaie après avoir vérifié le stockage local.", true);
+      actualiserContratsQuotidiens();
+      return;
+    }
     actualiserContratsQuotidiens();
   }
 }
@@ -3398,6 +3405,7 @@ function acheterCosmetique(categorie,id) {
     actualiserAvatarProfil();
     actualiserGalerieProfil();
     rafraichirAffichagePizza();
+    actualiserCodex();
     genererBoutiqueCosmetique();
     afficherRetourBoutique("Achat annulé : la sauvegarde est indisponible. Tes Points OMNI et ton inventaire n’ont pas changé.", "error");
     jouerEffetSonore("error");
