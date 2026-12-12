@@ -1281,7 +1281,7 @@ const omniMotionCoverageSandbox = {
 };
 runInNewContext(omniMotionCoverageSource, omniMotionCoverageSandbox);
 const omniMotionCoverageApi = omniMotionCoverageSandbox.window.OMNI_MOTION_API;
-assert.ok(omniMotionCoverageApi && omniMotionCoverageApi.version === 1);
+assert.ok(omniMotionCoverageApi && omniMotionCoverageApi.version === 2);
 assert.deepEqual(JSON.parse(JSON.stringify(omniMotionCoverageApi.effects)), [
   "page","reveal","hover","tap","pop","pulse","glow","shake","float","shimmer","reward","sparkle","confetti","unlock"
 ]);
