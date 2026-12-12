@@ -4102,7 +4102,7 @@ window.addEventListener("pagehide", () => {
 ========================================== */
 
 // Jeux actuellement programmés
-const omniJeuxDisponibles = ["simon", "snake", "memory", "reflex", "pong", "2048", "morpion", "space", "quiz", "word", "maze", "math", "logic", "slide"];
+const omniJeuxDisponibles = ["simon", "snake", "memory", "reflex", "pong", "2048", "morpion", "space", "quiz", "word", "maze", "math", "logic", "slide", "memory-pro"];
 
 
 
@@ -4139,6 +4139,9 @@ function ouvrirMiniJeu(nom) {
   // Initialiser Memory
   if (nom === "memory") {
     demarrerMemory();
+  }
+  if (nom === "memory-pro" && typeof window.initialiserMemoryGalaxy === "function") {
+    window.initialiserMemoryGalaxy();
   }
 
   // Initialiser Simon
