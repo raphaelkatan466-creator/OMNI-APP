@@ -176,7 +176,7 @@ Après développement :
 - [x] Afficher les gains confirmés par une sauvegarde réussie.
 - [x] Afficher les dépenses confirmées par une sauvegarde réussie.
 - [x] Associer un motif aux contrats, achats cosmétiques et déblocage de style ; les autres variations sont signalées comme activité OMNI.
-- [ ] Afficher les récompenses obtenues.
+- [x] Afficher les gains Points OMNI confirmés, les trophées et les badges de missions dans une chronologie locale combinée.
 - [ ] Ajouter des objectifs individuels de progression.
 - [x] Ajouter douze niveaux de profil décoratifs, calculés depuis les trophées et badges locaux (XP non monétaire, sans effet sur la boutique ou les jeux).
 - [x] Ajouter une première salle de trophées décoratifs : 16 succès locaux déclenchés par la progression existante (clics, achats/améliorations, cartes, avatar, thème, contrats, Codex, secrets, capsules, galerie, jeux récents et temps de jeu).
@@ -186,7 +186,7 @@ Après développement :
 - [x] Ajouter des objectifs hebdomadaires et mensuels suivis localement, avec renouvellement automatique, historique de six périodes et badges décoratifs non monétaires.
 - [ ] Ajouter des récompenses de participation aux événements.
 - [ ] Ajouter des animations de récompenses.
-- [ ] Ajouter un historique des récompenses réclamées.
+- [x] Ajouter un historique local des récompenses effectivement obtenues, avec filtres, motif et date lorsqu’elle est disponible.
 - [ ] Vérifier l'intégrité des transactions et prévenir les doubles attributions.
 - [ ] **Ne modifier aucun montant de gain, coût, solde ou règle économique existante sans accord explicite.**
 
@@ -656,3 +656,15 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Aucune conversion en Points OMNI, aucun coût, aucun achat et aucun bonus de jeu.
 - [x] Tests automatisés des seuils, des valeurs invalides, de la progression et de la migration des badges.
 - [ ] Vérifier manuellement les changements de niveau après déblocage de trophées et badges dans le navigateur.
+
+
+## Journal d'avancement — historique des récompenses combiné
+
+- [x] Ajout d'une chronologie combinant gains de Points OMNI, trophées et badges hebdomadaires/mensuels.
+- [x] Exclusion des dépenses : seules les transactions de type gain sont affichées.
+- [x] Les trophées utilisent leur date d'obtention enregistrée ; les badges périodiques enregistrent désormais leur date au moment du déblocage.
+- [x] Les anciens badges sont migrés depuis les périodes conservées, avec la mention « Date non enregistrée » plutôt qu'une date inventée.
+- [x] Ajout de filtres par source, compteurs, total de gains Points OMNI et actualisation depuis les événements de l'application.
+- [x] Lecture seule : aucune écriture de solde, aucun prix, aucune récompense ni sauvegarde de jeu modifiés.
+- [x] Tests automatisés des gains, exclusion des dépenses, trophées, badges, dates manquantes, doublons, limites et migration.
+- [ ] Vérifier manuellement l'affichage après un gain de Points OMNI, un trophée et un badge de mission.
