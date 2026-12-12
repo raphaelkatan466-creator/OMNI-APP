@@ -240,6 +240,160 @@ function sauvegarderDonnees() {
 }
 
 
+const OMNI_BACKUP_FORMAT = "omni-app-backup";
+const OMNI_BACKUP_VERSION = 1;
+const OMNI_BACKUP_ROLLBACK_KEY = "omni_app_backup_before_import";
+
+function afficherStatutSauvegardeOMNI(message, erreur = false) {
+  const statut = document.getElementById("omni-backup-status");
+  if (!statut) return;
+  statut.textContent = message;
+  statut.classList.toggle("is-error", Boolean(erreur));
+}
+
+function exporterSauvegardeOMNI() {
+  try {
+    if (!sauvegarderDonnees()) {
+      afficherStatutSauvegardeOMNI("⚠️ La sauvegarde locale a échoué. Vérifie l’espace disponible avant l’export.", true);
+      return;
+    }
+
+    const sauvegardeBrute = omniStorageGet("omni_app_full_save");
+    if (!sauvegardeBrute) {
+      afficherStatutSauvegardeOMNI("⚠️ Aucune progression locale à exporter.", true);
+      return;
+    }
+
+    const enveloppe = {
+      format: OMNI_BACKUP_FORMAT,
+      version: OMNI_BACKUP_VERSION,
+      app: "OMNI-APP",
+      exportedAt: new Date().toISOString(),
+      save: JSON.parse(sauvegardeBrute)
+    };
+    const blob = new Blob([JSON.stringify(enveloppe, null, 2)], {
+      type: "application/json;charset=utf-8"
+    });
+    const url = window.URL.createObjectURL(blob);
+    const lien = document.createElement("a");
+    const date = new Date().toISOString().slice(0, 10);
+    lien.href = url;
+    lien.download = `omni-app-sauvegarde-${date}.json`;
+    document.body.appendChild(lien);
+    lien.click();
+    lien.remove();
+    window.setTimeout(() => window.URL.revokeObjectURL(url), 1000);
+
+    afficherStatutSauvegardeOMNI("✅ Sauvegarde téléchargée. Garde ce fichier dans un endroit sûr : il contient ta progression et les photos de ta galerie.");
+  } catch (erreur) {
+    console.warn("Export de sauvegarde OMNI impossible :", erreur);
+    afficherStatutSauvegardeOMNI("⚠️ Impossible de créer le fichier de sauvegarde dans ce navigateur.", true);
+  }
+}
+
+async function importerSauvegardeOMNI(event) {
+  const champ = event && event.target;
+  const fichier = champ && champ.files && champ.files[0];
+  if (!fichier) return;
+
+  try {
+    if (fichier.size > 12 * 1024 * 1024) {
+      throw new Error("Le fichier dépasse la limite de 12 Mo.");
+    }
+
+    const contenu = await fichier.text();
+    const enveloppe = JSON.parse(contenu);
+    if (
+      !enveloppe ||
+      enveloppe.format !== OMNI_BACKUP_FORMAT ||
+      enveloppe.version !== OMNI_BACKUP_VERSION ||
+      enveloppe.app !== "OMNI-APP"
+    ) {
+      throw new Error("Ce fichier n’est pas une sauvegarde OMNI-APP reconnue.");
+    }
+
+    const sauvegarde = enveloppe.save;
+    const tableauxRequis = [
+      "unlockedAvatars", "unlockedSkins", "unlockedEffects",
+      "unlockedThemes", "discoveries", "secrets", "capsules",
+      "profileGallery", "unlockedProfileSlots"
+    ];
+    if (
+      !sauvegarde ||
+      typeof sauvegarde !== "object" ||
+      Array.isArray(sauvegarde) ||
+      typeof sauvegarde.username !== "string" ||
+      !Number.isFinite(Number(sauvegarde.pizzas)) ||
+      Number(sauvegarde.pizzas) < 0 ||
+      !Number.isFinite(Number(sauvegarde.omniPoints)) ||
+      Number(sauvegarde.omniPoints) < 0 ||
+      !tableauxRequis.every(cle => Array.isArray(sauvegarde[cle])) ||
+      sauvegarde.profileGallery.length > 6
+    ) {
+      throw new Error("La sauvegarde est incomplète ou contient des données invalides.");
+    }
+
+    const confirmation = window.confirm(
+      "Importer cette sauvegarde va remplacer la progression actuellement enregistrée sur cet appareil. La sauvegarde actuelle sera conservée pour permettre une annulation. Continuer ?"
+    );
+    if (!confirmation) return;
+
+    const sauvegardeActuelle = omniStorageGet("omni_app_full_save");
+    if (
+      sauvegardeActuelle &&
+      !omniStorageSet(OMNI_BACKUP_ROLLBACK_KEY, sauvegardeActuelle)
+    ) {
+      throw new Error("Impossible de conserver une copie de la progression actuelle. Rien n’a été remplacé.");
+    }
+
+    sauvegarde.lastSavedAt = Date.now();
+    if (!omniStorageSet("omni_app_full_save", JSON.stringify(sauvegarde))) {
+      throw new Error("Le navigateur n’a pas pu enregistrer cette sauvegarde. La progression actuelle est restée en place.");
+    }
+
+    afficherStatutSauvegardeOMNI("✅ Sauvegarde importée. OMNI-APP va recharger ta progression.");
+    if (champ) champ.value = "";
+    window.location.reload();
+  } catch (erreur) {
+    console.warn("Import de sauvegarde OMNI impossible :", erreur);
+    afficherStatutSauvegardeOMNI(`⚠️ ${erreur.message || "Fichier invalide ou illisible."}`, true);
+    if (champ) champ.value = "";
+  }
+}
+
+function restaurerAvantImportOMNI() {
+  const sauvegardePrecedente = omniStorageGet(OMNI_BACKUP_ROLLBACK_KEY);
+  if (!sauvegardePrecedente) {
+    afficherStatutSauvegardeOMNI("Aucune sauvegarde précédente à restaurer.", true);
+    return;
+  }
+
+  const confirmation = window.confirm(
+    "Restaurer la progression qui était présente juste avant le dernier import ? La progression importée sera remplacée."
+  );
+  if (!confirmation) return;
+
+  if (!omniStorageSet("omni_app_full_save", sauvegardePrecedente)) {
+    afficherStatutSauvegardeOMNI("⚠️ La restauration a échoué : le stockage local est indisponible.", true);
+    return;
+  }
+
+  omniStorageRemove(OMNI_BACKUP_ROLLBACK_KEY);
+  window.location.reload();
+}
+
+function actualiserBoutonRestaurationOMNI() {
+  const bouton = document.getElementById("omni-backup-undo-btn");
+  if (bouton) bouton.hidden = !omniStorageGet(OMNI_BACKUP_ROLLBACK_KEY);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", actualiserBoutonRestaurationOMNI, { once: true });
+} else {
+  actualiserBoutonRestaurationOMNI();
+}
+
+
 function reinitialiserTout() {
   const confirmation = confirm(
     "Attention ! Tu vas supprimer toute ta progression OMNI-APP. Cette action est définitive. Continuer ?"
