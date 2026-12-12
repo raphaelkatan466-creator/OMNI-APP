@@ -301,7 +301,7 @@ assert.ok(achievementsJs.includes("function evaluate(state, recentGames = [])") 
 assert.ok(achievementsJs.includes("ne modifient pas les Points OMNI") && achievementsJs.includes("sauvegarderDonnees"), "Les trophées doivent rester décoratifs et se rafraîchir après les sauvegardes.");
 assert.ok(achievementsCss.includes(".omni-achievement-grid") && achievementsCss.includes("@media (prefers-reduced-motion: reduce)"), "La salle des trophées doit être responsive et respecter la réduction des animations.");
 
-assert.ok(html.includes("11 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('word')") && html.includes('id="omni-game-word"') && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"'), "Mot Mystère et Labyrinthe Cyber doivent être intégrés au menu et à la zone des mini-jeux.");
+assert.ok(html.includes("12 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('word')") && html.includes('id="omni-game-word"') && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"'), "Mot Mystère et Labyrinthe Cyber doivent être intégrés au menu et à la zone des mini-jeux.");
 assert.ok(arcadeDiscoveryJs.includes('word: "puzzle"'), "Mot Mystère doit être présent dans le filtre et l'historique de l'Arcade.");
 assert.ok(achievementsJs.includes('"quiz", "word"'), "Mot Mystère doit être reconnu dans les activités récentes des trophées.");
 assert.ok(wordGameJs.includes("function scoreGuess(answer, guess)") && wordGameJs.includes("function normalizeWord(value)"), "Les règles de lettres du Mot Mystère sont absentes.");
@@ -325,7 +325,7 @@ assert.deepEqual(
 );
 assert.equal(wordGameApi.scoreGuess("POMME", "MOT").length, 0, "Les propositions qui ne font pas cinq lettres doivent être rejetées.");
 
-assert.ok(html.includes("11 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"'), "Labyrinthe Cyber doit être intégré au menu et à la zone des mini-jeux.");
+assert.ok(html.includes("12 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"'), "Labyrinthe Cyber doit être intégré au menu et à la zone des mini-jeux.");
 assert.ok(arcadeDiscoveryJs.includes('maze: "puzzle"') && achievementsJs.includes('"word", "maze"'), "Labyrinthe Cyber doit être relié aux filtres Arcade et aux trophées.");
 assert.ok(mazeGameJs.includes("function generateMaze(") && mazeGameJs.includes("function hasPathToGoal("), "La génération et le contrôle de connectivité du labyrinthe sont absents.");
 assert.ok(mazeGameJs.includes('setAttribute("role", "gridcell")') && mazeGameJs.includes('setAttribute("aria-label", "Couloir'), "Les cellules du labyrinthe doivent être nommées pour les lecteurs d'écran.");
