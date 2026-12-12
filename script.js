@@ -410,6 +410,7 @@ function reinitialiserTout() {
     // Supprime uniquement la sauvegarde d'OMNI-APP
     const clesOMNI = [
       "omni_app_full_save",
+      "omni_local_save_owner_v1",
       "omni_audio_preferences",
       "omni_simon_best_score",
       "omni_snake_best",
