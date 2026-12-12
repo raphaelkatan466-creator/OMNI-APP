@@ -31,6 +31,28 @@
   const $ = id => document.getElementById(id);
   const localSyncKey = "omni_cloud_sync_enabled_v1";
   const rollbackKey = "omni_app_backup_before_import";
+
+  function storeCloudSyncPreference(enabled) {
+    if (!session || !session.user || !session.user.id) return false;
+    try {
+      if (enabled) window.localStorage.setItem(localSyncKey, session.user.id);
+      else window.localStorage.removeItem(localSyncKey);
+      return true;
+    } catch (error) {
+      console.warn("OMNI cloud-sync preference could not be stored:", error);
+      return false;
+    }
+  }
+
+  function isCloudSyncEnabledForCurrentUser() {
+    if (!session || !session.user || !session.user.id) return false;
+    try {
+      return window.localStorage.getItem(localSyncKey) === session.user.id;
+    } catch (error) {
+      console.warn("OMNI cloud-sync preference could not be read:", error);
+      return false;
+    }
+  }
   const photoBucket = "omni-profile-photos";
   let supabase = null;
   let session = null;
@@ -306,7 +328,7 @@
       const cloudTime = Date.parse(cloud.updated_at || "") || 0;
       if (cloudTime > localTime + 3000) {
         syncEnabled = false;
-        window.localStorage.setItem(localSyncKey, "false");
+        storeCloudSyncPreference(false);
         setCloudStatus("Une sauvegarde cloud plus récente existe. Choisis de la restaurer ou de remplacer le cloud : rien ne sera écrasé automatiquement.", true);
         displaySyncChoices(true, true);
       } else {
@@ -509,9 +531,10 @@
       const current = window.localStorage.getItem("omni_app_full_save");
       if (current) window.localStorage.setItem(rollbackKey, current);
       if (!writeLocalSnapshot(restored)) throw new Error("Le navigateur n’a pas pu enregistrer la sauvegarde restaurée.");
-      window.localStorage.setItem(localSyncKey, "true");
-      syncEnabled = true;
-      setCloudStatus("✅ Restauration prête. OMNI va recharger ta progression.");
+      syncEnabled = storeCloudSyncPreference(true);
+      setCloudStatus(syncEnabled
+        ? "✅ Restauration prête. OMNI va recharger ta progression."
+        : "Sauvegarde restaurée localement ; la synchronisation automatique n’a pas pu être activée.");
       window.location.reload();
     } catch (error) {
       setCloudStatus("Restauration impossible : " + formatError(error, "erreur inconnue") + ". Ta progression locale n’a pas été remplacée.", true);
@@ -520,8 +543,11 @@
 
   async function enableCloudFromLocal() {
     if (!session) return;
+    if (!storeCloudSyncPreference(true)) {
+      setCloudStatus("Impossible d’enregistrer le choix de synchronisation sur cet appareil. Rien n’a été envoyé.", true);
+      return;
+    }
     syncEnabled = true;
-    window.localStorage.setItem(localSyncKey, "true");
     setCloudStatus("Envoi sécurisé de la progression et de l’album privé…");
     await syncLocalToCloud(false);
     if (cloudSaveExists) {
@@ -529,13 +555,13 @@
       show($("omni-cloud-disable-btn"), true);
     } else {
       syncEnabled = false;
-      window.localStorage.setItem(localSyncKey, "false");
+      storeCloudSyncPreference(false);
     }
   }
 
   function pauseCloudSync() {
     syncEnabled = false;
-    window.localStorage.setItem(localSyncKey, "false");
+    storeCloudSyncPreference(false);
     show($("omni-cloud-sync-choices"), false);
     show($("omni-cloud-disable-btn"), false);
     setCloudStatus("Synchronisation automatique en pause. Ta sauvegarde cloud existante reste conservée.");
@@ -597,10 +623,7 @@
     if (!supabase) return;
     const result = await supabase.auth.signOut();
     if (result.error) setAccountStatus("Déconnexion impossible : " + formatError(result.error, "erreur inconnue"), true);
-    else {
-      window.localStorage.setItem(localSyncKey, "false");
-      setAccountStatus("Tu es déconnecté. Ta progression locale reste sur cet appareil.");
-    }
+    else setAccountStatus("Tu es déconnecté. Ta progression locale reste sur cet appareil.");
   }
 
   async function handleSession(currentSession, authEvent) {
@@ -624,7 +647,7 @@
       return;
     }
 
-    syncEnabled = window.localStorage.getItem(localSyncKey) === "true";
+    syncEnabled = isCloudSyncEnabledForCurrentUser();
     await loadOwnProfile();
     await loadNotifications();
     await inspectCloudSave();
