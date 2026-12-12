@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-math-game.css", "omni-math-game.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -38,6 +38,8 @@ const globalSearchJs = readFileSync("omni-global-search.js", "utf8");
 const globalSearchCss = readFileSync("omni-global-search.css", "utf8");
 const mathGameJs = readFileSync("omni-math-game.js", "utf8");
 const mathGameCss = readFileSync("omni-math-game.css", "utf8");
+const shopWishlistJs = readFileSync("omni-shop-wishlist.js", "utf8");
+const shopWishlistCss = readFileSync("omni-shop-wishlist.css", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -97,6 +99,7 @@ assert.ok(html.includes('href="./omni-word-game.css"') && html.includes('src="om
 assert.ok(html.includes('href="./omni-maze-game.css"') && html.includes('src="omni-maze-game.js"'), "Le Labyrinthe Cyber doit être chargé.");
 assert.ok(html.includes('href="./omni-global-search.css"') && html.includes('src="omni-global-search.js"'), "La recherche générale OMNI doit être chargée.");
 assert.ok(html.includes('href="./omni-math-game.css"') && html.includes('src="omni-math-game.js"'), "Le Calcul Mental doit être chargé.");
+assert.ok(html.includes('href="./omni-shop-wishlist.css"') && html.includes('src="omni-shop-wishlist.js"'), "La liste de souhaits boutique doit être chargée.");
 assert.ok(html.includes('href="./omni-enhancements.css"'), "Couche de finition visuelle absente.");
 assert.ok(html.includes('src="omni-enhancements.js"'), "Interactions de finition absentes.");
 assert.ok(html.includes('id="main-content"') && html.includes("omni-skip-link"), "Lien d’accès direct au contenu absent.");
@@ -341,6 +344,24 @@ assert.ok(arcadeDiscoveryJs.includes('math: "puzzle"') && achievementsJs.include
 assert.ok(mathGameJs.includes("function createQuestion(") && mathGameJs.includes("totalQuestions: TOTAL_QUESTIONS"), "Le générateur et les dix questions du Calcul Mental sont absents.");
 assert.ok(mathGameJs.includes("omni_math_game_stats_v1"), "Les statistiques locales du Calcul Mental sont absentes.");
 assert.ok(mathGameCss.includes(".omni-math-answer.is-correct") && mathGameCss.includes("@media (max-width:480px)"), "Le Calcul Mental doit fournir un retour visuel et une mise en page mobile.");
+
+assert.ok(script.includes("data-omni-shop-category") && script.includes("data-omni-shop-item-id"), "Les cartes cosmétiques doivent identifier leur catégorie et leur objet sans changer le prix.");
+assert.ok(shopWishlistJs.includes("omni_shop_wishlist_v1") && shopWishlistJs.includes("function normalizeWishlist(raw)"), "La liste de souhaits locale et sa validation sont absentes.");
+assert.ok(shopWishlistJs.includes("genererCartesCosmetiques") && shopWishlistJs.includes("changerCategorieBoutique"), "La liste de souhaits doit rester synchronisée avec les rendus et catégories de la boutique.");
+assert.ok(shopWishlistJs.includes("aria-pressed") && shopWishlistJs.includes("Ma liste de souhaits"), "Les favoris doivent être contrôlables et accessibles.");
+assert.ok(shopWishlistCss.includes(".omni-shop-wishlist-toggle") && shopWishlistCss.includes("@media (max-width:480px)"), "Les commandes de liste de souhaits doivent être responsives.");
+
+const shopWishlistSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+runInNewContext(shopWishlistJs, shopWishlistSandbox);
+const shopWishlistApi = shopWishlistSandbox.window.OMNI_SHOP_WISHLIST_API;
+assert.ok(shopWishlistApi && shopWishlistApi.version === 1, "L'API de liste de souhaits doit être disponible.");
+assert.deepEqual(
+  JSON.parse(JSON.stringify(shopWishlistApi.normalizeWishlist([
+    "skins|🍕","skins|🍕","gallery|profile-slot-1","unknown|item","bad","avatars|","themes|nebula"
+  ]))),
+  ["skins|🍕","gallery|profile-slot-1","themes|nebula"],
+  "La liste de souhaits doit éliminer les doublons et les catégories/identifiants invalides."
+);
 
 const mathSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} }, console: { warn() {} } };
 runInNewContext(mathGameJs, mathSandbox);
