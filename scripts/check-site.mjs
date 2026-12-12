@@ -837,7 +837,7 @@ assert.equal(appliedPreferences.highContrast, true);
 // HISTORIQUE DES RUBRIQUES — navigation récente privée, bornée et effaçable.
 assert.ok(homeDashboardJs.includes("omni_navigation_history_v1") && homeDashboardJs.includes("data-omni-dashboard-pages"), "L’historique des pages doit être stocké et affiché sur l’accueil.");
 assert.ok(homeDashboardJs.includes("Effacer l’historique"), "L’utilisateur doit pouvoir effacer son historique local.");
-const validPageIds = ["clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel"];
+const validPageIds = ["clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel","points"];
 const dashboardPagesSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
 runInNewContext(homeDashboardJs, dashboardPagesSandbox);
 const dashboardPagesApi = dashboardPagesSandbox.window.OMNI_HOME_DASHBOARD_API;
