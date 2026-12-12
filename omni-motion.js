@@ -261,18 +261,18 @@
     });
     document.addEventListener("omni:achievement-unlocked", event => {
       const toast = document.getElementById("omni-achievement-toast");
-      const panel = document.getElementById("omni-achievements-panel") || document.getElementById("page-home");
+      const panel = document.querySelector(".omni-achievements-panel") || document.getElementById("page-progression");
       play("unlock", toast || panel);
     });
     document.addEventListener("omni:mission-badge-unlocked", () => {
-      const target = document.getElementById("omni-profile-level-panel") ||
-        document.getElementById("omni-periodic-missions") || document.getElementById("page-home");
+      const target = document.getElementById("omni-profile-level-progression") ||
+        document.getElementById("omni-periodic-missions") || document.getElementById("page-progression");
       play("levelup", target);
       if (!isReduced()) emitParticles(target, "unlock");
     });
     document.addEventListener("omni:profile-level-up", event => {
       const detail = event && event.detail || {};
-      const target = typeof detail.targetId === "string" ? document.getElementById(detail.targetId.slice(0, 80)) : document.getElementById("omni-profile-level-panel");
+      const target = typeof detail.targetId === "string" ? document.getElementById(detail.targetId.slice(0, 80)) : document.getElementById("omni-profile-level-progression");
       play("levelup", target || document.getElementById("page-progression"));
       if (!isReduced()) emitParticles(target || document.getElementById("page-progression"), "unlock");
     });
