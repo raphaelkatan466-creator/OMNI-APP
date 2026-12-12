@@ -31,3 +31,22 @@
 body.omni-high-contrast .omni-notification-card,body.omni-high-contrast .omni-notifications-settings,body.omni-high-contrast .omni-notifications-status{border-color:#fff;background:#000;color:#fff}
 body.omni-high-contrast .omni-notification-copy p,body.omni-high-contrast .omni-notification-copy time,body.omni-high-contrast .omni-notification-category{color:#fff}
 @media(max-width:620px){.omni-notification-card{grid-template-columns:36px minmax(0,1fr)}.omni-notification-icon{width:34px;height:34px}.omni-notification-actions{grid-column:2;justify-content:flex-start}.omni-notifications-tools{align-items:stretch;flex-direction:column}.omni-notifications-tools select{width:100%}}
+
+
+/* Mode discret et plages silencieuses : uniquement le compteur visuel, jamais l'historique. */
+.omni-notifications-quiet-settings{display:grid;gap:12px;padding:15px;border:1px solid rgba(125,211,252,.22);border-radius:13px;background:rgba(5,16,32,.72)}
+.omni-notifications-quiet-settings h4{margin:0;color:#e0f2fe;font-size:.95rem}
+.omni-notification-preference span{display:grid;gap:3px}
+.omni-notification-preference strong{color:#f8fafc;font-size:.88rem}
+.omni-notification-preference small{color:#9fb4ca;font-size:.78rem;line-height:1.45}
+.omni-notifications-quiet-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.omni-notifications-quiet-time{display:grid;gap:6px;color:#cbd5e1;font-size:.82rem;font-weight:750}
+.omni-notifications-quiet-time input{width:100%;min-height:42px;padding:7px 10px;border:1px solid rgba(125,211,252,.42);border-radius:9px;background:#071326;color:#f8fafc;font:inherit;color-scheme:dark}
+.omni-notifications-quiet-time input:disabled{opacity:.42;cursor:not-allowed}
+.omni-notifications-quiet-note{margin:0;color:#93a9c0;font-size:.78rem;line-height:1.5}
+.omni-notifications-quiet-settings :focus-visible{outline:3px solid #fde68a;outline-offset:3px}
+body.omni-high-contrast .omni-notifications-quiet-settings{border-color:#fff;background:#000}
+body.omni-high-contrast .omni-notifications-quiet-time input{border-color:#fff;background:#000;color:#fff}
+body.omni-high-contrast .omni-notification-preference small,
+body.omni-high-contrast .omni-notifications-quiet-note{color:#fff}
+@media(max-width:480px){.omni-notifications-quiet-times{grid-template-columns:minmax(0,1fr)}}
