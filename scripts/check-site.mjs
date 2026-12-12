@@ -373,7 +373,7 @@ assert.deepEqual(
 );
 assert.equal(wordGameApi.scoreGuess("POMME", "MOT").length, 0, "Les propositions qui ne font pas cinq lettres doivent être rejetées.");
 
-assert.ok(html.includes("13 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"'), "Labyrinthe Cyber doit être intégré au menu et à la zone des mini-jeux.");
+assert.ok(html.includes("14 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"'), "Labyrinthe Cyber doit être intégré au menu et à la zone des mini-jeux.");
 assert.ok(arcadeDiscoveryJs.includes('maze: "puzzle"') && achievementsJs.includes('"word", "maze"'), "Labyrinthe Cyber doit être relié aux filtres Arcade et aux trophées.");
 assert.ok(mazeGameJs.includes("function generateMaze(") && mazeGameJs.includes("function hasPathToGoal("), "La génération et le contrôle de connectivité du labyrinthe sont absents.");
 assert.ok(mazeGameJs.includes('setAttribute("role", "gridcell")') && mazeGameJs.includes('setAttribute("aria-label", "Couloir'), "Les cellules du labyrinthe doivent être nommées pour les lecteurs d'écran.");
@@ -384,7 +384,7 @@ assert.ok(globalSearchJs.includes("function searchCatalog(query, limit = 8)") &&
 assert.ok(globalSearchJs.includes("aria-autocomplete") && globalSearchJs.includes("aria-activedescendant") && globalSearchJs.includes("ArrowDown"), "La recherche générale doit prendre en charge la navigation clavier accessible.");
 assert.ok(globalSearchCss.includes(".omni-global-search-results") && globalSearchCss.includes("@media (max-width:480px)"), "La recherche générale doit être responsive.");
 
-assert.ok(html.includes("13 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('math')") && html.includes('id="omni-game-math"'), "Calcul Mental doit être intégré au menu et à la zone des mini-jeux.");
+assert.ok(html.includes("14 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('math')") && html.includes('id="omni-game-math"'), "Calcul Mental doit être intégré au menu et à la zone des mini-jeux.");
 assert.ok(arcadeDiscoveryJs.includes('math: "puzzle"') && achievementsJs.includes('"maze", "math"') && globalSearchJs.includes('id: "math"'), "Calcul Mental doit être relié aux filtres Arcade, aux trophées et à la recherche.");
 assert.ok(mathGameJs.includes("function createQuestion(") && mathGameJs.includes("totalQuestions: TOTAL_QUESTIONS"), "Le générateur et les dix questions du Calcul Mental sont absents.");
 assert.ok(mathGameJs.includes("omni_math_game_stats_v1"), "Les statistiques locales du Calcul Mental sont absentes.");
