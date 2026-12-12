@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-universe-map.css", "omni-universe-map.js", "omni-notifications.css", "omni-notifications.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-universe-map.css", "omni-universe-map.js", "omni-notifications.css", "omni-notifications.js", "omni-arcade-statistics.css", "omni-arcade-statistics.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -60,6 +60,8 @@ const universeMapJs = readFileSync("omni-universe-map.js", "utf8");
 const universeMapCss = readFileSync("omni-universe-map.css", "utf8");
 const notificationsJs = readFileSync("omni-notifications.js", "utf8");
 const notificationsCss = readFileSync("omni-notifications.css", "utf8");
+const arcadeStatisticsJs = readFileSync("omni-arcade-statistics.js", "utf8");
+const arcadeStatisticsCss = readFileSync("omni-arcade-statistics.css", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -1186,3 +1188,61 @@ const manyNotifications=Array.from({length:115},(_,i)=>({
 assert.equal(notificationsApi.normalizeNotifications(manyNotifications).length,100);
 assert.equal(notificationsApi.unreadCount(),0,"L'API doit fournir un compteur sans données chargées dans le contexte de test.");
 console.log("OMNI-APP : centre de notifications local, catégories, préférences, limites et événements vérifiés.");
+
+
+// STATISTIQUES ARCADE — records des jeux et victoires uniquement là où ils existent.
+assert.ok(html.includes('href="./omni-arcade-statistics.css"') && html.includes('<script src="omni-arcade-statistics.js"></script>'), "Le tableau de statistiques Arcade doit être chargé.");
+assert.ok(arcadeStatisticsJs.includes('window.OMNI_ARCADE_STATISTICS_API') && arcadeStatisticsJs.includes("function buildReport"), "L’API de synthèse des statistiques doit être disponible.");
+assert.ok(arcadeStatisticsCss.includes(".omni-arcade-statistics-grid") && arcadeStatisticsCss.includes("@media(max-width:520px)"), "Le tableau Arcade doit être responsive.");
+assert.ok(!arcadeStatisticsJs.includes("omniPoints") && !arcadeStatisticsJs.includes("sauvegarderDonnees"), "Les statistiques Arcade ne doivent pas modifier la monnaie ou la sauvegarde de progression.");
+const arcadeStatsSandbox={window:{},document:{readyState:"loading",addEventListener(){}}};
+runInNewContext(arcadeStatisticsJs,arcadeStatsSandbox);
+const arcadeStatsApi=arcadeStatsSandbox.window.OMNI_ARCADE_STATISTICS_API;
+assert.ok(arcadeStatsApi && arcadeStatsApi.version===1);
+assert.equal(arcadeStatsApi.gameIds.length,13);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(arcadeStatsApi.normalizeWordStats({played:5,wins:8,streak:3,bestStreak:4}))),
+  {played:5,wins:5,streak:3,bestStreak:4},
+  "Les victoires Word ne doivent jamais dépasser les parties."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(arcadeStatsApi.normalizeMazeStats({played:3,wins:7,bestMoves:21}))),
+  {played:3,wins:3,bestMoves:21}
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(arcadeStatsApi.normalizeMathStats({played:12,bestScore:99}))),
+  {played:12,bestScore:10},
+  "Le meilleur score de calcul doit être borné à dix questions."
+);
+const normalizedLogicStats=arcadeStatsApi.normalizeLogicStats({
+  played:{3:2,5:4},wins:{3:8,5:2},bestMoves:{3:5,5:12}
+});
+assert.equal(normalizedLogicStats.played[3],2);
+assert.equal(normalizedLogicStats.wins[3],2);
+assert.equal(normalizedLogicStats.bestMoves[5],12);
+
+const arcadeRecords=new Map([
+  ["omni_simon_best_score","14"],
+  ["omni_snake_best","58"],
+  ["omni_memory_best_moves","9"],
+  ["omni_reflex_best","280"],
+  ["omni_2048_best","4096"],
+  ["omni_space_best","2500"],
+  ["omni_quiz_best","90"],
+  ["omni_word_game_stats_v1",JSON.stringify({played:5,wins:3,streak:1,bestStreak:2})],
+  ["omni_maze_stats_v1",JSON.stringify({played:4,wins:3,bestMoves:42})],
+  ["omni_math_game_stats_v1",JSON.stringify({played:7,bestScore:8})],
+  ["omni_logic_grid_stats_v1",JSON.stringify({played:{3:2,5:3},wins:{3:1,5:2},bestMoves:{3:8,5:12}})]
+]);
+const arcadeReport=arcadeStatsApi.buildReport(key=>arcadeRecords.has(key)?arcadeRecords.get(key):null);
+assert.equal(arcadeReport.games.length,13);
+assert.equal(arcadeReport.trackedGames,11,"Les jeux sans données locales ne doivent pas être inventés.");
+assert.equal(arcadeReport.recordsAvailable,11);
+assert.equal(arcadeReport.followedSessions,19);
+assert.equal(arcadeReport.followedWins,9);
+assert.equal(arcadeReport.followedGamesCount,4);
+assert.equal(arcadeReport.games.find(game=>game.id==="word").winRate,60);
+assert.equal(arcadeReport.games.find(game=>game.id==="logic").winRate,60);
+assert.equal(arcadeReport.games.find(game=>game.id==="pong").hasData,false);
+assert.equal(arcadeReport.games.find(game=>game.id==="morpion").record,null);
+console.log("OMNI-APP : records Arcade, parties/victoires suivies et absence de données inventées vérifiés.");
