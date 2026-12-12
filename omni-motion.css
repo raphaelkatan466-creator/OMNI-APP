@@ -1,0 +1,46 @@
+html[data-omni-motion-style="soft"]{--omni-motion-speed:.82;--omni-motion-lift:4px;--omni-motion-glow:0 0 14px rgba(56,189,248,.18)}
+html[data-omni-motion-style="dynamic"]{--omni-motion-speed:1;--omni-motion-lift:7px;--omni-motion-glow:0 0 22px rgba(56,189,248,.26)}
+html[data-omni-motion-style="cinematic"]{--omni-motion-speed:1.28;--omni-motion-lift:11px;--omni-motion-glow:0 0 32px rgba(168,85,247,.34)}
+body.omni-motion-ready .page.active{animation:omniPageWelcome calc(520ms * var(--omni-motion-speed,1)) cubic-bezier(.2,.8,.2,1) both}
+body.omni-motion-ready button,body.omni-motion-ready .btn,body.omni-motion-ready .music-btn{transition:transform .2s ease,filter .2s ease,box-shadow .24s ease,border-color .2s ease}
+body.omni-motion-ready button:not(:disabled):hover,body.omni-motion-ready .btn:not(:disabled):hover,body.omni-motion-ready .music-btn:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:var(--omni-motion-glow)}
+body.omni-motion-ready button:not(:disabled):active,body.omni-motion-ready .btn:not(:disabled):active,body.omni-motion-ready .music-btn:not(:disabled):active{transform:translateY(1px) scale(.975)}
+body.omni-motion-ready .omni-feature-card,body.omni-motion-ready .omni-home-dashboard-card,body.omni-motion-ready .omni-game-card,body.omni-motion-ready .omni-shop-cosmetic,body.omni-motion-ready .omni-outfit-card,body.omni-motion-ready .omni-purchase-history-entry,body.omni-motion-ready .omni-points-ledger-stat,body.omni-motion-ready .omni-points-transaction{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .24s ease}
+body.omni-motion-ready .omni-feature-card:hover,body.omni-motion-ready .omni-home-dashboard-card:hover,body.omni-motion-ready .omni-game-card:hover,body.omni-motion-ready .omni-shop-cosmetic:hover{transform:translateY(calc(-1 * var(--omni-motion-lift,7px))) scale(1.012);box-shadow:var(--omni-motion-glow)}
+.omni-motion-reveal{opacity:0;transform:translateY(15px) scale(.985)}
+.omni-motion-reveal.is-in-view{animation:omniCardReveal calc(620ms * var(--omni-motion-speed,1)) cubic-bezier(.18,.75,.22,1) both}
+.omni-motion-page-enter{animation:omniPageWelcome calc(560ms * var(--omni-motion-speed,1)) cubic-bezier(.16,.78,.2,1) both}
+.omni-motion-tap{animation:omniTapPop calc(240ms * var(--omni-motion-speed,1)) ease-out both}
+.omni-motion-hover{animation:omniHoverGlow calc(440ms * var(--omni-motion-speed,1)) ease-out both}
+.omni-motion-pop{animation:omniBounceIn calc(540ms * var(--omni-motion-speed,1)) cubic-bezier(.2,1.4,.4,1) both}
+.omni-motion-pulse,.omni-motion-glow{animation:omniGlowPulse calc(760ms * var(--omni-motion-speed,1)) ease-in-out both}
+.omni-motion-shake{animation:omniFriendlyWiggle calc(440ms * var(--omni-motion-speed,1)) ease-in-out both}
+.omni-motion-float{animation:omniFloat 3.8s ease-in-out infinite}
+.omni-motion-shimmer{position:relative;overflow:hidden}
+.omni-motion-shimmer::after{content:"";position:absolute;inset:-40% auto -40% -55%;width:35%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:omniShine 1.25s ease-in-out}
+.omni-motion-reward,.omni-motion-unlock{animation:omniRewardBurst calc(980ms * var(--omni-motion-speed,1)) cubic-bezier(.18,.8,.2,1) both}
+.omni-motion-particle-host{position:relative;isolation:isolate}
+.omni-motion-particle{position:absolute;z-index:5;left:50%;top:50%;pointer-events:none;color:#fde68a;font-size:1rem;text-shadow:0 0 12px currentColor;animation:omniParticleFly calc(920ms * var(--omni-motion-speed,1)) cubic-bezier(.15,.7,.25,1) var(--omni-particle-delay,0ms) both}
+.omni-motion-particle-confetti{color:#7dd3fc;font-size:1.15rem}
+@keyframes omniPageWelcome{from{opacity:0;transform:translateY(18px) scale(.99);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes omniCardReveal{0%{opacity:0;transform:translateY(18px) scale(.975);filter:blur(2px)}70%{opacity:1;transform:translateY(-2px) scale(1.006);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes omniTapPop{0%{transform:scale(1)}45%{transform:scale(.94)}100%{transform:scale(1)}}
+@keyframes omniHoverGlow{0%{filter:brightness(1)}50%{filter:brightness(1.18)}100%{filter:brightness(1.06)}}
+@keyframes omniBounceIn{0%{opacity:.55;transform:scale(.84) rotate(-2deg)}65%{opacity:1;transform:scale(1.04) rotate(.6deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes omniGlowPulse{0%{box-shadow:0 0 0 rgba(56,189,248,0)}45%{box-shadow:0 0 30px rgba(56,189,248,.38)}100%{box-shadow:0 0 0 rgba(56,189,248,0)}}
+@keyframes omniFriendlyWiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px) rotate(-.5deg)}75%{transform:translateX(3px) rotate(.5deg)}}
+@keyframes omniFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes omniShine{0%{left:-55%}100%{left:130%}}
+@keyframes omniRewardBurst{0%{transform:scale(.94);filter:brightness(1)}35%{transform:scale(1.035);filter:brightness(1.28)}70%{transform:scale(.995);filter:brightness(1.08)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes omniParticleFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(0)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--omni-particle-x,0px)),calc(-50% + var(--omni-particle-y,0px))) scale(.2) rotate(220deg)}}
+body.omni-motion-ready .omni-hero-orbit,body.omni-motion-ready .omni-subpage-orbit,body.omni-motion-ready .omni-wheel-hub{animation:omniFloat 4.8s ease-in-out infinite}
+body.omni-motion-ready .omni-hero-spark,body.omni-motion-ready .omni-subpage-spark{animation:omniSparkTurn 5.2s ease-in-out infinite}
+@keyframes omniSparkTurn{0%,100%{transform:translateY(0) rotate(0);opacity:.7}50%{transform:translateY(-7px) rotate(18deg);opacity:1}}
+body.omni-motion-ready .omni-shop-cosmetic:hover .omni-shop-item-icon{animation:omniBounceIn .6s cubic-bezier(.2,1.4,.4,1)}
+body.omni-motion-ready .omni-achievement-unlocked,body.omni-motion-ready .omni-wheel-result.is-visible{animation:omniRewardBurst .9s ease both}
+@media(prefers-reduced-motion:reduce){
+  body.omni-motion-ready *,body.omni-motion-ready *::before,body.omni-motion-ready *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .omni-motion-reveal{opacity:1!important;transform:none!important;filter:none!important}
+}
+body.omni-reduce-motion *,body.omni-reduce-motion *::before,body.omni-reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.omni-reduce-motion .omni-motion-reveal{opacity:1!important;transform:none!important;filter:none!important}

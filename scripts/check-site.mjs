@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -50,6 +50,10 @@ const savedOutfitsJs = readFileSync("omni-saved-outfits.js", "utf8");
 const savedOutfitsCss = readFileSync("omni-saved-outfits.css", "utf8");
 const shopHistoryJs = readFileSync("omni-shop-history.js", "utf8");
 const shopHistoryCss = readFileSync("omni-shop-history.css", "utf8");
+const pointsLedgerJs = readFileSync("omni-points-ledger.js", "utf8");
+const pointsLedgerCss = readFileSync("omni-points-ledger.css", "utf8");
+const motionJs = readFileSync("omni-motion.js", "utf8");
+const motionCss = readFileSync("omni-motion.css", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -96,7 +100,7 @@ assert.ok(html.includes('id="dilemme-question-emoji"'), "Emoji de thème de la q
 assert.ok(css.includes(".omni-dilemme-choice-picture") && css.includes(".omni-dilemme-choice-art"), "Style des illustrations dans les choix absent.");
 
 
-for (const page of ["home","clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel"]) {
+for (const page of ["home","clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel","points"]) {
   assert.ok(html.includes(`id="page-${page}"`), `Module absent : page-${page}`);
 }
 const canonical = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
@@ -795,7 +799,7 @@ console.log("OMNI-APP : aperçu de profil direct, privé et rendu texte vérifi�
 
 // CONFORT & ACCESSIBILITÉ — préférences locales, taille de texte et commandes inclusives.
 assert.ok(html.includes('href="./omni-accessibility.css"') && html.includes('<script src="omni-accessibility.js"></script>'), "Le module accessibilité doit être chargé.");
-for (const id of ["omni-accessibility-toggle","omni-accessibility-panel","omni-accessibility-text-size","omni-accessibility-contrast","omni-accessibility-motion","omni-accessibility-ambience","omni-accessibility-reset"]) {
+for (const id of ["omni-accessibility-toggle","omni-accessibility-panel","omni-accessibility-text-size","omni-accessibility-contrast","omni-accessibility-motion","omni-accessibility-motion-style","omni-accessibility-ambience","omni-accessibility-reset"]) {
   assert.ok(html.includes('id="' + id + '"'), "Réglage d’accessibilité absent : " + id);
 }
 assert.ok(accessibilityCss.includes('data-omni-text-size="large"') && accessibilityCss.includes("omni-high-contrast") && accessibilityCss.includes("omni-reduce-motion") && accessibilityCss.includes("omni-hide-ambience"), "Les styles de confort doivent couvrir texte, contraste, mouvement et ambiances.");
@@ -810,29 +814,30 @@ const accessibilityApi = accessibilitySandbox.window.OMNI_ACCESSIBILITY_API;
 assert.ok(accessibilityApi && accessibilityApi.version === 1, "L’API de confort doit être disponible.");
 assert.deepEqual(
   JSON.parse(JSON.stringify(accessibilityApi.normalizePreferences({
-    textSize: "xlarge", highContrast: true, reduceMotion: true, hideAmbience: true, unknown: "ignored"
+    textSize: "xlarge", highContrast: true, reduceMotion: true, hideAmbience: true, motionStyle: "cinematic", unknown: "ignored"
   }))),
-  { textSize: "xlarge", highContrast: true, reduceMotion: true, hideAmbience: true },
+  { textSize: "xlarge", highContrast: true, reduceMotion: true, hideAmbience: true, motionStyle: "cinematic" },
   "Les préférences valides doivent être conservées sans propriétés inconnues."
 );
 assert.deepEqual(
   JSON.parse(JSON.stringify(accessibilityApi.normalizePreferences({
-    textSize: "gigantic", highContrast: "yes", reduceMotion: 1, hideAmbience: false
+    textSize: "gigantic", highContrast: "yes", reduceMotion: 1, hideAmbience: false, motionStyle: "impossible"
   }))),
-  { textSize: "normal", highContrast: false, reduceMotion: false, hideAmbience: false },
+  { textSize: "normal", highContrast: false, reduceMotion: false, hideAmbience: false, motionStyle: "dynamic" },
   "Les préférences mal formées doivent revenir à des valeurs sûres."
 );
 const appliedPreferences = accessibilityApi.applyPreferences({
-  textSize: "large", highContrast: true, reduceMotion: false, hideAmbience: true
+  textSize: "large", highContrast: true, reduceMotion: false, hideAmbience: true, motionStyle: "soft"
 });
 assert.equal(accessibilitySandbox.document.documentElement.dataset.omniTextSize, "large");
+assert.equal(accessibilitySandbox.document.documentElement.dataset.omniMotionStyle, "soft");
 assert.equal(appliedPreferences.highContrast, true);
 
 
 // HISTORIQUE DES RUBRIQUES — navigation récente privée, bornée et effaçable.
 assert.ok(homeDashboardJs.includes("omni_navigation_history_v1") && homeDashboardJs.includes("data-omni-dashboard-pages"), "L’historique des pages doit être stocké et affiché sur l’accueil.");
 assert.ok(homeDashboardJs.includes("Effacer l’historique"), "L’utilisateur doit pouvoir effacer son historique local.");
-const validPageIds = ["clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel"];
+const validPageIds = ["clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel","points"];
 const dashboardPagesSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
 runInNewContext(homeDashboardJs, dashboardPagesSandbox);
 const dashboardPagesApi = dashboardPagesSandbox.window.OMNI_HOME_DASHBOARD_API;
@@ -983,3 +988,68 @@ assert.deepEqual(JSON.parse(JSON.stringify(purchaseHistory)),[
 const manyPurchases=Array.from({length:45},(_,i)=>({id:"purchase-"+i,category:"skins",itemId:"🍕",itemName:"Skin",purchasedAt:i+1}));
 assert.equal(shopHistoryApi.normalizePurchaseHistory(manyPurchases).length,40,"L’historique doit rester borné à quarante entrées.");
 console.log("OMNI-APP : historique local des achats et exclusion des rééquipements vérifiés.");
+
+
+// PAGE POINTS OMNI — journal des variations uniquement après sauvegarde confirmée.
+assert.ok(html.includes('id="page-points"') && html.includes('id="btn-points"'), "La page Points OMNI doit être accessible dans la navigation.");
+assert.ok(html.includes('href="./omni-points-ledger.css"') && html.includes('<script src="omni-points-ledger.js"></script>'), "Le module Points OMNI doit être chargé.");
+for (const id of ["omni-points-current-balance","omni-points-total-gains","omni-points-total-spends","omni-points-month-gains","omni-points-month-spends","omni-points-filter","omni-points-transactions"]) {
+  assert.ok(html.includes('id="' + id + '"'), "Composant Points OMNI absent : " + id);
+}
+assert.ok(globalSearchJs.includes('id: "points", tab: "points"'), "La recherche générale doit trouver la page Points OMNI.");
+assert.ok(homeDashboardJs.includes('["⭐ Points OMNI", "points"]'), "Le tableau de bord doit proposer un raccourci Points OMNI.");
+assert.ok(pointsLedgerJs.includes("window.sauvegarderDonnees") && pointsLedgerJs.includes("result === true"), "L’historique doit attendre une sauvegarde réussie.");
+assert.ok(!pointsLedgerJs.includes("state.omniPoints =") && !pointsLedgerJs.includes("state.omniPoints+=") && !pointsLedgerJs.includes("state.omniPoints-="), "Le journal ne doit jamais modifier le solde de Points OMNI.");
+assert.ok(pointsLedgerCss.includes(".omni-points-transaction") && pointsLedgerCss.includes("@media(max-width:480px)"), "La page Points OMNI doit être responsive.");
+const pointsSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+runInNewContext(pointsLedgerJs, pointsSandbox);
+const pointsApi = pointsSandbox.window.OMNI_POINTS_LEDGER_API;
+assert.ok(pointsApi && pointsApi.version === 1 && pointsApi.maxEntries === 100);
+assert.deepEqual(JSON.parse(JSON.stringify(pointsApi.createTransaction(100,145,"Contrat quotidien",123,"points-a"))), {
+  id:"points-a", type:"gain", amount:45, before:100, after:145, reason:"Contrat quotidien", createdAt:123
+});
+assert.deepEqual(JSON.parse(JSON.stringify(pointsApi.createTransaction(145,105,"Boutique",456,"points-b"))), {
+  id:"points-b", type:"spend", amount:40, before:145, after:105, reason:"Boutique", createdAt:456
+});
+assert.equal(pointsApi.createTransaction(100,100,"Inchangé",123,"points-c"),null);
+assert.equal(pointsApi.createTransaction(100,90,"Invalid",123,"bad id"),null);
+const normalizedLedger = pointsApi.normalizeLedger({
+  version:1,lastBalance:105,
+  entries:[
+    {id:"points-a",type:"gain",amount:45,before:100,after:145,reason:"Contrat",createdAt:123},
+    {id:"points-a",type:"gain",amount:45,before:100,after:145,reason:"Doublon",createdAt:124},
+    {id:"invalid",type:"spend",amount:99,before:145,after:105,reason:"Montant faux",createdAt:456}
+  ]
+}, 999);
+assert.equal(normalizedLedger.lastBalance,105);
+assert.equal(normalizedLedger.entries.length,1);
+const monthNow = new Date();
+const monthEntries = pointsApi.summarize([
+  {type:"gain",amount:20,createdAt:Date.now()},
+  {type:"spend",amount:7,createdAt:Date.now()}
+]);
+assert.equal(monthEntries.totalGains,20);
+assert.equal(monthEntries.totalSpends,7);
+assert.equal(monthEntries.monthGains,20);
+assert.equal(monthEntries.monthSpends,7);
+assert.equal(monthEntries.count,2);
+
+// ANIMATIONS GLOBALES — styles variés, célébrations et respect de la réduction du mouvement.
+assert.ok(html.includes('href="./omni-motion.css"') && html.includes('<script src="omni-motion.js"></script>'), "Le moteur d’animations doit être chargé.");
+assert.ok(motionCss.includes("@keyframes omniPageWelcome") && motionCss.includes("@keyframes omniCardReveal") && motionCss.includes("@keyframes omniParticleFly") && motionCss.includes("@keyframes omniRewardBurst"), "Les animations doivent couvrir pages, cartes, particules et récompenses.");
+assert.ok(motionCss.includes("@media(prefers-reduced-motion:reduce)") && motionCss.includes("body.omni-reduce-motion"), "La réduction du mouvement doit désactiver les animations globales.");
+const motionSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+runInNewContext(motionJs, motionSandbox);
+const motionApi = motionSandbox.window.OMNI_MOTION_API;
+assert.ok(motionApi && motionApi.version === 1);
+assert.deepEqual(JSON.parse(JSON.stringify(motionApi.styles)), ["soft","dynamic","cinematic"]);
+assert.ok(motionApi.effects.includes("page") && motionApi.effects.includes("reward") && motionApi.effects.includes("confetti") && motionApi.effects.includes("shimmer"));
+assert.equal(motionApi.normalizeStyle("cinematic"),"cinematic");
+assert.equal(motionApi.normalizeStyle("wild"),"dynamic");
+assert.equal(motionApi.normalizeEffect("confetti"),"confetti");
+assert.equal(motionApi.normalizeEffect("unknown"),"pop");
+assert.equal(motionApi.isMotionReduced(true,false),true);
+assert.equal(motionApi.isMotionReduced(false,true),true);
+assert.equal(motionApi.isMotionReduced(false,false),false);
+assert.ok(accessibilityJs.includes("motionStyle") && accessibilityJs.includes("omniMotionStyle"), "Les préférences d’accessibilité doivent mémoriser le style d’animation.");
+console.log("OMNI-APP : page Points OMNI, historique des variations et système global d’animations vérifiés.");

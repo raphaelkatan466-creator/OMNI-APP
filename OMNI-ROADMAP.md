@@ -172,10 +172,10 @@ Après développement :
 
 ## 5. Points OMNI et progression
 
-- [ ] Créer une page centrale des Points OMNI.
-- [ ] Afficher l'historique des gains.
-- [ ] Afficher l'historique des dépenses.
-- [ ] Expliquer la raison de chaque transaction.
+- [x] Créer une page centrale des Points OMNI, reliée au solde du jeu.
+- [x] Afficher les gains confirmés par une sauvegarde réussie.
+- [x] Afficher les dépenses confirmées par une sauvegarde réussie.
+- [x] Associer un motif aux contrats, achats cosmétiques et déblocage de style ; les autres variations sont signalées comme activité OMNI.
 - [ ] Afficher les récompenses obtenues.
 - [ ] Ajouter des objectifs individuels de progression.
 - [ ] Ajouter des niveaux généraux.
@@ -550,3 +550,15 @@ Le compte OMNI dispose maintenant d’un aperçu en direct du pseudonyme, de la 
 - [x] L'historique est séparé du solde et de la sauvegarde du jeu ; une erreur de stockage de l'historique ne remet pas en cause un achat déjà enregistré.
 - [x] Tests automatisés des achats réussis/refusés, rééquipements, catégories invalides, doublons et limite de taille.
 - [ ] Vérifier manuellement un achat réel de chaque catégorie et le comportement si le stockage local est plein.
+
+
+## Journal d’avancement — Points OMNI et moteur d’animations
+
+- [x] Création de la page centrale du solde et des mouvements Points OMNI.
+- [x] Historique local privé des gains et dépenses uniquement après retour positif de la sauvegarde du jeu ; montants avant/après, raison, date et filtres.
+- [x] Récapitulatif total et mensuel ; historique borné à 100 opérations ; aucune écriture du solde depuis le module historique.
+- [x] Ajout de motifs pour les contrats quotidiens, la boutique, le déblocage du style de roue et la roue quotidienne ; les autres cas restent clairement génériques.
+- [x] Ajout d’un moteur global d’animations (transitions de pages, révélations de cartes, survol/clic, impulsions du solde, déblocages et particules/confettis de récompense).
+- [x] Trois styles d’animation (doux, dynamique, cinématique) dans les réglages d’accessibilité ; la réduction manuelle ou système du mouvement reste prioritaire.
+- [x] Tests automatisés des montants dérivés, de la normalisation, du journal et du respect de la réduction du mouvement.
+- [ ] Parcours manuel du journal à partir d’un gain et d’une dépense réels, puis vérification des animations dans un navigateur.

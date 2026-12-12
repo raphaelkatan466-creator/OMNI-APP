@@ -17,6 +17,7 @@
     { type: "page", id: "shop", tab: "shop", title: "Boutique", icon: "🛍️", description: "Avatars, skins, thèmes et effets cosmétiques.", keywords: "acheter cosmétiques avatar skin thèmes effets" },
     { type: "page", id: "codex", tab: "codex", title: "Codex OMNI", icon: "◈", description: "Tes découvertes et ta collection.", keywords: "encyclopédie découverte inventaire" },
     { type: "page", id: "wheel", tab: "wheel", title: "Roue OMNI", icon: "🎡", description: "Roue de récompenses virtuelles.", keywords: "roue récompense tourner" },
+    { type: "page", id: "points", tab: "points", title: "Points OMNI", icon: "⭐", description: "Solde, gains, dépenses et historique des opérations.", keywords: "points solde gain dépense transaction historique économie récompense" },
     { type: "anchor", id: "account", tab: "home", anchor: "omni-account-title", title: "Mon compte OMNI", icon: "☁️", description: "Connexion et sauvegarde multi-appareils.", keywords: "compte connexion google email cloud" },
     { type: "anchor", id: "backup", tab: "home", anchor: "omni-backup-title", title: "Sauvegarde et récupération", icon: "💾", description: "Exporter ou restaurer ta progression locale.", keywords: "export import sauvegarde restaurer fichier" },
     { type: "anchor", id: "trophies", tab: "home", anchor: "omni-achievements-title", title: "Salle des trophées", icon: "🏆", description: "Succès, badges et progression.", keywords: "succès trophées badges réussite" },
