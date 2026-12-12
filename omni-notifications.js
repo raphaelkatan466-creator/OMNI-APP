@@ -260,7 +260,7 @@
     initialized=true;
     notifications=normalizeNotifications(safeRead(STORAGE_KEY));
     preferences=normalizePreferences(safeRead(PREFERENCES_KEY));
-    listNode=document.getElementById("omni-notifications-list");
+    listNode=document.getElementById("omni-local-notifications-list");
     badgeNode=document.getElementById("omni-notifications-badge");
     countNode=document.getElementById("omni-notifications-count");
     statusNode=document.getElementById("omni-notifications-status");
