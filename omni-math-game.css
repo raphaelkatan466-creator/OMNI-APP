@@ -1,0 +1,21 @@
+/* OMNI-APP — Calcul mental progressif */
+#page-arcade .omni-math-panel { display:grid; justify-items:center; gap:14px; max-width:620px; margin:0 auto; padding:clamp(16px,3vw,26px); border:1px solid #60a5fa55; border-radius:21px; background:linear-gradient(145deg,#172b4b,#091220 82%); }
+#page-arcade .omni-math-panel h3 { margin:0; color:#fff; text-align:center; }
+#page-arcade .omni-math-intro { max-width:500px; margin:0; color:#b5c5d8; font-size:13px; line-height:1.5; text-align:center; }
+#page-arcade .omni-math-stats { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+#page-arcade .omni-math-stat { min-width:85px; padding:8px 11px; border:1px solid #ffffff20; border-radius:11px; background:#ffffff08; text-align:center; }
+#page-arcade .omni-math-stat span { display:block; color:#aab8cf; font-size:9px; font-weight:900; letter-spacing:1px; }
+#page-arcade .omni-math-stat strong { display:block; margin-top:3px; color:#fff; font-size:17px; }
+#page-arcade .omni-math-question-card { display:grid; justify-items:center; gap:7px; width:min(100%,410px); padding:22px; border:1px solid #60a5fa55; border-radius:17px; background:#0b1528; }
+#page-arcade .omni-math-level { color:#93c5fd; font-size:10px; font-weight:950; letter-spacing:1.2px; }
+#page-arcade .omni-math-question { color:#fff; font-size:clamp(30px,7vw,52px); font-weight:950; letter-spacing:2px; }
+#page-arcade .omni-math-answer-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; width:min(100%,410px); }
+#page-arcade .omni-math-answer { min-height:56px; padding:10px; border:1px solid #60a5fa55; border-radius:12px; background:#60a5fa14; color:#fff; font-size:20px; font-weight:900; cursor:pointer; }
+#page-arcade .omni-math-answer:hover:not(:disabled) { border-color:#93c5fd; background:#60a5fa28; }
+#page-arcade .omni-math-answer.is-correct { border-color:#22c55e; background:#166534; }
+#page-arcade .omni-math-answer.is-wrong { border-color:#f87171; background:#7f1d1d; }
+#page-arcade .omni-math-answer:focus-visible, #page-arcade #math-next:focus-visible, #page-arcade #math-restart:focus-visible { outline:3px solid #bfdbfe; outline-offset:3px; }
+#page-arcade .omni-math-status { min-height:1.5em; margin:0; color:#e0e7ff; font-size:13px; text-align:center; }
+#page-arcade .omni-math-status.is-error { color:#fca5a5; }
+#page-arcade .omni-math-note { margin:0; color:#8da2bd; font-size:10px; text-align:center; }
+@media (max-width:480px) { #page-arcade .omni-math-panel { border-radius:15px; } #page-arcade .omni-math-answer { min-height:52px; } }
