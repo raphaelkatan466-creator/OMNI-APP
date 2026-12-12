@@ -21,6 +21,16 @@
   let statusNode = null;
   let initialized = false;
   let lastObservedPizzaClicks = 0;
+  let calendarRoot = null;
+  let calendarGrid = null;
+  let calendarMonthLabel = null;
+  let calendarWeeklySummary = null;
+  let calendarMonthlySummary = null;
+  let calendarResetSummary = null;
+  let calendarPreviousButton = null;
+  let calendarNextButton = null;
+  let calendarYear = null;
+  let calendarMonth = null;
 
   function safeCount(value, maximum = 1000000) {
     const number = Number(value);
@@ -96,6 +106,86 @@
       ? Math.min(1000000,fallbackLifetimeBadges)
       : safeCount(source.lifetimeBadges,1000000);
     return {version:1,currentWeek,currentMonth,weeklyHistory,monthlyHistory,lifetimeBadges};
+  }
+  function createCalendarSnapshot(raw, yearValue, monthValue, nowValue = new Date()) {
+    const now = nowValue instanceof Date && Number.isFinite(nowValue.getTime())
+      ? new Date(nowValue.getTime())
+      : new Date();
+    const normalized = normalizeStore(raw, now);
+    const numericYear = Number(yearValue);
+    const numericMonth = Number(monthValue);
+    const requestedYear = Number.isSafeInteger(numericYear) ? numericYear : now.getFullYear();
+    const requestedMonth = Number.isSafeInteger(numericMonth) ? Math.max(0, Math.min(11, numericMonth)) : now.getMonth();
+    const minimumMonth = new Date(now.getFullYear(), now.getMonth() - 5, 1);
+    const maximumMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    let selectedMonth = new Date(requestedYear, requestedMonth, 1);
+    if (selectedMonth < minimumMonth) selectedMonth = minimumMonth;
+    if (selectedMonth > maximumMonth) selectedMonth = maximumMonth;
+
+    const year = selectedMonth.getFullYear();
+    const month = selectedMonth.getMonth();
+    const firstDay = new Date(year, month, 1);
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const mondayOffset = (firstDay.getDay() + 6) % 7;
+    const cellCount = Math.ceil((mondayOffset + daysInMonth) / 7) * 7;
+    const todayId = formatDate(now);
+    const activeWeekId = getWeekId(now);
+    const activeMonthId = getMonthId(now);
+    const weeklyPeriods = new Map([
+      ...normalized.weeklyHistory.map(period => [period.id, period]),
+      [normalized.currentWeek.id, normalized.currentWeek]
+    ]);
+    const cells = Array.from({ length: cellCount }, (_, index) => {
+      const date = new Date(year, month, index - mondayOffset + 1);
+      const dateId = formatDate(date);
+      const weekId = getWeekId(date);
+      const weekPeriod = weeklyPeriods.get(weekId) || null;
+      return {
+        date: dateId,
+        day: date.getDate(),
+        inMonth: date.getMonth() === month,
+        isToday: dateId === todayId,
+        isCurrentWeek: weekId === activeWeekId,
+        isWeekStart: (date.getDay() + 6) % 7 === 0,
+        hasWeekActivity: periodHasActivity(weekPeriod),
+        weekBadgeCount: weekPeriod ? weekPeriod.unlocked.length : 0
+      };
+    });
+
+    const selectedMonthId = getMonthId(firstDay);
+    const selectedMonthPeriod = selectedMonthId === normalized.currentMonth.id
+      ? normalized.currentMonth
+      : normalized.monthlyHistory.find(period => period.id === selectedMonthId) || null;
+    const todayDayIndex = (now.getDay() + 6) % 7;
+    const daysToWeekReset = 7 - todayDayIndex;
+    const nextWeekReset = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysToWeekReset);
+    const nextMonthReset = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    const daysToMonthReset = Math.max(0, Math.round(
+      (new Date(nextMonthReset.getFullYear(), nextMonthReset.getMonth(), nextMonthReset.getDate()) -
+       new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000
+    ));
+
+    return {
+      year,
+      month,
+      monthId: selectedMonthId,
+      monthLabel: firstDay.toLocaleDateString("fr-FR", { month: "long", year: "numeric" }),
+      cells,
+      currentWeekId: activeWeekId,
+      currentMonthId: activeMonthId,
+      currentWeekBadges: normalized.currentWeek.unlocked.length,
+      weeklyGoalCount: GOALS.week.length,
+      currentMonthBadges: normalized.currentMonth.unlocked.length,
+      monthlyGoalCount: GOALS.month.length,
+      selectedMonthBadges: selectedMonthPeriod ? selectedMonthPeriod.unlocked.length : 0,
+      selectedMonthHasActivity: periodHasActivity(selectedMonthPeriod),
+      nextWeekResetDate: formatDate(nextWeekReset),
+      nextMonthResetDate: formatDate(nextMonthReset),
+      daysToWeekReset,
+      daysToMonthReset,
+      canGoPrevious: selectedMonth > minimumMonth,
+      canGoNext: selectedMonth < maximumMonth
+    };
   }
   function getGoalProgress(goal, period) {
     if(!goal||!period)return 0;
@@ -311,6 +401,119 @@
       host.append(item);
     });
   }
+  function buildCalendarUI(root) {
+    if (!root || calendarRoot) return;
+    const now = new Date();
+    calendarYear = now.getFullYear();
+    calendarMonth = now.getMonth();
+
+    const section = element("section", "omni-challenge-calendar");
+    section.id = "omni-challenge-calendar";
+    section.setAttribute("aria-labelledby", "omni-challenge-calendar-title");
+    const heading = element("div", "omni-challenge-calendar-heading");
+    const headingCopy = element("div", "omni-challenge-calendar-heading-copy");
+    headingCopy.append(
+      element("span", "omni-eyebrow", "OMNI • CALENDRIER DES DÉFIS"),
+      element("h3", "", "Calendrier des périodes")
+    );
+    const controls = element("div", "omni-challenge-calendar-controls");
+    calendarPreviousButton = element("button", "omni-challenge-calendar-nav", "←");
+    calendarPreviousButton.type = "button";
+    calendarPreviousButton.setAttribute("aria-label", "Afficher le mois précédent");
+    calendarMonthLabel = element("strong", "omni-challenge-calendar-month", "");
+    calendarMonthLabel.id = "omni-challenge-calendar-title";
+    calendarNextButton = element("button", "omni-challenge-calendar-nav", "→");
+    calendarNextButton.type = "button";
+    calendarNextButton.setAttribute("aria-label", "Afficher le mois suivant");
+    controls.append(calendarPreviousButton, calendarMonthLabel, calendarNextButton);
+    heading.append(headingCopy, controls);
+
+    const summary = element("div", "omni-challenge-calendar-summary");
+    calendarWeeklySummary = element("p", "omni-challenge-calendar-summary-item", "");
+    calendarMonthlySummary = element("p", "omni-challenge-calendar-summary-item", "");
+    calendarResetSummary = element("p", "omni-challenge-calendar-reset", "");
+    summary.append(calendarWeeklySummary, calendarMonthlySummary, calendarResetSummary);
+
+    const weekdayRow = element("div", "omni-challenge-calendar-weekdays");
+    ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"].forEach(day => {
+      weekdayRow.append(element("span", "", day));
+    });
+    calendarGrid = element("div", "omni-challenge-calendar-grid");
+    calendarGrid.id = "omni-challenge-calendar-grid";
+    calendarGrid.setAttribute("aria-label", "Calendrier des défis OMNI");
+    const legend = element("div", "omni-challenge-calendar-legend");
+    legend.append(
+      element("span", "omni-challenge-calendar-legend-current", "Semaine actuelle"),
+      element("span", "omni-challenge-calendar-legend-activity", "Période avec activité enregistrée"),
+      element("span", "omni-challenge-calendar-legend-today", "Aujourd’hui")
+    );
+    const note = element("p", "omni-challenge-calendar-note",
+      "Les marqueurs proviennent uniquement de ta progression locale. Les périodes archivées n’ajoutent aucun badge ni Point OMNI.");
+    section.append(heading, summary, weekdayRow, calendarGrid, legend, note);
+    root.append(section);
+
+    calendarPreviousButton.addEventListener("click", () => {
+      const previous = new Date(calendarYear, calendarMonth - 1, 1);
+      calendarYear = previous.getFullYear();
+      calendarMonth = previous.getMonth();
+      renderCalendar();
+    });
+    calendarNextButton.addEventListener("click", () => {
+      const next = new Date(calendarYear, calendarMonth + 1, 1);
+      calendarYear = next.getFullYear();
+      calendarMonth = next.getMonth();
+      renderCalendar();
+    });
+    calendarRoot = section;
+  }
+
+  function renderCalendar() {
+    if (!calendarRoot || !store || !calendarGrid) return;
+    const snapshot = createCalendarSnapshot(store, calendarYear, calendarMonth, new Date());
+    calendarYear = snapshot.year;
+    calendarMonth = snapshot.month;
+    calendarMonthLabel.textContent = snapshot.monthLabel.charAt(0).toLocaleUpperCase("fr-FR") + snapshot.monthLabel.slice(1);
+    calendarPreviousButton.disabled = !snapshot.canGoPrevious;
+    calendarNextButton.disabled = !snapshot.canGoNext;
+    calendarWeeklySummary.textContent = "Semaine actuelle : " +
+      snapshot.currentWeekBadges + " / " + snapshot.weeklyGoalCount + " badges";
+    calendarMonthlySummary.textContent = "Mois sélectionné : " +
+      snapshot.selectedMonthBadges + " badge(s) • " +
+      (snapshot.selectedMonthHasActivity ? "activité enregistrée" : "aucune activité archivée");
+    calendarResetSummary.textContent = "Renouvellement hebdomadaire : " +
+      new Date(snapshot.nextWeekResetDate + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) +
+      " • mensuel : " +
+      new Date(snapshot.nextMonthResetDate + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) +
+      " (" + snapshot.daysToWeekReset + " j / " + snapshot.daysToMonthReset + " j)";
+
+    calendarGrid.replaceChildren();
+    snapshot.cells.forEach(cell => {
+      const day = element("div", "omni-challenge-calendar-day");
+      if (!cell.inMonth) day.classList.add("is-outside-month");
+      if (cell.isToday) day.classList.add("is-today");
+      if (cell.isCurrentWeek) day.classList.add("is-current-week");
+      if (cell.hasWeekActivity) day.classList.add("has-activity");
+      if (cell.isWeekStart && cell.weekBadgeCount) day.classList.add("has-badges");
+      day.append(element("strong", "omni-challenge-calendar-day-number", String(cell.day)));
+      if (cell.isWeekStart && cell.weekBadgeCount) {
+        day.append(element("small", "omni-challenge-calendar-day-badges", "🏅 " + cell.weekBadgeCount));
+      } else if (cell.isWeekStart && cell.hasWeekActivity) {
+        day.append(element("small", "omni-challenge-calendar-day-activity", "• Activité"));
+      }
+      const dateParts = cell.date.split("-").map(Number);
+      const localDate = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]);
+      let description = localDate.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+      if (cell.isToday) description += " — aujourd’hui";
+      if (cell.isCurrentWeek) description += " — semaine actuelle";
+      if (cell.weekBadgeCount) description += " — " + cell.weekBadgeCount + " badge(s) sur la semaine";
+      else if (cell.hasWeekActivity) description += " — activité locale enregistrée cette semaine";
+      day.setAttribute("aria-label", description);
+      calendarGrid.append(day);
+    });
+
+    const motion = window.OMNI_MOTION_API;
+    if (motion && typeof motion.decorate === "function") motion.decorate(calendarGrid);
+  }
   function render() {
     if(!store)return;
     const weekTitle=document.getElementById("omni-weekly-period-label");
@@ -327,6 +530,7 @@
     if(monthlyHistory)renderHistory("month",store.monthlyHistory,monthlyHistory);
     const badges=document.getElementById("omni-periodic-badge-count");
     if(badges)badges.textContent=String(store.currentWeek.unlocked.length+store.currentMonth.unlocked.length);
+    renderCalendar();
   }
   function initialize() {
     if(initialized)return;
@@ -336,15 +540,16 @@
     statusNode=document.getElementById("omni-periodic-missions-status");
     store=normalizeStore(safeRead());
     if(!safeWrite())setStatus("Les objectifs restent visibles, mais leur progression ne peut pas être enregistrée sur cet appareil.");
+    buildCalendarUI(root);
     render();
     installHooks();
     setStatus("Objectifs personnels facultatifs. Les badges sont locaux et décoratifs ; aucun Point OMNI n’est gagné ou dépensé ici.");
   }
 
   window.OMNI_PERIODIC_MISSIONS_API=Object.freeze({
-    version:1,storageKey:STORAGE_KEY,gameIds:GAME_IDS,pageIds:PAGE_IDS,
+    version:2,storageKey:STORAGE_KEY,gameIds:GAME_IDS,pageIds:PAGE_IDS,
     goals:GOALS,getWeekId,getMonthId,normalizePeriod,normalizeStore,
-    getGoalProgress,periodHasActivity
+    getGoalProgress,periodHasActivity,createCalendarSnapshot
   });
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initialize,{once:true});
   else initialize();

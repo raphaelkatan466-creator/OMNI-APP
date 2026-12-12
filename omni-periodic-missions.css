@@ -33,3 +33,42 @@ body.omni-high-contrast .omni-periodic-goal-description,body.omni-high-contrast 
 @media(max-width:560px){.omni-periodic-goals,.omni-periodic-history{grid-template-columns:minmax(0,1fr)}.omni-periodic-heading{flex-direction:column}.omni-periodic-badge-count{align-self:flex-start}}
 @media(prefers-reduced-motion:reduce){.omni-periodic-goal-track span{transition:none}}
 body.omni-reduce-motion .omni-periodic-goal-track span{transition:none}
+
+
+/* Calendrier local des défis — dates et marqueurs dérivés des périodes déjà enregistrées. */
+.omni-challenge-calendar{display:grid;gap:14px;margin-top:8px;padding:clamp(14px,2.5vw,20px);border:1px solid rgba(125,211,252,.24);border-radius:16px;background:rgba(5,14,30,.68)}
+.omni-challenge-calendar-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.omni-challenge-calendar-heading h3{margin:4px 0 0;color:#e0f2fe;font-size:1.08rem}
+.omni-challenge-calendar-controls{display:flex;align-items:center;gap:9px}
+.omni-challenge-calendar-month{min-width:145px;color:#fff;text-align:center;text-transform:capitalize}
+.omni-challenge-calendar-nav{display:grid;place-items:center;min-width:40px;min-height:40px;border:1px solid rgba(125,211,252,.38);border-radius:10px;background:rgba(14,116,144,.2);color:#e0f2fe;font:inherit;font-weight:900;cursor:pointer}
+.omni-challenge-calendar-nav:disabled{opacity:.38;cursor:not-allowed}
+.omni-challenge-calendar-nav:focus-visible{outline:3px solid #fde047;outline-offset:3px}
+.omni-challenge-calendar-summary{display:flex;flex-wrap:wrap;gap:8px}
+.omni-challenge-calendar-summary-item{margin:0;padding:7px 10px;border:1px solid rgba(148,163,184,.2);border-radius:9px;background:rgba(15,23,42,.7);color:#dbeafe;font-size:.82rem;font-weight:750}
+.omni-challenge-calendar-reset{margin:0;color:#9fb4ca;font-size:.8rem;line-height:1.5}
+.omni-challenge-calendar-weekdays,.omni-challenge-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.omni-challenge-calendar-weekdays span{padding:5px 2px;color:#9fb4ca;text-align:center;font-size:.72rem;font-weight:800}
+.omni-challenge-calendar-day{display:grid;align-content:start;justify-items:start;gap:5px;min-width:0;min-height:60px;padding:8px;border:1px solid rgba(148,163,184,.15);border-radius:10px;background:rgba(15,23,42,.72);color:#e2e8f0}
+.omni-challenge-calendar-day.is-outside-month{opacity:.42}
+.omni-challenge-calendar-day.is-current-week{border-color:rgba(56,189,248,.42);background:rgba(14,116,144,.18)}
+.omni-challenge-calendar-day.has-activity::after{content:"";width:6px;height:6px;border-radius:50%;background:#67e8f9;box-shadow:0 0 9px rgba(103,232,249,.42)}
+.omni-challenge-calendar-day.is-today{outline:2px solid #facc15;outline-offset:-2px;background:rgba(120,83,13,.18)}
+.omni-challenge-calendar-day.has-badges{border-color:rgba(250,204,21,.44)}
+.omni-challenge-calendar-day-number{font-size:.92rem;font-variant-numeric:tabular-nums}
+.omni-challenge-calendar-day-badges,.omni-challenge-calendar-day-activity{color:#fde68a;font-size:.66rem;font-weight:850;white-space:nowrap}
+.omni-challenge-calendar-day-activity{color:#bae6fd}
+.omni-challenge-calendar-legend{display:flex;flex-wrap:wrap;gap:10px 16px}
+.omni-challenge-calendar-legend span{display:inline-flex;align-items:center;gap:6px;color:#aabed2;font-size:.73rem}
+.omni-challenge-calendar-legend-current::before,.omni-challenge-calendar-legend-activity::before,.omni-challenge-calendar-legend-today::before{content:"";width:9px;height:9px;border-radius:3px;background:rgba(56,189,248,.7)}
+.omni-challenge-calendar-legend-activity::before{border-radius:50%;background:#67e8f9}
+.omni-challenge-calendar-legend-today::before{background:#facc15}
+.omni-challenge-calendar-note{margin:0;color:#94a9c0;font-size:.76rem;line-height:1.5}
+@media(max-width:580px){
+ .omni-challenge-calendar{padding:12px}
+ .omni-challenge-calendar-weekdays,.omni-challenge-calendar-grid{gap:4px}
+ .omni-challenge-calendar-day{min-height:48px;padding:5px;border-radius:8px}
+ .omni-challenge-calendar-day-number{font-size:.82rem}
+ .omni-challenge-calendar-day-badges,.omni-challenge-calendar-day-activity{font-size:.56rem}
+ .omni-challenge-calendar-month{min-width:120px;font-size:.9rem}
+}
