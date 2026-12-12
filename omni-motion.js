@@ -40,6 +40,23 @@
     node.addEventListener("animationend", cleanup, { once: true });
     window.setTimeout(cleanup, duration + 100);
   }
+  function effectDuration(effect, style) {
+    const chosen = normalizeStyle(style);
+    if (effect === "page") return DURATION[chosen].page;
+    if (["reward","sparkle","confetti","unlock"].includes(effect)) return DURATION[chosen].reward;
+    const durations = {
+      tap: 220,
+      hover: 440,
+      pop: 540,
+      pulse: 760,
+      glow: 760,
+      shake: 440,
+      float: 3800,
+      shimmer: 1250,
+      reveal: 620
+    };
+    return durations[effect] || DURATION[chosen].tap;
+  }
   function animate(type, target) {
     const effect = normalizeEffect(type);
     const node = target && target.classList ? target : document.body;
@@ -49,9 +66,7 @@
     void node.offsetWidth;
     node.classList.add(className);
     const style = getStyle();
-    const duration = effect === "page" ? DURATION[style].page :
-      (effect === "reward" || effect === "sparkle" || effect === "confetti" || effect === "unlock")
-        ? DURATION[style].reward : DURATION[style].tap;
+    const duration = effectDuration(effect, style);
     clearEffect(node, className, duration);
     return true;
   }
@@ -124,6 +139,17 @@
           animateActivePage(record.target);
         }
       });
+      records.forEach(record => {
+        if (record.type !== "attributes" || !record.target || !record.target.getAttribute) return;
+        const isInvalid = record.attributeName === "aria-invalid" && record.target.getAttribute("aria-invalid") === "true";
+        const isErrorTone = record.attributeName === "data-tone" && record.target.getAttribute("data-tone") === "error";
+        if ((isInvalid || isErrorTone) && !record.target.dataset.omniMotionErrorSeen) {
+          record.target.dataset.omniMotionErrorSeen = "true";
+          play("shake", record.target);
+        } else if (!isInvalid && !isErrorTone && record.target.dataset && record.target.dataset.omniMotionErrorSeen) {
+          delete record.target.dataset.omniMotionErrorSeen;
+        }
+      });
       const wheel = document.getElementById("wheel-result");
       if (wheel && wheel.classList.contains("is-visible") && !wheel.dataset.omniMotionCelebrated) {
         wheel.dataset.omniMotionCelebrated = "true";
@@ -141,7 +167,7 @@
     });
     mutationObserver.observe(document.body, {
       childList: true, subtree: true, attributes: true,
-      attributeFilter: ["class"], attributeOldValue: true
+      attributeFilter: ["class","data-tone","aria-invalid"], attributeOldValue: true
     });
   }
   function installObservers() {
@@ -171,6 +197,30 @@
         : null;
       if (card && !card.contains(event.relatedTarget)) play("hover", card);
     }, { passive: true });
+
+    document.addEventListener("focusin", event => {
+      const control = event.target && event.target.closest
+        ? event.target.closest("button,input,select,textarea,[role='button'],summary")
+        : null;
+      if (control && !control.disabled) play("glow", control);
+    });
+    document.addEventListener("omni:achievement-unlocked", () => {
+      const toast = document.getElementById("omni-achievement-toast");
+      play("reward", toast || document.getElementById("page-home"));
+    });
+    document.addEventListener("omni:points-transaction", event => {
+      const detail = event && event.detail || {};
+      const target = document.getElementById("omni-points-current-balance") ||
+        document.getElementById("shop-points-value");
+      play(detail.type === "spend" ? "pulse" : "reward", target);
+    });
+    document.addEventListener("omni:validation-error", event => {
+      const detail = event && event.detail || {};
+      const target = typeof detail.targetId === "string"
+        ? document.getElementById(detail.targetId.slice(0, 80))
+        : document.activeElement;
+      play("shake", target || document.getElementById("app-save-status"));
+    });
 
     const originalSave = window.sauvegarderDonnees;
     if (typeof originalSave === "function" && !originalSave.__omniMotionWrapped) {
@@ -237,6 +287,7 @@
     effects: EFFECTS,
     normalizeStyle,
     normalizeEffect,
+    effectDuration,
     isMotionReduced,
     play,
     emitParticles,

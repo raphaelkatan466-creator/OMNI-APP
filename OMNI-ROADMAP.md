@@ -283,16 +283,16 @@ Après développement :
 - [ ] Améliorer le thème sombre.
 - [ ] Ajouter thème clair.
 - [ ] Ajouter thèmes colorés et saisonniers.
-- [ ] Ajouter fonds animés légers.
-- [ ] Ajouter transitions cohérentes entre pages.
-- [ ] Ajouter effets de récompenses.
+- [x] Ajouter des fonds et éléments décoratifs animés légers, avec styles doux, dynamiques et cinématiques.
+- [x] Ajouter des transitions cohérentes entre pages et révélations progressives des cartes.
+- [x] Ajouter des effets de récompenses, particules, confettis et déblocages.
 - [ ] Ajouter animations de chargement.
-- [ ] Moderniser boutons, icônes, menus et fenêtres.
+- [x] Moderniser boutons, icônes, menus et fenêtres avec micro-interactions et retours de focus.
 - [ ] Ajouter réglage de couleurs.
 - [ ] Ajouter effets sonores réglables.
-- [ ] Permettre de désactiver animations et effets.
+- [x] Permettre de réduire ou désactiver les animations par réglage local ou préférence système.
 - [ ] Préserver radio originale, Matrix, Rave, CRT et thèmes existants.
-- [ ] Éviter les animations lourdes qui ralentissent les appareils modestes.
+- [x] Privilégier les animations transform/opacity, avec réduction automatique du mouvement et effets temporisés.
 
 ## 12. Sécurité, comptes et sauvegardes
 
@@ -608,3 +608,15 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Intégration de cartes statistiques dans le moteur d'animations global.
 - [x] Tests automatisés des treize entrées, des valeurs réelles, des formats « record inférieur », des données absentes et des données corrompues.
 - [ ] Vérifier manuellement les records après une nouvelle partie de chaque jeu dans le navigateur.
+
+
+## Journal d'avancement — couverture étendue des animations
+
+- [x] Ajustement des durées par effet : survol, pression, apparition, impulsion, vibration douce, flottement et balayage lumineux.
+- [x] Ajout de mouvements d'ambiance légers aux icônes des pages, jeux, boutique, notifications et statistiques.
+- [x] Ajout d'une impulsion discrète au compteur de notifications non lues et aux panneaux de progression.
+- [x] Ajout d'un effet de focus pour la navigation clavier et d'un retour visuel pour erreurs de formulaire/état.
+- [x] Ajout de points d'extension pour animer les événements de trophée et de transaction Points OMNI.
+- [x] Ajout de classes utilitaires de chargement shimmer/dots.
+- [x] Tests automatisés des durées, styles, événements et préférences de réduction du mouvement.
+- [ ] Vérifier manuellement le rendu des animations sur téléphone peu puissant, tablette et ordinateur.

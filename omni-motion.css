@@ -44,3 +44,93 @@ body.omni-motion-ready .omni-achievement-unlocked,body.omni-motion-ready .omni-w
 }
 body.omni-reduce-motion *,body.omni-reduce-motion *::before,body.omni-reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 body.omni-reduce-motion .omni-motion-reveal{opacity:1!important;transform:none!important;filter:none!important}
+
+
+/* Couverture étendue — animations discrètes sur les rubriques et les interactions. */
+body.omni-motion-ready .omni-subpage-icon,
+body.omni-motion-ready .omni-game-icon,
+body.omni-motion-ready .omni-radio-icon,
+body.omni-motion-ready .omni-notification-icon,
+body.omni-motion-ready .omni-arcade-stat-icon,
+body.omni-motion-ready .omni-shop-item-icon {
+  animation: omniFloat calc(4.6s * var(--omni-motion-speed,1)) ease-in-out infinite;
+  transform-origin: 50% 55%;
+}
+body.omni-motion-ready .omni-shop-tab.active,
+body.omni-motion-ready .omni-points-balance-card,
+body.omni-motion-ready .omni-home-dashboard-balance {
+  animation: omniAmbientGlow calc(5.2s * var(--omni-motion-speed,1)) ease-in-out infinite;
+}
+body.omni-motion-ready #omni-notifications-badge:not([hidden]) {
+  animation: omniBadgePulse 2.9s ease-in-out infinite;
+}
+body.omni-motion-ready .omni-arcade-stat-card:hover .omni-arcade-stat-icon,
+body.omni-motion-ready .omni-notification-card:hover .omni-notification-icon,
+body.omni-motion-ready .omni-outfit-card:hover .omni-outfit-copy strong {
+  animation: omniBounceIn calc(540ms * var(--omni-motion-speed,1)) cubic-bezier(.2,1.4,.4,1) both;
+}
+body.omni-motion-ready .omni-points-balance-value,
+body.omni-motion-ready .omni-home-dashboard-points {
+  font-variant-numeric: tabular-nums;
+  transition: filter .35s ease, text-shadow .35s ease, transform .35s ease;
+}
+body.omni-motion-ready .omni-points-transaction,
+body.omni-motion-ready .omni-notification-card,
+body.omni-motion-ready .omni-arcade-stat-card {
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .25s ease;
+}
+body.omni-motion-ready .omni-notification-card:hover,
+body.omni-motion-ready .omni-points-transaction:hover,
+body.omni-motion-ready .omni-arcade-stat-card:hover {
+  transform: translateY(calc(-1 * var(--omni-motion-lift,7px)));
+  box-shadow: var(--omni-motion-glow);
+}
+.omni-motion-loading {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(100deg,rgba(148,163,184,.08) 25%,rgba(125,211,252,.2) 45%,rgba(148,163,184,.08) 65%);
+  background-size: 220% 100%;
+  animation: omniLoadingSweep 1.7s ease-in-out infinite;
+}
+.omni-motion-loading-dots::after {
+  content: "•••";
+  display: inline-block;
+  letter-spacing: .22em;
+  animation: omniLoadingDots 1.2s ease-in-out infinite;
+}
+@keyframes omniAmbientGlow {
+  0%,100% { filter: brightness(1); }
+  50% { filter: brightness(1.045); }
+}
+@keyframes omniBadgePulse {
+  0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56,189,248,0); }
+  50% { transform: scale(1.075); box-shadow: 0 0 0 5px rgba(56,189,248,.12); }
+}
+@keyframes omniLoadingSweep {
+  0% { background-position: 100% 0; }
+  100% { background-position: -120% 0; }
+}
+@keyframes omniLoadingDots {
+  0%,100% { opacity: .35; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.omni-motion-ready .omni-subpage-icon,
+  body.omni-motion-ready .omni-game-icon,
+  body.omni-motion-ready .omni-radio-icon,
+  body.omni-motion-ready .omni-notification-icon,
+  body.omni-motion-ready .omni-arcade-stat-icon,
+  body.omni-motion-ready .omni-shop-item-icon,
+  body.omni-motion-ready .omni-shop-tab.active,
+  body.omni-motion-ready .omni-points-balance-card,
+  body.omni-motion-ready .omni-home-dashboard-balance,
+  body.omni-motion-ready #omni-notifications-badge:not([hidden]),
+  .omni-motion-loading,
+  .omni-motion-loading-dots::after {
+    animation: none !important;
+  }
+}
+body.omni-reduce-motion .omni-motion-loading,
+body.omni-reduce-motion .omni-motion-loading-dots::after {
+  animation: none !important;
+}

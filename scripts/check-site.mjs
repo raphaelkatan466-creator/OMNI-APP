@@ -1235,3 +1235,37 @@ assert.equal(malformedArcadeReport.games.find(game=>game.id==="logic").record,nu
 assert.ok(arcadeStatisticsStyles.includes(".omni-arcade-stat-card") && arcadeStatisticsStyles.includes("@media(max-width:520px)"));
 assert.ok(arcadeMotionSource.includes(".omni-arcade-stat-card") && arcadeMotionSource.includes(".omni-arcade-stat-summary-card"), "Les cartes de statistiques doivent utiliser les animations globales.");
 console.log("OMNI-APP : 13 fiches de statistiques Arcade, records et compteurs locaux vérifiés.");
+
+
+// ANIMATIONS OMNI — durées adaptées, focus clavier, événements et réduction du mouvement.
+const omniMotionCoverageSource = readFileSync("omni-motion.js", "utf8");
+const omniMotionCoverageCss = readFileSync("omni-motion.css", "utf8");
+const omniMotionCoverageSandbox = {
+  window: {},
+  document: { readyState: "loading", addEventListener() {} }
+};
+runInNewContext(omniMotionCoverageSource, omniMotionCoverageSandbox);
+const omniMotionCoverageApi = omniMotionCoverageSandbox.window.OMNI_MOTION_API;
+assert.ok(omniMotionCoverageApi && omniMotionCoverageApi.version === 1);
+assert.deepEqual(JSON.parse(JSON.stringify(omniMotionCoverageApi.effects)), [
+  "page","reveal","hover","tap","pop","pulse","glow","shake","float","shimmer","reward","sparkle","confetti","unlock"
+]);
+assert.equal(omniMotionCoverageApi.effectDuration("page","soft"),420);
+assert.equal(omniMotionCoverageApi.effectDuration("float","dynamic"),3800);
+assert.equal(omniMotionCoverageApi.effectDuration("shimmer","cinematic"),1250);
+assert.equal(omniMotionCoverageApi.effectDuration("pop","dynamic"),540);
+assert.equal(omniMotionCoverageApi.effectDuration("reward","soft"),780);
+assert.equal(omniMotionCoverageApi.isMotionReduced(true,false),true);
+assert.equal(omniMotionCoverageApi.isMotionReduced(false,true),true);
+assert.equal(omniMotionCoverageApi.isMotionReduced(false,false),false);
+assert.ok(omniMotionCoverageSource.includes('document.addEventListener("focusin"'), "Le focus clavier doit recevoir un retour visuel.");
+assert.ok(omniMotionCoverageSource.includes('document.addEventListener("omni:achievement-unlocked"'), "Les trophées doivent pouvoir animer leurs récompenses.");
+assert.ok(omniMotionCoverageSource.includes('document.addEventListener("omni:points-transaction"'), "Les mouvements de Points OMNI doivent avoir un point d’intégration visuel.");
+assert.ok(omniMotionCoverageSource.includes('document.addEventListener("omni:validation-error"') && omniMotionCoverageSource.includes('play("shake"'), "Les erreurs doivent avoir un retour visuel adapté.");
+assert.ok(omniMotionCoverageSource.includes('attributeFilter: ["class","data-tone","aria-invalid"]'), "Les statuts et champs invalides doivent être observés.");
+for (const selector of [".omni-subpage-icon",".omni-game-icon",".omni-notification-icon","#omni-notifications-badge",".omni-points-balance-card",".omni-shop-tab.active"]) {
+  assert.ok(omniMotionCoverageCss.includes(selector), "L’animation d’ambiance manque pour " + selector);
+}
+assert.ok(omniMotionCoverageCss.includes("@keyframes omniLoadingSweep") && omniMotionCoverageCss.includes("@keyframes omniLoadingDots"), "Les animations de chargement doivent être disponibles.");
+assert.ok(omniMotionCoverageCss.includes("@media (prefers-reduced-motion: reduce)") && omniMotionCoverageCss.includes("body.omni-reduce-motion"), "Les animations doivent respecter les préférences système et manuelles.");
+console.log("OMNI-APP : moteur d’animations étendu, focus clavier, récompenses, erreurs et réduction du mouvement vérifiés.");
