@@ -3254,7 +3254,7 @@ function genererCartesCosmetiques(categorie) {
     const themePreview=categorie==="themes"
       ? '<span class="omni-shop-theme-preview preview-' + item.id + '" aria-hidden="true"></span>'
       : "";
-    return '<article class="cosmetic-card omni-shop-cosmetic ' + (owned ? "owned" : "locked") + '" style="--shop-card-index:' + index + '">' +
+    return '<article class="cosmetic-card omni-shop-cosmetic ' + (owned ? "owned" : "locked") + '" data-omni-shop-category="' + echapperHTMLOMNI(categorie) + '" data-omni-shop-item-id="' + echapperHTMLOMNI(item.id) + '" style="--shop-card-index:' + index + '">' +
       themePreview +
       '<span class="omni-shop-item-icon" aria-hidden="true">' + echapperHTMLOMNI(icon) + '</span>' +
       '<span class="omni-shop-rarity">' + echapperHTMLOMNI(item.rarity || "OBJET COSMÉTIQUE") + '</span>' +
