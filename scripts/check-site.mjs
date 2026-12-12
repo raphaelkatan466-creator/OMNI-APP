@@ -347,6 +347,10 @@ assert.ok(
   "La recherche doit ignorer les accents pour retrouver Mot Mystère."
 );
 assert.ok(
+  globalSearchApi.searchCatalog("Mot-Mystère").some(item => item.id === "word"),
+  "La recherche doit normaliser la ponctuation et les accents."
+);
+assert.ok(
   globalSearchApi.searchCatalog("sauvegarde cloud").some(item => item.id === "account"),
   "La recherche doit retrouver les raccourcis de compte et de sauvegarde."
 );
