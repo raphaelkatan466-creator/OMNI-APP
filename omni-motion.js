@@ -124,7 +124,8 @@
       ".omni-profile-level-panel", ".omni-profile-level-home", ".omni-profile-level-points",
       ".omni-arcade-guide", ".omni-wheel-machine-card", ".omni-wheel-rewards-card",
       ".omni-wheel-premium-card", ".omni-subpage-banner", ".omni-points-balance-card",
-      ".omni-codex-stats article"
+      ".omni-codex-stats article", ".omni-platformer-stat",
+      ".omni-platformer-canvas-wrap", ".omni-platformer-controls button"
     ].join(",");
     const items = [];
     if (root.matches && root.matches(selector)) items.push(root);
