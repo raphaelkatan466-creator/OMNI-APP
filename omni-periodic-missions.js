@@ -88,13 +88,14 @@
       const previous=normalizePeriod(source.currentMonth,source.currentMonth.id,"month");
       if(periodHasActivity(previous))monthlyHistory=normalizeHistory([...monthlyHistory,previous],"month");
     }
-    return {
-      version:1,
-      currentWeek:normalizePeriod(source.currentWeek,currentWeekId,"week"),
-      currentMonth:normalizePeriod(source.currentMonth,currentMonthId,"month"),
-      weeklyHistory,
-      monthlyHistory
-    };
+    const currentWeek=normalizePeriod(source.currentWeek,currentWeekId,"week");
+    const currentMonth=normalizePeriod(source.currentMonth,currentMonthId,"month");
+    const fallbackLifetimeBadges=[...weeklyHistory,...monthlyHistory,currentWeek,currentMonth]
+      .reduce((total,period)=>total+period.unlocked.length,0);
+    const lifetimeBadges=source.lifetimeBadges===undefined
+      ? Math.min(1000000,fallbackLifetimeBadges)
+      : safeCount(source.lifetimeBadges,1000000);
+    return {version:1,currentWeek,currentMonth,weeklyHistory,monthlyHistory,lifetimeBadges};
   }
   function getGoalProgress(goal, period) {
     if(!goal||!period)return 0;
@@ -140,6 +141,7 @@
         }
       });
     }
+    if(newlyUnlocked.length)store.lifetimeBadges=Math.min(1000000,safeCount(store.lifetimeBadges)+newlyUnlocked.length);
     if(!safeWrite()){
       store=JSON.parse(before);
       setStatus("Les missions ne peuvent pas être enregistrées sur cet appareil. Tes jeux et tes Points OMNI restent inchangés.");
@@ -148,6 +150,11 @@
     }
     render();
     newlyUnlocked.forEach(item=>{
+      if(typeof window.CustomEvent==="function") {
+        document.dispatchEvent(new window.CustomEvent("omni:mission-badge-unlocked",{
+          detail:{kind:item.kind,goalId:item.goal.id,badge:item.goal.badge,periodId:item.periodId}
+        }));
+      }
       notifyBadge(item.kind,item.goal,item.periodId);
       const card=document.querySelector('[data-period="'+item.kind+'"][data-goal="'+item.goal.id+'"]');
       const motion=window.OMNI_MOTION_API;

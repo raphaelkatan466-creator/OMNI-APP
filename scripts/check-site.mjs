@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-universe-map.css", "omni-universe-map.js", "omni-notifications.css", "omni-notifications.js", "omni-arcade-statistics.css", "omni-arcade-statistics.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-universe-map.css", "omni-universe-map.js", "omni-notifications.css", "omni-notifications.js", "omni-periodic-missions.css", "omni-periodic-missions.js", "omni-profile-levels.css", "omni-profile-levels.js", "omni-arcade-statistics.css", "omni-arcade-statistics.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -1285,3 +1285,49 @@ for (const selector of [".omni-subpage-icon",".omni-game-icon",".omni-notificati
 assert.ok(omniMotionCoverageCss.includes("@keyframes omniLoadingSweep") && omniMotionCoverageCss.includes("@keyframes omniLoadingDots"), "Les animations de chargement doivent être disponibles.");
 assert.ok(omniMotionCoverageCss.includes("@media (prefers-reduced-motion: reduce)") && omniMotionCoverageCss.includes("body.omni-reduce-motion"), "Les animations doivent respecter les préférences système et manuelles.");
 console.log("OMNI-APP : moteur d’animations étendu, focus clavier, récompenses, erreurs et réduction du mouvement vérifiés.");
+
+
+// NIVEAUX DE PROFIL — XP décorative basée sur trophées et badges locaux.
+assert.ok(html.includes('href="./omni-profile-levels.css"') && html.includes('<script src="omni-profile-levels.js"></script>'), "Le module de niveaux doit être chargé.");
+const profileLevelsJs = readFileSync("omni-profile-levels.js", "utf8");
+const profileLevelsCss = readFileSync("omni-profile-levels.css", "utf8");
+assert.ok(!profileLevelsJs.includes("omniPoints") && !profileLevelsJs.includes("acheterCosmetique") && !profileLevelsJs.includes("state.pizzas"), "Les niveaux ne doivent pas toucher à l'économie ou aux achats.");
+const levelsSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+runInNewContext(profileLevelsJs, levelsSandbox);
+const levelsApi = levelsSandbox.window.OMNI_PROFILE_LEVELS_API;
+assert.ok(levelsApi && levelsApi.version === 1);
+assert.equal(levelsApi.xpPerTrophy, 100);
+assert.equal(levelsApi.xpPerBadge, 75);
+assert.deepEqual(JSON.parse(JSON.stringify(levelsApi.calculateLevel(0,0))), {
+  xp:0,trophies:0,badges:0,level:1,name:"Étincelle",icon:"✨",
+  nextLevel:2,nextName:"Curieux",progress:0,progressValue:0,progressNeeded:150,xpToNext:150,maxLevel:false
+});
+const secondProfileLevel=levelsApi.calculateLevel(2,0);
+assert.equal(secondProfileLevel.xp,200);
+assert.equal(secondProfileLevel.level,2);
+assert.equal(secondProfileLevel.progress,25);
+assert.equal(levelsApi.calculateLevel(0,2).level,2);
+assert.equal(levelsApi.calculateLevel(20,40).level,12);
+assert.equal(levelsApi.calculateLevel(20,40).maxLevel,true);
+assert.equal(levelsApi.calculateLevel(-10,1.5).xp,0);
+assert.ok(profileLevelsCss.includes(".omni-profile-level-track") && profileLevelsCss.includes("@media(max-width:520px)"));
+assert.ok(profileLevelsJs.includes("omni_achievements_unlocked_v1") && profileLevelsJs.includes("omni_periodic_missions_v1"));
+const periodicLevelTestSource=readFileSync("omni-periodic-missions.js","utf8");
+const periodicLevelTestSandbox={window:{},document:{readyState:"loading",addEventListener(){}}};
+runInNewContext(periodicLevelTestSource,periodicLevelTestSandbox);
+const periodicLevelApi=periodicLevelTestSandbox.window.OMNI_PERIODIC_MISSIONS_API;
+assert.ok(periodicLevelApi && periodicLevelApi.version===1);
+assert.ok(periodicLevelTestSource.includes("lifetimeBadges") && periodicLevelTestSource.includes('omni:mission-badge-unlocked'));
+const periodicWithLifetime=periodicLevelApi.normalizeStore({
+  currentWeek:{id:"2026-12-07",games:[],pages:[],pizzaClicks:0,contracts:0,unlocked:["arcade","pizza"]},
+  currentMonth:{id:"2026-12",games:[],pages:[],pizzaClicks:0,contracts:0,unlocked:["explore"]},
+  weeklyHistory:[],monthlyHistory:[],lifetimeBadges:12
+},new Date(2026,11,12,12));
+assert.equal(periodicWithLifetime.lifetimeBadges,12);
+const oldPeriodicWithoutLifetime=periodicLevelApi.normalizeStore({
+  currentWeek:{id:"2026-12-07",games:[],pages:[],pizzaClicks:0,contracts:0,unlocked:["arcade"]},
+  currentMonth:{id:"2026-12",games:[],pages:[],pizzaClicks:0,contracts:0,unlocked:["explore"]},
+  weeklyHistory:[],monthlyHistory:[]
+},new Date(2026,11,12,12));
+assert.equal(oldPeriodicWithoutLifetime.lifetimeBadges,2,"Les anciens badges doivent être comptés lors de la migration.");
+console.log("OMNI-APP : niveaux de profil, XP décorative, badges cumulatifs et progression locale vérifiés.");

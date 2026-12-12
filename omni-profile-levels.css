@@ -1,0 +1,23 @@
+.omni-profile-level-panel{display:grid;gap:14px;margin:18px 0;padding:clamp(16px,3vw,22px);border:1px solid rgba(56,189,248,.26);border-radius:18px;background:radial-gradient(circle at 90% 0,rgba(168,85,247,.16),transparent 38%),linear-gradient(145deg,rgba(12,27,48,.96),rgba(12,18,37,.96));box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.omni-profile-level-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.omni-profile-level-intro h3{margin:4px 0 0;color:#f8fafc;font-size:1.08rem}
+.omni-profile-level-identity{display:flex;align-items:center;gap:9px}
+.omni-profile-level-icon{display:grid;flex:0 0 42px;width:42px;height:42px;place-items:center;border:1px solid rgba(250,204,21,.32);border-radius:13px;background:rgba(120,83,13,.18);font-size:1.35rem}
+.omni-profile-level-titles{display:grid;gap:3px;text-align:right}
+.omni-profile-level-name{color:#fde68a;font-size:.95rem}
+.omni-profile-level-number{color:#b4c6dc;font-size:.75rem}
+.omni-profile-level-xp-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.omni-profile-level-xp{color:#f8fafc;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.omni-profile-level-next{color:#aabbd0;font-size:.78rem}
+.omni-profile-level-track{height:10px;overflow:hidden;border-radius:999px;background:rgba(148,163,184,.2)}
+.omni-profile-level-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#22d3ee,#a78bfa,#fbbf24);transition:width .75s cubic-bezier(.2,.8,.2,1)}
+.omni-profile-level-breakdown{display:flex;flex-wrap:wrap;gap:8px 18px;color:#b8c8db;font-size:.78rem}
+.omni-profile-level-note{margin:0;color:#94a9c1;font-size:.75rem;line-height:1.45}
+body.omni-light-mode .omni-profile-level-panel{border-color:#d6e0ec;background:#fff;color:#20344d;box-shadow:0 8px 22px rgba(35,55,80,.08)}
+body.omni-light-mode .omni-profile-level-intro h3,body.omni-light-mode .omni-profile-level-xp{color:#172a43}
+body.omni-light-mode .omni-profile-level-number,body.omni-light-mode .omni-profile-level-next,body.omni-light-mode .omni-profile-level-breakdown,body.omni-light-mode .omni-profile-level-note{color:#4b617a}
+body.omni-high-contrast .omni-profile-level-panel{border-color:#fff;background:#000}
+body.omni-high-contrast .omni-profile-level-next,body.omni-high-contrast .omni-profile-level-breakdown,body.omni-high-contrast .omni-profile-level-note{color:#fff}
+@media(max-width:520px){.omni-profile-level-heading{align-items:flex-start;flex-direction:column}.omni-profile-level-titles{text-align:left}}
+@media(prefers-reduced-motion:reduce){.omni-profile-level-track span{transition:none}}
+body.omni-reduce-motion .omni-profile-level-track span{transition:none}
