@@ -1137,7 +1137,7 @@ console.log("OMNI-APP : carte Univers OMNI, exploration locale et liens de desti
 assert.ok(html.includes('id="page-notifications"') && html.includes('id="btn-notifications"') && html.includes('id="omni-notifications-button"'), "Le centre de notifications doit être accessible dans la navigation et par le bouton cloche.");
 assert.ok(html.includes('href="./omni-notifications.css"') && html.includes('<script src="omni-notifications.js"></script>'), "Le module de notifications doit être chargé.");
 for (const id of [
-  "omni-notifications-badge","omni-notifications-filter","omni-notifications-list",
+  "omni-notifications-badge","omni-notifications-filter","omni-local-notifications-list",
   "omni-notifications-mark-all","omni-notifications-clear","omni-notifications-status",
   "omni-notifications-pref-achievement","omni-notifications-pref-reward",
   "omni-notifications-pref-shop","omni-notifications-pref-event","omni-notifications-pref-system"
