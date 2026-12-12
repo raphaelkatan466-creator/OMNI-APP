@@ -213,6 +213,6 @@ assert.ok(js.includes('format: OMNI_BACKUP_FORMAT') && js.includes('version: OMN
 assert.ok(js.includes("fichier.size > 12 * 1024 * 1024") && js.includes("sauvegarde.profileGallery.length > 6"), "Les limites de taille et de galerie des sauvegardes ne sont pas vérifiées.");
 assert.ok(js.includes("function restaurerAvantImportOMNI()") && js.includes("actualiserBoutonRestaurationOMNI"), "L’annulation du dernier import est absente.");
 assert.ok(html.includes('id="omni-backup-file"') && html.includes('id="omni-backup-status"') && html.includes('id="omni-backup-undo-btn"'), "Le panneau de sauvegarde et ses contrôles sont incomplets.");
-assert.ok(html.includes("ne sont pas encore activées") && html.includes("Exporter tes pizzas"), "L’interface ne précise pas que la sauvegarde multi-appareils n’est pas encore active.");
+assert.ok(html.includes("ne sont pas encore activées") && html.includes("Exporte tes pizzas"), "L’interface ne précise pas que la sauvegarde multi-appareils n’est pas encore active.");
 
 console.log("OMNI-APP : contrôles statiques réussis (modules existants, missions, communauté, présence, roue 2.0, interactions globales, audio, thèmes, accessibilité et SEO).");
