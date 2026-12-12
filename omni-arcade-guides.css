@@ -1,0 +1,37 @@
+#page-arcade .omni-arcade-guide {
+  margin: 12px 0 16px;
+  padding: 11px 14px;
+  border: 1px solid rgba(125, 211, 252, .28);
+  border-radius: 12px;
+  background: rgba(8, 24, 42, .72);
+  color: #e2e8f0;
+}
+#page-arcade .omni-arcade-guide summary {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  color: #7dd3fc;
+  font-weight: 800;
+  cursor: pointer;
+}
+#page-arcade .omni-arcade-guide summary:focus-visible {
+  outline: 3px solid #fde047;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+#page-arcade .omni-arcade-guide p {
+  margin: 10px 0 0;
+  color: #dbeafe;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+#page-arcade .omni-arcade-guide p strong {
+  color: #7dd3fc;
+  letter-spacing: .04em;
+}
+body.omni-high-contrast #page-arcade .omni-arcade-guide,
+body.omni-high-contrast .omni-accessibility-panel {
+  border-color: #fff;
+  background: #000;
+  color: #fff;
+}
