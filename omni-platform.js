@@ -54,6 +54,7 @@
     }
   }
   const photoBucket = "omni-profile-photos";
+  const googleOAuthEnabled = Boolean(config.oauthProviders && config.oauthProviders.google === true);
   let supabase = null;
   let session = null;
   let authMode = "signup";
@@ -189,6 +190,46 @@
     const result = await supabase.storage.from(photoBucket).download(path);
     if (result.error) throw result.error;
     return blobToDataUrl(result.data);
+  }
+
+  function configureOAuthButtons() {
+    const button = $("omni-auth-google-btn");
+    const note = $("omni-auth-google-note");
+    if (button) {
+      button.disabled = !googleOAuthEnabled;
+      button.setAttribute("aria-disabled", String(!googleOAuthEnabled));
+      button.textContent = googleOAuthEnabled ? "Continuer avec Google" : "Google • activation requise";
+      button.title = googleOAuthEnabled
+        ? "Ouvrir la connexion Google sécurisée"
+        : "Un responsable doit d’abord activer Google dans Supabase Auth.";
+    }
+    if (note) {
+      note.textContent = googleOAuthEnabled
+        ? "La connexion Google est activée. Ton compte OMNI utilisera toujours son pseudonyme et sa sauvegarde propres."
+        : "Connexion Google prête côté site, mais désactivée jusqu’à la configuration OAuth dans Supabase par un responsable.";
+    }
+  }
+
+  async function signInWithGoogle() {
+    if (!supabase) {
+      setAccountStatus("Le service de compte OMNI n’est pas encore disponible.", true);
+      return;
+    }
+    if (!googleOAuthEnabled) {
+      setAccountStatus("Google n’est pas encore activé dans Supabase. Aucun compte n’a été modifié.", true);
+      return;
+    }
+    setAccountStatus("Redirection sécurisée vers Google…");
+    const result = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin + window.location.pathname,
+        queryParams: { prompt: "select_account" }
+      }
+    });
+    if (result.error) {
+      setAccountStatus("Connexion Google impossible : " + formatError(result.error, "vérifie la configuration OAuth et l’URL de retour"), true);
+    }
   }
 
   function setAuthMode(mode) {
@@ -1379,6 +1420,7 @@
   }
 
   function bindEvents() {
+    $("omni-auth-google-btn")?.addEventListener("click", signInWithGoogle);
     $("omni-auth-mode-signup")?.addEventListener("click", () => setAuthMode("signup"));
     $("omni-auth-mode-login")?.addEventListener("click", () => setAuthMode("login"));
     $("omni-auth-form")?.addEventListener("submit", submitAuthForm);
@@ -1451,6 +1493,7 @@
 
   async function initialize() {
     bindEvents();
+    configureOAuthButtons();
     setAuthMode("signup");
     if (!validConfig) {
       show($("omni-account-connection"), true);
