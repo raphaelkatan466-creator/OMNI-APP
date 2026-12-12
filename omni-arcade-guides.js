@@ -20,6 +20,12 @@
       controls: "Sélectionne deux cartes pour les retourner et comparer leurs symboles.",
       tip: "Essaie de retenir la position des cartes déjà révélées."
     },
+    "memory-pro": {
+      title: "Memory Galaxy",
+      goal: "Retrouve toutes les paires de symboles cosmiques sur un plateau 4×4 ou 6×6.",
+      controls: "Retourne deux cartes à la fois. Les paires restent visibles ; les deux cartes différentes se referment après un court instant.",
+      tip: "Observe les cartes déjà révélées et commence par mémoriser les symboles proches des bords."
+    },
     reflex: {
       title: "Réflexe Néon",
       goal: "Réagis au signal du jeu et essaie d’améliorer ton meilleur temps.",
