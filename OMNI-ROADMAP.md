@@ -80,7 +80,7 @@ Après développement :
 - [ ] Ajouter les défis et événements en cours.
 - [ ] Ajouter les récompenses disponibles.
 - [ ] Ajouter des raccourcis personnalisables.
-- [ ] Ajouter une recherche générale.
+- [x] Ajouter une recherche générale locale couvrant les pages, raccourcis et onze mini-jeux, avec navigation clavier et recherche sans service externe.
 - [ ] Ajouter un historique des pages visitées.
 - [ ] Améliorer la navigation mobile et les menus.
 - [ ] Uniformiser le comportement du bouton retour et des changements d'onglet.
