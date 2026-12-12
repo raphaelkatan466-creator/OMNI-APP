@@ -19,6 +19,7 @@
     { type: "page", id: "wheel", tab: "wheel", title: "Roue OMNI", icon: "🎡", description: "Roue de récompenses virtuelles.", keywords: "roue récompense tourner" },
     { type: "page", id: "points", tab: "points", title: "Points OMNI", icon: "⭐", description: "Solde, gains, dépenses et historique des opérations.", keywords: "points solde gain dépense transaction historique économie récompense" },
     { type: "page", id: "universe", tab: "universe", title: "Univers OMNI", icon: "🌌", description: "Carte interactive, mondes et lieux à explorer.", keywords: "univers carte monde exploration musée zones aventures espace" },
+    { type: "page", id: "notifications", tab: "notifications", title: "Notifications", icon: "🔔", description: "Trophées, récompenses, achats et historique local.", keywords: "notifications alertes non lues trophées récompenses boutique historique" },
     { type: "anchor", id: "account", tab: "home", anchor: "omni-account-title", title: "Mon compte OMNI", icon: "☁️", description: "Connexion et sauvegarde multi-appareils.", keywords: "compte connexion google email cloud" },
     { type: "anchor", id: "backup", tab: "home", anchor: "omni-backup-title", title: "Sauvegarde et récupération", icon: "💾", description: "Exporter ou restaurer ta progression locale.", keywords: "export import sauvegarde restaurer fichier" },
     { type: "anchor", id: "trophies", tab: "home", anchor: "omni-achievements-title", title: "Salle des trophées", icon: "🏆", description: "Succès, badges et progression.", keywords: "succès trophées badges réussite" },
