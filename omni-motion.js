@@ -1,8 +1,10 @@
 (() => {
   "use strict";
   const STYLES = Object.freeze(["soft","dynamic","cinematic"]);
-  const EFFECTS = Object.freeze(["page","reveal","hover","tap","pop","pulse","glow","shake","float","shimmer","reward","sparkle","confetti","unlock"]);
+  const EFFECTS = Object.freeze(["page","reveal","hover","tap","pop","pulse","glow","shake","float","shimmer","reward","sparkle","confetti","unlock","ripple","slide","flip","bounce","wave","orbit","streak","success","levelup","zoom"]);
   const PARTICLES = Object.freeze(["✦","✧","✺","◆","•","✷","✹","❖"]);
+  const PARTICLE_KINDS = Object.freeze(["sparkle","confetti","streak","unlock"]);
+  const rippleTimers = new WeakMap();
   const DURATION = Object.freeze({
     soft: Object.freeze({ page: 420, tap: 220, reward: 780 }),
     dynamic: Object.freeze({ page: 560, tap: 260, reward: 1050 }),
@@ -20,6 +22,9 @@
   }
   function isMotionReduced(manualPreference, systemPreference) {
     return manualPreference === true || systemPreference === true;
+  }
+  function normalizeParticleKind(value) {
+    return PARTICLE_KINDS.includes(value) ? value : "sparkle";
   }
   function isReduced() {
     const manual = Boolean(document.body && document.body.classList && document.body.classList.contains("omni-reduce-motion"));
@@ -45,15 +50,11 @@
     if (effect === "page") return DURATION[chosen].page;
     if (["reward","sparkle","confetti","unlock"].includes(effect)) return DURATION[chosen].reward;
     const durations = {
-      tap: 220,
-      hover: 440,
-      pop: 540,
-      pulse: 760,
-      glow: 760,
-      shake: 440,
-      float: 3800,
-      shimmer: 1250,
-      reveal: 620
+      tap: 240, hover: 460, pop: 560, pulse: 820, glow: 820,
+      shake: 460, float: 3800, shimmer: 1350, reveal: 680,
+      ripple: 720, slide: 620, flip: 760, bounce: 680,
+      wave: 980, orbit: 860, streak: 1350, success: 920,
+      levelup: 1380, zoom: 620
     };
     return durations[effect] || DURATION[chosen].tap;
   }
@@ -74,11 +75,12 @@
     const host = target && target.appendChild ? target : document.body;
     if (!host || isReduced()) return 0;
     const style = getStyle();
+    const safeKind = normalizeParticleKind(kind);
     const count = style === "cinematic" ? 16 : style === "soft" ? 7 : 11;
     const fragment = document.createDocumentFragment();
     for (let index = 0; index < count; index++) {
       const particle = document.createElement("span");
-      particle.className = "omni-motion-particle omni-motion-particle-" + kind;
+      particle.className = "omni-motion-particle omni-motion-particle-" + safeKind;
       particle.setAttribute("aria-hidden", "true");
       particle.textContent = PARTICLES[index % PARTICLES.length];
       const angle = (Math.PI * 2 * index) / count;
@@ -106,14 +108,33 @@
     if (!node || !node.classList || node.dataset.omniMotionDecorated === "true") return;
     node.dataset.omniMotionDecorated = "true";
     node.classList.add("omni-motion-reveal");
-    if (intersectionObserver) intersectionObserver.observe(node);
+    if (isReduced()) node.classList.add("is-in-view");
+    else if (intersectionObserver) intersectionObserver.observe(node);
     else node.classList.add("is-in-view");
   }
   function decorate(root) {
     if (!root || !root.querySelectorAll) return;
-    const selector = ".omni-feature-card,.omni-home-dashboard-card,.omni-game-card,.omni-shop-cosmetic,.omni-outfit-card,.omni-purchase-history-entry,.omni-points-ledger-stat,.omni-points-transaction,.omni-logic-cell,.omni-universe-zone,.omni-codex-card,.omni-achievement-card,.omni-arcade-stat-card,.omni-arcade-stat-summary-card";
-    if (root.matches && root.matches(selector)) revealElement(root);
-    root.querySelectorAll(selector).forEach(revealElement);
+    const selector = [
+      ".omni-feature-card", ".omni-home-dashboard-card", ".omni-game-card",
+      ".omni-shop-cosmetic", ".omni-outfit-card", ".omni-purchase-history-entry",
+      ".omni-points-ledger-stat", ".omni-points-transaction", ".omni-logic-cell",
+      ".omni-universe-zone", ".omni-codex-card", ".omni-achievement-card",
+      ".omni-arcade-stat-card", ".omni-arcade-stat-summary-card",
+      ".omni-periodic-goal", ".omni-periodic-history-card", ".omni-notification-card",
+      ".omni-profile-level-panel", ".omni-profile-level-home", ".omni-profile-level-points",
+      ".omni-arcade-guide", ".omni-wheel-machine-card", ".omni-wheel-rewards-card",
+      ".omni-wheel-premium-card", ".omni-subpage-banner", ".omni-points-balance-card",
+      ".omni-codex-stats article"
+    ].join(",");
+    const items = [];
+    if (root.matches && root.matches(selector)) items.push(root);
+    root.querySelectorAll(selector).forEach(node => items.push(node));
+    items.forEach((node,index) => {
+      if (node.style && typeof node.style.setProperty === "function") {
+        node.style.setProperty("--omni-motion-stagger", Math.min(index,7) * 48 + "ms");
+      }
+      revealElement(node);
+    });
   }
   function animateActivePage(page) {
     if (!page || isReduced()) return;
@@ -185,11 +206,40 @@
     watchDynamicContent();
   }
   function installInteractionHooks() {
+    function createRipple(event, button) {
+      if (!button || button.disabled || isReduced()) return;
+      const rect = button.getBoundingClientRect();
+      const x = Number.isFinite(event.clientX) && event.clientX !== 0 ? event.clientX - rect.left : rect.width / 2;
+      const y = Number.isFinite(event.clientY) && event.clientY !== 0 ? event.clientY - rect.top : rect.height / 2;
+      button.style.setProperty("--omni-ripple-x", Math.round(x) + "px");
+      button.style.setProperty("--omni-ripple-y", Math.round(y) + "px");
+      button.classList.remove("omni-motion-ripple-host");
+      void button.offsetWidth;
+      button.classList.add("omni-motion-ripple-host");
+      const previousTimer = rippleTimers.get(button);
+      if (previousTimer) window.clearTimeout(previousTimer);
+      const timer = window.setTimeout(() => {
+        button.classList.remove("omni-motion-ripple-host");
+        rippleTimers.delete(button);
+      }, 760);
+      rippleTimers.set(button, timer);
+    }
+
+    document.addEventListener("pointerdown", event => {
+      const button = event.target && event.target.closest
+        ? event.target.closest("button,.btn,.music-btn,.menu-btn,.omni-home-dashboard-shortcut,.omni-home-dashboard-chip")
+        : null;
+      if (button) createRipple(event, button);
+    }, { capture: true, passive: true });
+
     document.addEventListener("click", event => {
       const button = event.target && event.target.closest
         ? event.target.closest("button,.btn,.music-btn,.menu-btn,.omni-home-dashboard-shortcut,.omni-home-dashboard-chip")
         : null;
-      if (button && !button.disabled) play("tap", button);
+      if (button && !button.disabled) {
+        play("tap", button);
+        if (event.detail === 0) createRipple({ clientX: 0, clientY: 0 }, button);
+      }
     }, true);
     document.addEventListener("pointerover", event => {
       const card = event.target && event.target.closest
@@ -204,9 +254,41 @@
         : null;
       if (control && !control.disabled) play("glow", control);
     });
-    document.addEventListener("omni:achievement-unlocked", () => {
+    document.addEventListener("omni:achievement-unlocked", event => {
       const toast = document.getElementById("omni-achievement-toast");
-      play("reward", toast || document.getElementById("page-home"));
+      const panel = document.getElementById("omni-achievements-panel") || document.getElementById("page-home");
+      play("reward", toast || panel);
+      if (!isReduced()) emitParticles(toast || panel, "unlock");
+    });
+    document.addEventListener("omni:mission-badge-unlocked", () => {
+      const target = document.getElementById("omni-profile-level-panel") ||
+        document.getElementById("omni-periodic-missions") || document.getElementById("page-home");
+      play("levelup", target);
+      if (!isReduced()) emitParticles(target, "unlock");
+    });
+    document.addEventListener("omni:profile-level-up", event => {
+      const detail = event && event.detail || {};
+      const target = typeof detail.targetId === "string" ? document.getElementById(detail.targetId.slice(0, 80)) : document.getElementById("omni-profile-level-panel");
+      play("levelup", target || document.getElementById("page-home"));
+      if (!isReduced()) emitParticles(target || document.getElementById("page-home"), "unlock");
+    });
+    document.addEventListener("omni:game-win", event => {
+      const detail = event && event.detail || {};
+      const target = typeof detail.targetId === "string" ? document.getElementById(detail.targetId.slice(0, 80)) : document.querySelector(".omni-game-panel.active") || document.getElementById("page-arcade");
+      play("confetti", target);
+    });
+    document.addEventListener("omni:card-revealed", event => {
+      const detail = event && event.detail || {};
+      const target = typeof detail.targetId === "string" ? document.getElementById(detail.targetId.slice(0, 80)) : document.querySelector(".omni-card-grid");
+      play("flip", target);
+    });
+    document.addEventListener("omni:notification-added", () => {
+      play("pop", document.getElementById("omni-notifications-button") || document.getElementById("omni-notifications-badge"));
+    });
+    document.addEventListener("omni:cosmetic-equipped", event => {
+      const detail = event && event.detail || {};
+      const target = typeof detail.targetId === "string" ? document.getElementById(detail.targetId.slice(0, 80)) : document.getElementById("shop-feedback");
+      play("shimmer", target);
     });
     document.addEventListener("omni:points-transaction", event => {
       const detail = event && event.detail || {};
@@ -241,6 +323,39 @@
       };
       wrappedSave.__omniMotionWrapped = true;
       window.sauvegarderDonnees = wrappedSave;
+    }
+
+    const originalOpenGame = window.ouvrirMiniJeu;
+    if (typeof originalOpenGame === "function" && !originalOpenGame.__omniMotionWrapped) {
+      const wrappedOpenGame = function (id) {
+        const result = originalOpenGame.apply(this, arguments);
+        const normalized = String(id || "").toLowerCase();
+        if (/^[a-z0-9-]{1,40}$/.test(normalized)) {
+          const panel = document.getElementById("omni-game-" + normalized);
+          if (panel) {
+            play("pop", panel);
+            decorate(panel);
+          }
+        }
+        return result;
+      };
+      wrappedOpenGame.__omniMotionWrapped = true;
+      window.ouvrirMiniJeu = wrappedOpenGame;
+    }
+
+    const originalEquip = window.equiperCosmetique;
+    if (typeof originalEquip === "function" && !originalEquip.__omniMotionWrapped) {
+      const wrappedEquip = function (category, id) {
+        const result = originalEquip.apply(this, arguments);
+        if (result === true) {
+          const cards = [...document.querySelectorAll("#page-shop .omni-shop-cosmetic")];
+          const card = cards.find(node => node.dataset.omniShopCategory === category && node.dataset.omniShopItemId === id);
+          play("shimmer", card || document.getElementById("shop-feedback"));
+        }
+        return result;
+      };
+      wrappedEquip.__omniMotionWrapped = true;
+      window.equiperCosmetique = wrappedEquip;
     }
 
     const originalPurchase = window.acheterCosmetique;
@@ -282,11 +397,13 @@
   }
 
   window.OMNI_MOTION_API = Object.freeze({
-    version: 1,
+    version: 2,
     styles: STYLES,
     effects: EFFECTS,
+    particleKinds: PARTICLE_KINDS,
     normalizeStyle,
     normalizeEffect,
+    normalizeParticleKind,
     effectDuration,
     isMotionReduced,
     play,
