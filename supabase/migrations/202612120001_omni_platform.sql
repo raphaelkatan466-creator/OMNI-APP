@@ -286,7 +286,7 @@ create table if not exists public.omni_notifications (
 
 create or replace function private.omni_guard_notification_update()
 returns trigger language plpgsql set search_path = ''
-as $
+as $$
 begin
   if (new.id,new.user_id,new.kind,new.title,new.body,new.reference_id,new.created_at)
      is distinct from
@@ -298,7 +298,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 revoke all on function private.omni_guard_notification_update() from public,anon,authenticated;
 drop trigger if exists omni_notification_update_guard on public.omni_notifications;
 create trigger omni_notification_update_guard
@@ -425,7 +425,7 @@ create table if not exists public.omni_friend_requests (
 
 create or replace function private.omni_guard_friend_request_update()
 returns trigger language plpgsql set search_path = ''
-as $
+as $$
 begin
   if new.id is distinct from old.id
     or new.requester_id is distinct from old.requester_id
@@ -439,7 +439,7 @@ begin
   new.updated_at := now();
   return new;
 end;
-$;
+$$;
 revoke all on function private.omni_guard_friend_request_update() from public,anon,authenticated;
 drop trigger if exists omni_friend_request_update_guard on public.omni_friend_requests;
 create trigger omni_friend_request_update_guard
@@ -552,7 +552,7 @@ create table if not exists public.omni_friend_challenges (
 
 create or replace function private.omni_guard_friend_challenge_update()
 returns trigger language plpgsql set search_path = ''
-as $
+as $$
 begin
   if new.id is distinct from old.id
     or new.creator_id is distinct from old.creator_id
@@ -569,7 +569,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 revoke all on function private.omni_guard_friend_challenge_update() from public,anon,authenticated;
 drop trigger if exists omni_friend_challenge_update_guard on public.omni_friend_challenges;
 create trigger omni_friend_challenge_update_guard
