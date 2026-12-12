@@ -1,0 +1,27 @@
+name: Validate OMNI-APP
+
+on:
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Syntax and regression checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        run: node --check script.js && node --check omni-platform.js && node --check omni-enhancements.js && node --check omni-world-themes.js && node --check omni-presence-config.js && node --check omni-live-presence.js
+
+      - name: Run static site and economy regression checks
+        run: node scripts/check-site.mjs
