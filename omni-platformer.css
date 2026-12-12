@@ -1,0 +1,24 @@
+.omni-platformer-panel{display:grid;gap:14px;padding:clamp(14px,2.4vw,22px);border:1px solid rgba(56,189,248,.26);border-radius:18px;background:linear-gradient(145deg,rgba(8,24,44,.96),rgba(17,18,44,.95))}
+.omni-platformer-panel h3{margin:0;color:#e0f2fe}
+.omni-platformer-intro,.omni-platformer-note{margin:0;color:#cbd5e1;font-size:.9rem;line-height:1.55}
+.omni-platformer-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.omni-platformer-stat{display:grid;gap:4px;padding:11px 9px;border:1px solid rgba(125,211,252,.18);border-radius:11px;background:rgba(15,23,42,.72);text-align:center}
+.omni-platformer-stat span{color:#9fb4ca;font-size:.68rem;font-weight:850;letter-spacing:.07em}
+.omni-platformer-stat strong{color:#f8fafc;font-size:1rem;font-variant-numeric:tabular-nums}
+.omni-platformer-canvas-wrap{overflow:hidden;border:1px solid rgba(125,211,252,.3);border-radius:14px;background:#081426;box-shadow:0 12px 30px rgba(0,0,0,.24)}
+#omni-platformer-canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:pan-y}
+.omni-platformer-status{min-height:2.4em;margin:0;color:#bae6fd;font-size:.92rem;font-weight:750;line-height:1.5}
+.omni-platformer-control-area{display:grid;justify-items:center;gap:9px}
+.omni-platformer-controls{display:grid;grid-template-columns:repeat(3,minmax(54px,72px));grid-template-areas:". jump ." "left . right";gap:9px}
+.omni-platformer-controls button{display:grid;place-items:center;min-height:52px;border:1px solid rgba(125,211,252,.48);border-radius:13px;background:linear-gradient(145deg,rgba(14,116,144,.34),rgba(49,46,129,.32));color:#f0f9ff;font-size:1.35rem;font-weight:900;touch-action:none;user-select:none;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.22);transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+.omni-platformer-controls button:active{transform:translateY(2px) scale(.96);filter:brightness(1.2)}
+.omni-platformer-controls button:focus-visible{outline:3px solid #fde68a;outline-offset:3px}
+#omni-platformer-left{grid-area:left}
+#omni-platformer-right{grid-area:right}
+#omni-platformer-jump{grid-area:jump}
+.omni-platformer-actions{display:flex;flex-wrap:wrap;gap:9px}
+.omni-platformer-actions button{min-height:42px}
+body.omni-high-contrast .omni-platformer-panel{border-color:#fff;background:#000}
+body.omni-high-contrast .omni-platformer-intro,body.omni-high-contrast .omni-platformer-note,body.omni-high-contrast .omni-platformer-status{color:#fff}
+@media(max-width:600px){.omni-platformer-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.omni-platformer-controls{grid-template-columns:repeat(3,minmax(64px,82px));gap:12px}.omni-platformer-controls button{min-height:60px;font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){.omni-platformer-controls button{transition:none!important}}
