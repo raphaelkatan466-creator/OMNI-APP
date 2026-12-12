@@ -72,6 +72,7 @@
     board.replaceChildren();
     attempts.forEach((attempt, index) => {
       const row = document.createElement("div");
+      row.id = "omni-word-row-" + (index + 1);
       row.className = "omni-word-row";
       row.setAttribute("aria-label", "Essai " + (index + 1) + " : " + attempt.word);
       attempt.result.forEach(item => row.append(createTile(item.letter, item.status)));
@@ -107,6 +108,16 @@
     if (resetButton) resetButton.hidden = false;
     saveStats();
     updateStats();
+    if (typeof window.CustomEvent === "function") {
+      document.dispatchEvent(new window.CustomEvent("omni:game-complete", {
+        detail: { targetId: "omni-game-word", gameId: "word", won, score: attempts.length, maxScore: 6 }
+      }));
+      if (won) {
+        document.dispatchEvent(new window.CustomEvent("omni:game-win", {
+          detail: { targetId: "omni-game-word", gameId: "word", score: attempts.length, maxScore: 6 }
+        }));
+      }
+    }
   }
   function submitGuess(event) {
     if (event) event.preventDefault();
@@ -117,6 +128,11 @@
     if (attempts.some(item => item.word === guess)) { setStatus("Tu as déjà proposé ce mot. Essaie-en un autre.", true); input.select(); return; }
     attempts.push({ word: guess, result: scoreGuess(answer, guess) });
     renderAttempts();
+    if (typeof window.CustomEvent === "function") {
+      document.dispatchEvent(new window.CustomEvent("omni:word-attempt", {
+        detail: { targetId: "omni-word-row-" + attempts.length, gameId: "word", attempt: attempts.length }
+      }));
+    }
     input.value = "";
     if (guess === answer) finishGame(true);
     else if (attempts.length >= 6) finishGame(false);
