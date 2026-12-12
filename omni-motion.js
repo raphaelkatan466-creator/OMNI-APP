@@ -96,7 +96,7 @@
   }
   function decorate(root) {
     if (!root || !root.querySelectorAll) return;
-    const selector = ".omni-feature-card,.omni-home-dashboard-card,.omni-game-card,.omni-shop-cosmetic,.omni-outfit-card,.omni-purchase-history-entry,.omni-points-ledger-stat,.omni-points-transaction,.omni-logic-cell,.omni-universe-zone,.omni-codex-card,.omni-achievement-card";
+    const selector = ".omni-feature-card,.omni-home-dashboard-card,.omni-game-card,.omni-shop-cosmetic,.omni-outfit-card,.omni-purchase-history-entry,.omni-points-ledger-stat,.omni-points-transaction,.omni-logic-cell,.omni-universe-zone,.omni-codex-card,.omni-achievement-card,.omni-arcade-stat-card,.omni-arcade-stat-summary-card";
     if (root.matches && root.matches(selector)) revealElement(root);
     root.querySelectorAll(selector).forEach(revealElement);
   }

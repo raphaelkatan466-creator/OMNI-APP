@@ -162,7 +162,7 @@ Après développement :
 - [ ] Créer une page regroupant tous les jeux.
 - [x] Ajouter recherche, catégories et favoris (recherche Arcade, filtres par catégorie et favoris locaux).
 - [x] Ajouter une liste d'accès rapide aux quatre derniers jeux lancés.
-- [ ] Ajouter records et statistiques personnelles.
+- [x] Ajouter un tableau Arcade de records et statistiques locales pour les treize jeux, sans inventer de résultats lorsque le jeu ne suit pas encore ces données.
 - [x] Ajouter une aide contextuelle (objectif, commandes, astuce) pour chacun des treize mini-jeux Arcade.
 - [ ] Ajouter sauvegarde et reprise fiables.
 - [ ] Ajouter animations de victoire.
@@ -596,3 +596,15 @@ Le compte OMNI dispose maintenant d’un aperçu en direct du pseudonyme, de la 
 
 
 Précision technique : le centre de notifications locales utilise un stockage et un identifiant de liste distincts du flux de notifications de compte/Supabase déjà présent. Les deux voies restent séparées jusqu'à la validation complète de la synchronisation cloud.
+
+
+## Journal d'avancement — statistiques Arcade personnelles
+
+- [x] Ajout d'un tableau de bord des records locaux des treize jeux Arcade.
+- [x] Agrégation des scores/temps/records déjà conservés par Simon, Snake, Memory, Réflexe, 2048, Space Dodger, Quiz, Mot Mystère, Labyrinthe, Calcul Mental et Puzzle Logique.
+- [x] Affichage des parties et victoires uniquement pour les jeux qui suivent ces valeurs ; les jeux sans historique restent clairement signalés comme non suivis.
+- [x] Ajout des taux de victoire uniquement lorsque les données nécessaires existent, avec barre de progression accessible.
+- [x] Actualisation manuelle, à l'ouverture de l'Arcade et lors des changements de stockage entre onglets.
+- [x] Intégration de cartes statistiques dans le moteur d'animations global.
+- [x] Tests automatisés des treize entrées, des valeurs réelles, des formats « record inférieur », des données absentes et des données corrompues.
+- [ ] Vérifier manuellement les records après une nouvelle partie de chaque jeu dans le navigateur.

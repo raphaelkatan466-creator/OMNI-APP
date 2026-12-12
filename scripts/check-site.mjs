@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-universe-map.css", "omni-universe-map.js", "omni-notifications.css", "omni-notifications.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-universe-map.css", "omni-universe-map.js", "omni-notifications.css", "omni-notifications.js", "omni-arcade-statistics.css", "omni-arcade-statistics.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -1186,3 +1186,52 @@ const manyNotifications=Array.from({length:115},(_,i)=>({
 assert.equal(notificationsApi.normalizeNotifications(manyNotifications).length,100);
 assert.equal(notificationsApi.unreadCount(),0,"L'API doit fournir un compteur sans données chargées dans le contexte de test.");
 console.log("OMNI-APP : centre de notifications local, catégories, préférences, limites et événements vérifiés.");
+
+
+// ARCADE STATISTICS — agrégation honnête des records et compteurs locaux.
+assert.ok(html.includes('href="./omni-arcade-statistics.css"') && html.includes('<script src="omni-arcade-statistics.js"></script>'), "Le tableau de statistiques Arcade doit être chargé.");
+const arcadeStatisticsSource = readFileSync("omni-arcade-statistics.js", "utf8");
+const arcadeStatisticsStyles = readFileSync("omni-arcade-statistics.css", "utf8");
+const arcadeMotionSource = readFileSync("omni-motion.js", "utf8");
+const arcadeStatisticsSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+runInNewContext(arcadeStatisticsSource, arcadeStatisticsSandbox);
+const arcadeStatisticsApi = arcadeStatisticsSandbox.window.OMNI_ARCADE_STATISTICS_API;
+assert.ok(arcadeStatisticsApi && arcadeStatisticsApi.version === 1);
+assert.deepEqual(JSON.parse(JSON.stringify(arcadeStatisticsApi.gameIds)), [
+  "simon","snake","memory","reflex","pong","2048","morpion","space","quiz","word","maze","math","logic"
+]);
+const arcadeStoredStats = {
+  omni_simon_best_score:"12", omni_snake_best:"37", omni_memory_best_moves:"18",
+  omni_reflex_best:"245", omni_2048_best:"4096", omni_space_best:"91", omni_quiz_best:"80",
+  omni_word_game_stats_v1:JSON.stringify({played:10,wins:7,streak:3,bestStreak:4}),
+  omni_maze_stats_v1:JSON.stringify({played:5,wins:5,bestMoves:33}),
+  omni_math_game_stats_v1:JSON.stringify({played:8,bestScore:9}),
+  omni_logic_grid_stats_v1:JSON.stringify({played:{3:4,5:2},wins:{3:4,5:1},bestMoves:{3:12,5:29}})
+};
+const arcadeReport = arcadeStatisticsApi.buildReport(key => arcadeStoredStats[key] ?? null);
+assert.equal(arcadeReport.games.length,13);
+assert.equal(arcadeReport.recordsAvailable,11);
+assert.equal(arcadeReport.trackedGames,11);
+assert.equal(arcadeReport.followedSessions,29);
+assert.equal(arcadeReport.followedWins,17);
+assert.equal(arcadeReport.games.find(game=>game.id==="memory").direction,"lower");
+assert.equal(arcadeReport.games.find(game=>game.id==="memory").record,18);
+assert.equal(arcadeReport.games.find(game=>game.id==="reflex").recordText,"245 ms");
+assert.equal(arcadeReport.games.find(game=>game.id==="word").wins,7);
+assert.equal(arcadeReport.games.find(game=>game.id==="logic").recordText,"3×3 : 12 coups • 5×5 : 29 coups");
+assert.equal(arcadeReport.games.find(game=>game.id==="pong").hasData,false,"Un jeu non suivi ne doit pas recevoir un faux zéro.");
+const emptyArcadeReport = arcadeStatisticsApi.buildReport(() => null);
+assert.equal(emptyArcadeReport.recordsAvailable,0);
+assert.equal(emptyArcadeReport.followedSessions,0);
+const malformedArcadeReport = arcadeStatisticsApi.buildReport(key => ({
+  omni_word_game_stats_v1:JSON.stringify({played:-4,wins:999,bestStreak:"bad"}),
+  omni_maze_stats_v1:"{bad json",
+  omni_logic_grid_stats_v1:JSON.stringify({played:{3:2,5:1},wins:{3:9,5:-1},bestMoves:{3:-5,5:"oops"}})
+}[key] ?? null));
+assert.equal(malformedArcadeReport.games.find(game=>game.id==="word").wins,0);
+assert.equal(malformedArcadeReport.games.find(game=>game.id==="maze").played,0);
+assert.equal(malformedArcadeReport.games.find(game=>game.id==="logic").wins,2);
+assert.equal(malformedArcadeReport.games.find(game=>game.id==="logic").record,null);
+assert.ok(arcadeStatisticsStyles.includes(".omni-arcade-stat-card") && arcadeStatisticsStyles.includes("@media(max-width:520px)"));
+assert.ok(arcadeMotionSource.includes(".omni-arcade-stat-card") && arcadeMotionSource.includes(".omni-arcade-stat-summary-card"), "Les cartes de statistiques doivent utiliser les animations globales.");
+console.log("OMNI-APP : 13 fiches de statistiques Arcade, records et compteurs locaux vérifiés.");
