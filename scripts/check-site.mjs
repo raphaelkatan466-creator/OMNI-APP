@@ -347,7 +347,7 @@ assert.ok(mathGameCss.includes(".omni-math-answer.is-correct") && mathGameCss.in
 
 assert.ok(script.includes("data-omni-shop-category") && script.includes("data-omni-shop-item-id"), "Les cartes cosmétiques doivent identifier leur catégorie et leur objet sans changer le prix.");
 assert.ok(shopWishlistJs.includes("omni_shop_wishlist_v1") && shopWishlistJs.includes("function normalizeWishlist(raw)"), "La liste de souhaits locale et sa validation sont absentes.");
-assert.ok(shopWishlistJs.includes("genererCartesCosmetiques") && shopWishlistJs.includes("changerCategorieBoutique"), "La liste de souhaits doit rester synchronisée avec les rendus et catégories de la boutique.");
+assert.ok(shopWishlistJs.includes("genererCartesCosmetiques") && shopWishlistJs.includes("changerCategorieBoutique") && shopWishlistJs.includes("profile-gallery-shop-grid"), "La liste de souhaits doit rester synchronisée avec les rendus et catégories de la boutique.");
 assert.ok(shopWishlistJs.includes("aria-pressed") && shopWishlistJs.includes("Ma liste de souhaits"), "Les favoris doivent être contrôlables et accessibles.");
 assert.ok(shopWishlistCss.includes(".omni-shop-wishlist-toggle") && shopWishlistCss.includes("@media (max-width:480px)"), "Les commandes de liste de souhaits doivent être responsives.");
 
