@@ -1063,7 +1063,7 @@ assert.ok(motionCss.includes("@media(prefers-reduced-motion:reduce)") && motionC
 const motionSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
 runInNewContext(motionJs, motionSandbox);
 const motionApi = motionSandbox.window.OMNI_MOTION_API;
-assert.ok(motionApi && motionApi.version === 1);
+assert.ok(motionApi && motionApi.version === 2);
 assert.deepEqual(JSON.parse(JSON.stringify(motionApi.styles)), ["soft","dynamic","cinematic"]);
 assert.ok(motionApi.effects.includes("page") && motionApi.effects.includes("reward") && motionApi.effects.includes("confetti") && motionApi.effects.includes("shimmer"));
 assert.equal(motionApi.normalizeStyle("cinematic"),"cinematic");
