@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-activity-feed.css", "omni-activity-feed.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -42,6 +42,8 @@ const mathGameJs = readFileSync("omni-math-game.js", "utf8");
 const mathGameCss = readFileSync("omni-math-game.css", "utf8");
 const shopWishlistJs = readFileSync("omni-shop-wishlist.js", "utf8");
 const shopWishlistCss = readFileSync("omni-shop-wishlist.css", "utf8");
+const activityFeedJs = readFileSync("omni-activity-feed.js", "utf8");
+const activityFeedCss = readFileSync("omni-activity-feed.css", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -641,6 +643,29 @@ assert.deepEqual(
   ["skins|🍕","gallery|profile-slot-1","themes|nebula"],
   "La liste de souhaits doit éliminer les doublons et les catégories/identifiants invalides."
 );
+
+assert.ok(activityFeedJs.includes("omni_activity_feed_v1") && activityFeedJs.includes("function normalizeEntries(raw)"), "L'historique local et sa validation sont absents.");
+assert.ok(activityFeedJs.includes("ouvrirMiniJeu") && activityFeedJs.includes("reclamerContratQuotidien") && activityFeedJs.includes("revelerCarte"), "L'historique doit suivre les actions de jeu, missions et cartes.");
+assert.ok(activityFeedJs.includes("Une note a été enregistrée dans ton espace privé") && activityFeedJs.includes("Un message privé a été ajouté"), "L'historique doit décrire les capsules et notes sans copier leur contenu.");
+assert.ok(activityFeedJs.includes("Effacer uniquement l'historique d'activité") && activityFeedJs.includes("omni_app_full_save"), "L'effacement de l'historique doit rester distinct de la sauvegarde de progression.");
+assert.ok(!activityFeedJs.includes("innerHTML"), "Les titres et descriptions de l'historique doivent être rendus comme du texte non fiable.");
+assert.ok(activityFeedCss.includes(".omni-activity-item") && activityFeedCss.includes("@media (max-width: 480px)"), "L'historique d'activité doit être responsive.");
+
+const activitySandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+runInNewContext(activityFeedJs, activitySandbox);
+const activityApi = activitySandbox.window.OMNI_ACTIVITY_API;
+assert.ok(activityApi && activityApi.version === 1, "L'API de l'historique d'activité doit être disponible.");
+assert.deepEqual(
+  JSON.parse(JSON.stringify(activityApi.normalizeEntries([
+    {id:"a",type:"game",title:"Mini-jeu lancé",description:"Snake Cyber",at:"2026-12-12T10:00:00.000Z"},
+    {id:"a",type:"shop",title:"Doublon",description:"",at:"2026-12-12T10:01:00.000Z"},
+    {id:"b",type:"unknown",title:"Type invalide",description:"",at:"2026-12-12T10:02:00.000Z"},
+    {id:"c",type:"secret",title:"Note privée",description:"Texte de note",at:"not-a-date"}
+  ]).map(item=>item.id))),
+  ["a"],
+  "L'historique doit éliminer doublons, types inconnus et dates invalides."
+);
+
 
 
 // VALIDATION DE SAUVEGARDE — vérification pure du format et des champs obligatoires.
