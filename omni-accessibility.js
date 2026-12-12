@@ -6,9 +6,11 @@
     textSize: "normal",
     highContrast: false,
     reduceMotion: false,
-    hideAmbience: false
+    hideAmbience: false,
+    motionStyle: "dynamic"
   });
   const TEXT_SIZES = Object.freeze(["normal", "large", "xlarge"]);
+  const MOTION_STYLES = Object.freeze(["soft", "dynamic", "cinematic"]);
 
   function normalizePreferences(candidate) {
     let source = candidate;
@@ -20,7 +22,8 @@
       textSize: TEXT_SIZES.includes(source.textSize) ? source.textSize : DEFAULTS.textSize,
       highContrast: source.highContrast === true,
       reduceMotion: source.reduceMotion === true,
-      hideAmbience: source.hideAmbience === true
+      hideAmbience: source.hideAmbience === true,
+      motionStyle: MOTION_STYLES.includes(source.motionStyle) ? source.motionStyle : DEFAULTS.motionStyle
     };
   }
 
@@ -28,7 +31,10 @@
     const safe = normalizePreferences(preferences);
     const root = document.documentElement;
     const body = document.body;
-    if (root) root.dataset.omniTextSize = safe.textSize;
+    if (root) {
+      root.dataset.omniTextSize = safe.textSize;
+      root.dataset.omniMotionStyle = safe.motionStyle;
+    }
     if (body && body.classList) {
       body.classList.toggle("omni-high-contrast", safe.highContrast);
       body.classList.toggle("omni-reduce-motion", safe.reduceMotion);
@@ -66,8 +72,9 @@
     const contrast = document.getElementById("omni-accessibility-contrast");
     const motion = document.getElementById("omni-accessibility-motion");
     const ambience = document.getElementById("omni-accessibility-ambience");
+    const motionStyle = document.getElementById("omni-accessibility-motion-style");
     const status = document.getElementById("omni-accessibility-status");
-    if (!panel || !toggle || !size || !contrast || !motion || !ambience) return;
+    if (!panel || !toggle || !size || !contrast || !motion || !ambience || !motionStyle) return;
 
     let preferences = readStoredPreferences();
 
@@ -76,6 +83,7 @@
       contrast.checked = preferences.highContrast;
       motion.checked = preferences.reduceMotion;
       ambience.checked = preferences.hideAmbience;
+      motionStyle.value = preferences.motionStyle;
     }
 
     function setPanelOpen(open) {
@@ -90,7 +98,8 @@
         textSize: size.value,
         highContrast: contrast.checked,
         reduceMotion: motion.checked,
-        hideAmbience: ambience.checked
+        hideAmbience: ambience.checked,
+        motionStyle: motionStyle.value
       });
       applyPreferences(preferences);
       const saved = writeStoredPreferences(preferences);
@@ -110,7 +119,7 @@
       updateControls();
       saveFromControls();
     });
-    [size, contrast, motion, ambience].forEach(control => {
+    [size, contrast, motion, ambience, motionStyle].forEach(control => {
       control.addEventListener("change", saveFromControls);
     });
     document.addEventListener("keydown", event => {
@@ -123,6 +132,7 @@
     storageKey: STORAGE_KEY,
     defaults: DEFAULTS,
     textSizes: TEXT_SIZES,
+    motionStyles: MOTION_STYLES,
     normalizePreferences,
     applyPreferences
   });
