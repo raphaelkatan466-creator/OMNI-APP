@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -719,3 +719,67 @@ assertBackupRejected({
   save: { ...validBackupSave, profileGallery: Array.from({ length: 7 }, (_, index) => ({ id: index })) }
 }, "incomplète ou contient des données invalides");
 assert.ok(js.includes("const sauvegarde = validerEnveloppeSauvegardeOMNI(enveloppe);"), "L'import réel doit utiliser la même validation testée ici.");
+
+
+// APERÇU DE PROFIL — rendu sûr, aperçu direct et respect du réglage privé.
+const profilePreviewJs = readFileSync("omni-profile-preview.js", "utf8");
+const profilePreviewCss = readFileSync("omni-profile-preview.css", "utf8");
+assert.ok(html.includes('href="./omni-profile-preview.css"') && html.includes('src="omni-profile-preview.js"'), "Le module d’aperçu du profil doit être chargé.");
+assert.ok(html.includes('id="omni-profile-preview-nickname"') && html.includes('id="omni-profile-preview-bio"') && html.includes('id="omni-profile-preview-visibility"'), "Les éléments de l’aperçu du profil doivent être présents.");
+assert.ok(platformJs.includes("actualiserApercuProfilOMNI"), "La lecture et l’enregistrement du profil doivent actualiser l’aperçu.");
+assert.ok(profilePreviewCss.includes(".omni-profile-preview-card") && profilePreviewCss.includes("@media (max-width: 480px)"), "L’aperçu du profil doit être lisible sur petits écrans.");
+assert.ok(!profilePreviewJs.includes("innerHTML"), "Les informations du profil doivent être rendues comme du texte, jamais comme du HTML.");
+
+const previewElements = new Map();
+function makePreviewElement(initial = {}) {
+  return {
+    value: initial.value || "",
+    checked: Boolean(initial.checked),
+    hidden: Boolean(initial.hidden),
+    textContent: initial.textContent || "",
+    listeners: {},
+    addEventListener(type, callback) { this.listeners[type] = callback; }
+  };
+}
+for (const id of [
+  "omni-profile-nickname","omni-profile-bio","omni-profile-public",
+  "omni-profile-preview-avatar","omni-profile-preview-nickname",
+  "omni-profile-preview-bio","omni-profile-preview-visibility"
+]) previewElements.set(id, makePreviewElement());
+previewElements.get("omni-profile-nickname").value = "Nexor";
+previewElements.get("omni-profile-bio").value = "Bienvenue dans OMNI";
+previewElements.get("omni-profile-public").checked = true;
+const previewDocument = {
+  readyState: "complete",
+  getElementById(id) { return previewElements.get(id) || null; },
+  querySelector() { return null; },
+  addEventListener() {}
+};
+const previewSandbox = { window: { OMNI_STATE: { username: "Nexor", userAvatar: "🦊" } }, document: previewDocument };
+runInNewContext(profilePreviewJs, previewSandbox);
+assert.equal(previewElements.get("omni-profile-preview-nickname").textContent, "Nexor");
+assert.equal(previewElements.get("omni-profile-preview-avatar").textContent, "🦊");
+assert.equal(previewElements.get("omni-profile-preview-bio").textContent, "Bienvenue dans OMNI");
+assert.equal(previewElements.get("omni-profile-preview-bio").hidden, false);
+previewElements.get("omni-profile-nickname").value = "Nexor <demo>";
+previewElements.get("omni-profile-nickname").listeners.input();
+assert.equal(previewElements.get("omni-profile-preview-nickname").textContent, "Nexor demo", "Le pseudonyme doit être affiché comme texte et normalisé.");
+previewElements.get("omni-profile-public").checked = false;
+previewElements.get("omni-profile-public").listeners.change();
+assert.equal(previewElements.get("omni-profile-preview-visibility").textContent, "Profil masqué dans la communauté");
+assert.equal(previewElements.get("omni-profile-preview-bio").textContent, "");
+assert.equal(previewElements.get("omni-profile-preview-bio").hidden, true, "La biographie doit être masquée lorsque le profil est privé.");
+
+const normalizedPreview = previewSandbox.window.OMNI_PROFILE_PREVIEW_API.normalizeProfilePreview({
+  nickname: "A".repeat(30), bio: "B".repeat(140), isPublic: true, avatar: "🤖"
+});
+assert.equal(normalizedPreview.nickname.length, 20);
+assert.equal(normalizedPreview.bio.length, 120);
+assert.equal(normalizedPreview.visibleBio.length, 120);
+const privatePreview = previewSandbox.window.OMNI_PROFILE_PREVIEW_API.normalizeProfilePreview({
+  nickname: "Joueur", bio: "Texte privé", isPublic: false
+});
+assert.equal(privatePreview.visibleBio, "");
+assert.equal(privatePreview.isPublic, false);
+
+console.log("OMNI-APP : aperçu de profil direct, privé et rendu texte vérifiés.");
