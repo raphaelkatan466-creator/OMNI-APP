@@ -15,7 +15,7 @@
     math:{key:"omni_math_game_stats_v1",title:"Calcul Mental",icon:"🧮",label:"Meilleur score",shape:"math"},
     logic:{key:"omni_logic_grid_stats_v1",title:"Puzzle Logique",icon:"💠",label:"Meilleurs parcours",shape:"logic",lower:true}
   });
-  const GAME_IDS=Object.freeze(Object.keys(SOURCES));
+  const GAME_IDS=Object.freeze(["simon","snake","memory","reflex","pong","2048","morpion","space","quiz","word","maze","math","logic"]);
   function count(value){
     const n=Number(value);
     return Number.isSafeInteger(n)&&n>=0?n:0;
