@@ -4381,20 +4381,12 @@ textarea, input[type="text"] {
 }
 
 #page-arcade .btn:disabled,
-#page-wheel .btn:disabled,
-#wheel-modal .btn:disabled,
-#wheel-modal .music-btn:disabled {
+#page-wheel .btn:disabled {
   cursor: not-allowed;
   opacity: .55;
   filter: grayscale(.35);
   transform: none;
   box-shadow: none;
-}
-
-#wheel-modal .omni-local-notice {
-  max-width: 380px;
-  margin: 8px auto 16px;
-  text-align: center;
 }
 
 @media (max-width: 520px) {
@@ -4926,8 +4918,7 @@ summary:focus-visible,
   z-index: 1;
 }
 
-#page-wheel #wheel-open-btn,
-#wheel-modal #spin-wheel-btn {
+#page-wheel #wheel-open-btn {
   border: 1px solid rgba(255, 226, 125, .56);
   border-radius: 15px;
   box-shadow:
@@ -4935,14 +4926,8 @@ summary:focus-visible,
     inset 0 1px 0 rgba(255, 255, 255, .18);
 }
 
-#page-wheel #wheel-open-btn:hover:not(:disabled),
-#wheel-modal #spin-wheel-btn:hover:not(:disabled) {
+#page-wheel #wheel-open-btn:hover:not(:disabled) {
   box-shadow: 0 0 26px rgba(234, 179, 8, .26), 0 9px 24px rgba(0, 0, 0, .24);
-}
-
-#wheel-modal #wheel-close-btn {
-  min-width: 130px;
-  border-color: rgba(148, 163, 184, .35);
 }
 
 @media (max-width: 380px) {
@@ -5581,8 +5566,7 @@ select {
 /* Barre audio flottante */
 
 
-/* Fenêtre de la roue */
-#wheel-modal /* Éléments de saisie : même finition dans chaque module */
+/* Éléments de saisie : même finition dans chaque module */
 input[type="text"],
 textarea,
 select {
