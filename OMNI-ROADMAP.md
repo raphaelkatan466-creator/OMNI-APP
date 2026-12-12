@@ -160,7 +160,8 @@ Après développement :
 ### Hub et qualité des jeux
 
 - [ ] Créer une page regroupant tous les jeux.
-- [ ] Ajouter recherche, catégories et favoris.
+- [x] Ajouter recherche, catégories et favoris (recherche Arcade, filtres par catégorie et favoris locaux).
+- [x] Ajouter une liste d'accès rapide aux quatre derniers jeux lancés.
 - [ ] Ajouter records et statistiques personnelles.
 - [ ] Ajouter tutoriels et aides.
 - [ ] Ajouter sauvegarde et reprise fiables.
@@ -433,6 +434,9 @@ Ce chantier ne doit pas être oublié ni recommencé depuis zéro.
 - [x] Ajout de contrôles de validité sur les prix, récompenses et poids (entiers positifs ou nuls lorsque gratuit).
 - [x] Ajout de `.github/workflows/validate.yml` : les pull requests vers `main` exécutent la vérification de syntaxe JavaScript et `scripts/check-site.mjs`, sans déployer le site.
 - [x] Le workflow « Validate OMNI-APP » a réussi sur la PR n° 5 : syntaxe JavaScript et contrôles statiques/économie terminés avec succès.
+- [x] Ajout du module Arcade : recherche textuelle, filtres par catégorie, favoris enregistrés localement, filtre « mes favoris » et raccourcis vers les quatre derniers jeux lancés.
+- [x] Le workflow « Validate OMNI-APP » a réussi sur la PR n° 6 : syntaxe du module Arcade, contrôles statiques et tests de normalisation des favoris/jeux récents terminés avec succès.
+- [x] Le nouveau module Arcade est relié à `index.html` par ses fichiers CSS et JavaScript dédiés ; aucun prix, gain ou état de progression du jeu n'a été changé.
 
 **Encore à faire :**
 - [ ] Étendre la couverture aux comportements réels des jeux, achats, contrats, roue et sauvegardes, au-delà des assertions statiques.
@@ -441,7 +445,7 @@ Ce chantier ne doit pas être oublié ni recommencé depuis zéro.
 - [ ] Tester manuellement sur téléphone, tablette et ordinateur.
 - [ ] Documenter les résultats et les limites de chaque test.
 
-Aucun prix, gain, solde, donnée utilisateur ou comportement de production n'a été changé dans cette première étape : elle ajoute uniquement de la documentation et des protections de test.
+La première étape de protection de l'économie n'a modifié aucun prix, gain ou solde. Le module Arcade ajouté ensuite ne touche pas aux sauvegardes de progression ni aux règles économiques ; ses favoris et récents sont des préférences locales séparées.
 
 ## Phase 0 — Inventaire, stabilité et protection de l'existant
 - [x] Établir une première base de tests anti-régression pour les prix, bonus, cartes et récompenses existants.
@@ -463,7 +467,7 @@ Aucun prix, gain, solde, donnée utilisateur ou comportement de production n'a �
 
 ## Phase 3 — Mini-jeux et progression
 - [ ] Tester et enrichir les jeux existants.
-- [ ] Ajouter le hub de jeux.
+- [x] Disposer d'un hub Arcade regroupant les neuf mini-jeux présents, avec recherche, catégories, favoris et accès aux derniers jeux lancés.
 - [ ] Ajouter les nouveaux mini-jeux par lots.
 - [ ] Ajouter succès, statistiques et progression.
 
