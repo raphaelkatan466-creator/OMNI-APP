@@ -666,3 +666,15 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Ajout de l'intégration des effets aux ouvertures de mini-jeux, aux équipements cosmétiques, aux trophées, aux badges de mission et à des événements de jeu.
 - [x] Toutes les nouvelles familles respectent la préférence de réduction du mouvement et `prefers-reduced-motion` du système.
 - [ ] Vérifier manuellement les animations sur téléphone, tablette et ordinateur, y compris les appareils à faibles performances.
+
+
+## Journal d'avancement — animations raccordées aux événements réels
+
+- [x] Mot Mystère : animation flip de chaque essai, confettis seulement en cas de mot trouvé.
+- [x] Labyrinthe : glissement du personnage à chaque déplacement valide et célébration à la sortie.
+- [x] Puzzle Logique : confettis déclenchés par l'événement de grille résolue, sans doubler l'ancien effet.
+- [x] Calcul Mental : feedback visuel sur chaque réponse, effet de fin de partie et confettis uniquement pour un sans-faute.
+- [x] Cartes rares : animation déclenchée uniquement après la sauvegarde réussie ; effet renforcé pour les cartes légendaires et mythiques.
+- [x] Profil : événement de niveau supérieur déclenché uniquement lorsqu'un nouveau niveau est effectivement atteint.
+- [x] Tests statiques ajoutés pour vérifier les événements, les cibles et l'ordre sauvegarde puis révélation.
+- [ ] Vérifier manuellement chaque effet sur navigateur, ordinateur et téléphone.
