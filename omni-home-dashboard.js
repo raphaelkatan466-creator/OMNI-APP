@@ -4,6 +4,23 @@
   const STORAGE_RECENT = "omni_arcade_recent_v1";
   const STORAGE_FAVOURITES = "omni_arcade_favourites_v1";
   const STORAGE_TROPHIES = "omni_achievements_unlocked_v1";
+  const STORAGE_PAGE_HISTORY = "omni_navigation_history_v1";
+  const PAGE_DETAILS = Object.freeze({
+    clicker: { label: "Pizza Clicker", icon: "🍕" },
+    cards: { label: "Cartes rares", icon: "🎴" },
+    arcade: { label: "Arcade", icon: "🕹️" },
+    pets: { label: "Cyber-Bot", icon: "🤖" },
+    sandbox: { label: "Créatif & Chill", icon: "🎨" },
+    community: { label: "Communauté", icon: "🌐" },
+    dilemme: { label: "Dilemmes", icon: "⚖️" },
+    capsule: { label: "Capsule", icon: "⏳" },
+    secrets: { label: "Secrets", icon: "🏝️" },
+    vent: { label: "Anti-Stress", icon: "🔥" },
+    shop: { label: "Boutique", icon: "🛍️" },
+    codex: { label: "Codex OMNI", icon: "📖" },
+    wheel: { label: "Roue OMNI", icon: "🎡" }
+  });
+  const MAX_PAGE_HISTORY = 6;
 
   function normalizeIds(raw, allowedIds, limit) {
     let candidate = raw;
@@ -14,6 +31,26 @@
     const allowed = new Set(Array.isArray(allowedIds) ? allowedIds : []);
     const maximum = Number.isFinite(Number(limit)) ? Math.max(0, Math.floor(Number(limit))) : 0;
     return [...new Set(candidate.filter(id => typeof id === "string" && allowed.has(id)))].slice(0, maximum);
+  }
+  function normalizePageHistory(raw, allowedTabs = Object.keys(PAGE_DETAILS)) {
+    let candidate = raw;
+    if (typeof candidate === "string") {
+      try { candidate = JSON.parse(candidate); } catch { candidate = []; }
+    }
+    if (!Array.isArray(candidate)) return [];
+    const allowed = new Set(Array.isArray(allowedTabs) ? allowedTabs : []);
+    return [...new Set(candidate.filter(tab => typeof tab === "string" && allowed.has(tab) && tab !== "home"))]
+      .slice(0, MAX_PAGE_HISTORY);
+  }
+  function recordPage(tab) {
+    if (!Object.prototype.hasOwnProperty.call(PAGE_DETAILS, tab)) return;
+    const current = normalizePageHistory(safeGet(STORAGE_PAGE_HISTORY));
+    const next = [tab, ...current.filter(value => value !== tab)].slice(0, MAX_PAGE_HISTORY);
+    try {
+      window.localStorage.setItem(STORAGE_PAGE_HISTORY, JSON.stringify(next));
+    } catch (error) {
+      console.warn("OMNI Historique : impossible d'enregistrer cette préférence.", error);
+    }
   }
   function normalizeTrophyCount(raw) {
     let candidate = raw;
@@ -130,6 +167,22 @@
       });
       if (!snapshot.favouriteGames.length) favourites.append(element("p", "omni-home-dashboard-empty", "Tes jeux favoris apparaîtront ici. Ajoute-les depuis l’Arcade."));
     }
+
+    const pages = root.querySelector("[data-omni-dashboard-pages]");
+    if (pages) {
+      pages.replaceChildren();
+      const recentPages = normalizePageHistory(safeGet(STORAGE_PAGE_HISTORY));
+      if (!recentPages.length) {
+        pages.append(element("p", "omni-home-dashboard-empty", "Les rubriques que tu visites apparaîtront ici."));
+      } else {
+        recentPages.forEach(tab => {
+          const info = PAGE_DETAILS[tab];
+          pages.append(makeButton(info.icon + " " + info.label, "omni-home-dashboard-chip", () => openTab(tab)));
+        });
+      }
+      const clearHistory = root.querySelector("[data-omni-dashboard-pages-clear]");
+      if (clearHistory) clearHistory.disabled = recentPages.length === 0;
+    }
   }
   function buildUI() {
     const home = document.getElementById("page-home");
@@ -179,6 +232,19 @@
     favourites.setAttribute("aria-label", "Raccourcis vers les jeux favoris");
     favouriteCard.append(favourites, makeButton("Gérer mes favoris", "omni-home-dashboard-link", () => openTab("arcade")));
 
+    const pagesCard = element("article", "omni-home-dashboard-card omni-home-dashboard-pages");
+    pagesCard.append(element("span", "omni-home-dashboard-card-label", "NAVIGATION"), element("h3", "", "Pages récemment visitées"));
+    const pagesHost = element("div", "omni-home-dashboard-chips");
+    pagesHost.dataset.omniDashboardPages = "";
+    pagesHost.setAttribute("aria-label", "Pages récemment visitées");
+    const clearHistory = makeButton("Effacer l’historique", "omni-home-dashboard-link", () => {
+      try { window.localStorage.removeItem(STORAGE_PAGE_HISTORY); }
+      catch (error) { console.warn("OMNI Historique : suppression impossible.", error); }
+      render();
+    });
+    clearHistory.dataset.omniDashboardPagesClear = "";
+    pagesCard.append(pagesHost, clearHistory);
+
     const activityCard = element("article", "omni-home-dashboard-card omni-home-dashboard-activity");
     activityCard.append(element("span", "omni-home-dashboard-card-label", "TA PROGRESSION"), element("h3", "", "Activité récente"));
     const stats = element("div", "omni-home-dashboard-stats");
@@ -210,7 +276,7 @@
       "Recherche générale : retrouve rapidement une activité."
     ].forEach(item => newsList.append(element("li", "", item)));
     newsCard.append(newsList, makeButton("Explorer l’Arcade", "omni-home-dashboard-link", () => openTab("arcade")));
-    grid.append(resumeCard, shortcutCard, favouriteCard, activityCard, newsCard);
+    grid.append(resumeCard, shortcutCard, favouriteCard, pagesCard, activityCard, newsCard);
     root.append(heading, grid);
     hero.insertAdjacentElement("afterend", root);
   }
@@ -235,8 +301,21 @@
       wrappedOpenGame.__omniDashboardWrapped = true;
       window.ouvrirMiniJeu = wrappedOpenGame;
     }
+    const originalSwitchTab = window.switchTab;
+    if (typeof originalSwitchTab === "function" && !originalSwitchTab.__omniPageHistoryWrapped) {
+      const wrappedSwitchTab = function (tabId) {
+        const result = originalSwitchTab.apply(this, arguments);
+        if (PAGE_DETAILS[tabId]) {
+          recordPage(tabId);
+          render();
+        }
+        return result;
+      };
+      wrappedSwitchTab.__omniPageHistoryWrapped = true;
+      window.switchTab = wrappedSwitchTab;
+    }
     window.addEventListener("storage", event => {
-      if ([STORAGE_RECENT, STORAGE_FAVOURITES, STORAGE_TROPHIES, "omni_app_full_save"].includes(event.key)) render();
+      if ([STORAGE_RECENT, STORAGE_FAVOURITES, STORAGE_TROPHIES, STORAGE_PAGE_HISTORY, "omni_app_full_save"].includes(event.key)) render();
     });
   }
   function init() {
@@ -244,7 +323,7 @@
     installRefreshHooks();
     render();
   }
-  window.OMNI_HOME_DASHBOARD_API = Object.freeze({ version: 1, normalizeIds, normalizeTrophyCount, createSnapshot });
+  window.OMNI_HOME_DASHBOARD_API = Object.freeze({ version: 1, normalizeIds, normalizeTrophyCount, createSnapshot, normalizePageHistory, pageIds: Object.freeze(Object.keys(PAGE_DETAILS)) });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();
