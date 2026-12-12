@@ -111,7 +111,7 @@ Après développement :
 - [x] Ajouter une liste de souhaits cosmétique privée, enregistrée localement, avec filtre par favoris dans la catégorie active.
 - [ ] Ajouter un historique des achats.
 - [ ] Enrichir l'inventaire des objets possédés/non équipés.
-- [ ] Permettre d'enregistrer plusieurs tenues.
+- [x] Permettre d’enregistrer jusqu’à huit tenues privées, composées uniquement de cosmétiques déjà débloqués, avec application et annulation si la sauvegarde échoue.
 - [ ] Ajouter des objets saisonniers et cosmétiques d'événement.
 - [ ] Vérifier les achats avec transaction/annulation en cas d'échec de sauvegarde.
 - [ ] **Préserver tous les prix existants et l'économie actuelle** : aucun changement sans validation explicite.
@@ -530,3 +530,13 @@ Le compte OMNI dispose maintenant d’un aperçu en direct du pseudonyme, de la 
 - [x] Ajout de tests de normalisation, de limites, de confidentialité de stockage et de présence des douze aides ; syntaxe des nouveaux modules incluse dans CI et publication Pages.
 - [ ] Vérifier manuellement le panneau, les tailles de texte et les réglages de contraste sur téléphone, tablette et ordinateur.
 - [ ] Vérifier manuellement les guides en ouvrant chacun des douze jeux dans un navigateur.
+
+
+## Journal d'avancement — tenues sauvegardées
+
+- [x] Ajout d'une collection locale de huit tenues maximum : skin, effet, thème et avatar déjà débloqués.
+- [x] Ajout du nom facultatif, de la liste des tenues, de l'application en un clic et de la suppression.
+- [x] L'application d'une tenue utilise les fonctions d'équipement existantes puis une seule sauvegarde ; en cas d'échec, l'état visuel et les choix précédents sont restaurés.
+- [x] Aucun achat, prix, coût, gain, solde, récompense ou contenu débloqué n'est ajouté ou modifié.
+- [x] Tests automatisés des objets possédés, doublons, limites, nom, application et retour arrière.
+- [ ] Vérifier manuellement sur navigateur l'application des quatre catégories et la persistance après rechargement.
