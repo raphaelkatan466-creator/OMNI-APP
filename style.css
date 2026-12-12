@@ -144,17 +144,6 @@ header h1 {
   color: white; padding: 16px; font-size: 16px; border-radius: 14px; box-sizing: border-box; resize: vertical;
 }
 
-#wheel-modal {
-  display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-  background: rgba(15, 23, 42, 0.96); z-index: 2000;
-  justify-content: center; align-items: center; flex-direction: column;
-  backdrop-filter: blur(10px);
-}
-#wheel-canvas {
-  border: 6px solid var(--neon-gold); border-radius: 50%;
-  box-shadow: 0 0 40px var(--neon-gold); transition: transform 4s cubic-bezier(0.15, 0.9, 0.15, 1);
-}
-
 .shop-cosmetic-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px;
 }
@@ -1434,16 +1423,6 @@ textarea, input[type="text"] {
 
 #page-wheel .card {
   border-color: rgba(234, 179, 8, 0.35);
-}
-
-#wheel-modal {
-  background:
-    radial-gradient(circle at center, #292044, #090d18 75%);
-}
-
-#wheel-canvas {
-  max-width: min(320px, 82vw);
-  height: auto;
 }
 
 /* RESPONSIVE : TABLETTES ET MOBILES */
@@ -5603,18 +5582,7 @@ select {
 
 
 /* Fenêtre de la roue */
-#wheel-modal {
-  padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
-  background: rgba(5, 9, 20, .94);
-}
-
-#wheel-modal #wheel-canvas {
-  max-width: min(82vw, 320px);
-  height: auto;
-  box-shadow: 0 0 42px rgba(234,179,8,.24), 0 0 90px rgba(168,85,247,.12);
-}
-
-/* Éléments de saisie : même finition dans chaque module */
+#wheel-modal /* Éléments de saisie : même finition dans chaque module */
 input[type="text"],
 textarea,
 select {
