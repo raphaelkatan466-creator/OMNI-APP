@@ -1136,6 +1136,7 @@ console.log("OMNI-APP : carte Univers OMNI, exploration locale et liens de desti
 // CENTRE DE NOTIFICATIONS — événements locaux confirmés, historique privé et préférences.
 assert.ok(html.includes('id="page-notifications"') && html.includes('id="btn-notifications"') && html.includes('id="omni-notifications-button"'), "Le centre de notifications doit être accessible dans la navigation et par le bouton cloche.");
 assert.ok(html.includes('href="./omni-notifications.css"') && html.includes('<script src="omni-notifications.js"></script>'), "Le module de notifications doit être chargé.");
+assert.ok(html.includes('id="omni-notifications-list"'), "Le conteneur des notifications de compte doit conserver son identifiant Supabase.");
 for (const id of [
   "omni-notifications-badge","omni-notifications-filter","omni-local-notifications-list",
   "omni-notifications-mark-all","omni-notifications-clear","omni-notifications-status",
