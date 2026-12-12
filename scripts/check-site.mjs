@@ -371,7 +371,7 @@ assert.deepEqual(
 assert.equal(cards.reduce((total,card) => total + card.weight, 0), 100, "Les poids des cartes doivent totaliser 100.");
 
 const dailyContractStart = js.indexOf("function creerContratsQuotidiensOMNI(date)");
-const dailyContractEnd = dailyContractStart < 0 ? -1 : js.indexOf("\\n}", dailyContractStart);
+const dailyContractEnd = dailyContractStart < 0 ? -1 : js.indexOf("\n}", dailyContractStart);
 assert.ok(dailyContractStart >= 0 && dailyContractEnd > dailyContractStart, "La fonction des contrats quotidiens doit exister.");
 const dailyContractSource = js.slice(dailyContractStart, dailyContractEnd + 2);
 const createDailyContracts = runInNewContext("(" + dailyContractSource + ")", {});
