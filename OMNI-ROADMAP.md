@@ -178,7 +178,7 @@ Après développement :
 - [x] Associer un motif aux contrats, achats cosmétiques et déblocage de style ; les autres variations sont signalées comme activité OMNI.
 - [ ] Afficher les récompenses obtenues.
 - [ ] Ajouter des objectifs individuels de progression.
-- [ ] Ajouter des niveaux généraux.
+- [x] Ajouter douze niveaux de profil décoratifs, calculés depuis les trophées et badges locaux (XP non monétaire, sans effet sur la boutique ou les jeux).
 - [x] Ajouter une première salle de trophées décoratifs : 16 succès locaux déclenchés par la progression existante (clics, achats/améliorations, cartes, avatar, thème, contrats, Codex, secrets, capsules, galerie, jeux récents et temps de jeu).
 - [ ] Ajouter des succès secrets non intrusifs.
 - [ ] Ajouter des récompenses de fidélité.
@@ -643,3 +643,16 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Préférences d'apparence et de couleur stockées dans la clé locale d'accessibilité, séparée des sauvegardes de progression.
 - [x] Tests automatisés des valeurs autorisées, des valeurs invalides, de l'application de l'apparence et des couleurs.
 - [ ] Vérifier manuellement l'ensemble des pages et des mini-jeux en thème clair sur téléphone, tablette et ordinateur.
+
+
+## Journal d'avancement — niveaux globaux de profil
+
+- [x] Ajout de douze rangs de profil, de l'Étincelle à l'Infini.
+- [x] Calcul d'une XP décorative : 100 XP par trophée local et 75 XP par badge de mission périodique.
+- [x] Ajout d'une jauge et d'un résumé sur l'accueil et la page Points OMNI.
+- [x] Animations et notifications lors d'un passage de niveau.
+- [x] Conservation d'un total cumulatif de badges périodiques, même lorsque l'historique visible est limité aux dernières périodes.
+- [x] Migration sans perte des badges de période déjà obtenus avant le compteur cumulatif.
+- [x] Aucune conversion en Points OMNI, aucun coût, aucun achat et aucun bonus de jeu.
+- [x] Tests automatisés des seuils, des valeurs invalides, de la progression et de la migration des badges.
+- [ ] Vérifier manuellement les changements de niveau après déblocage de trophées et badges dans le navigateur.
