@@ -174,8 +174,8 @@
     if (!Array.isArray(board)) return false;
     const blank = board.indexOf(0);
     const tileIndex = {
-      ArrowUp: blank + size, ArrowDown: blank - size,
-      ArrowLeft: blank + 1, ArrowRight: blank - 1
+      ArrowUp: blank - size, ArrowDown: blank + size,
+      ArrowLeft: blank - 1, ArrowRight: blank + 1
     }[direction];
     if (!Number.isInteger(tileIndex) || tileIndex < 0 || tileIndex >= board.length) return false;
     const blankRow = Math.floor(blank / size), blankColumn = blank % size;
