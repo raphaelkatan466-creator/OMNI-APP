@@ -129,6 +129,12 @@
       if (!existing.has(id)) {
         records.push({ id, unlockedAt: new Date().toISOString() });
         newlyUnlocked += 1;
+        const definition = definitions.find(item => item.id === id);
+        if (definition && typeof window.CustomEvent === "function") {
+          document.dispatchEvent(new window.CustomEvent("omni:achievement-unlocked", {
+            detail: { id: definition.id, title: definition.title, icon: definition.icon }
+          }));
+        }
       }
     });
     if (newlyUnlocked) saveRecords();
