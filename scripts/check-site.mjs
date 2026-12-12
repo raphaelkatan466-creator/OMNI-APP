@@ -322,6 +322,7 @@ assert.equal(wordGameApi.scoreGuess("POMME", "MOT").length, 0, "Les propositions
 assert.ok(html.includes("11 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"'), "Labyrinthe Cyber doit être intégré au menu et à la zone des mini-jeux.");
 assert.ok(arcadeDiscoveryJs.includes('maze: "puzzle"') && achievementsJs.includes('"word", "maze"'), "Labyrinthe Cyber doit être relié aux filtres Arcade et aux trophées.");
 assert.ok(mazeGameJs.includes("function generateMaze(") && mazeGameJs.includes("function hasPathToGoal("), "La génération et le contrôle de connectivité du labyrinthe sont absents.");
+assert.ok(mazeGameJs.includes('setAttribute("role", "gridcell")') && mazeGameJs.includes('setAttribute("aria-label", "Couloir'), "Les cellules du labyrinthe doivent être nommées pour les lecteurs d'écran.");
 assert.ok(mazeGameJs.includes("omni_maze_stats_v1") && mazeGameJs.includes("data-omni-maze-direction"), "Les statistiques locales ou les commandes tactiles du labyrinthe sont absentes.");
 assert.ok(mazeGameCss.includes(".omni-maze-cell.wall-top") && mazeGameCss.includes("@media (max-width:480px)"), "Le plateau du labyrinthe doit être responsive et dessiner ses murs.");
 
