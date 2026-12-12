@@ -5060,9 +5060,9 @@ summary:focus-visible,
 #page-wheel .card>p:not(.omni-local-notice){color:#c0cce0!important}
 #page-wheel .omni-local-notice{max-width:560px;margin:14px auto 18px}
 #page-wheel #wheel-open-btn{min-width:min(100%,280px);padding:15px 22px!important;color:#16172a!important;background:linear-gradient(135deg,#ffe08a,#f6b84b)!important;box-shadow:0 9px 24px rgba(255,209,102,.2)}
-#page-home .omni-profile-panel,#page-home .omni-profile-reset-panel{border:1px solid rgba(56,189,248,.23);border-radius:19px;background:linear-gradient(145deg,#19233a,#10182b);box-shadow:0 10px 27px rgba(0,0,0,.22)}
-#page-home .omni-profile-panel{margin-top:24px}
-#page-home .omni-profile-reset-panel{text-align:center}
+.omni-profile-page .omni-profile-panel,.omni-profile-page .omni-profile-reset-panel{border:1px solid rgba(56,189,248,.23);border-radius:19px;background:linear-gradient(145deg,#19233a,#10182b);box-shadow:0 10px 27px rgba(0,0,0,.22)}
+.omni-profile-page .omni-profile-panel{margin-top:0}
+.omni-profile-page .omni-profile-reset-panel{text-align:center}
 @media(max-width:650px){
  .omni-subpage-banner{grid-template-columns:minmax(0,1fr);min-height:0;padding:22px}
  .omni-subpage-banner-art{position:absolute;top:8px;right:-25px;width:145px;min-height:145px;opacity:.35;pointer-events:none}
