@@ -805,7 +805,7 @@ console.log("OMNI-APP : aperçu de profil direct, privé et rendu texte vérifi�
 
 // CONFORT & ACCESSIBILITÉ — préférences locales, taille de texte et commandes inclusives.
 assert.ok(html.includes('href="./omni-accessibility.css"') && html.includes('<script src="omni-accessibility.js"></script>'), "Le module accessibilité doit être chargé.");
-for (const id of ["omni-accessibility-toggle","omni-accessibility-panel","omni-accessibility-text-size","omni-accessibility-contrast","omni-accessibility-motion","omni-accessibility-motion-style","omni-accessibility-ambience","omni-accessibility-reset"]) {
+for (const id of ["omni-accessibility-toggle","omni-accessibility-panel","omni-accessibility-text-size","omni-accessibility-contrast","omni-accessibility-motion","omni-accessibility-motion-style","omni-accessibility-appearance","omni-accessibility-accent","omni-accessibility-ambience","omni-accessibility-reset"]) {
   assert.ok(html.includes('id="' + id + '"'), "Réglage d’accessibilité absent : " + id);
 }
 assert.ok(accessibilityCss.includes('data-omni-text-size="large"') && accessibilityCss.includes("omni-high-contrast") && accessibilityCss.includes("omni-reduce-motion") && accessibilityCss.includes("omni-hide-ambience"), "Les styles de confort doivent couvrir texte, contraste, mouvement et ambiances.");
@@ -813,23 +813,23 @@ assert.ok(!accessibilityJs.includes("omni_app_full_save") && !accessibilityJs.in
 
 const accessibilitySandbox = {
   window: {},
-  document: { readyState: "loading", addEventListener() {}, documentElement: { dataset: {} }, body: { classList: { toggle() {} } } }
+  document: { readyState: "loading", addEventListener() {}, documentElement: { dataset: {} }, body: { classList: { toggle() {} }, style: { props: {}, setProperty(k,v){this.props[k]=v;}, removeProperty(k){delete this.props[k];} } }, querySelector(){return {setAttribute(k,v){this.themeColor=v;}}} }
 };
 runInNewContext(accessibilityJs, accessibilitySandbox);
 const accessibilityApi = accessibilitySandbox.window.OMNI_ACCESSIBILITY_API;
 assert.ok(accessibilityApi && accessibilityApi.version === 1, "L’API de confort doit être disponible.");
 assert.deepEqual(
   JSON.parse(JSON.stringify(accessibilityApi.normalizePreferences({
-    textSize: "xlarge", highContrast: true, reduceMotion: true, hideAmbience: true, motionStyle: "cinematic", unknown: "ignored"
+    textSize: "xlarge", highContrast: true, reduceMotion: true, hideAmbience: true, motionStyle: "cinematic", appearance: "light", accentColor: "violet", unknown: "ignored"
   }))),
-  { textSize: "xlarge", highContrast: true, reduceMotion: true, hideAmbience: true, motionStyle: "cinematic" },
+  { textSize: "xlarge", highContrast: true, reduceMotion: true, hideAmbience: true, motionStyle: "cinematic", appearance: "light", accentColor: "violet" },
   "Les préférences valides doivent être conservées sans propriétés inconnues."
 );
 assert.deepEqual(
   JSON.parse(JSON.stringify(accessibilityApi.normalizePreferences({
-    textSize: "gigantic", highContrast: "yes", reduceMotion: 1, hideAmbience: false, motionStyle: "impossible"
+    textSize: "gigantic", highContrast: "yes", reduceMotion: 1, hideAmbience: false, motionStyle: "impossible", appearance: "ultra", accentColor: "rainbow"
   }))),
-  { textSize: "normal", highContrast: false, reduceMotion: false, hideAmbience: false, motionStyle: "dynamic" },
+  { textSize: "normal", highContrast: false, reduceMotion: false, hideAmbience: false, motionStyle: "dynamic", appearance: "system", accentColor: "default" },
   "Les préférences mal formées doivent revenir à des valeurs sûres."
 );
 const appliedPreferences = accessibilityApi.applyPreferences({
@@ -838,6 +838,22 @@ const appliedPreferences = accessibilityApi.applyPreferences({
 assert.equal(accessibilitySandbox.document.documentElement.dataset.omniTextSize, "large");
 assert.equal(accessibilitySandbox.document.documentElement.dataset.omniMotionStyle, "soft");
 assert.equal(appliedPreferences.highContrast, true);
+const lightApplied = accessibilityApi.applyPreferences({
+  textSize:"normal",highContrast:false,reduceMotion:false,hideAmbience:false,
+  motionStyle:"soft",appearance:"light",accentColor:"mint"
+});
+assert.equal(accessibilitySandbox.document.documentElement.dataset.omniAppearance,"light");
+assert.equal(accessibilitySandbox.document.documentElement.dataset.omniAccent,"mint");
+assert.equal(accessibilitySandbox.document.body.classList.toggle("omni-light-mode",true),undefined);
+assert.equal(accessibilitySandbox.document.body.style.props["--world-accent"],"#34d399");
+assert.equal(lightApplied.appearance,"light");
+const systemAppearance = accessibilityApi.normalizePreferences({appearance:"system",accentColor:"default"});
+assert.equal(systemAppearance.appearance,"system");
+assert.deepEqual(JSON.parse(JSON.stringify(accessibilityApi.appearances)),["system","dark","light"]);
+assert.deepEqual(JSON.parse(JSON.stringify(accessibilityApi.accentColors)),["default","cyan","violet","mint","amber"]);
+assert.ok(html.includes('<meta name="color-scheme" content="light dark">'));
+assert.ok(accessibilityCss.includes("body.omni-light-mode") && accessibilityCss.includes("#f3f6fb"));
+
 
 
 // HISTORIQUE DES RUBRIQUES — navigation récente privée, bornée et effaçable.
