@@ -345,7 +345,7 @@ assert.ok(mathGameJs.includes("function createQuestion(") && mathGameJs.includes
 assert.ok(mathGameJs.includes("omni_math_game_stats_v1"), "Les statistiques locales du Calcul Mental sont absentes.");
 assert.ok(mathGameCss.includes(".omni-math-answer.is-correct") && mathGameCss.includes("@media (max-width:480px)"), "Le Calcul Mental doit fournir un retour visuel et une mise en page mobile.");
 
-assert.ok(script.includes("data-omni-shop-category") && script.includes("data-omni-shop-item-id"), "Les cartes cosmétiques doivent identifier leur catégorie et leur objet sans changer le prix.");
+assert.ok(js.includes("data-omni-shop-category") && js.includes("data-omni-shop-item-id"), "Les cartes cosmétiques doivent identifier leur catégorie et leur objet sans changer le prix.");
 assert.ok(shopWishlistJs.includes("omni_shop_wishlist_v1") && shopWishlistJs.includes("function normalizeWishlist(raw)"), "La liste de souhaits locale et sa validation sont absentes.");
 assert.ok(shopWishlistJs.includes("genererCartesCosmetiques") && shopWishlistJs.includes("changerCategorieBoutique") && shopWishlistJs.includes("profile-gallery-shop-grid"), "La liste de souhaits doit rester synchronisée avec les rendus et catégories de la boutique.");
 assert.ok(shopWishlistJs.includes("aria-pressed") && shopWishlistJs.includes("Ma liste de souhaits"), "Les favoris doivent être contrôlables et accessibles.");
