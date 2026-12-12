@@ -25,7 +25,18 @@ Le client du site propose Supabase Auth par e-mail et mot de passe et gère le r
 1. Auth → URL Configuration → Site URL : `https://raphaelkatan466-creator.github.io/OMNI-APP/`.
 2. Ajouter la même URL à la liste des redirections autorisées.
 3. Conserver la confirmation d’adresse e-mail activée.
-4. Configurer un expéditeur SMTP fiable pour les e-mails de confirmation et de récupération de mot de passe ; ne pas dépendre du service d’e-mail de test pour un lancement public.
+4. Pour rester à 0 € : ne configure aucun fournisseur SMTP payant et ne passe pas sur une offre payante. Le serveur e-mail intégré à Supabase Free ne livre les e-mails qu’aux adresses membres de l’équipe du projet et limite actuellement l’envoi à 2 e-mails par heure. Les inscriptions publiques par e-mail et la récupération de mot de passe ne sont donc pas garanties pour les autres adresses tant qu’un expéditeur gratuit convenable n’est pas configuré.
+
+5. Privilégier Google OAuth pour l’inscription publique gratuite. Les fournisseurs OAuth sociaux sont inclus dans Supabase Free. Avec un parent ou responsable :
+   - Dans Google Cloud Console, crée un identifiant OAuth pour une application Web.
+   - Origine JavaScript autorisée : https://raphaelkatan466-creator.github.io.
+   - URI de redirection autorisée : https://wmpzaxowjddwcwppjlcb.supabase.co/auth/v1/callback.
+   - Dans Supabase → Authentication → Sign In / Providers → Google, active Google et enregistre le Client ID ainsi que le Client Secret.
+   - Dans Supabase → Authentication → URL Configuration, autorise https://raphaelkatan466-creator.github.io/OMNI-APP/.
+   - Garde la validation du nonce activée (ne désactive pas la protection).
+   - Une fois activé, OMNI détecte automatiquement le fournisseur via /auth/v1/settings et déverrouille le bouton Google. Aucun secret Google ne doit être ajouté au dépôt ou au navigateur.
+
+Ne configure que le flux Google de base ; OMNI n’a pas besoin d’accéder aux fichiers Drive, contacts, calendrier ou autres données Google.
 
 Ne partage jamais le mot de passe de ton compte, un jeton, une clé secrète ou une capture contenant ces éléments.
 
@@ -65,19 +76,27 @@ Remplace le texte d’exemple par l’UUID exact depuis le Dashboard. Ne demande
 - Les fonctions de modération sont réservées aux comptes staff explicitement attribués.
 - Les photos de profil sont privées par défaut.
 
-## Connexion Google (OAuth, facultative)
+## Connexion Google (OAuth, gratuite sur Supabase Free)
 
-Le code du site prévoit un bouton Google, désactivé par défaut dans le fichier omni-presence-config.js avec oauthProviders.google: false. Il ne devient actif qu'après activation réelle du fournisseur côté Supabase.
+Le site vérifie automatiquement le fournisseur via l'endpoint public Supabase Auth /auth/v1/settings. Le bouton Google reste désactivé si Google n'est pas activé côté Supabase, et se déverrouille dès que le fournisseur est effectivement disponible. Il n'y a pas de commutateur manuel à modifier dans GitHub.
 
 Avec un parent ou responsable :
-1. Dans Supabase → Authentication → Sign In / Providers, active Google.
-2. Dans Google Cloud Console, crée un identifiant OAuth pour une application Web.
-3. Ajoute comme URI de redirection autorisée la callback exacte affichée par Supabase : https://wmpzaxowjddwcwppjlcb.supabase.co/auth/v1/callback.
-4. Dans Supabase, colle le Client ID et le Client Secret Google dans les champs du fournisseur, puis enregistre.
-5. Dans Supabase → Authentication → URL Configuration, autorise l'URL de retour du site : https://raphaelkatan466-creator.github.io/OMNI-APP/.
-6. Après avoir vérifié que Google est activé dans Supabase, passe oauthProviders.google à true dans le fichier public omni-presence-config.js.
+1. Dans Google Cloud Console, crée un identifiant OAuth pour une application Web.
+2. Ajoute comme origine JavaScript autorisée : https://raphaelkatan466-creator.github.io.
+3. Ajoute comme URI de redirection autorisée : https://wmpzaxowjddwcwppjlcb.supabase.co/auth/v1/callback.
+4. Dans Supabase → Authentication → Sign In / Providers → Google, active le fournisseur, puis colle le Client ID et le Client Secret.
+5. Dans Supabase → Authentication → URL Configuration, autorise https://raphaelkatan466-creator.github.io/OMNI-APP/.
+6. Laisse la vérification du nonce activée.
 
-Le Client Secret Google doit rester uniquement dans le tableau de bord Supabase. Ne le mets jamais dans GitHub, dans omni-presence-config.js, dans le navigateur ou dans une conversation. Les connexions e-mail/mot de passe restent disponibles.
+Le Client Secret Google doit rester uniquement dans le tableau de bord Supabase. Ne le mets jamais dans GitHub, dans omni-presence-config.js, dans le navigateur ou dans une conversation. OMNI ne demande que l'authentification de base et aucun accès aux services Google personnels.
+
+## Contraintes pour rester entièrement gratuit
+
+L'organisation OMNI-APP et son projet sont actuellement sur Supabase Free. La formule comprend des quotas et peut mettre le projet en pause après une semaine avec trop peu d'activité. Le projet peut rester à 0 € si l'on respecte les limites : ne pas ajouter de projets/branches, de compute ou d'options payantes ; ne pas saisir de moyen de paiement ni activer une mise à niveau.
+
+Le serveur e-mail de test Supabase n'est pas un service d'envoi public : seuls les membres de l'équipe projet peuvent recevoir les e-mails, avec une limite actuelle de 2 e-mails par heure. Cela concerne aussi les confirmations et la récupération de mot de passe par e-mail. Pour les inscriptions publiques sans service SMTP payant, privilégier Google OAuth, inclus dans l'offre Free. Ne pas promettre que l'inscription publique par e-mail fonctionne tant qu'un expéditeur gratuit adapté n'a pas été configuré.
+
+
 
 ## Vérification et limites connues
 
