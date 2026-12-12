@@ -20,7 +20,8 @@
     codex: { label: "Codex OMNI", icon: "📖" },
     wheel: { label: "Roue OMNI", icon: "🎡" },
     points: { label: "Points OMNI", icon: "⭐" },
-    universe: { label: "Univers OMNI", icon: "🌌" }
+    universe: { label: "Univers OMNI", icon: "🌌" },
+    notifications: { label: "Notifications", icon: "🔔" }
   });
   const MAX_PAGE_HISTORY = 6;
 
@@ -223,7 +224,7 @@
     const shortcutCard = element("article", "omni-home-dashboard-card");
     shortcutCard.append(element("span", "omni-home-dashboard-card-label", "ACCÈS RAPIDE"), element("h3", "", "Mes raccourcis"));
     const shortcuts = element("div", "omni-home-dashboard-shortcuts");
-    [["🕹️ Arcade", "arcade"], ["🍕 Pizza Clicker", "clicker"], ["🎴 Cartes rares", "cards"], ["📖 Codex OMNI", "codex"], ["⭐ Points OMNI", "points"], ["🌌 Univers OMNI", "universe"]]
+    [["🕹️ Arcade", "arcade"], ["🍕 Pizza Clicker", "clicker"], ["🎴 Cartes rares", "cards"], ["📖 Codex OMNI", "codex"], ["⭐ Points OMNI", "points"], ["🌌 Univers OMNI", "universe"], ["🔔 Notifications", "notifications"]]
       .forEach(([label, tab]) => shortcuts.append(makeButton(label, "omni-home-dashboard-shortcut", () => openTab(tab))));
     shortcutCard.append(shortcuts, element("p", "omni-home-dashboard-hint", "Tes favoris Arcade servent aussi de raccourcis personnalisés."));
 
