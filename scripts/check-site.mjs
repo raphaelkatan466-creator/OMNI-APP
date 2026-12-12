@@ -218,6 +218,11 @@ assert.ok(enhancementCss.includes("@media (prefers-reduced-motion: reduce)") && 
 assert.ok(!baseCss.includes("#wheel-modal"), "Les anciens styles de modale de roue doivent être supprimés.");
 
 assert.ok(js.includes("function exporterSauvegardeOMNI()") && js.includes("function importerSauvegardeOMNI(event)"), "Les outils d’export et d’import de sauvegarde sont absents.");
+assert.ok(js.includes("const previousPoints = state.omniPoints") && js.includes("Récompense non attribuée") && js.includes("state.dailyContracts.claimed = state.dailyContracts.claimed.filter"), "Les récompenses quotidiennes doivent être annulées si leur sauvegarde échoue.");
+assert.ok(js.includes("Achat annulé : la sauvegarde locale est indisponible") && js.includes("item.cost = previous.cost"), "Les achats Pizza Clicker doivent revenir à leur état antérieur si la sauvegarde échoue.");
+assert.ok(js.includes("Achat annulé : la sauvegarde est indisponible") && js.includes("equiperCosmetique(categorie,id,false)"), "Les achats cosmétiques doivent être atomiques sans changer les prix.");
+assert.ok(js.includes("Carte non attribuée") && js.includes("previousDiscoveries"), "Une carte ne doit être révélée que si sa sauvegarde réussit.");
+assert.ok(js.includes("La sauvegarde cloud de ton compte OMNI") && js.includes("function reinitialiserTout()"), "La réinitialisation locale doit prévenir que la sauvegarde cloud n'est pas supprimée.");
 assert.ok(js.includes('format: OMNI_BACKUP_FORMAT') && js.includes('version: OMNI_BACKUP_VERSION') && js.includes('OMNI_BACKUP_ROLLBACK_KEY'), "Le format versionné ou la copie de sécurité avant import est absent.");
 assert.ok(js.includes("fichier.size > 12 * 1024 * 1024") && js.includes("sauvegarde.profileGallery.length > 6"), "Les limites de taille et de galerie des sauvegardes ne sont pas vérifiées.");
 assert.ok(js.includes("function restaurerAvantImportOMNI()") && js.includes("actualiserBoutonRestaurationOMNI"), "L’annulation du dernier import est absente.");
@@ -234,6 +239,9 @@ assert.ok(privacyPage.includes("Données locales") && privacyPage.includes("Comp
 assert.ok(privacyPage.includes("ne possède pas encore de bouton de suppression complète"), "La limite actuelle sur la suppression du compte doit être expliquée.");
 assert.ok(enhancementCss.includes("omni-privacy-card") && enhancementCss.includes("@media(prefers-reduced-motion:reduce)"), "Le style responsive et accessible de la page confidentialité est absent.");
 assert.ok(html.includes('id="omni-auth-form"') && html.includes('id="omni-auth-email"') && html.includes('id="omni-auth-password"'), "Le formulaire sécurisé de compte OMNI est absent.");
+assert.ok(html.includes('id="omni-auth-google-btn"') && html.includes('id="omni-auth-google-note"'), "Le bouton Google OAuth préparé et son état de configuration sont absents.");
+assert.ok(platformJs.includes('signInWithOAuth') && platformJs.includes('provider: "google"') && platformJs.includes('configureOAuthButtons'), "La connexion OAuth Google contrôlée n'est pas reliée.");
+assert.ok(presenceConfig.includes('oauthProviders: { google: false }'), "Google doit rester désactivé tant que le fournisseur OAuth n'est pas configuré.");
 assert.ok(html.includes('id="omni-cloud-upload-btn"') && html.includes('id="omni-cloud-restore-btn"'), "Le choix explicite de synchronisation cloud est absent.");
 assert.ok(html.includes('id="omni-community-message-form"') && html.includes('id="omni-friend-search-form"') && html.includes('id="omni-moderation-panel"'), "Les contrôles de communauté, d’amis ou de modération sont incomplets.");
 assert.ok(js.includes("window.OMNI_STATE = state"), "Le pont de données contrôlé vers le module de compte est absent.");
