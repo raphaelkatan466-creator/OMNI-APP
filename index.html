@@ -43,6 +43,7 @@
   <link rel="stylesheet" href="./omni-motion.css">
   <link rel="stylesheet" href="./omni-logic-game.css">
   <link rel="stylesheet" href="./omni-slide-puzzle.css">
+  <link rel="stylesheet" href="./omni-memory-galaxy.css">
   <link rel="stylesheet" href="./omni-universe-map.css">
   <link rel="stylesheet" href="./omni-notifications.css">
   <link rel="stylesheet" href="./omni-periodic-missions.css">
@@ -936,7 +937,7 @@
 
     <div class="omni-arcade-menu-heading">
       <h3>🎮 CHOISIS TON MINI-JEU</h3>
-      <span>14 JEUX DISPONIBLES</span>
+      <span>15 JEUX DISPONIBLES</span>
     </div>
 
     <div class="omni-game-grid">
@@ -1035,6 +1036,12 @@
         <strong>PUZZLE GLISSANT</strong>
         <span>Range les tuiles dans l'ordre avec le moins de coups possible.</span>
         <small>PUZZLE • RÉFLEXION</small>
+      </button>
+      <button class="omni-game-card" type="button" onclick="ouvrirMiniJeu('memory-pro')">
+        <span class="omni-game-icon">🌌</span>
+        <strong>MEMORY GALAXY</strong>
+        <span>Retrouve les paires cosmiques en 4×4 ou 6×6.</span>
+        <small>MÉMOIRE • GALAXIE</small>
       </button>
 
     </div>
@@ -1163,6 +1170,35 @@
       <button class="btn" onclick="demarrerMemory()">
         🔄 NOUVELLE PARTIE
       </button>
+
+    </div>
+
+    <div id="omni-game-memory-pro" class="omni-game-panel omni-memory-galaxy-panel" hidden>
+      <h3>🌌 MEMORY GALAXY</h3>
+      <p class="omni-memory-galaxy-intro">Explore deux galaxies de symboles. Mémorise leur position et retrouve toutes les paires avec le moins de coups possible.</p>
+      <div class="omni-memory-galaxy-toolbar">
+        <label for="omni-memory-galaxy-size">TAILLE DE LA GALAXIE
+          <select id="omni-memory-galaxy-size">
+            <option value="4" selected>4 × 4 • 8 paires</option>
+            <option value="6">6 × 6 • 18 paires</option>
+          </select>
+        </label>
+      </div>
+      <div class="omni-memory-galaxy-scoreboard" aria-label="Statistiques de Memory Galaxy">
+        <div class="omni-memory-galaxy-stat"><span>COUPS</span><strong id="omni-memory-galaxy-moves">0</strong></div>
+        <div class="omni-memory-galaxy-stat"><span>PAIRES</span><strong id="omni-memory-galaxy-pairs">0</strong></div>
+        <div class="omni-memory-galaxy-stat"><span>PARTIES</span><strong id="omni-memory-galaxy-played">0</strong></div>
+        <div class="omni-memory-galaxy-stat"><span>VICTOIRES</span><strong id="omni-memory-galaxy-wins">0</strong></div>
+        <div class="omni-memory-galaxy-stat"><span>RECORD</span><strong id="omni-memory-galaxy-best">—</strong></div>
+      </div>
+      <div class="omni-memory-galaxy-board-frame">
+        <div id="omni-memory-galaxy-grid" class="omni-memory-galaxy-grid" role="group" aria-label="Plateau Memory Galaxy"></div>
+      </div>
+      <p id="omni-memory-galaxy-status" class="omni-memory-galaxy-status" role="status" aria-live="polite">Ouvre le jeu pour lancer ta première galaxie.</p>
+      <div class="omni-memory-galaxy-actions">
+        <button id="omni-memory-galaxy-new" class="music-btn" type="button">↻ Nouvelle galaxie</button>
+      </div>
+      <p class="omni-memory-galaxy-note">Les records restent sur cet appareil. Aucun achat, aucun coût et aucun Point OMNI gagné ou dépensé.</p>
     </div>
 
 
@@ -2176,6 +2212,7 @@
 <script src="omni-motion.js"></script>
 <script src="omni-logic-game.js"></script>
 <script src="omni-slide-puzzle.js"></script>
+<script src="omni-memory-galaxy.js"></script>
 <script src="omni-universe-map.js"></script>
 <script src="omni-notifications.js"></script>
 <script src="omni-periodic-missions.js"></script>
