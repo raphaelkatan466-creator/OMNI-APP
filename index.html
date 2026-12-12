@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="./omni-global-search.css">
   <link rel="stylesheet" href="./omni-home-dashboard.css">
   <link rel="stylesheet" href="./omni-shop-wishlist.css">
+  <link rel="stylesheet" href="./omni-saved-outfits.css">
   <link rel="stylesheet" href="./omni-profile-preview.css">
   <link rel="stylesheet" href="./omni-accessibility.css">
   <link rel="stylesheet" href="./omni-arcade-guides.css">
@@ -1708,6 +1709,19 @@
  </div>
 
  <p id="shop-feedback" class="omni-shop-feedback" role="status" aria-live="polite">Bienvenue dans la boutique OMNI. Choisis une catégorie pour explorer les objets.</p>
+ <section id="omni-saved-outfits" class="omni-saved-outfits" aria-labelledby="omni-saved-outfits-title">
+  <div class="omni-saved-outfits-heading">
+   <h3 id="omni-saved-outfits-title">👕 Mes tenues sauvegardées</h3>
+   <span id="omni-outfits-count" class="omni-outfits-count">0 / 8 tenues</span>
+  </div>
+  <p class="omni-saved-outfits-intro">Enregistre des combinaisons de skins, effets, thèmes et avatars déjà débloqués. Les tenues restent privées sur cet appareil : les créer ou les appliquer ne coûte aucun Point OMNI.</p>
+  <div class="omni-saved-outfits-form">
+   <input id="omni-outfit-name" type="text" maxlength="24" autocomplete="off" placeholder="Nom de ma tenue (facultatif)" aria-label="Nom de la tenue">
+   <button id="omni-save-current-outfit" class="omni-save-current-outfit" type="button">＋ Sauvegarder la tenue actuelle</button>
+  </div>
+  <div id="omni-outfits-list" class="omni-outfits-list" aria-live="polite"></div>
+  <p id="omni-outfits-status" class="omni-outfits-status" role="status">Tenues enregistrées localement. Aucun achat ni changement de prix.</p>
+ </section>
 
  <section class="omni-shop-panel" data-shop-panel="skins" role="tabpanel">
   <div class="omni-shop-panel-heading"><div><h3>🍕 Skins de pizza</h3><p>Change l'apparence de ta pizza géante.</p></div><span>8 ITEMS</span></div>
@@ -1873,6 +1887,7 @@
   <script src="omni-global-search.js"></script>
   <script src="omni-home-dashboard.js"></script>
   <script src="omni-shop-wishlist.js"></script>
+<script src="omni-saved-outfits.js"></script>
 <script src="omni-profile-preview.js"></script>
 <script src="omni-accessibility.js"></script>
 <script src="omni-arcade-guides.js"></script>
