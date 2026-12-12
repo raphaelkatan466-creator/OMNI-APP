@@ -190,6 +190,7 @@ const communitySection = html.slice(html.indexOf('<section id="page-community"')
 assert.ok(!communitySection.includes('id="community-chat-box"') && !communitySection.includes("MODE DÉMO"), "Le faux chat local ne doit plus se présenter comme une vraie communauté.");
 assert.ok(html.includes("data-omni-online-count") && html.includes("data-omni-presence-status"), "Le compteur honnête de présence est absent.");
 assert.ok(presenceJs.includes("presenceState()") && presenceJs.includes("supabasePublishableKey") && presenceJs.includes("Sessions de navigateur"), "Le compteur ne repose pas sur une vraie présence Realtime ou n'explique pas son unité.");
+assert.ok(presenceJs.includes("window.sessionStorage.getItem") && presenceJs.includes("window.sessionStorage.setItem"), "Le compteur doit distinguer les sessions d’onglet sans identifiant global partagé.");
 assert.ok(presenceJs.includes("Compteur non connecté") && presenceJs.includes("—"), "Le compteur ne doit afficher aucun chiffre inventé lorsqu'il est non configuré.");
 assert.ok(presenceConfig.includes('https://wmpzaxowjddwcwppjlcb.supabase.co') && presenceConfig.includes('sb_publishable_') && presenceConfig.includes('window.OMNI_SUPABASE_CONFIG'), "La configuration publique Supabase OMNI est absente ou incomplète.");
 assert.ok(communityRules.includes("public") && communityRules.includes("informations personnelles"), "Les règles de sécurité communautaire sont incomplètes.");
