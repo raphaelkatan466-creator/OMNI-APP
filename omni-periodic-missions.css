@@ -1,0 +1,35 @@
+.omni-periodic-missions{display:grid;gap:18px;margin:26px 0;padding:clamp(18px,3vw,26px);border:1px solid rgba(168,85,247,.26);border-radius:22px;background:radial-gradient(circle at 88% 0,rgba(56,189,248,.12),transparent 40%),linear-gradient(145deg,rgba(18,25,48,.96),rgba(8,15,30,.97));box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.omni-periodic-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px}
+.omni-periodic-heading h2{margin:4px 0;color:#f8fafc;font-size:clamp(1.25rem,3vw,1.75rem)}
+.omni-periodic-heading p{margin:0;color:#b5c5d8;font-size:.9rem;line-height:1.55}
+.omni-periodic-badge-count{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid rgba(250,204,21,.3);border-radius:999px;background:rgba(120,83,13,.16);color:#fde68a;font-size:.82rem;font-weight:800}
+.omni-periodic-section{display:grid;gap:12px}
+.omni-periodic-section-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.omni-periodic-section-heading h3{margin:0;color:#e0f2fe;font-size:1.05rem}
+.omni-periodic-section-heading small{color:#9fb4ca;font-size:.78rem}
+.omni-periodic-goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.omni-periodic-goal{display:grid;align-content:start;gap:10px;min-width:0;padding:14px;border:1px solid rgba(125,211,252,.2);border-radius:14px;background:rgba(11,23,42,.78)}
+.omni-periodic-goal.is-complete{border-color:rgba(250,204,21,.45);background:linear-gradient(145deg,rgba(71,53,17,.22),rgba(11,23,42,.86))}
+.omni-periodic-goal-header{display:flex;align-items:center;gap:8px;min-width:0}
+.omni-periodic-goal-icon{display:grid;flex:0 0 34px;width:34px;height:34px;place-items:center;border-radius:10px;background:rgba(56,189,248,.12);font-size:1.15rem}
+.omni-periodic-goal-header strong{color:#f8fafc;font-size:.9rem;overflow-wrap:anywhere}
+.omni-periodic-goal-description{margin:0;min-height:2.7em;color:#bccbdd;font-size:.82rem;line-height:1.45}
+.omni-periodic-goal-progress-copy{display:flex;justify-content:space-between;gap:8px;color:#93a9c1;font-size:.72rem;font-weight:800}
+.omni-periodic-goal-progress-copy strong{color:#f8fafc;font-variant-numeric:tabular-nums}
+.omni-periodic-goal-track{height:8px;overflow:hidden;border-radius:999px;background:rgba(148,163,184,.2)}
+.omni-periodic-goal-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#22d3ee,#a78bfa);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.omni-periodic-goal-badge{color:#fde68a;font-size:.76rem;font-weight:800}
+.omni-periodic-goal-earned{color:#b6f3d0;font-size:.73rem;line-height:1.4}
+.omni-periodic-history{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.omni-periodic-history-title{grid-column:1/-1;margin:0;color:#cbd5e1;font-size:.88rem}
+.omni-periodic-history-card{display:grid;gap:4px;padding:11px;border:1px solid rgba(148,163,184,.18);border-radius:11px;background:rgba(15,23,42,.55)}
+.omni-periodic-history-card strong{color:#e2e8f0;font-size:.82rem}
+.omni-periodic-history-card small,.omni-periodic-history-card p{margin:0;color:#aabbd0;font-size:.75rem;line-height:1.4}
+.omni-periodic-empty,.omni-periodic-missions-status{margin:0;color:#9fb4ca;font-size:.8rem;line-height:1.5}
+body.omni-high-contrast .omni-periodic-missions{border-color:#fff;background:#000}
+body.omni-high-contrast .omni-periodic-goal-description,body.omni-high-contrast .omni-periodic-empty,body.omni-high-contrast .omni-periodic-missions-status{color:#fff}
+.omni-periodic-missions button:focus-visible{outline:3px solid #fde047;outline-offset:3px}
+@media(max-width:850px){.omni-periodic-goals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.omni-periodic-goals,.omni-periodic-history{grid-template-columns:minmax(0,1fr)}.omni-periodic-heading{flex-direction:column}.omni-periodic-badge-count{align-self:flex-start}}
+@media(prefers-reduced-motion:reduce){.omni-periodic-goal-track span{transition:none}}
+body.omni-reduce-motion .omni-periodic-goal-track span{transition:none}
