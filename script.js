@@ -3672,8 +3672,15 @@ function acheterOuChangerRouePremium() {
     const status = document.getElementById("wheel-premium-status");
     if (status) status.textContent = "✨ Roue cosmique débloquée ! Son nouveau design et ses récompenses sont maintenant actifs.";
   } else {
+    const previousTheme = state.activeWheelTheme;
     state.activeWheelTheme = state.activeWheelTheme === "premium" ? "classic" : "premium";
-    sauvegarderDonnees();
+    if (!sauvegarderDonnees()) {
+      state.activeWheelTheme = previousTheme;
+      const status = document.getElementById("wheel-premium-status");
+      if (status) status.textContent = "Changement annulé : la sauvegarde locale est indisponible. Ton apparence précédente est conservée.";
+      jouerEffetSonore("error");
+      return;
+    }
     jouerEffetSonore("open");
     const status = document.getElementById("wheel-premium-status");
     if (status) status.textContent = state.activeWheelTheme === "premium"
