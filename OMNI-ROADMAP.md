@@ -179,6 +179,7 @@ Après développement :
 - [ ] Afficher les récompenses obtenues.
 - [ ] Ajouter des objectifs individuels de progression.
 - [ ] Ajouter des niveaux généraux.
+- [x] Ajouter une première salle de trophées décoratifs : 16 succès locaux déclenchés par la progression existante (clics, achats/améliorations, cartes, avatar, thème, contrats, Codex, secrets, capsules, galerie, jeux récents et temps de jeu).
 - [ ] Ajouter des succès secrets non intrusifs.
 - [ ] Ajouter des récompenses de fidélité.
 - [ ] Ajouter des récompenses de collection.
@@ -469,7 +470,8 @@ La première étape de protection de l'économie n'a modifié aucun prix, gain o
 - [ ] Tester et enrichir les jeux existants.
 - [x] Disposer d'un hub Arcade regroupant les neuf mini-jeux présents, avec recherche, catégories, favoris et accès aux derniers jeux lancés.
 - [ ] Ajouter les nouveaux mini-jeux par lots.
-- [ ] Ajouter succès, statistiques et progression.
+- [x] Ajouter une première salle de trophées locaux, sans récompense en monnaie virtuelle.
+- [ ] Ajouter davantage de succès, statistiques et progression.
 
 ## Phase 4 — Collections, Codex, événements et univers
 - [ ] Enrichir cartes et Codex.
