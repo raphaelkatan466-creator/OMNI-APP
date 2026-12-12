@@ -81,7 +81,7 @@ Après développement :
 - [ ] Ajouter les récompenses disponibles.
 - [ ] Ajouter des raccourcis personnalisables.
 - [x] Ajouter une recherche générale locale couvrant les pages, raccourcis et onze mini-jeux, avec navigation clavier et recherche sans service externe.
-- [ ] Ajouter un historique des pages visitées.
+- [x] Ajouter un historique local des pages visitées, avec raccourcis sur l’accueil et effacement à la demande.
 - [ ] Améliorer la navigation mobile et les menus.
 - [ ] Uniformiser le comportement du bouton retour et des changements d'onglet.
 
@@ -95,7 +95,7 @@ Après développement :
 - [ ] Ajouter un niveau général et des statistiques.
 - [ ] Afficher les jeux favoris et les succès choisis.
 - [ ] Ajouter des options de visibilité et un profil privé.
-- [ ] Ajouter un aperçu avant validation.
+- [x] Ajouter un aperçu avant validation du profil, actualisé en direct et respectant le réglage privé.
 - [ ] Ajouter des animations de profil avec option de réduction.
 - [ ] Ajouter un historique des modifications.
 - [ ] Conserver les photos privées par défaut et ne jamais exposer de lien public involontaire.
@@ -163,7 +163,7 @@ Après développement :
 - [x] Ajouter recherche, catégories et favoris (recherche Arcade, filtres par catégorie et favoris locaux).
 - [x] Ajouter une liste d'accès rapide aux quatre derniers jeux lancés.
 - [ ] Ajouter records et statistiques personnelles.
-- [ ] Ajouter tutoriels et aides.
+- [x] Ajouter une aide contextuelle (objectif, commandes, astuce) pour chacun des douze mini-jeux Arcade.
 - [ ] Ajouter sauvegarde et reprise fiables.
 - [ ] Ajouter animations de victoire.
 - [ ] Ajouter réglages de son par jeu.
@@ -351,11 +351,9 @@ Après développement :
 
 ## 15. Accessibilité et confort
 
-- [ ] Ajouter taille de texte réglable.
-- [ ] Améliorer contrastes.
+- [x] Ajouter un panneau de confort : taille du texte réglable, contraste renforcé, réduction des animations et masquage des ambiances visuelles.
 - [ ] Ajouter focus clavier visible.
 - [ ] Vérifier navigation entièrement au clavier.
-- [ ] Ajouter réduction du mouvement.
 - [ ] Éviter effets lumineux agressifs.
 - [ ] Ajouter libellés accessibles aux icônes.
 - [ ] Rendre les erreurs compréhensibles.
@@ -522,3 +520,13 @@ La validation des fichiers de sauvegarde OMNI est centralisée dans `validerEnve
 ## Journal d'avancement — aperçu du profil
 
 Le compte OMNI dispose maintenant d’un aperçu en direct du pseudonyme, de la biographie, de l’avatar existant et du réglage de visibilité. Les saisies sont rendues avec `textContent`, la biographie est masquée dans l’aperçu communautaire lorsque le profil est privé, et un rappel invite à ne pas publier de coordonnées ou d’informations personnelles. L’aperçu ne sauvegarde rien à lui seul : le bouton d’enregistrement existant reste nécessaire. Les tests automatisés couvrent l’actualisation, la normalisation, les limites de longueur et le masquage privé ; un parcours navigateur réel reste à vérifier.
+
+
+## Journal d'avancement — confort, navigation et aides Arcade
+
+- [x] Ajout d'un panneau de confort avec trois tailles de texte, contraste renforcé, réduction des animations et masquage des ambiances visuelles. Les réglages sont conservés dans une clé locale distincte de la sauvegarde du jeu.
+- [x] Ajout d'un historique local des six dernières rubriques visitées sur le tableau de bord, avec raccourcis et bouton d'effacement.
+- [x] Ajout d'une aide contextuelle pour les douze jeux Arcade : objectif, commandes et astuce.
+- [x] Ajout de tests de normalisation, de limites, de confidentialité de stockage et de présence des douze aides ; syntaxe des nouveaux modules incluse dans CI et publication Pages.
+- [ ] Vérifier manuellement le panneau, les tailles de texte et les réglages de contraste sur téléphone, tablette et ordinateur.
+- [ ] Vérifier manuellement les guides en ouvrant chacun des douze jeux dans un navigateur.

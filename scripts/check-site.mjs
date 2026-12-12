@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -42,6 +42,10 @@ const mathGameJs = readFileSync("omni-math-game.js", "utf8");
 const mathGameCss = readFileSync("omni-math-game.css", "utf8");
 const shopWishlistJs = readFileSync("omni-shop-wishlist.js", "utf8");
 const shopWishlistCss = readFileSync("omni-shop-wishlist.css", "utf8");
+const accessibilityJs = readFileSync("omni-accessibility.js", "utf8");
+const accessibilityCss = readFileSync("omni-accessibility.css", "utf8");
+const arcadeGuidesJs = readFileSync("omni-arcade-guides.js", "utf8");
+const arcadeGuidesCss = readFileSync("omni-arcade-guides.css", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -783,3 +787,85 @@ assert.equal(privatePreview.visibleBio, "");
 assert.equal(privatePreview.isPublic, false);
 
 console.log("OMNI-APP : aperçu de profil direct, privé et rendu texte vérifiés.");
+
+
+// CONFORT & ACCESSIBILITÉ — préférences locales, taille de texte et commandes inclusives.
+assert.ok(html.includes('href="./omni-accessibility.css"') && html.includes('<script src="omni-accessibility.js"></script>'), "Le module accessibilité doit être chargé.");
+for (const id of ["omni-accessibility-toggle","omni-accessibility-panel","omni-accessibility-text-size","omni-accessibility-contrast","omni-accessibility-motion","omni-accessibility-ambience","omni-accessibility-reset"]) {
+  assert.ok(html.includes('id="' + id + '"'), "Réglage d’accessibilité absent : " + id);
+}
+assert.ok(accessibilityCss.includes('data-omni-text-size="large"') && accessibilityCss.includes("omni-high-contrast") && accessibilityCss.includes("omni-reduce-motion") && accessibilityCss.includes("omni-hide-ambience"), "Les styles de confort doivent couvrir texte, contraste, mouvement et ambiances.");
+assert.ok(!accessibilityJs.includes("omni_app_full_save") && !accessibilityJs.includes("omniPoints") && !accessibilityJs.includes("pizzas"), "Les préférences de confort ne doivent pas toucher à la sauvegarde ni à l’économie.");
+
+const accessibilitySandbox = {
+  window: {},
+  document: { readyState: "loading", addEventListener() {}, documentElement: { dataset: {} }, body: { classList: { toggle() {} } } }
+};
+runInNewContext(accessibilityJs, accessibilitySandbox);
+const accessibilityApi = accessibilitySandbox.window.OMNI_ACCESSIBILITY_API;
+assert.ok(accessibilityApi && accessibilityApi.version === 1, "L’API de confort doit être disponible.");
+assert.deepEqual(
+  JSON.parse(JSON.stringify(accessibilityApi.normalizePreferences({
+    textSize: "xlarge", highContrast: true, reduceMotion: true, hideAmbience: true, unknown: "ignored"
+  }))),
+  { textSize: "xlarge", highContrast: true, reduceMotion: true, hideAmbience: true },
+  "Les préférences valides doivent être conservées sans propriétés inconnues."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(accessibilityApi.normalizePreferences({
+    textSize: "gigantic", highContrast: "yes", reduceMotion: 1, hideAmbience: false
+  }))),
+  { textSize: "normal", highContrast: false, reduceMotion: false, hideAmbience: false },
+  "Les préférences mal formées doivent revenir à des valeurs sûres."
+);
+const appliedPreferences = accessibilityApi.applyPreferences({
+  textSize: "large", highContrast: true, reduceMotion: false, hideAmbience: true
+});
+assert.equal(accessibilitySandbox.document.documentElement.dataset.omniTextSize, "large");
+assert.equal(appliedPreferences.highContrast, true);
+
+
+// HISTORIQUE DES RUBRIQUES — navigation récente privée, bornée et effaçable.
+assert.ok(homeDashboardJs.includes("omni_navigation_history_v1") && homeDashboardJs.includes("data-omni-dashboard-pages"), "L’historique des pages doit être stocké et affiché sur l’accueil.");
+assert.ok(homeDashboardJs.includes("Effacer l’historique"), "L’utilisateur doit pouvoir effacer son historique local.");
+const validPageIds = ["clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel"];
+const dashboardPagesSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+runInNewContext(homeDashboardJs, dashboardPagesSandbox);
+const dashboardPagesApi = dashboardPagesSandbox.window.OMNI_HOME_DASHBOARD_API;
+assert.deepEqual(
+  JSON.parse(JSON.stringify(dashboardPagesApi.normalizePageHistory(
+    '["arcade","shop","arcade","not-a-page","home","clicker"]'
+  ))),
+  ["arcade","shop","clicker"],
+  "L’historique doit valider les pages, enlever doublons et exclure l’accueil."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(dashboardPagesApi.normalizePageHistory(["community","wheel","codex","shop","vent","secrets","capsule","arcade"]))),
+  ["community","wheel","codex","shop","vent","secrets"],
+  "L’historique doit être limité aux six pages les plus récentes."
+);
+assert.deepEqual(JSON.parse(JSON.stringify(dashboardPagesApi.pageIds)), validPageIds);
+
+
+// GUIDES ARCADE — une aide concrète pour chacun des douze mini-jeux.
+assert.ok(html.includes('href="./omni-arcade-guides.css"') && html.includes('<script src="omni-arcade-guides.js"></script>'), "Les guides Arcade doivent être chargés.");
+assert.ok(arcadeGuidesCss.includes(".omni-arcade-guide summary:focus-visible"), "Le résumé des guides doit rester accessible au clavier.");
+assert.ok(!arcadeGuidesJs.includes("innerHTML"), "Les guides doivent être construits sans injection HTML.");
+const guidesSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+runInNewContext(arcadeGuidesJs, guidesSandbox);
+const guidesApi = guidesSandbox.window.OMNI_ARCADE_GUIDES_API;
+assert.ok(guidesApi && guidesApi.version === 1, "L’API des guides Arcade doit être disponible.");
+assert.deepEqual(
+  JSON.parse(JSON.stringify(Object.keys(guidesApi.guides).sort())),
+  ["2048","math","maze","memory","morpion","pong","quiz","reflex","simon","snake","space","word"].sort(),
+  "Les douze mini-jeux doivent disposer de leur propre guide."
+);
+assert.ok(Object.values(guidesApi.guides).every(guide =>
+  typeof guide.goal === "string" && guide.goal.length > 20 &&
+  typeof guide.controls === "string" && guide.controls.length > 20 &&
+  typeof guide.tip === "string" && guide.tip.length > 15
+), "Chaque guide doit décrire objectif, commandes et astuce.");
+for (const id of Object.keys(guidesApi.guides)) {
+  assert.ok(html.includes('id="omni-game-' + id + '"'), "Panneau de jeu absent pour le guide : " + id);
+}
+console.log("OMNI-APP : réglages de confort, historique des pages et douze guides Arcade vérifiés.");

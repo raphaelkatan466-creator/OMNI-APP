@@ -38,6 +38,8 @@
   <link rel="stylesheet" href="./omni-home-dashboard.css">
   <link rel="stylesheet" href="./omni-shop-wishlist.css">
   <link rel="stylesheet" href="./omni-profile-preview.css">
+  <link rel="stylesheet" href="./omni-accessibility.css">
+  <link rel="stylesheet" href="./omni-arcade-guides.css">
   <link rel="stylesheet" href="./omni-math-game.css">
   <script type="application/ld+json">
   {
@@ -65,6 +67,26 @@
     <button id="crt-toggle-btn" class="music-btn" aria-pressed="false" onclick="toggleCRTMode()">📺 Filtre CRT</button>
     <button id="rave-btn" class="music-btn" aria-pressed="false" onclick="toggleRaveMode()">🔴 Mode Rave : OFF</button>
   </div>
+  <button id="omni-accessibility-toggle" class="music-btn omni-accessibility-toggle" type="button" aria-expanded="false" aria-controls="omni-accessibility-panel">♿ Confort & accessibilité</button>
+  <aside id="omni-accessibility-panel" class="omni-accessibility-panel" aria-label="Réglages de confort et d’accessibilité" hidden>
+    <div class="omni-accessibility-heading">
+      <h2>Confort & accessibilité</h2>
+      <button id="omni-accessibility-close" class="omni-accessibility-close" type="button" aria-label="Fermer les réglages">✕</button>
+    </div>
+    <label class="omni-accessibility-field" for="omni-accessibility-text-size">
+      Taille du texte
+      <select id="omni-accessibility-text-size">
+        <option value="normal">Normale</option>
+        <option value="large">Grande</option>
+        <option value="xlarge">Très grande</option>
+      </select>
+    </label>
+    <label class="omni-accessibility-check"><input id="omni-accessibility-contrast" type="checkbox"> <span>Renforcer le contraste</span></label>
+    <label class="omni-accessibility-check"><input id="omni-accessibility-motion" type="checkbox"> <span>Réduire les animations et transitions</span></label>
+    <label class="omni-accessibility-check"><input id="omni-accessibility-ambience" type="checkbox"> <span>Masquer les ambiances visuelles animées (Matrix, Rave, CRT)</span></label>
+    <button id="omni-accessibility-reset" class="omni-accessibility-reset" type="button">Réinitialiser les réglages</button>
+    <p id="omni-accessibility-status" class="omni-accessibility-status" role="status" aria-live="polite">Les préférences sont enregistrées uniquement sur cet appareil.</p>
+  </aside>
 
   <div class="app-container">
     <header>
@@ -1852,5 +1874,7 @@
   <script src="omni-home-dashboard.js"></script>
   <script src="omni-shop-wishlist.js"></script>
 <script src="omni-profile-preview.js"></script>
+<script src="omni-accessibility.js"></script>
+<script src="omni-arcade-guides.js"></script>
 </body>
 </html>

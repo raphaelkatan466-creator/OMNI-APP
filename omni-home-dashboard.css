@@ -36,3 +36,8 @@
 @media (min-width:1050px) { .omni-home-dashboard-news { grid-column:span 2; } }
 @media (max-width:700px) { .omni-home-dashboard-heading { align-items:stretch; flex-direction:column; } .omni-home-dashboard-balance { width:auto; } .omni-home-dashboard-grid { grid-template-columns:minmax(0,1fr); } }
 @media (prefers-reduced-motion:reduce) { .omni-home-dashboard *,.omni-home-dashboard *::before,.omni-home-dashboard *::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
+
+.omni-home-dashboard-pages { min-width: 0; }
+.omni-home-dashboard-pages [data-omni-dashboard-pages] { min-height: 42px; }
+.omni-home-dashboard-pages [data-omni-dashboard-pages-clear] { margin-top: 12px; }
+.omni-home-dashboard-pages [data-omni-dashboard-pages-clear]:disabled { opacity: .48; cursor: not-allowed; }
