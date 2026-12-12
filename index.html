@@ -399,6 +399,73 @@
             <p id="profile-photo-status" class="omni-profile-photo-status" role="status" aria-live="polite">Les emplacements de la galerie se débloquent dans la boutique avec tes ⭐ Points OMNI.</p>
           </div>
         </div>
+        <section class="card omni-account-panel" aria-labelledby="omni-account-title">
+          <div class="omni-account-heading">
+            <div class="omni-account-orb" aria-hidden="true">◈</div>
+            <div>
+              <span class="omni-eyebrow">OMNI ID • CLOUD PROFILE</span>
+              <h3 id="omni-account-title">☁️ Mon compte OMNI</h3>
+              <p>Retrouve ta progression sur tes appareils. Ton adresse e-mail reste privée : seul ton pseudonyme peut apparaître dans les espaces publics.</p>
+            </div>
+            <span id="omni-account-connection" class="omni-account-connection"><i></i> CONNEXION…</span>
+          </div>
+
+          <div id="omni-account-logged-out" class="omni-auth-zone">
+            <div class="omni-auth-mode" role="group" aria-label="Type de connexion">
+              <button id="omni-auth-mode-signup" type="button" class="is-active" aria-pressed="true">Créer un compte</button>
+              <button id="omni-auth-mode-login" type="button" aria-pressed="false">Se connecter</button>
+            </div>
+            <form id="omni-auth-form" class="omni-auth-form">
+              <label for="omni-auth-email">Adresse e-mail</label>
+              <input id="omni-auth-email" type="email" autocomplete="email" maxlength="254" required placeholder="ton-adresse@exemple.fr">
+              <label for="omni-auth-password">Mot de passe</label>
+              <input id="omni-auth-password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required placeholder="10 caractères minimum">
+              <div id="omni-auth-nickname-wrap">
+                <label for="omni-auth-nickname">Pseudonyme OMNI public</label>
+                <input id="omni-auth-nickname" type="text" minlength="2" maxlength="20" autocomplete="nickname" placeholder="Ton pseudo (2 à 20 caractères)">
+              </div>
+              <button id="omni-auth-submit" class="omni-auth-submit" type="submit">✨ Créer mon compte OMNI</button>
+            </form>
+            <button id="omni-auth-reset-btn" type="button" class="omni-auth-reset">Mot de passe oublié ?</button>
+          </div>
+
+          <div id="omni-account-logged-in" class="omni-account-signed-in" hidden>
+            <div class="omni-account-signed-title">
+              <span class="omni-account-avatar">🤖</span>
+              <div><strong id="omni-account-nickname">Joueur OMNI</strong><small>Compte OMNI connecté</small></div>
+              <button id="omni-account-signout" type="button" class="music-btn">Déconnexion</button>
+            </div>
+            <div class="omni-profile-cloud-settings">
+              <label for="omni-profile-nickname">Pseudonyme public</label>
+              <input id="omni-profile-nickname" type="text" minlength="2" maxlength="20" autocomplete="nickname">
+              <label for="omni-profile-bio">Petite présentation (facultatif)</label>
+              <textarea id="omni-profile-bio" maxlength="120" rows="2" placeholder="120 caractères maximum. Ne mets pas d'informations personnelles."></textarea>
+              <label class="omni-profile-privacy-toggle"><input id="omni-profile-public" type="checkbox" checked> Mon profil peut être trouvé dans la communauté</label>
+              <button id="omni-profile-save" type="button" class="music-btn">Enregistrer mon profil public</button>
+            </div>
+            <div class="omni-cloud-sync-card">
+              <div><strong>☁️ Synchronisation de progression</strong><p id="omni-cloud-sync-status">Vérification de ta sauvegarde cloud…</p></div>
+              <div id="omni-cloud-sync-choices" class="omni-cloud-sync-actions" hidden>
+                <button id="omni-cloud-upload-btn" type="button" class="music-btn">⬆️ Envoyer cette progression au cloud</button>
+                <button id="omni-cloud-restore-btn" type="button" class="music-btn">⬇️ Restaurer la sauvegarde cloud</button>
+              </div>
+              <button id="omni-cloud-disable-btn" type="button" class="omni-auth-reset" hidden>Mettre en pause la synchronisation automatique</button>
+            </div>
+            <div class="omni-account-notifications">
+              <div class="omni-account-notifications-heading"><strong>🔔 Notifications</strong><button id="omni-notifications-refresh" type="button" class="omni-auth-reset">Actualiser</button></div>
+              <div id="omni-notifications-list"><p class="omni-account-empty">Connecte-toi pour consulter tes notifications.</p></div>
+            </div>
+          </div>
+
+          <div id="omni-password-recovery" class="omni-password-recovery" hidden>
+            <label for="omni-recovery-password">Nouveau mot de passe</label>
+            <input id="omni-recovery-password" type="password" minlength="10" maxlength="128" autocomplete="new-password">
+            <button id="omni-recovery-submit" type="button" class="music-btn">Enregistrer le nouveau mot de passe</button>
+          </div>
+          <p id="omni-account-status" class="omni-account-status" role="status" aria-live="polite">Initialisation sécurisée du compte OMNI…</p>
+          <p class="omni-account-privacy-note">🔒 L'adresse e-mail et le mot de passe ne sont jamais affichés sur ton profil public. Aucun message privé n'est activé. Pour la création du compte et la gestion de l'adresse e-mail, fais-toi accompagner par un parent ou responsable.</p>
+        </section>
+
         <section class="omni-profile-gallery" aria-labelledby="profile-gallery-title">
           <div class="omni-profile-gallery-heading">
             <div>
@@ -1179,15 +1246,78 @@
     <div class="omni-presence-count" data-omni-online-count aria-live="polite">—</div>
   </section>
 
-  <article class="card omni-community-main-card">
-    <span class="omni-eyebrow">ESPACE DE DISCUSSION PARTAGÉ</span>
-    <h3>💬 Parler avec la communauté</h3>
-    <p>Les discussions OMNI sont hébergées sur GitHub Discussions : les sujets et les réponses sont réellement publiés et visibles par les autres membres. Il faut un compte GitHub pour écrire ou répondre.</p>
-    <a class="omni-community-open-link" href="https://github.com/raphaelkatan466-creator/OMNI-APP/discussions" target="_blank" rel="noopener noreferrer">
-      <span>🌐 OUVRIR LES DISCUSSIONS OMNI</span><span aria-hidden="true">↗</span>
-    </a>
-    <p class="omni-community-external-note">La conversation s'ouvre sur GitHub. Les messages ne sont pas privés : ils peuvent être lus publiquement.</p>
-  </article>
+  <section id="omni-community-login-needed" class="card omni-community-access-card">
+    <span class="omni-eyebrow">OMNI ACCOUNT REQUIRED</span>
+    <h3>🔐 Connecte-toi pour rejoindre OMNI</h3>
+    <p>Les salons et les discussions sont intégrés au site. Connecte-toi avec ton compte OMNI pour lire et publier lorsque la modération est prête.</p>
+    <button type="button" class="omni-community-open-link" onclick="switchTab('home')"><span>◈ OUVRIR MON COMPTE OMNI</span><span aria-hidden="true">↗</span></button>
+  </section>
+
+  <section id="omni-community-admin-gate" class="card omni-community-access-card omni-community-admin-gate" hidden>
+    <span class="omni-eyebrow">COMMUNITY SAFETY GATE</span>
+    <h3>🛡️ La communauté se prépare</h3>
+    <p>Les salons sont créés dans la base OMNI, mais la publication reste verrouillée tant qu'un compte administrateur OMNI n'a pas été désigné. Cette étape garantit qu'une modération est prête avant l'ouverture.</p>
+    <p class="omni-community-gate-status">Aucun message public ne sera accepté avant cette configuration.</p>
+  </section>
+
+  <section id="omni-community-app" class="omni-community-app" hidden>
+    <div class="omni-community-toolbar">
+      <label for="omni-community-channel">SALON OMNI</label>
+      <select id="omni-community-channel"><option value="">Chargement des salons…</option></select>
+      <button id="omni-community-refresh" type="button" class="music-btn">↻ Actualiser</button>
+    </div>
+    <div class="omni-community-feed-card">
+      <div class="omni-community-feed-heading">
+        <div><span class="omni-eyebrow">LIVE COMMUNITY FEED</span><h3 id="omni-community-channel-title">Place centrale</h3><p id="omni-community-channel-description">Échanges publics, pseudonymes uniquement.</p></div>
+        <span class="omni-community-live-indicator"><i></i> EN DIRECT</span>
+      </div>
+      <div id="omni-community-messages" class="omni-community-messages" aria-live="polite"><p class="omni-account-empty">Chargement des messages…</p></div>
+      <div id="omni-community-reply-context" class="omni-community-reply-context" hidden><span id="omni-community-reply-label">Réponse en cours</span><button id="omni-community-reply-cancel" type="button" aria-label="Annuler la réponse">×</button></div>
+      <form id="omni-community-message-form" class="omni-community-message-form">
+        <label for="omni-community-message-input">Ton message public (500 caractères maximum)</label>
+        <textarea id="omni-community-message-input" maxlength="500" rows="3" required placeholder="Écris quelque chose de sympa… Pas de lien, d'e-mail ni d'information personnelle."></textarea>
+        <div class="omni-community-compose-footer"><span id="omni-community-char-count">0 / 500</span><button type="submit" class="omni-auth-submit">Envoyer le message ↗</button></div>
+      </form>
+      <p class="omni-community-no-dm">Les messages sont publics. Il n'y a pas de messagerie privée, de partage de photos ni de partage de localisation.</p>
+    </div>
+
+    <div class="omni-social-grid">
+      <section class="card omni-social-card">
+        <span class="omni-eyebrow">OMNI FRIENDS</span><h3>👥 Amis</h3>
+        <form id="omni-friend-search-form"><label for="omni-friend-search">Trouver un pseudonyme public</label><div class="omni-social-inline"><input id="omni-friend-search" type="search" minlength="2" maxlength="20" placeholder="Pseudonyme…" required><button type="submit" class="music-btn">Chercher</button></div></form>
+        <div id="omni-friend-search-results" class="omni-social-results"></div>
+        <div id="omni-friend-list" class="omni-social-results"><p class="omni-account-empty">Chargement des amis…</p></div>
+      </section>
+      <section class="card omni-social-card">
+        <span class="omni-eyebrow">WEEKLY QUESTS</span><h3>🏆 Défis hebdomadaires</h3>
+        <div id="omni-weekly-challenges" class="omni-social-results"><p class="omni-account-empty">Chargement des défis…</p></div>
+      </section>
+      <section class="card omni-social-card">
+        <span class="omni-eyebrow">FRIEND CHALLENGES</span><h3>⚡ Défis entre amis</h3>
+        <form id="omni-friend-challenge-form">
+          <label for="omni-challenge-friend">Ami</label><select id="omni-challenge-friend" required><option value="">Ajoute d'abord un ami</option></select>
+          <label for="omni-challenge-game">Jeu</label><select id="omni-challenge-game"><option value="snake">Snake</option><option value="simon">Simon</option><option value="memory">Memory</option><option value="pong">Pong</option><option value="2048">2048</option><option value="space">Space Dodger</option><option value="quiz">Quiz</option><option value="pizza">Pizza Clicker</option></select>
+          <label for="omni-challenge-target">Objectif</label><input id="omni-challenge-target" type="number" min="1" max="1000000000" value="100" required>
+          <button type="submit" class="music-btn">Lancer un défi</button>
+        </form>
+        <div id="omni-friend-challenges" class="omni-social-results"></div>
+      </section>
+      <section class="card omni-social-card">
+        <span class="omni-eyebrow">SAFETY CONTROLS</span><h3>🛡️ Comptes bloqués</h3>
+        <button id="omni-blocks-refresh" type="button" class="music-btn">Afficher mes blocages</button>
+        <div id="omni-blocked-list" class="omni-social-results"><p class="omni-account-empty">Tes blocages restent privés.</p></div>
+      </section>
+      <section class="card omni-social-card">
+        <span class="omni-eyebrow">OMNI EVENTS</span><h3>🎉 Événements</h3>
+        <div id="omni-events-list" class="omni-social-results"><p class="omni-account-empty">Aucun événement annoncé pour le moment.</p></div>
+      </section>
+    </div>
+    <section id="omni-moderation-panel" class="card omni-moderation-panel" hidden>
+      <span class="omni-eyebrow">OMNI STAFF TOOLS</span><h3>🛡️ Console de modération</h3>
+      <p>Zone réservée aux comptes explicitement désignés. Les actions sont journalisées par la base OMNI.</p>
+      <div id="omni-moderation-reports" class="omni-social-results"></div>
+    </section>
+  </section>
 
   <div class="omni-community-topics">
     <article class="omni-community-topic-card">
@@ -1594,6 +1724,7 @@
   <script src="omni-enhancements.js"></script>
   <script src="omni-world-themes.js"></script>
   <script src="omni-presence-config.js"></script>
+  <script src="omni-platform.js"></script>
   <script src="omni-live-presence.js"></script>
 </body>
 </html>
