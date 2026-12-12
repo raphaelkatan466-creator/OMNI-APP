@@ -656,3 +656,13 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Aucune conversion en Points OMNI, aucun coût, aucun achat et aucun bonus de jeu.
 - [x] Tests automatisés des seuils, des valeurs invalides, de la progression et de la migration des badges.
 - [ ] Vérifier manuellement les changements de niveau après déblocage de trophées et badges dans le navigateur.
+
+
+## Journal d'avancement — moteur d'animations étendu
+
+- [x] Ajout de nouvelles familles d'effets : ripple de clic, glissement, flip 3D, rebond, vague lumineuse, rotation courte, traînée lumineuse, succès, niveau gagné et zoom.
+- [x] Ajout de décalages progressifs à l'apparition des cartes sur les rubriques, objectifs, notifications, roue, progression et univers.
+- [x] Ajout d'une onde au point de contact souris/tactile et d'un retour visuel spécifique aux interactions clavier.
+- [x] Ajout de l'intégration des effets aux ouvertures de mini-jeux, aux équipements cosmétiques, aux trophées, aux badges de mission et à des événements de jeu.
+- [x] Toutes les nouvelles familles respectent la préférence de réduction du mouvement et `prefers-reduced-motion` du système.
+- [ ] Vérifier manuellement les animations sur téléphone, tablette et ordinateur, y compris les appareils à faibles performances.
