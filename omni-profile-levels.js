@@ -18,7 +18,7 @@
     Object.freeze({level:11,name:"Singularité",threshold:4000,icon:"💠"}),
     Object.freeze({level:12,name:"Infini",threshold:5000,icon:"♾️"})
   ]);
-  let lastSeenLevel=null,homePanel=null,pointsPanel=null;
+  let lastSeenLevel=null,progressionPanel=null;
 
   function count(value){
     const number=Number(value);
@@ -130,18 +130,18 @@
   function celebrate(level){
     if(typeof window.CustomEvent==="function"){
       document.dispatchEvent(new window.CustomEvent("omni:profile-level-up",{
-        detail:{targetId:"omni-profile-level-home",level:level.level,name:level.name}
+        detail:{targetId:"omni-profile-level-progression",level:level.level,name:level.name}
       }));
     }
     const motion=window.OMNI_MOTION_API;
-    if(pointsPanel&&motion&&typeof motion.play==="function")motion.play("wave",pointsPanel);
+    if(progressionPanel&&motion&&typeof motion.play==="function")motion.play("wave",progressionPanel);
     const notifications=window.OMNI_NOTIFICATIONS_API;
     if(notifications&&typeof notifications.notify==="function"){
       notifications.notify({id:"profile-level-"+level.level,category:"achievement",title:"Nouveau niveau de profil",message:"Tu atteins le niveau "+level.level+" — "+level.name+". Ton XP de profil est décorative et ne change pas tes Points OMNI."});
     }
   }
   function render(){
-    const level=readProgression();updatePanel(homePanel,level);updatePanel(pointsPanel,level);
+    const level=readProgression();updatePanel(progressionPanel,level);
     if(lastSeenLevel===null){
       lastSeenLevel=readSeenLevel();
       if(lastSeenLevel===null){lastSeenLevel=level.level;persistSeenLevel(level.level);}
@@ -151,10 +151,13 @@
     return level;
   }
   function buildUI(){
-    const home=document.getElementById("page-home"),dashboard=home&&home.querySelector("#omni-home-dashboard"),hero=home&&home.querySelector(".omni-hero");
-    if(home&&!homePanel){homePanel=buildPanel("omni-profile-level-home");if(dashboard)dashboard.insertAdjacentElement("afterend",homePanel);else if(hero)hero.insertAdjacentElement("afterend",homePanel);}
-    const points=document.getElementById("page-points"),balance=points&&points.querySelector(".omni-points-balance-card");
-    if(points&&!pointsPanel){pointsPanel=buildPanel("omni-profile-level-points");if(balance)balance.insertAdjacentElement("afterend",pointsPanel);else points.appendChild(pointsPanel);}
+    const progression=document.getElementById("page-progression");
+    const anchor=progression&&progression.querySelector("#omni-profile-level-anchor");
+    if(progression&&!progressionPanel){
+      progressionPanel=buildPanel("omni-profile-level-progression");
+      if(anchor)anchor.insertAdjacentElement("afterend",progressionPanel);
+      else progression.appendChild(progressionPanel);
+    }
   }
   function installRefreshHooks(){
     const originalSave=window.sauvegarderDonnees;
