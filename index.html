@@ -44,6 +44,7 @@
   <link rel="stylesheet" href="./omni-logic-game.css">
   <link rel="stylesheet" href="./omni-universe-map.css">
   <link rel="stylesheet" href="./omni-notifications.css">
+  <link rel="stylesheet" href="./omni-periodic-missions.css">
   <link rel="stylesheet" href="./omni-profile-preview.css">
   <link rel="stylesheet" href="./omni-accessibility.css">
   <link rel="stylesheet" href="./omni-arcade-guides.css">
@@ -393,6 +394,27 @@
     <p class="omni-local-notice">Chargement de tes contrats…</p>
   </div>
   <p id="omni-daily-mission-status" class="omni-daily-mission-status" role="status">Ta progression est enregistrée localement. Aucune série ne se perd si tu fais une pause.</p>
+</section>
+<section id="omni-periodic-missions" class="omni-periodic-missions" aria-labelledby="omni-periodic-title">
+ <div class="omni-periodic-heading">
+  <div>
+   <span class="omni-section-label">✦ OBJECTIFS & BADGES OMNI</span>
+   <h2 id="omni-periodic-title">TES DÉFIS DE LA SEMAINE ET DU MOIS</h2>
+   <p>Des objectifs facultatifs pour explorer les jeux et les rubriques. Les récompenses sont des badges décoratifs locaux : aucun Point OMNI n’est ajouté ou dépensé.</p>
+  </div>
+  <span class="omni-periodic-badge-count">🏅 <span id="omni-periodic-badge-count">0</span> badges obtenus sur les périodes actives</span>
+ </div>
+ <section class="omni-periodic-section" aria-labelledby="omni-weekly-title">
+  <div class="omni-periodic-section-heading"><h3 id="omni-weekly-title">📅 Défis hebdomadaires</h3><small id="omni-weekly-period-label">Semaine en cours</small></div>
+  <div id="omni-weekly-goals" class="omni-periodic-goals" aria-live="polite"></div>
+  <div id="omni-weekly-history" class="omni-periodic-history"></div>
+ </section>
+ <section class="omni-periodic-section" aria-labelledby="omni-monthly-title">
+  <div class="omni-periodic-section-heading"><h3 id="omni-monthly-title">🌙 Défis mensuels</h3><small id="omni-monthly-period-label">Mois en cours</small></div>
+  <div id="omni-monthly-goals" class="omni-periodic-goals" aria-live="polite"></div>
+  <div id="omni-monthly-history" class="omni-periodic-history"></div>
+ </section>
+ <p id="omni-periodic-missions-status" class="omni-periodic-missions-status" role="status" aria-live="polite">Progression locale et facultative. Pas de passe payant, pas de série punitive et pas de monnaie supplémentaire.</p>
 </section>
 <section class="omni-presence-panel" aria-label="Présence en direct sur OMNI-APP">
   <div class="omni-presence-symbol" aria-hidden="true">👥</div>
@@ -2082,6 +2104,7 @@
 <script src="omni-logic-game.js"></script>
 <script src="omni-universe-map.js"></script>
 <script src="omni-notifications.js"></script>
+<script src="omni-periodic-missions.js"></script>
 <script src="omni-arcade-statistics.js"></script>
 </body>
 </html>
