@@ -593,3 +593,6 @@ Le compte OMNI dispose maintenant d’un aperçu en direct du pseudonyme, de la 
 - [x] Aucun son automatique, aucun envoi réseau et aucune notification de message privé ; les notifications sociales restent bloquées tant que la communauté n'est pas validée.
 - [x] Tests automatisés des catégories, doublons, limites, préférences et intégrations.
 - [ ] Parcours manuel de notification réelle, lecture et réinitialisation sur navigateur.
+
+
+Précision technique : le centre de notifications locales utilise un stockage et un identifiant de liste distincts du flux de notifications de compte/Supabase déjà présent. Les deux voies restent séparées jusqu'à la validation complète de la synchronisation cloud.
