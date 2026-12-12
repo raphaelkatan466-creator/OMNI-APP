@@ -28,6 +28,7 @@
     { type: "game", id: "simon", tab: "arcade", title: "Simon Says", icon: "🧠", description: "Mémorise les séquences lumineuses.", keywords: "mémoire séquence couleur" },
     { type: "game", id: "snake", tab: "arcade", title: "Snake Cyber", icon: "🐍", description: "Mange les bonus et grandis.", keywords: "serpent arcade classique" },
     { type: "game", id: "memory", tab: "arcade", title: "Memory Matrix", icon: "🧩", description: "Retrouve les paires cachées.", keywords: "mémoire cartes paires puzzle" },
+    { type: "game", id: "memory-pro", tab: "arcade", title: "Memory Galaxy", icon: "🌌", description: "Retrouve 8 ou 18 paires de symboles cosmiques.", keywords: "mémoire memory galaxy cosmos cartes symboles paires" },
     { type: "game", id: "reflex", tab: "arcade", title: "Réflexe Néon", icon: "⚡", description: "Teste ta vitesse de réaction.", keywords: "réflexes vitesse réaction rapidité" },
     { type: "game", id: "pong", tab: "arcade", title: "Pong Neon", icon: "🏓", description: "Renvoie la balle face à l'ordinateur.", keywords: "raquette balle duel sport" },
     { type: "game", id: "2048", tab: "arcade", title: "2048 Cyber", icon: "🔢", description: "Combine les tuiles numérotées.", keywords: "nombres calcul puzzle logique" },
