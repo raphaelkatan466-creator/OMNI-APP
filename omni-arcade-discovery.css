@@ -1,0 +1,176 @@
+/* OMNI-APP — Arcade discovery controls */
+#page-arcade .omni-arcade-discovery {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 16px;
+  border: 1px solid #38e8ff30;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #10243bdf, #11172aeF);
+  box-shadow: 0 10px 24px #0003;
+}
+
+#page-arcade .omni-arcade-filter-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.5fr) minmax(150px, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+#page-arcade .omni-arcade-filter-field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: #8dddf4;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+
+#page-arcade .omni-arcade-search,
+#page-arcade .omni-arcade-category {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #38e8ff55;
+  border-radius: 11px;
+  background: #080f1d;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+}
+
+#page-arcade .omni-arcade-search::placeholder { color: #91a5bd; }
+#page-arcade .omni-arcade-search:focus-visible,
+#page-arcade .omni-arcade-category:focus-visible,
+#page-arcade .omni-arcade-reset:focus-visible,
+#page-arcade .omni-arcade-recent-button:focus-visible,
+#page-arcade .omni-arcade-favourite-manager summary:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+#page-arcade .omni-arcade-reset {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #71849c66;
+  border-radius: 11px;
+  background: #ffffff0b;
+  color: #e2e8f0;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#page-arcade .omni-arcade-discovery-extras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#page-arcade .omni-arcade-favourite-filter,
+#page-arcade .omni-arcade-favourite-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #dbeafe;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#page-arcade .omni-arcade-favourite-filter input,
+#page-arcade .omni-arcade-favourite-option input {
+  width: 18px;
+  height: 18px;
+  accent-color: #38e8ff;
+}
+
+#page-arcade .omni-arcade-favourite-manager {
+  color: #f5d875;
+  font-size: 13px;
+}
+
+#page-arcade .omni-arcade-favourite-manager summary {
+  padding: 7px 10px;
+  border: 1px solid #facc1544;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+#page-arcade .omni-arcade-favourite-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 12px 4px 2px;
+}
+
+#page-arcade .omni-arcade-discovery-status {
+  min-height: 1.2em;
+  margin: 0;
+  color: #9fb3ca;
+  font-size: 12px;
+}
+
+#page-arcade .omni-arcade-recent-games {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #ffffff17;
+}
+
+#page-arcade .omni-arcade-recent-label {
+  margin-right: 4px;
+  color: #8dddf4;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+#page-arcade .omni-arcade-recent-button {
+  padding: 8px 11px;
+  border: 1px solid #38e8ff55;
+  border-radius: 999px;
+  background: #38e8ff12;
+  color: #e0f7ff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#page-arcade .omni-arcade-recent-button:hover,
+#page-arcade .omni-arcade-reset:hover {
+  border-color: #38e8ff;
+  background: #38e8ff20;
+}
+
+#page-arcade .omni-game-card[hidden] { display: none !important; }
+
+@media (max-width: 760px) {
+  #page-arcade .omni-arcade-filter-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #page-arcade .omni-arcade-filter-row .omni-arcade-reset {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  #page-arcade .omni-arcade-filter-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #page-arcade .omni-arcade-filter-row .omni-arcade-reset {
+    grid-column: auto;
+  }
+  #page-arcade .omni-arcade-discovery {
+    padding: 12px;
+  }
+  #page-arcade .omni-arcade-discovery-extras {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

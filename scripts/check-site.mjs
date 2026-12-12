@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -26,6 +26,8 @@ const platformPolicyConsolidation = readFileSync("supabase/migrations/2026121215
 const platformIndexPrivacy = readFileSync("supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "utf8");
 const platformRlsHelper = readFileSync("supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "utf8");
 const platformJs = readFileSync("omni-platform.js", "utf8");
+const arcadeDiscoveryJs = readFileSync("omni-arcade-discovery.js", "utf8");
+const arcadeDiscoveryCss = readFileSync("omni-arcade-discovery.css", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -79,6 +81,7 @@ const canonical = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
 assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), "URL canonique manquante ou incorrecte.");
 assert.ok(/<meta name="robots" content="index, follow/.test(html), "Meta robots index/follow absente.");
 assert.ok(html.includes('href="./style.css"'), "Feuille de style absente.");
+assert.ok(html.includes('href="./omni-arcade-discovery.css"') && html.includes('src="omni-arcade-discovery.js"'), "Les commandes de recherche et de favoris de l'Arcade doivent être chargées.");
 assert.ok(html.includes('href="./omni-enhancements.css"'), "Couche de finition visuelle absente.");
 assert.ok(html.includes('src="omni-enhancements.js"'), "Interactions de finition absentes.");
 assert.ok(html.includes('id="main-content"') && html.includes("omni-skip-link"), "Lien d’accès direct au contenu absent.");
@@ -271,6 +274,37 @@ assert.ok(platformIndexPrivacy.includes("using (user_id = (select auth.uid()))")
 assert.ok(platformRlsHelper.includes("revoke execute on function public.rls_auto_enable() from public, anon, authenticated"), "L’exécution API du helper RLS système doit être révoquée.");
 
 assert.ok(presenceJs.includes("OMNI_SUPABASE_CLIENT_PROMISE") && presenceJs.includes("@2.120.0"), "La présence doit réutiliser le client Supabase commun et une version épinglée.");
+
+assert.ok(arcadeDiscoveryJs.includes("omni_arcade_favourites_v1") && arcadeDiscoveryJs.includes("omni_arcade_recent_v1"), "Les favoris et jeux récents de l'Arcade doivent être conservés localement.");
+assert.ok(arcadeDiscoveryJs.includes("function applyFilters()") && arcadeDiscoveryJs.includes("normalizeText(item.searchText)"), "La recherche et les filtres de l'Arcade doivent fonctionner sur le texte des jeux.");
+assert.ok(arcadeDiscoveryJs.includes("function renderFavouriteSettings()") && arcadeDiscoveryJs.includes("function recordRecent(id)"), "La gestion des favoris et l'historique des jeux récents sont absents.");
+assert.ok(arcadeDiscoveryJs.includes("aria-live") && arcadeDiscoveryCss.includes("@media (max-width: 480px)"), "Les commandes Arcade doivent être accessibles et adaptées aux petits écrans.");
+assert.ok(arcadeDiscoveryJs.includes("window.OMNI_ARCADE_DISCOVERY") && arcadeDiscoveryJs.includes("parseIdList"), "Les préférences Arcade doivent être normalisées et limitées aux mini-jeux connus.");
+const arcadeDiscoverySandbox = {
+  window: {},
+  document: { readyState: "loading", addEventListener() {} }
+};
+runInNewContext(arcadeDiscoveryJs, arcadeDiscoverySandbox);
+const arcadeDiscoveryApi = arcadeDiscoverySandbox.window.OMNI_ARCADE_DISCOVERY;
+assert.ok(arcadeDiscoveryApi && arcadeDiscoveryApi.version === 1, "Le module de découverte Arcade doit s'initialiser.");
+assert.deepEqual(
+  JSON.parse(JSON.stringify(arcadeDiscoveryApi.normalizeIds(
+    '["simon","snake","snake","unknown",7]',
+    ["simon","snake","memory"],
+    2
+  ))),
+  ["simon","snake"],
+  "La normalisation des favoris doit éliminer doublons, identifiants inconnus et valeurs invalides."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(arcadeDiscoveryApi.normalizeIds(
+    '["quiz","morpion","pong"]',
+    ["quiz","morpion","pong"],
+    2
+  ))),
+  ["quiz","morpion"],
+  "La liste des jeux récents doit respecter sa limite de quatre (ou moins si configurée)."
+);
 assert.ok(html.includes('id="omni-community-runtime-status"') && platformJs.includes("function setCommunityStatus"), "Le statut accessible du flux communautaire est absent.");
 assert.ok(enhancementCss.includes("omni-account-orb") && enhancementCss.includes("@keyframes omniCommunityEnter") && enhancementCss.includes("@media (prefers-reduced-motion: reduce)"), "Les animations du compte et de la communauté ou la réduction des mouvements sont absentes.");
 
