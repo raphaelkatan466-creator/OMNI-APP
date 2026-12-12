@@ -142,4 +142,61 @@
   if (hint) hint.textContent = "CLAVIER : A / B OU 1 / 2";
   var resultNote = document.querySelector("#page-dilemme .omni-dilemme-vote-note");
   if (resultNote) resultNote.textContent = "Aucun mauvais choix : le plus intéressant, c’est ton avis. Prêt pour le prochain duel ?";
+
+  function installerAnimationsGlobales() {
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    document.addEventListener("pointerdown", function (event) {
+      if (reduced) return;
+      var target = event.target && event.target.closest
+        ? event.target.closest("button:not(:disabled), [role='button']:not([aria-disabled='true'])")
+        : null;
+      if (!target) return;
+      target.classList.remove("omni-global-tap");
+      void target.offsetWidth;
+      target.classList.add("omni-global-tap");
+    }, { passive: true });
+
+    document.addEventListener("animationend", function (event) {
+      if (event.animationName === "omniGlobalTapPulse" && event.target.classList) {
+        event.target.classList.remove("omni-global-tap");
+      }
+    });
+
+    if (reduced || !("IntersectionObserver" in window)) return;
+
+    var selector = ".omni-feature-card, .omni-stat-card, .omni-game-card, .card, .omni-panel, .omni-daily-mission-card, .omni-community-topic-card, .cosmetic-card, .omni-profile-gallery-card";
+    var observed = new WeakSet();
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.setAttribute("data-omni-revealed", "true");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+
+    function observeNode(node) {
+      if (!node || node.nodeType !== 1) return;
+      var candidates = [];
+      if (node.matches && node.matches(selector)) candidates.push(node);
+      if (node.querySelectorAll) candidates.push.apply(candidates, node.querySelectorAll(selector));
+      candidates.forEach(function (element) {
+        if (observed.has(element)) return;
+        observed.add(element);
+        element.classList.add("omni-reveal-candidate");
+        observer.observe(element);
+      });
+    }
+
+    observeNode(document.body);
+    var mutationObserver = new MutationObserver(function (records) {
+      records.forEach(function (record) {
+        record.addedNodes.forEach(observeNode);
+      });
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
+  installerAnimationsGlobales();
+
 })();
