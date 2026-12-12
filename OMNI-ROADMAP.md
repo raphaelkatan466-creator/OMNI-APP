@@ -109,7 +109,7 @@ Après développement :
 - [ ] Ajouter des aperçus avant achat.
 - [ ] Ajouter catégories, recherche et filtres.
 - [x] Ajouter une liste de souhaits cosmétique privée, enregistrée localement, avec filtre par favoris dans la catégorie active.
-- [ ] Ajouter un historique des achats.
+- [x] Ajouter un historique local des achats cosmétiques réussis, avec date, catégorie et suppression de l’historique sans toucher à l’inventaire.
 - [ ] Enrichir l'inventaire des objets possédés/non équipés.
 - [x] Permettre d’enregistrer jusqu’à huit tenues privées, composées uniquement de cosmétiques déjà débloqués, avec application et annulation si la sauvegarde échoue.
 - [ ] Ajouter des objets saisonniers et cosmétiques d'événement.
@@ -540,3 +540,13 @@ Le compte OMNI dispose maintenant d’un aperçu en direct du pseudonyme, de la 
 - [x] Aucun achat, prix, coût, gain, solde, récompense ou contenu débloqué n'est ajouté ou modifié.
 - [x] Tests automatisés des objets possédés, doublons, limites, nom, application et retour arrière.
 - [ ] Vérifier manuellement sur navigateur l'application des quatre catégories et la persistance après rechargement.
+
+
+## Journal d'avancement — historique des achats de la boutique
+
+- [x] Ajout d'un historique local privé des achats cosmétiques et extensions réellement débloqués.
+- [x] Enregistrement uniquement après succès de l'achat et confirmation que l'objet est passé de non possédé à possédé ; les rééquipements sont exclus.
+- [x] Affichage du nom, de la catégorie et de la date, avec limite de quarante entrées et bouton d'effacement de l'historique.
+- [x] L'historique est séparé du solde et de la sauvegarde du jeu ; une erreur de stockage de l'historique ne remet pas en cause un achat déjà enregistré.
+- [x] Tests automatisés des achats réussis/refusés, rééquipements, catégories invalides, doublons et limite de taille.
+- [ ] Vérifier manuellement un achat réel de chaque catégorie et le comportement si le stockage local est plein.
