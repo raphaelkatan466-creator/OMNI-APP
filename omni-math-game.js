@@ -95,6 +95,7 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = "omni-math-answer";
+      button.id = "omni-math-answer-" + index;
       button.textContent = String(value);
       button.setAttribute("aria-label", "Réponse " + (index + 1) + " : " + value);
       button.addEventListener("click", () => chooseAnswer(index));
@@ -114,6 +115,17 @@
     setStatus("Partie terminée : " + score + " / " + TOTAL_QUESTIONS + " bonnes réponses. Rejoue pour améliorer ton record !", false);
     if (restartButton) restartButton.hidden = false;
     if (nextButton) nextButton.hidden = true;
+    const perfect = score === TOTAL_QUESTIONS;
+    if (typeof window.CustomEvent === "function") {
+      document.dispatchEvent(new window.CustomEvent("omni:game-complete", {
+        detail: { targetId: "omni-game-math", gameId: "math", won: perfect, score, maxScore: TOTAL_QUESTIONS }
+      }));
+      if (perfect) {
+        document.dispatchEvent(new window.CustomEvent("omni:game-win", {
+          detail: { targetId: "omni-game-math", gameId: "math", score, maxScore: TOTAL_QUESTIONS }
+        }));
+      }
+    }
   }
   function chooseAnswer(index) {
     if (finished || answered || !Number.isInteger(index) || index < 0 || index > 3) return;
@@ -131,6 +143,11 @@
       setStatus("✅ Bonne réponse !", false);
     } else {
       setStatus("Pas tout à fait. La bonne réponse était " + question.answer + ".", true);
+    }
+    if (typeof window.CustomEvent === "function") {
+      document.dispatchEvent(new window.CustomEvent("omni:game-answer", {
+        detail: { targetId: buttons[index].id || "omni-game-math", gameId: "math", correct: index === question.correctIndex }
+      }));
     }
     updateStats();
     if (nextButton) {
