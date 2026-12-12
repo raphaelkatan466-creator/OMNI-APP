@@ -298,7 +298,7 @@ assert.ok(achievementsApi && achievementsApi.definitions.length >= 15, "Le catal
 assert.deepEqual(
   JSON.parse(JSON.stringify(achievementsApi.evaluate({
     pizzaClicks: 100,
-    clickPower: 1,
+    clickPower: 2,
     pizzasPerSec: 0,
     cardsCollection: { a: 1, b: 2, c: 1 },
     unlockedAvatars: ["🤖", "👽"],
