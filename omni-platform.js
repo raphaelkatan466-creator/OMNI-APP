@@ -348,6 +348,7 @@
     setAccountStatus("✅ Ton pseudonyme et tes réglages de visibilité ont été enregistrés.");
     if (window.OMNI_STATE) window.OMNI_STATE.username = nickname;
     if (typeof window.sauvegarderDonnees === "function") window.sauvegarderDonnees();
+    if (typeof window.actualiserApercuProfilOMNI === "function") window.actualiserApercuProfilOMNI();
   }
 
   async function loadOwnProfile() {
@@ -368,6 +369,7 @@
     setText("omni-account-nickname", nickname);
     const avatar = $("omni-account-logged-in") && $("omni-account-logged-in").querySelector(".omni-account-avatar");
     if (avatar) avatar.textContent = data.avatar || "🤖";
+    if (typeof window.actualiserApercuProfilOMNI === "function") window.actualiserApercuProfilOMNI();
   }
 
   function displaySyncChoices(hasCloud, localExists) {
