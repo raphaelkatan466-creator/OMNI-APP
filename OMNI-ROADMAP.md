@@ -137,7 +137,7 @@ Après développement :
 
 ### Nouveaux mini-jeux envisagés
 
-- [ ] Jeu de mémoire avancé.
+- [x] Memory Galaxy : jeu de mémoire avancé avec plateaux 4×4 et 6×6, animations, statistiques locales et tutoriel.
 - [x] Puzzle Logique de type grille lumineuse : tailles 3×3 et 5×5, annulation du dernier coup, records locaux et génération réversible ; aucun Point OMNI.
 - [ ] Quiz thématiques.
 - [x] Jeu de calcul mental à dix questions, avec additions, soustractions et multiplications, réponses multiples, niveaux progressifs et records locaux.
@@ -719,3 +719,15 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Revue CodeQL de la branche (analyses Actions et JavaScript/TypeScript réussies).
 - [x] Fusionner cette tranche de travail dans `main` après validation automatique.
 - [ ] Parcours manuel du nouveau jeu et de ses animations sur ordinateur et téléphone.
+
+
+## Journal d’avancement — Memory Galaxy
+
+- [x] Ajouter un jeu de mémoire avancé distinct de Memory Matrix.
+- [x] Proposer deux plateaux, 4×4 (8 paires) et 6×6 (18 paires).
+- [x] Ajouter retours accessibles, commandes tactiles/clavier via boutons natifs et fermeture temporisée des paires non identiques.
+- [x] Conserver les parties, victoires et meilleurs nombres de coups localement par taille de plateau.
+- [x] Relier le jeu au menu, aux favoris/récents, aux défis, à la recherche, aux trophées, aux guides et au tableau des statistiques.
+- [x] Respecter la réduction du mouvement et ne donner aucun Point OMNI.
+- [x] Ajouter des tests automatisés du paquet, des paires, du mélange, des statistiques et de l’intégration.
+- [ ] Vérifier manuellement une partie complète sur ordinateur et téléphone.
