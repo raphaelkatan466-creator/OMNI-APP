@@ -1803,7 +1803,8 @@ body[data-omni-theme] .omni-profile-gallery-photo-actions button:disabled {
 .omni-profile-page .omni-profile-panel,
 .omni-profile-page .omni-account-panel,
 .omni-profile-page .omni-profile-gallery,
-.omni-profile-page .omni-backup-panel {
+.omni-profile-page .omni-backup-panel,
+.omni-profile-page .omni-profile-reset-panel {
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
@@ -1811,7 +1812,8 @@ body[data-omni-theme] .omni-profile-gallery-photo-actions button:disabled {
 .omni-profile-page .omni-profile-panel { margin: 0; }
 .omni-profile-page .omni-account-panel { margin: 0; }
 .omni-profile-page-secondary .omni-profile-gallery,
-.omni-profile-page-secondary .omni-backup-panel { margin: 0; }
+.omni-profile-page-secondary .omni-backup-panel,
+.omni-profile-page-secondary .omni-profile-reset-panel { margin: 0; }
 .omni-progression-page > #omni-profile-level-anchor,
 .omni-progression-page > #omni-progression-statistics-anchor {
   display: block;
