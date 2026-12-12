@@ -42,6 +42,7 @@ const state = {
   pizzas: 0, clickPower: 1, pizzasPerSec: 0, omniPoints: 0,
   pizzaClicks: 0,
   dailyContracts: null,
+  premiumWheelUnlocked: false, activeWheelTheme: "classic",
   activeSkin: "🍕", unlockedSkins: ["🍕"],
   cardsCollection: {},
   activeEffect: "cyan", unlockedEffects: ["cyan"],
@@ -125,6 +126,9 @@ function chargerDonnees() {
       if (typeof state.raveMode !== "boolean") state.raveMode = false;
       if (typeof state.crtMode !== "boolean") state.crtMode = false;
       if (!Number.isSafeInteger(state.pizzaClicks) || state.pizzaClicks < 0) state.pizzaClicks = 0;
+      if (typeof state.premiumWheelUnlocked !== "boolean") state.premiumWheelUnlocked = false;
+      if (state.activeWheelTheme !== "classic" && state.activeWheelTheme !== "premium") state.activeWheelTheme = "classic";
+      if (!state.premiumWheelUnlocked) state.activeWheelTheme = "classic";
       if (typeof state.userAvatar === "string" && AVATARS_LIST.some(item => item.id === state.userAvatar) &&
           !state.unlockedAvatars.includes(state.userAvatar)) state.unlockedAvatars.push(state.userAvatar);
       state.unlockedSkins = state.unlockedSkins.filter(id => SKINS_LIST.some(item => item.id === id));
@@ -3325,22 +3329,44 @@ function rechercherCodex(value) {
 
 // FIN MEGA STORE & CODEX
 
-// ROUE OMNI — UNE TENTATIVE PAR JOUR CALENDAIRE
+// ROUE OMNI — MOTEUR 2.0 : GAINS AFFICHÉS, UN TIRAGE GRATUIT PAR JOUR
 let wheelCanvas, wheelCtx;
 let isSpinning = false;
 let wheelRotation = 0;
 let wheelSpinTimeout = null;
 const OMNI_WHEEL_DATE_KEY = "omni_wheel_last_spin_date";
+const OMNI_PREMIUM_WHEEL_COST = 180;
 
-// Chaque segment possède sa propre récompense
-const rewards = [
-  { label: "+100 ⭐", type: "omni", amount: 100 },
-  { label: "Rien... 😢", type: "nothing", amount: 0 },
-  { label: "+500 🍕", type: "pizza", amount: 500 },
-  { label: "+10 ⭐", type: "omni", amount: 10 },
-  { label: "LÉGENDAIRE +50 ⭐", type: "omni", amount: 50 },
-  { label: "Rien !", type: "nothing", amount: 0 }
-];
+// Tous les segments donnent un gain virtuel. Chaque segment a exactement 1 chance sur 6.
+const WHEEL_REWARD_TABLES = {
+  classic: [
+    { label: "+25 ⭐", type: "omni", amount: 25, description: "25 Points OMNI" },
+    { label: "+250 🍕", type: "pizza", amount: 250, description: "250 pizzas" },
+    { label: "+50 ⭐", type: "omni", amount: 50, description: "50 Points OMNI" },
+    { label: "+350 🍕", type: "pizza", amount: 350, description: "350 pizzas" },
+    { label: "+100 ⭐", type: "omni", amount: 100, description: "100 Points OMNI" },
+    { label: "+500 🍕", type: "pizza", amount: 500, description: "500 pizzas" }
+  ],
+  premium: [
+    { label: "+50 ⭐", type: "omni", amount: 50, description: "50 Points OMNI" },
+    { label: "+500 🍕", type: "pizza", amount: 500, description: "500 pizzas" },
+    { label: "+75 ⭐", type: "omni", amount: 75, description: "75 Points OMNI" },
+    { label: "+800 🍕", type: "pizza", amount: 800, description: "800 pizzas" },
+    { label: "+120 ⭐", type: "omni", amount: 120, description: "120 Points OMNI" },
+    { label: "+1 200 🍕", type: "pizza", amount: 1200, description: "1 200 pizzas" }
+  ]
+};
+
+const WHEEL_PALETTES = {
+  classic: ["#176b87", "#7650bd", "#ba4778", "#c77c35", "#278b73", "#315eac"],
+  premium: ["#21d4c2", "#7858ef", "#df4e9a", "#f0a83e", "#36a5e8", "#8d5ee8"]
+};
+
+function obtenirRecompensesRoue() {
+  return state.activeWheelTheme === "premium" && state.premiumWheelUnlocked
+    ? WHEEL_REWARD_TABLES.premium
+    : WHEEL_REWARD_TABLES.classic;
+}
 
 function dateLocaleActuelle() {
   const maintenant = new Date();
@@ -3359,47 +3385,151 @@ function roueDejaUtiliseeAujourdHui() {
   }
 }
 
+function actualiserInterfaceRouePremium() {
+  const bouton = document.getElementById("wheel-premium-btn");
+  const statut = document.getElementById("wheel-premium-status");
+  const mode = document.getElementById("wheel-mode-label");
+  const balance = document.getElementById("wheel-omni-balance");
+
+  if (balance) balance.textContent = Math.floor(Number(state.omniPoints) || 0).toLocaleString("fr-FR");
+  if (mode) {
+    mode.textContent = state.activeWheelTheme === "premium" && state.premiumWheelUnlocked
+      ? "ROUE COSMIQUE • PREMIUM"
+      : "ROUE CLASSIQUE";
+  }
+  if (bouton) {
+    bouton.disabled = isSpinning;
+    bouton.textContent = state.premiumWheelUnlocked
+      ? (state.activeWheelTheme === "premium" ? "↩ Revenir à la roue classique" : "✦ Activer la roue cosmique")
+      : "🔓 Débloquer la roue cosmique • " + OMNI_PREMIUM_WHEEL_COST + " ⭐";
+  }
+  if (statut) {
+    statut.textContent = state.premiumWheelUnlocked
+      ? "Roue cosmique débloquée définitivement sur cet appareil. Tu peux changer de style quand tu veux."
+      : "Déblocage unique : " + OMNI_PREMIUM_WHEEL_COST + " Points OMNI. Cela change le design et les gains affichés, mais n'ajoute aucun tirage.";
+  }
+}
+
+function acheterOuChangerRouePremium() {
+  if (isSpinning) return;
+
+  if (!state.premiumWheelUnlocked) {
+    const balance = Math.max(0, Number(state.omniPoints) || 0);
+    if (balance < OMNI_PREMIUM_WHEEL_COST) {
+      const status = document.getElementById("wheel-premium-status");
+      if (status) status.textContent = "Il te manque " + (OMNI_PREMIUM_WHEEL_COST - balance) + " Points OMNI pour débloquer cette apparence.";
+      jouerEffetSonore("error");
+      return;
+    }
+
+    const oldPoints = state.omniPoints;
+    const oldUnlocked = state.premiumWheelUnlocked;
+    const oldTheme = state.activeWheelTheme;
+    state.omniPoints = balance - OMNI_PREMIUM_WHEEL_COST;
+    state.premiumWheelUnlocked = true;
+    state.activeWheelTheme = "premium";
+
+    if (!sauvegarderDonnees()) {
+      state.omniPoints = oldPoints;
+      state.premiumWheelUnlocked = oldUnlocked;
+      state.activeWheelTheme = oldTheme;
+      const status = document.getElementById("wheel-premium-status");
+      if (status) status.textContent = "Achat non effectué : la sauvegarde locale est indisponible.";
+      jouerEffetSonore("error");
+      return;
+    }
+
+    jouerEffetSonore("success");
+    const status = document.getElementById("wheel-premium-status");
+    if (status) status.textContent = "✨ Roue cosmique débloquée ! Son nouveau design et ses récompenses sont maintenant actifs.";
+  } else {
+    state.activeWheelTheme = state.activeWheelTheme === "premium" ? "classic" : "premium";
+    sauvegarderDonnees();
+    jouerEffetSonore("open");
+    const status = document.getElementById("wheel-premium-status");
+    if (status) status.textContent = state.activeWheelTheme === "premium"
+      ? "✨ Apparence cosmique activée. Les gains sont affichés juste en dessous."
+      : "Apparence classique activée. Ton déblocage cosmique est conservé.";
+  }
+
+  dessinerRoue();
+  actualiserInterfaceRouePremium();
+  actualiserRoueQuotidienne();
+  rafraichirAffichagePizza();
+}
+
+function actualiserListeRecompensesRoue() {
+  const list = document.getElementById("wheel-reward-list");
+  if (!list) return;
+  const rewards = obtenirRecompensesRoue();
+  list.replaceChildren();
+
+  rewards.forEach((reward, index) => {
+    const item = document.createElement("li");
+    item.className = "omni-wheel-reward-item";
+    const chance = document.createElement("span");
+    chance.className = "omni-wheel-reward-chance";
+    chance.textContent = "1/6";
+    const name = document.createElement("strong");
+    name.textContent = reward.label;
+    const detail = document.createElement("small");
+    detail.textContent = reward.description;
+    const left = document.createElement("span");
+    left.className = "omni-wheel-reward-copy";
+    left.append(name, detail);
+    const segment = document.createElement("span");
+    segment.className = "omni-wheel-reward-index";
+    segment.textContent = String(index + 1).padStart(2, "0");
+    item.append(segment, left, chance);
+    list.appendChild(item);
+  });
+
+  const odds = document.getElementById("wheel-odds-note");
+  if (odds) odds.textContent = "6 gains visibles • 1 chance sur 6 pour chaque segment • aucun segment sans récompense.";
+}
+
 function actualiserRoueQuotidienne() {
   const dejaUtilisee = roueDejaUtiliseeAujourdHui();
-  const boutonOuvrir = document.getElementById("wheel-open-btn");
-  const boutonTourner = document.getElementById("spin-wheel-btn");
+  const bouton = document.getElementById("wheel-open-btn");
   const statut = document.getElementById("wheel-status");
   const statutPage = document.getElementById("wheel-page-status");
-  const boutonFermer = document.getElementById("wheel-close-btn");
   const disponible = !dejaUtilisee && !isSpinning;
 
-  if (boutonOuvrir) {
-    boutonOuvrir.disabled = !disponible;
-    boutonOuvrir.textContent = dejaUtilisee ? "✅ Reviens demain !" : "🎡 Lancer la Grande Roue !";
+  if (bouton) {
+    bouton.disabled = !disponible;
+    bouton.textContent = isSpinning
+      ? "✦ LA ROUE TOURNE…"
+      : dejaUtilisee
+        ? "✓ TENTATIVE UTILISÉE — REVIENS DEMAIN"
+        : "🎡 LANCER MA TENTATIVE GRATUITE";
   }
-  if (boutonTourner) {
-    boutonTourner.disabled = !disponible;
-    boutonTourner.textContent = dejaUtilisee ? "✅ Déjà utilisée aujourd’hui" : "🎰 TOURNER !";
+
+  if (statut) {
+    statut.textContent = isSpinning
+      ? "✨ La roue ralentit… observe le segment sous le repère !"
+      : dejaUtilisee
+        ? "Ta tentative du jour a été utilisée. La prochaine sera disponible demain."
+        : "Ta tentative gratuite est prête. Les six récompenses possibles sont affichées et ont la même probabilité.";
   }
-  const messageRoue = isSpinning
-    ? "✨ La roue tourne…"
-    : dejaUtilisee
-      ? "Tu as déjà utilisé ta roue aujourd’hui. Reviens demain pour une nouvelle tentative."
-      : "Une tentative gratuite par jour. Les récompenses sont virtuelles et restent sur cet appareil.";
-  if (statut) statut.textContent = messageRoue;
-  if (statutPage) statutPage.textContent = dejaUtilisee
-    ? "✅ Tentative utilisée aujourd'hui. La prochaine sera disponible demain."
-    : "🎁 Ta tentative quotidienne est disponible.";
-  if (boutonFermer) boutonFermer.disabled = isSpinning;
+  if (statutPage) {
+    statutPage.textContent = dejaUtilisee
+      ? "✓ Tu as reçu le résultat de ta roue aujourd'hui. Prochaine tentative : demain."
+      : "Une tentative gratuite disponible aujourd'hui • aucun achat nécessaire pour tourner.";
+  }
+  actualiserInterfaceRouePremium();
+  actualiserListeRecompensesRoue();
 }
 
 function ouvrirGrandeRoue() {
-  const modal = document.getElementById("wheel-modal");
-  if (!modal) return;
-  modal.style.display = "flex";
-  jouerEffetSonore("open");
   dessinerRoue();
   actualiserRoueQuotidienne();
+  const button = document.getElementById("wheel-open-btn");
+  if (button) button.focus();
 }
 
 function fermerGrandeRoue() {
-  const modal = document.getElementById("wheel-modal");
-  if (modal && !isSpinning) { modal.style.display = "none"; jouerEffetSonore("open"); }
+  // La roue est maintenant intégrée directement à sa page : il n'y a plus de fenêtre à fermer.
+  if (!isSpinning) actualiserRoueQuotidienne();
 }
 
 function dessinerRoue() {
@@ -3409,28 +3539,119 @@ function dessinerRoue() {
   wheelCtx = wheelCanvas.getContext("2d");
   if (!wheelCtx) return;
 
-  const numOptions = rewards.length;
-  const arcSize = (2 * Math.PI) / numOptions;
-  const colors = ["#ef4444", "#38bdf8", "#a855f7", "#eab308", "#22c55e", "#ec4899"];
+  const size = 600;
+  const center = size / 2;
+  const radius = 278;
+  const arcSize = (2 * Math.PI) / 6;
+  const rewards = obtenirRecompensesRoue();
+  const palette = WHEEL_PALETTES[state.activeWheelTheme === "premium" ? "premium" : "classic"];
 
-  wheelCtx.clearRect(0, 0, 320, 320);
+  if (wheelCanvas.width !== size || wheelCanvas.height !== size) {
+    wheelCanvas.width = size;
+    wheelCanvas.height = size;
+  }
 
-  for (let i = 0; i < numOptions; i++) {
+  wheelCtx.clearRect(0, 0, size, size);
+  wheelCtx.save();
+  wheelCtx.translate(center, center);
+
+  const halo = wheelCtx.createRadialGradient(0, 0, radius * 0.55, 0, 0, radius + 24);
+  halo.addColorStop(0, "rgba(255,255,255,0.02)");
+  halo.addColorStop(0.82, state.activeWheelTheme === "premium" ? "rgba(33,212,194,0.10)" : "rgba(255,209,102,0.08)");
+  halo.addColorStop(1, "rgba(255,255,255,0.20)");
+  wheelCtx.fillStyle = halo;
+  wheelCtx.beginPath();
+  wheelCtx.arc(0, 0, radius + 19, 0, Math.PI * 2);
+  wheelCtx.fill();
+
+  for (let i = 0; i < rewards.length; i++) {
+    const start = i * arcSize;
+    const end = start + arcSize;
+    const gradient = wheelCtx.createLinearGradient(
+      Math.cos(start) * radius, Math.sin(start) * radius,
+      Math.cos(end) * radius, Math.sin(end) * radius
+    );
+    gradient.addColorStop(0, palette[i]);
+    gradient.addColorStop(1, i % 2 === 0 ? "#172843" : "#18213a");
+
     wheelCtx.beginPath();
-    wheelCtx.fillStyle = colors[i];
-    wheelCtx.moveTo(160, 160);
-    wheelCtx.arc(160, 160, 150, i * arcSize, (i + 1) * arcSize);
+    wheelCtx.moveTo(0, 0);
+    wheelCtx.arc(0, 0, radius, start, end);
     wheelCtx.closePath();
+    wheelCtx.fillStyle = gradient;
+    wheelCtx.shadowColor = state.activeWheelTheme === "premium" ? "#42e8da" : "#ffd166";
+    wheelCtx.shadowBlur = 9;
+    wheelCtx.fill();
+    wheelCtx.shadowBlur = 0;
+    wheelCtx.lineWidth = 4;
+    wheelCtx.strokeStyle = "rgba(255,255,255,0.72)";
+    wheelCtx.stroke();
+
+    const middle = start + arcSize / 2;
+    wheelCtx.beginPath();
+    wheelCtx.fillStyle = "#fff4d6";
+    wheelCtx.arc(Math.cos(middle) * (radius - 23), Math.sin(middle) * (radius - 23), 5, 0, Math.PI * 2);
     wheelCtx.fill();
 
     wheelCtx.save();
-    wheelCtx.translate(160, 160);
-    wheelCtx.rotate(i * arcSize + arcSize / 2);
-    wheelCtx.fillStyle = "white";
-    wheelCtx.font = "bold 12px sans-serif";
-    wheelCtx.textAlign = "left";
-    wheelCtx.fillText(rewards[i].label, 50, 5);
+    wheelCtx.rotate(middle);
+    wheelCtx.textAlign = "center";
+    wheelCtx.textBaseline = "middle";
+    wheelCtx.font = "900 23px system-ui, sans-serif";
+    wheelCtx.fillStyle = "#ffffff";
+    wheelCtx.shadowColor = "rgba(0,0,0,0.55)";
+    wheelCtx.shadowBlur = 8;
+    wheelCtx.fillText(rewards[i].label, 171, -2, 150);
     wheelCtx.restore();
+  }
+
+  wheelCtx.beginPath();
+  wheelCtx.arc(0, 0, 78, 0, Math.PI * 2);
+  wheelCtx.fillStyle = "#0a1427";
+  wheelCtx.shadowColor = state.activeWheelTheme === "premium" ? "#21d4c2" : "#ffd166";
+  wheelCtx.shadowBlur = 24;
+  wheelCtx.fill();
+  wheelCtx.shadowBlur = 0;
+  wheelCtx.lineWidth = 8;
+  wheelCtx.strokeStyle = state.activeWheelTheme === "premium" ? "#76fff0" : "#ffe19a";
+  wheelCtx.stroke();
+  wheelCtx.restore();
+
+  wheelCanvas.style.transformOrigin = "50% 50%";
+  wheelCanvas.style.transform = "rotate(" + wheelRotation + "deg)";
+}
+
+function afficherResultatRoue(reward) {
+  const result = document.getElementById("wheel-result");
+  if (!result) return;
+  result.classList.remove("is-visible", "is-premium");
+  result.replaceChildren();
+
+  const heading = document.createElement("strong");
+  heading.className = "omni-wheel-result-title";
+  heading.textContent = "✨ RÉCOMPENSE OBTENUE";
+  const amount = document.createElement("span");
+  amount.className = "omni-wheel-result-value";
+  amount.textContent = reward.label;
+  const detail = document.createElement("small");
+  detail.textContent = "Ajouté à ta progression sur cet appareil.";
+  result.append(heading, amount, detail);
+  result.classList.toggle("is-premium", state.activeWheelTheme === "premium");
+  result.classList.add("is-visible");
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion) {
+    for (let i = 0; i < 22; i++) {
+      const particle = document.createElement("span");
+      particle.className = "omni-wheel-confetti";
+      particle.setAttribute("aria-hidden", "true");
+      particle.textContent = ["✦", "✧", "•", "✺"][i % 4];
+      particle.style.setProperty("--wheel-x", Math.round((Math.random() - 0.5) * 260) + "px");
+      particle.style.setProperty("--wheel-y", Math.round(-35 - Math.random() * 150) + "px");
+      particle.style.setProperty("--wheel-delay", (Math.random() * 180) + "ms");
+      result.appendChild(particle);
+      window.setTimeout(() => particle.remove(), 1150);
+    }
   }
 }
 
@@ -3441,19 +3662,7 @@ function tournerLaGrandeRoue() {
   }
 
   isSpinning = true;
-  jouerEffetSonore("wheel");
-  try {
-    if (!omniStorageSet(OMNI_WHEEL_DATE_KEY, dateLocaleActuelle())) {
-      throw new Error("Le navigateur n'autorise pas la sauvegarde de la date de la roue.");
-    }
-  } catch (erreur) {
-    jouerEffetSonore("error");
-    console.warn("La roue ne peut pas enregistrer sa date :", erreur);
-    isSpinning = false;
-    actualiserRoueQuotidienne();
-    return;
-  }
-
+  const rewards = obtenirRecompensesRoue();
   const rewardIndex = Math.floor(Math.random() * rewards.length);
   const reward = rewards[rewardIndex];
   const segmentAngle = 360 / rewards.length;
@@ -3461,41 +3670,65 @@ function tournerLaGrandeRoue() {
   const targetAngle = (270 - centerAngle + 360) % 360;
   const currentAngle = wheelRotation % 360;
   const extraAngle = (targetAngle - currentAngle + 360) % 360;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const duration = reduceMotion ? 0 : 5600;
 
-  wheelRotation += 360 * 8 + extraAngle;
-  wheelCanvas.style.transition = "transform 4.2s cubic-bezier(.12,.72,.18,1)";
+  const result = document.getElementById("wheel-result");
+  if (result) {
+    result.classList.remove("is-visible");
+    result.replaceChildren();
+  }
+
+  jouerEffetSonore("wheel");
+  wheelRotation += 360 * 9 + extraAngle;
+  wheelCanvas.style.transition = duration
+    ? "transform " + duration + "ms cubic-bezier(.08,.72,.08,1)"
+    : "none";
   wheelCanvas.style.transform = "rotate(" + wheelRotation + "deg)";
   actualiserRoueQuotidienne();
 
-  wheelSpinTimeout = setTimeout(() => {
+  const terminer = () => {
     wheelSpinTimeout = null;
+    const oldPoints = state.omniPoints;
+    const oldPizzas = state.pizzas;
+    if (reward.type === "omni") state.omniPoints = Math.max(0, Number(state.omniPoints) || 0) + reward.amount;
+    else if (reward.type === "pizza") state.pizzas = Math.max(0, Number(state.pizzas) || 0) + reward.amount;
+
+    if (!sauvegarderDonnees()) {
+      state.omniPoints = oldPoints;
+      state.pizzas = oldPizzas;
+      sauvegarderDonnees();
+      isSpinning = false;
+      const status = document.getElementById("wheel-status");
+      if (status) status.textContent = "La récompense n'a pas été attribuée : la sauvegarde est indisponible. Ta tentative reste disponible.";
+      jouerEffetSonore("error");
+      actualiserRoueQuotidienne();
+      return;
+    }
+
+    if (!omniStorageSet(OMNI_WHEEL_DATE_KEY, dateLocaleActuelle())) {
+      state.omniPoints = oldPoints;
+      state.pizzas = oldPizzas;
+      sauvegarderDonnees();
+      isSpinning = false;
+      const status = document.getElementById("wheel-status");
+      if (status) status.textContent = "Impossible d'enregistrer la tentative. La récompense a été annulée et tu peux réessayer.";
+      jouerEffetSonore("error");
+      actualiserRoueQuotidienne();
+      return;
+    }
 
     enregistrerDecouverte("first-wheel-spin");
-    if (reward.type === "omni") {
-      jouerEffetSonore("win");
-      state.omniPoints += reward.amount;
-    } else if (reward.type === "pizza") {
-      jouerEffetSonore("win");
-      state.pizzas += reward.amount;
-    }
-
-    rafraichirAffichagePizza();
-    sauvegarderDonnees();
     isSpinning = false;
+    jouerEffetSonore("win");
+    rafraichirAffichagePizza();
+    afficherResultatRoue(reward);
+    const status = document.getElementById("wheel-status");
+    if (status) status.textContent = "Bien joué ! Le gain est enregistré. Ta prochaine tentative sera disponible demain.";
     actualiserRoueQuotidienne();
+  };
 
-    if (reward.type === "omni") {
-      alert("🎉 Bravo ! Tu remportes " + reward.amount + " Points OMNI ⭐ !");
-    } else if (reward.type === "pizza") {
-      alert("🍕 Super ! Tu remportes " + reward.amount + " pizzas !");
-    } else {
-      jouerEffetSonore("error");
-      alert("😢 Pas de récompense cette fois-ci. Reviens demain !");
-    }
-
-    const modal = document.getElementById("wheel-modal");
-    if (modal) modal.style.display = "none";
-  }, 4200);
+  wheelSpinTimeout = window.setTimeout(terminer, duration);
 }
 
 function switchTab(tabId, mettreAJourURL = true) {
@@ -3566,6 +3799,7 @@ window.onload = () => {
   actualiserInterfaceRadio();
   afficherCapsules();
   afficherSecrets();
+  dessinerRoue();
   actualiserRoueQuotidienne();
   rafraichirAffichagePizza();
 
