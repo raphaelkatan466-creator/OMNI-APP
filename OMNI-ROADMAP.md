@@ -140,7 +140,7 @@ Après développement :
 - [ ] Jeu de mémoire avancé.
 - [ ] Jeu de logique.
 - [ ] Quiz thématiques.
-- [ ] Jeu de calcul.
+- [x] Jeu de calcul mental à dix questions, avec additions, soustractions et multiplications, réponses multiples, niveaux progressifs et records locaux.
 - [x] Jeu de mots « Mot Mystère » ajouté à l’Arcade (mot de cinq lettres, six essais, gestion des lettres doubles et statistiques locales).
 - [ ] Jeu de réflexes.
 - [ ] Puzzles.
