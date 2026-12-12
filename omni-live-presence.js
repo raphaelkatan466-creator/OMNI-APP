@@ -14,20 +14,21 @@
   }
 
   function getBrowserPresenceKey() {
-    const storageKey = "omni-presence-browser-id";
+    // sessionStorage isolates tabs while keeping the same id through a refresh.
+    const storageKey = "omni-presence-session-id";
     try {
-      let id = localStorage.getItem(storageKey);
+      let id = window.sessionStorage.getItem(storageKey);
       if (!id) {
         id = window.crypto && typeof crypto.randomUUID === "function"
           ? crypto.randomUUID()
-          : "omni-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
-        localStorage.setItem(storageKey, id);
+          : "omni-session-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        window.sessionStorage.setItem(storageKey, id);
       }
       return id;
     } catch (error) {
       return window.crypto && typeof crypto.randomUUID === "function"
         ? crypto.randomUUID()
-        : "omni-session-" + Date.now().toString(36);
+        : "omni-session-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
     }
   }
 
