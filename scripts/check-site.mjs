@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -226,6 +226,11 @@ assert.ok(platformMigration.includes("omni_guard_friend_request_update") && plat
 assert.ok(platformMigration.includes("omni_guard_friend_challenge_update") && platformMigration.includes("omni_friend_challenge_update_guard"), "Les défis doivent protéger leurs paramètres contre les modifications non autorisées.");
 assert.ok(platformMigration.includes("omni_guard_notification_update") && platformMigration.includes("omni_notification_update_guard"), "Les notifications doivent protéger leur contenu et ne permettre que le marquage comme lu.");
 assert.ok(platformMigration.includes("not (select private.omni_is_blocked_between(opponent_id))"), "Un défi ne doit pas pouvoir être créé entre membres qui se bloquent.");
+assert.ok(html.includes('href="./privacy.html"'), "La page de confidentialité doit être accessible depuis le site.");
+const privacyPage = readFileSync("privacy.html", "utf8");
+assert.ok(privacyPage.includes("Données locales") && privacyPage.includes("Compte et sauvegarde cloud") && privacyPage.includes("Communauté et modération"), "La page de confidentialité doit expliquer les données locales, le cloud et la communauté.");
+assert.ok(privacyPage.includes("ne possède pas encore de bouton de suppression complète"), "La limite actuelle sur la suppression du compte doit être expliquée.");
+assert.ok(css.includes("omni-privacy-card") && css.includes("@media(prefers-reduced-motion:reduce)"), "Le style responsive et accessible de la page confidentialité est absent.");
 assert.ok(html.includes('id="omni-auth-form"') && html.includes('id="omni-auth-email"') && html.includes('id="omni-auth-password"'), "Le formulaire sécurisé de compte OMNI est absent.");
 assert.ok(html.includes('id="omni-cloud-upload-btn"') && html.includes('id="omni-cloud-restore-btn"'), "Le choix explicite de synchronisation cloud est absent.");
 assert.ok(html.includes('id="omni-community-message-form"') && html.includes('id="omni-friend-search-form"') && html.includes('id="omni-moderation-panel"'), "Les contrôles de communauté, d’amis ou de modération sont incomplets.");
