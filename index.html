@@ -2091,6 +2091,26 @@
   <label class="omni-notification-preference"><input id="omni-notifications-pref-shop" type="checkbox" checked> <span>Achats cosmétiques</span></label>
   <label class="omni-notification-preference"><input id="omni-notifications-pref-event" type="checkbox" checked> <span>Événements (lorsqu'ils seront disponibles)</span></label>
   <label class="omni-notification-preference"><input id="omni-notifications-pref-system" type="checkbox" checked> <span>Nouveautés de l'application</span></label>
+  <div class="omni-notifications-quiet-settings" aria-labelledby="omni-notifications-quiet-title">
+   <h4 id="omni-notifications-quiet-title">Mode discret et heures silencieuses</h4>
+   <label class="omni-notification-preference">
+    <input id="omni-notifications-quiet-mode" type="checkbox">
+    <span><strong>Mode discret</strong><small>Masquer le compteur de notifications non lues. L’historique reste disponible dans le centre.</small></span>
+   </label>
+   <label class="omni-notification-preference">
+    <input id="omni-notifications-quiet-hours-enabled" type="checkbox">
+    <span><strong>Activer les heures silencieuses</strong><small>Masquer le compteur pendant une plage horaire. Les notifications continuent d’être enregistrées.</small></span>
+   </label>
+   <div class="omni-notifications-quiet-times">
+    <label class="omni-notifications-quiet-time" for="omni-notifications-quiet-start">Début
+     <input id="omni-notifications-quiet-start" type="time" value="22:00" disabled>
+    </label>
+    <label class="omni-notifications-quiet-time" for="omni-notifications-quiet-end">Fin
+     <input id="omni-notifications-quiet-end" type="time" value="08:00" disabled>
+    </label>
+   </div>
+   <p class="omni-notifications-quiet-note">La plage peut traverser minuit. Les alertes ne sont ni effacées ni envoyées ailleurs ; aucun son ou notification système n’est déclenché.</p>
+  </div>
   <p class="omni-notifications-status" id="omni-notifications-status" role="status">Les préférences sont enregistrées localement. Pas de son automatique.</p>
  </section>
  <p class="omni-notifications-status">La communauté reste protégée : les notifications d'amis et de messages ne seront ajoutées qu'après validation de l'ouverture et de la modération.</p>
