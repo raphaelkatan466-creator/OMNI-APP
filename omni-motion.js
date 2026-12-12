@@ -121,7 +121,7 @@
       ".omni-universe-zone", ".omni-codex-card", ".omni-achievement-card",
       ".omni-arcade-stat-card", ".omni-arcade-stat-summary-card",
       ".omni-periodic-goal", ".omni-periodic-history-card", ".omni-notification-card",
-      ".omni-profile-level-panel", ".omni-profile-level-home", ".omni-profile-level-points",
+      ".omni-profile-level-panel", "#omni-profile-level-progression",
       ".omni-arcade-guide", ".omni-wheel-machine-card", ".omni-wheel-rewards-card",
       ".omni-wheel-premium-card", ".omni-subpage-banner", ".omni-points-balance-card",
       ".omni-codex-stats article", ".omni-social-card", ".omni-community-topic-card",
@@ -273,8 +273,8 @@
     document.addEventListener("omni:profile-level-up", event => {
       const detail = event && event.detail || {};
       const target = typeof detail.targetId === "string" ? document.getElementById(detail.targetId.slice(0, 80)) : document.getElementById("omni-profile-level-panel");
-      play("levelup", target || document.getElementById("page-home"));
-      if (!isReduced()) emitParticles(target || document.getElementById("page-home"), "unlock");
+      play("levelup", target || document.getElementById("page-progression"));
+      if (!isReduced()) emitParticles(target || document.getElementById("page-progression"), "unlock");
     });
     document.addEventListener("omni:game-complete", event => {
       const detail = event && event.detail || {};
