@@ -27,6 +27,8 @@ Le client du site propose Supabase Auth par e-mail et mot de passe et gère le r
 
 Ne partage jamais le mot de passe de ton compte, un jeton, une clé secrète ou une capture contenant ces éléments.
 
+L'audit Supabase du 12 décembre 2026 signale que la protection contre les mots de passe compromis est désactivée. La documentation Supabase indique que cette option est réservée aux offres Pro et supérieures. L'organisation OMNI-APP est actuellement sur l'offre Free : ne pas activer un abonnement payant sans examiner le tarif et en discuter avec un parent ou responsable. En attendant, conserver la confirmation e-mail, utiliser un mot de passe long et unique et garder la limitation de longueur côté site.
+
 ## Première désignation de l’administrateur OMNI
 
 La communauté reste volontairement verrouillée tant qu’un rôle `admin` actif n’existe pas dans `public.omni_staff_roles`. Le site appelle `omni_community_ready()` et n’affiche pas le flux tant que la réponse n’est pas vraie.
@@ -60,6 +62,20 @@ Remplace le texte d’exemple par l’UUID exact depuis le Dashboard. Ne demande
 - Les scores des jeux soumis depuis le navigateur restent `unverified`. Ils ne donnent pas de Points OMNI et ne sont pas des classements officiels.
 - Les fonctions de modération sont réservées aux comptes staff explicitement attribués.
 - Les photos de profil sont privées par défaut.
+
+## Connexion Google (OAuth, facultative)
+
+Le code du site prévoit un bouton Google, désactivé par défaut dans le fichier omni-presence-config.js avec oauthProviders.google: false. Il ne devient actif qu'après activation réelle du fournisseur côté Supabase.
+
+Avec un parent ou responsable :
+1. Dans Supabase → Authentication → Sign In / Providers, active Google.
+2. Dans Google Cloud Console, crée un identifiant OAuth pour une application Web.
+3. Ajoute comme URI de redirection autorisée la callback exacte affichée par Supabase : https://wmpzaxowjddwcwppjlcb.supabase.co/auth/v1/callback.
+4. Dans Supabase, colle le Client ID et le Client Secret Google dans les champs du fournisseur, puis enregistre.
+5. Dans Supabase → Authentication → URL Configuration, autorise l'URL de retour du site : https://raphaelkatan466-creator.github.io/OMNI-APP/.
+6. Après avoir vérifié que Google est activé dans Supabase, passe oauthProviders.google à true dans le fichier public omni-presence-config.js.
+
+Le Client Secret Google doit rester uniquement dans le tableau de bord Supabase. Ne le mets jamais dans GitHub, dans omni-presence-config.js, dans le navigateur ou dans une conversation. Les connexions e-mail/mot de passe restent disponibles.
 
 ## Vérification et limites connues
 
