@@ -1185,7 +1185,9 @@ for (const id of [
   "omni-notifications-badge","omni-notifications-filter","omni-local-notifications-list",
   "omni-notifications-mark-all","omni-notifications-clear","omni-notifications-status",
   "omni-notifications-pref-achievement","omni-notifications-pref-reward",
-  "omni-notifications-pref-shop","omni-notifications-pref-event","omni-notifications-pref-system"
+  "omni-notifications-pref-shop","omni-notifications-pref-event","omni-notifications-pref-system",
+  "omni-notifications-quiet-mode","omni-notifications-quiet-hours-enabled",
+  "omni-notifications-quiet-start","omni-notifications-quiet-end"
 ]) assert.ok(html.includes('id="' + id + '"'), "Contrôle du centre de notifications absent : " + id);
 assert.ok(homeDashboardJs.includes('["🔔 Notifications", "notifications"]'), "Le tableau de bord doit proposer les notifications.");
 assert.ok(globalSearchJs.includes('id: "notifications", tab: "notifications"'), "La recherche générale doit trouver les notifications.");
@@ -1198,11 +1200,35 @@ assert.ok(notificationsCss.includes(".omni-notification-card.is-unread") && noti
 const notificationsSandbox={window:{},document:{readyState:"loading",addEventListener(){}}};
 runInNewContext(notificationsJs,notificationsSandbox);
 const notificationsApi=notificationsSandbox.window.OMNI_NOTIFICATIONS_API;
-assert.ok(notificationsApi && notificationsApi.version===1 && notificationsApi.maxNotifications===100);
+assert.ok(notificationsApi && notificationsApi.version===2 && notificationsApi.maxNotifications===100);
 assert.deepEqual(
   JSON.parse(JSON.stringify(notificationsApi.normalizePreferences({achievement:false,reward:true,shop:false}))),
-  {achievement:false,reward:true,shop:false,event:true,system:true}
+  {
+    achievement:false,reward:true,shop:false,event:true,system:true,
+    quietMode:false,quietHoursEnabled:false,quietStart:"22:00",quietEnd:"08:00"
+  }
 );
+const quietPreferences=notificationsApi.normalizePreferences({
+  quietHoursEnabled:true,quietStart:"22:00",quietEnd:"08:00"
+});
+assert.equal(notificationsApi.isQuietNow(quietPreferences,new Date(2026,11,12,23,0)),true);
+assert.equal(notificationsApi.isQuietNow(quietPreferences,new Date(2026,11,13,7,59)),true);
+assert.equal(notificationsApi.isQuietNow(quietPreferences,new Date(2026,11,13,8,0)),false);
+assert.equal(notificationsApi.isQuietNow(quietPreferences,new Date(2026,11,13,12,0)),false);
+assert.equal(notificationsApi.isQuietNow({...quietPreferences,quietMode:true,quietHoursEnabled:false},new Date(2026,11,12,12,0)),true);
+assert.equal(notificationsApi.isQuietNow({...quietPreferences,quietHoursEnabled:false},new Date(2026,11,12,23,0)),false);
+assert.equal(notificationsApi.isQuietNow({...quietPreferences,quietStart:"22:00",quietEnd:"22:00"},new Date(2026,11,12,22,30)),false);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(notificationsApi.normalizePreferences({quietStart:"25:61",quietEnd:"bad"}))),
+  {
+    achievement:true,reward:true,shop:true,event:true,system:true,
+    quietMode:false,quietHoursEnabled:false,quietStart:"22:00",quietEnd:"08:00"
+  }
+);
+assert.ok(notificationsJs.includes("window.addEventListener(\"focus\",updateBadge)") && notificationsJs.includes("visibilitychange"),"Le mode silencieux doit réévaluer le badge au retour sur la page.");
+assert.ok(!notificationsJs.includes("setInterval") && !notificationsJs.includes("Notification.requestPermission"),"Le mode discret ne doit pas ajouter de minuterie en arrière-plan ni de notifications système.");
+assert.ok(notificationsJs.includes("const saved=saveNotifications();") && notificationsJs.includes("render();") && notificationsJs.includes("updateBadge();"),"Les notifications doivent rester enregistrées même lorsque le badge est masqué.");
+assert.ok(notificationsCss.includes(".omni-notifications-quiet-settings") && notificationsCss.includes("@media(max-width:480px)"),"Les réglages silencieux doivent rester accessibles sur téléphone.");
 const sampleNotification=notificationsApi.createNotification({
   id:"notif-test-1",category:"achievement",title:"Premier trophée",
   message:"Une réussite vient d'être débloquée.",createdAt:123,readAt:0
