@@ -1,0 +1,38 @@
+/* OMNI-APP — tableau de bord d'accueil personnalisé. */
+.omni-home-dashboard {
+  margin: 24px 0 30px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid rgba(56, 189, 248, .25);
+  border-radius: 22px;
+  background: radial-gradient(circle at 90% 0%, rgba(124, 58, 237, .18), transparent 34%), linear-gradient(145deg, rgba(20, 32, 54, .98), rgba(8, 15, 29, .98));
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .24);
+}
+.omni-home-dashboard-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:20px; }
+.omni-home-dashboard-copy h2 { margin:5px 0; color:#f8fafc; font-size:clamp(1.35rem,3vw,1.8rem); }
+.omni-home-dashboard-copy p { margin:0 0 8px; color:#b8c5d8; }
+.omni-home-dashboard-welcome { color:#67e8f9; font-size:.96rem; }
+.omni-home-dashboard-balance { min-width:150px; padding:14px 18px; border:1px solid rgba(250,204,21,.3); border-radius:16px; background:rgba(120,83,13,.16); text-align:center; }
+.omni-home-dashboard-balance span,.omni-home-dashboard-balance small { display:block; color:#fcd34d; font-size:.72rem; letter-spacing:.09em; }
+.omni-home-dashboard-balance strong { display:block; margin:3px 0; color:#fff7c2; font-size:clamp(1.45rem,3vw,2rem); font-variant-numeric:tabular-nums; }
+.omni-home-dashboard-balance small { letter-spacing:0; font-size:.78rem; }
+.omni-home-dashboard-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.omni-home-dashboard-card { min-width:0; padding:18px; border:1px solid rgba(148,163,184,.17); border-radius:17px; background:rgba(15,23,42,.78); }
+.omni-home-dashboard-card h3 { margin:5px 0 13px; color:#f1f5f9; font-size:1.04rem; }
+.omni-home-dashboard-card-label { color:#67e8f9; font-size:.68rem; font-weight:800; letter-spacing:.1em; }
+.omni-home-dashboard-primary,.omni-home-dashboard-shortcut,.omni-home-dashboard-chip,.omni-home-dashboard-link {
+  min-height:40px; border:1px solid rgba(56,189,248,.28); border-radius:12px; color:#e0f2fe; background:rgba(14,116,144,.17); font:inherit; font-weight:700; cursor:pointer; transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.omni-home-dashboard-primary { width:100%; padding:12px 14px; border-color:rgba(34,211,238,.45); color:#ecfeff; background:linear-gradient(100deg,rgba(8,145,178,.4),rgba(79,70,229,.32)); text-align:left; }
+.omni-home-dashboard-shortcuts,.omni-home-dashboard-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.omni-home-dashboard-shortcut,.omni-home-dashboard-chip,.omni-home-dashboard-link { padding:9px 11px; font-size:.82rem; }
+.omni-home-dashboard-link { display:inline-flex; align-items:center; justify-content:center; margin-top:10px; text-decoration:none; }
+.omni-home-dashboard-hint,.omni-home-dashboard-empty { margin:12px 0 0; color:#9fb0c6; font-size:.82rem; line-height:1.5; }
+.omni-home-dashboard-stats { display:grid; gap:10px; }
+.omni-home-dashboard-stat { display:flex; align-items:center; gap:5px; color:#cbd5e1; font-size:.9rem; }
+.omni-home-dashboard-stat b { color:#fff; font-variant-numeric:tabular-nums; }
+.omni-home-dashboard-news-list { margin:0; padding-left:20px; color:#cbd5e1; font-size:.86rem; line-height:1.7; }
+.omni-home-dashboard-primary:hover,.omni-home-dashboard-shortcut:hover,.omni-home-dashboard-chip:hover,.omni-home-dashboard-link:hover { border-color:rgba(34,211,238,.7); background:rgba(8,145,178,.3); }
+.omni-home-dashboard-primary:focus-visible,.omni-home-dashboard-shortcut:focus-visible,.omni-home-dashboard-chip:focus-visible,.omni-home-dashboard-link:focus-visible { outline:3px solid #f8fafc; outline-offset:3px; }
+@media (min-width:1050px) { .omni-home-dashboard-news { grid-column:span 2; } }
+@media (max-width:700px) { .omni-home-dashboard-heading { align-items:stretch; flex-direction:column; } .omni-home-dashboard-balance { width:auto; } .omni-home-dashboard-grid { grid-template-columns:minmax(0,1fr); } }
+@media (prefers-reduced-motion:reduce) { .omni-home-dashboard *,.omni-home-dashboard *::before,.omni-home-dashboard *::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
