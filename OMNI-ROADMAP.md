@@ -183,7 +183,7 @@ Après développement :
 - [ ] Ajouter des succès secrets non intrusifs.
 - [ ] Ajouter des récompenses de fidélité.
 - [ ] Ajouter des récompenses de collection.
-- [ ] Ajouter des objectifs hebdomadaires et mensuels.
+- [x] Ajouter des objectifs hebdomadaires et mensuels suivis localement, avec renouvellement automatique, historique de six périodes et badges décoratifs non monétaires.
 - [ ] Ajouter des récompenses de participation aux événements.
 - [ ] Ajouter des animations de récompenses.
 - [ ] Ajouter un historique des récompenses réclamées.
@@ -620,3 +620,15 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Ajout de classes utilitaires de chargement shimmer/dots.
 - [x] Tests automatisés des durées, styles, événements et préférences de réduction du mouvement.
 - [ ] Vérifier manuellement le rendu des animations sur téléphone peu puissant, tablette et ordinateur.
+
+
+## Journal d'avancement — défis hebdomadaires et mensuels
+
+- [x] Ajout de trois défis hebdomadaires : mini-jeux différents, rubriques visitées et clics Pizza Clicker.
+- [x] Ajout de quatre défis mensuels : diversité Arcade, exploration, clics et contrats quotidiens récupérés.
+- [x] Détection de l'activité à partir des fonctions de navigation, de lancement de jeux, de sauvegarde de clics et de récupération de contrats déjà réussis.
+- [x] Ajout de badges décoratifs locaux, notifications de badge si la préférence correspondante est activée, et animations de déblocage.
+- [x] Renouvellement automatique des périodes avec conservation des six dernières semaines et des six derniers mois sur cet appareil.
+- [x] Aucune récompense en Points OMNI, aucun coût, aucun passe payant et aucune modification des contrats quotidiens.
+- [x] Tests automatisés des périodes, données, limites, historique et objectifs.
+- [ ] Vérifier manuellement la progression en jouant une partie, en changeant de page et en réclamant un contrat quotidien.
