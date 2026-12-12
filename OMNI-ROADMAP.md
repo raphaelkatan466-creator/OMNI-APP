@@ -367,7 +367,7 @@ Après développement :
 - [ ] Créer une mascotte officielle.
 - [ ] Définir l'identité visuelle et l'histoire de l'univers.
 - [ ] Créer des personnages récurrents.
-- [ ] Ajouter un monde/carte interactive à explorer.
+- [x] Ajouter une carte interactive de quinze lieux reliés aux rubriques existantes, avec progression locale et réinitialisation indépendante des sauvegardes de jeu.
 - [ ] Ajouter un musée des cartes, avatars et trophées.
 - [ ] Ajouter une salle des trophées.
 - [ ] Ajouter des aventures avec histoire et missions.
@@ -572,3 +572,13 @@ Le compte OMNI dispose maintenant d’un aperçu en direct du pseudonyme, de la 
 - [x] Intégration dans l'Arcade, la recherche générale, les catégories, les favoris/récents et les guides.
 - [x] Tests automatisés des inversions, de la taille, de l'état résolu et de la normalisation des records.
 - [ ] Vérifier manuellement une partie complète sur ordinateur et téléphone.
+
+
+## Journal d’avancement — Carte interactive de l’Univers OMNI
+
+- [x] Ajout d'une carte interactive avec quinze destinations menant à des rubriques existantes.
+- [x] Historique local des lieux visités, pourcentage d'exploration et réinitialisation sans modifier les sauvegardes de jeu.
+- [x] Intégration dans la navigation, la recherche générale et les raccourcis du tableau de bord.
+- [x] Design responsive, animations de révélation et respect de la réduction du mouvement.
+- [x] Tests automatisés des destinations, du filtrage des identifiants, du calcul de progression et de l'absence d'effet sur la monnaie.
+- [ ] Parcours manuel de toutes les zones dans un navigateur.
