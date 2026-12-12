@@ -410,12 +410,11 @@
         const state = window.OMNI_STATE || {};
         const nickname = cleanNickname(state.username || local.username || "Joueur OMNI");
         const avatar = String(state.userAvatar || local.userAvatar || "🤖").slice(0, 16);
-        const profileResult = await supabase.from("omni_profiles").upsert({
-          id: session.user.id,
+        const profileResult = await supabase.from("omni_profiles").update({
           nickname: nickname.length >= 2 ? nickname : "Joueur OMNI",
           avatar: avatar || "🤖",
           updated_at: new Date().toISOString()
-        }, { onConflict: "id" });
+        }).eq("id", session.user.id);
         if (profileResult.error) throw profileResult.error;
 
         const saveResult = await supabase.from("omni_player_saves").upsert({
@@ -508,9 +507,7 @@
       setCloudStatus("Téléchargement de ta sauvegarde et de tes photos privées…");
       const restored = await downloadCloudSnapshot();
       const current = window.localStorage.getItem("omni_app_full_save");
-      if (current && !window.localStorage.setItem(rollbackKey, current)) {
-        throw new Error("La copie de sécurité locale n’a pas pu être créée.");
-      }
+      if (current) window.localStorage.setItem(rollbackKey, current);
       if (!writeLocalSnapshot(restored)) throw new Error("Le navigateur n’a pas pu enregistrer la sauvegarde restaurée.");
       window.localStorage.setItem(localSyncKey, "true");
       syncEnabled = true;
@@ -618,7 +615,7 @@
         try { await supabase.removeChannel(communityChannel); } catch (error) {}
         communityChannel = null;
       }
-      currentChannelId = "";
+      activeChannelId = "";
     }
     renderAuthState(session);
     if (!session) {
@@ -948,6 +945,7 @@
       .order("position", { ascending: true });
     if (result.error) throw result.error;
     const channels = result.data || [];
+    window.OMNI_COMMUNITY_CHANNELS = channels;
     select.replaceChildren();
     channels.forEach(channel => {
       const option = document.createElement("option");
