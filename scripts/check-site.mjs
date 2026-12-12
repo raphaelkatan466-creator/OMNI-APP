@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -28,6 +28,8 @@ const platformRlsHelper = readFileSync("supabase/migrations/20261212152424_omni_
 const platformJs = readFileSync("omni-platform.js", "utf8");
 const arcadeDiscoveryJs = readFileSync("omni-arcade-discovery.js", "utf8");
 const arcadeDiscoveryCss = readFileSync("omni-arcade-discovery.css", "utf8");
+const achievementsJs = readFileSync("omni-achievements.js", "utf8");
+const achievementsCss = readFileSync("omni-achievements.css", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -82,6 +84,7 @@ assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), "URL cano
 assert.ok(/<meta name="robots" content="index, follow/.test(html), "Meta robots index/follow absente.");
 assert.ok(html.includes('href="./style.css"'), "Feuille de style absente.");
 assert.ok(html.includes('href="./omni-arcade-discovery.css"') && html.includes('src="omni-arcade-discovery.js"'), "Les commandes de recherche et de favoris de l'Arcade doivent être chargées.");
+assert.ok(html.includes('href="./omni-achievements.css"') && html.includes('src="omni-achievements.js"'), "La salle des trophées doit être chargée.");
 assert.ok(html.includes('href="./omni-enhancements.css"'), "Couche de finition visuelle absente.");
 assert.ok(html.includes('src="omni-enhancements.js"'), "Interactions de finition absentes.");
 assert.ok(html.includes('id="main-content"') && html.includes("omni-skip-link"), "Lien d’accès direct au contenu absent.");
@@ -280,6 +283,47 @@ assert.ok(arcadeDiscoveryJs.includes("function applyFilters()") && arcadeDiscove
 assert.ok(arcadeDiscoveryJs.includes("function renderFavouriteSettings()") && arcadeDiscoveryJs.includes("function recordRecent(id)"), "La gestion des favoris et l'historique des jeux récents sont absents.");
 assert.ok(arcadeDiscoveryJs.includes("aria-live") && arcadeDiscoveryCss.includes("@media (max-width: 480px)"), "Les commandes Arcade doivent être accessibles et adaptées aux petits écrans.");
 assert.ok(arcadeDiscoveryJs.includes("window.OMNI_ARCADE_DISCOVERY") && arcadeDiscoveryJs.includes("parseIdList"), "Les préférences Arcade doivent être normalisées et limitées aux mini-jeux connus.");
+
+assert.ok(achievementsJs.includes("omni_achievements_unlocked_v1") && achievementsJs.includes("window.OMNI_STATE"), "Les trophées doivent être calculés depuis la progression OMNI et enregistrés localement.");
+assert.ok(achievementsJs.includes("function evaluate(state, recentGames = [])") && achievementsJs.includes("function normalizeUnlockedRecords(raw)"), "Le calcul et la validation des trophées sont absents.");
+assert.ok(achievementsJs.includes("ne modifient pas les Points OMNI") && achievementsJs.includes("sauvegarderDonnees"), "Les trophées doivent rester décoratifs et se rafraîchir après les sauvegardes.");
+assert.ok(achievementsCss.includes(".omni-achievement-grid") && achievementsCss.includes("@media (prefers-reduced-motion: reduce)"), "La salle des trophées doit être responsive et respecter la réduction des animations.");
+const achievementsSandbox = {
+  window: { OMNI_STATE: {} },
+  document: { readyState: "loading", addEventListener() {} }
+};
+runInNewContext(achievementsJs, achievementsSandbox);
+const achievementsApi = achievementsSandbox.window.OMNI_ACHIEVEMENTS_API;
+assert.ok(achievementsApi && achievementsApi.definitions.length >= 15, "Le catalogue de trophées OMNI est incomplet.");
+assert.deepEqual(
+  JSON.parse(JSON.stringify(achievementsApi.evaluate({
+    pizzaClicks: 100,
+    clickPower: 1,
+    pizzasPerSec: 0,
+    cardsCollection: { a: 1, b: 2, c: 1 },
+    unlockedAvatars: ["🤖", "👽"],
+    unlockedThemes: ["midnight", "nebula"],
+    dailyContracts: { claimed: ["pizza"] },
+    discoveries: ["first-skin"],
+    secrets: ["first"],
+    capsules: [],
+    profileGallery: [],
+    playTimeSeconds: 600
+  }, ["snake", "memory", "quiz"]))),
+  ["first-click","pizza-clicks-100","first-upgrade","first-card","three-cards","first-avatar","first-theme","first-contract","first-discovery","first-secret","three-arcade-games","playtime-10-min"],
+  "Les critères des trophées doivent reconnaître correctement la progression existante sans attribuer de monnaie."
+);
+const normalizedAchievementRecords = achievementsApi.normalizeUnlockedRecords([
+  { id: "first-click", unlockedAt: "2026-12-12T12:00:00.000Z" },
+  { id: "first-click", unlockedAt: "2026-12-12T12:00:00.000Z" },
+  { id: "unknown", unlockedAt: "2026-12-12T12:00:00.000Z" },
+  { id: "first-card", unlockedAt: "not-a-date" }
+]);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(normalizedAchievementRecords.map(item => item.id))),
+  ["first-click"],
+  "Les trophées sauvegardés doivent rejeter doublons, identifiants inconnus et dates invalides."
+);
 const arcadeDiscoverySandbox = {
   window: {},
   document: { readyState: "loading", addEventListener() {} }
