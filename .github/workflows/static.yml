@@ -36,7 +36,7 @@ jobs:
         with:
           node-version: 22
       - name: Check JavaScript syntax
-        run: node --check script.js && node --check omni-platform.js && node --check omni-enhancements.js && node --check omni-world-themes.js && node --check omni-presence-config.js && node --check omni-live-presence.js && node --check omni-word-game.js && node --check omni-maze-game.js && node --check omni-math-game.js && node --check omni-arcade-discovery.js && node --check omni-achievements.js && node --check omni-global-search.js && node --check omni-home-dashboard.js && node --check omni-shop-wishlist.js && node --check omni-profile-preview.js && node --check omni-accessibility.js && node --check omni-arcade-guides.js && node --check omni-saved-outfits.js && node --check omni-shop-history.js
+        run: node --check script.js && node --check omni-platform.js && node --check omni-enhancements.js && node --check omni-world-themes.js && node --check omni-presence-config.js && node --check omni-live-presence.js && node --check omni-word-game.js && node --check omni-maze-game.js && node --check omni-math-game.js && node --check omni-arcade-discovery.js && node --check omni-achievements.js && node --check omni-global-search.js && node --check omni-home-dashboard.js && node --check omni-shop-wishlist.js && node --check omni-profile-preview.js && node --check omni-accessibility.js && node --check omni-arcade-guides.js && node --check omni-saved-outfits.js && node --check omni-shop-history.js && node --check omni-points-ledger.js && node --check omni-motion.js
       - name: Run static site checks
         run: node scripts/check-site.mjs
       - name: Setup Pages
