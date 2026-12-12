@@ -21,7 +21,7 @@ jobs:
           node-version: 22
 
       - name: Check JavaScript syntax
-        run: node --check script.js && node --check omni-platform.js && node --check omni-enhancements.js && node --check omni-world-themes.js && node --check omni-presence-config.js && node --check omni-live-presence.js
+        run: node --check script.js && node --check omni-platform.js && node --check omni-enhancements.js && node --check omni-world-themes.js && node --check omni-presence-config.js && node --check omni-live-presence.js && node --check omni-arcade-discovery.js
 
       - name: Run static site and economy regression checks
         run: node scripts/check-site.mjs
