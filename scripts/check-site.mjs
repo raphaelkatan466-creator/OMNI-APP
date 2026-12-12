@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-universe-map.css", "omni-universe-map.js", "omni-notifications.css", "omni-notifications.js", "omni-periodic-missions.css", "omni-periodic-missions.js", "omni-profile-levels.css", "omni-profile-levels.js", "omni-arcade-statistics.css", "omni-arcade-statistics.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-universe-map.css", "omni-universe-map.js", "omni-notifications.css", "omni-notifications.js", "omni-periodic-missions.css", "omni-periodic-missions.js", "omni-profile-levels.css", "omni-profile-levels.js", "omni-rewards-history.css", "omni-rewards-history.js", "omni-arcade-statistics.css", "omni-arcade-statistics.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
   "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -1331,3 +1331,95 @@ const oldPeriodicWithoutLifetime=periodicLevelApi.normalizeStore({
 },new Date(2026,11,12,12));
 assert.equal(oldPeriodicWithoutLifetime.lifetimeBadges,2,"Les anciens badges doivent être comptés lors de la migration.");
 console.log("OMNI-APP : niveaux de profil, XP décorative, badges cumulatifs et progression locale vérifiés.");
+
+
+// HISTORIQUE DES RÉCOMPENSES — gains confirmés, trophées et badges en lecture seule.
+assert.ok(html.includes('href="./omni-rewards-history.css"') && html.includes('<script src="omni-rewards-history.js"></script>'), "L’historique combiné doit être chargé.");
+for(const id of ["omni-rewards-history","omni-rewards-filter","omni-rewards-list","omni-rewards-count","omni-rewards-summary","omni-rewards-total-points"]) {
+  assert.ok(html.includes('id="' + id + '"'), "Contrôle de récompenses absent : " + id);
+}
+const rewardsHistorySource = readFileSync("omni-rewards-history.js","utf8");
+const rewardsHistoryStyles = readFileSync("omni-rewards-history.css","utf8");
+assert.ok(!rewardsHistorySource.includes("sauvegarderDonnees(") && !rewardsHistorySource.includes("acheterCosmetique") && !rewardsHistorySource.includes("state.omniPoints"), "L’historique combiné doit rester en lecture seule.");
+assert.ok(rewardsHistoryStyles.includes(".omni-reward-entry") && rewardsHistoryStyles.includes("body.omni-light-mode"), "L’historique doit être stylé et compatible avec le thème clair.");
+const rewardsSandbox = {window:{},document:{readyState:"loading",addEventListener(){}}};
+runInNewContext(rewardsHistorySource,rewardsSandbox);
+const rewardsApi = rewardsSandbox.window.OMNI_REWARDS_HISTORY_API;
+assert.ok(rewardsApi && rewardsApi.version===1);
+const mockLedgerApi = {
+  normalizeLedger(raw) { const value=typeof raw==="string"?JSON.parse(raw):raw; return value&&value.version===1?value:{entries:[]}; },
+  normalizeTransaction(entry) { return entry&&entry.type==="gain"&&Number(entry.amount)>0?entry:null; }
+};
+const mockAchievementApi = {
+  definitions:[
+    {id:"first-click",title:"Premier clic",category:"Pizza Clicker",description:"Effectue un premier clic."},
+    {id:"first-theme",title:"Premier thème",category:"Profil",description:"Équipe un thème."}
+  ],
+  normalizeUnlockedRecords(raw) {
+    const value=typeof raw==="string"?JSON.parse(raw):raw;
+    return Array.isArray(value)?value.filter(item=>item&&["first-click","first-theme"].includes(item.id)):[];
+  }
+};
+const mockPeriodicApi = {
+  normalizeBadgeHistory(raw) { return Array.isArray(raw)?raw.filter(item=>item&&item.kind==="week"&&typeof item.badge==="string"):[]; }
+};
+const mockPointsHistory = JSON.stringify({version:1,lastBalance:110,entries:[
+  {id:"gain-1",type:"gain",amount:25,before:85,after:110,reason:"Contrat quotidien",createdAt:1000},
+  {id:"spend-1",type:"spend",amount:40,before:125,after:85,reason:"Achat cosmétique",createdAt:2000},
+  {id:"gain-2",type:"gain",amount:30,before:80,after:110,reason:"Roue OMNI",createdAt:3000}
+]});
+const mockTrophyHistory = JSON.stringify([
+  {id:"first-click",unlockedAt:"1970-01-01T00:00:04.000Z"},
+  {id:"first-theme",unlockedAt:"bad-date"}
+]);
+const mockPeriodicHistory = JSON.stringify({badgeHistory:[
+  {id:"week-20261207-arcade",kind:"week",periodId:"2026-12-07",goalId:"arcade",badge:"Explorateur Arcade",unlockedAt:"1970-01-01T00:00:05.000Z"}
+]});
+const rewardHistoryEntries = rewardsApi.buildRewardEntries({
+  pointsRaw:mockPointsHistory,trophiesRaw:mockTrophyHistory,periodicRaw:mockPeriodicHistory,
+  ledgerApi:mockLedgerApi,achievementApi:mockAchievementApi,periodicApi:mockPeriodicApi
+});
+assert.equal(rewardHistoryEntries.length,5);
+assert.equal(rewardHistoryEntries[0].type,"badge");
+assert.equal(rewardHistoryEntries.find(item=>item.id==="points-gain-1").amount,25);
+assert.equal(rewardHistoryEntries.some(item=>item.id==="points-spend-1"),false,"Les dépenses ne doivent pas apparaître parmi les récompenses.");
+assert.equal(rewardHistoryEntries.find(item=>item.id==="trophy-first-theme").date,0);
+assert.equal(rewardHistoryEntries.find(item=>item.id==="trophy-first-theme").dateLabel,"Date non enregistrée");
+assert.deepEqual(JSON.parse(JSON.stringify(rewardsApi.summarizeRewardEntries(rewardHistoryEntries))),{
+  total:5,points:2,trophies:2,badges:1,pointsAmount:55
+});
+assert.equal(rewardsApi.formatRewardDate(0),"Date non enregistrée");
+assert.ok(rewardsHistorySource.includes("omni_points_ledger_v1")&&rewardsHistorySource.includes("omni_achievements_unlocked_v1")&&rewardsHistorySource.includes("omni_periodic_missions_v1"));
+assert.ok(rewardsHistorySource.includes('document.addEventListener("omni:achievement-unlocked"')&&rewardsHistorySource.includes('document.addEventListener("omni:mission-badge-unlocked"'));
+console.log("OMNI-APP : historique combiné des gains réels, trophées, badges, filtres et dates vérifiés.");
+
+// HISTORIQUE DES BADGES — enregistrement daté, migration et limite locale.
+const periodicRewardsSource = readFileSync("omni-periodic-missions.js","utf8");
+const periodicRewardsSandbox = {window:{},document:{readyState:"loading",addEventListener(){}}};
+runInNewContext(periodicRewardsSource,periodicRewardsSandbox);
+const periodicRewardsApi = periodicRewardsSandbox.window.OMNI_PERIODIC_MISSIONS_API;
+assert.ok(periodicRewardsApi && typeof periodicRewardsApi.normalizeBadgeHistory==="function");
+const normalizedBadgeHistory = periodicRewardsApi.normalizeBadgeHistory([
+  {kind:"week",periodId:"2026-12-07",goalId:"arcade",badge:"Explorateur Arcade",unlockedAt:"2026-12-08T10:00:00Z"},
+  {kind:"week",periodId:"2026-12-07",goalId:"arcade",badge:"Doublon",unlockedAt:"2026-12-08T10:00:00Z"},
+  {kind:"year",periodId:"2026-12-07",goalId:"arcade",badge:"Invalide"},
+  {kind:"month",periodId:"2026-12",goalId:"unknown",badge:"Invalide"}
+]);
+assert.equal(normalizedBadgeHistory.length,1);
+assert.equal(normalizedBadgeHistory[0].badge,"Explorateur Arcade");
+assert.equal(normalizedBadgeHistory[0].unlockedAt,"2026-12-08T10:00:00.000Z");
+const oversizedBadgeHistory = Array.from({length:120},(_,i)=>({
+  kind:"week",periodId:new Date(Date.UTC(2026,0,i+1)).toISOString().slice(0,10),
+  goalId:"arcade",badge:"Badge "+i,
+  unlockedAt:new Date(Date.UTC(2026,0,i+1,12)).toISOString()
+}));
+assert.equal(periodicRewardsApi.normalizeBadgeHistory(oversizedBadgeHistory).length,100);
+const migratedBadgeStore = periodicRewardsApi.normalizeStore({
+  currentWeek:{id:"2026-12-07",games:[],pages:[],pizzaClicks:0,contracts:0,unlocked:["arcade"]},
+  currentMonth:{id:"2026-12",games:[],pages:[],pizzaClicks:0,contracts:0,unlocked:["explore"]},
+  weeklyHistory:[],monthlyHistory:[],lifetimeBadges:2
+},new Date(2026,11,12,12));
+assert.equal(migratedBadgeStore.badgeHistory.length,2);
+assert.ok(migratedBadgeStore.badgeHistory.every(item=>item.unlockedAt===null));
+assert.ok(rewardsHistoryStyles.includes("@media(max-width:520px)"));
+console.log("OMNI-APP : badges périodiques datés, migration sans date inventée et limite historique vérifiés.");
