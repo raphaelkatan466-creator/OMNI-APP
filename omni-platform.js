@@ -77,7 +77,7 @@
   }
 
   const photoBucket = "omni-profile-photos";
-  const googleOAuthEnabled = Boolean(config.oauthProviders && config.oauthProviders.google === true);
+  let googleOAuthEnabled = false;
   let supabase = null;
   let session = null;
   let authMode = "signup";
@@ -215,7 +215,8 @@
     return blobToDataUrl(result.data);
   }
 
-  function configureOAuthButtons() {
+  function renderGoogleOAuthState(available, verificationFailed = false) {
+    googleOAuthEnabled = Boolean(available);
     const button = $("omni-auth-google-btn");
     const note = $("omni-auth-google-note");
     if (button) {
@@ -224,12 +225,35 @@
       button.textContent = googleOAuthEnabled ? "Continuer avec Google" : "Google • activation requise";
       button.title = googleOAuthEnabled
         ? "Ouvrir la connexion Google sécurisée"
-        : "Un responsable doit d’abord activer Google dans Supabase Auth.";
+        : "Google doit être activé dans Supabase Auth par un responsable.";
     }
     if (note) {
       note.textContent = googleOAuthEnabled
-        ? "La connexion Google est activée. Ton compte OMNI utilisera toujours son pseudonyme et sa sauvegarde propres."
-        : "Connexion Google prête côté site, mais désactivée jusqu’à la configuration OAuth dans Supabase par un responsable.";
+        ? "✅ Google est activé dans Supabase. Ton profil OMNI et ta sauvegarde restent séparés de ton compte Google."
+        : verificationFailed
+          ? "OMNI n’a pas pu vérifier le fournisseur Google. Le bouton reste désactivé pour éviter une connexion qui échoue."
+          : "Google sera activé ici automatiquement après sa configuration dans Supabase. Aucun abonnement payant n’est nécessaire pour OAuth.";
+    }
+  }
+
+  async function configureOAuthButtons() {
+    renderGoogleOAuthState(false);
+    if (!validConfig || typeof window.fetch !== "function") {
+      renderGoogleOAuthState(false, true);
+      return;
+    }
+    try {
+      const response = await window.fetch(config.url.trim() + "/auth/v1/settings", {
+        method: "GET",
+        headers: { apikey: config.publishableKey.trim() },
+        cache: "no-store"
+      });
+      if (!response.ok) throw new Error("Auth settings status " + response.status);
+      const settings = await response.json();
+      renderGoogleOAuthState(Boolean(settings && settings.external && settings.external.google === true));
+    } catch (error) {
+      console.warn("OMNI could not verify Google OAuth availability:", error);
+      renderGoogleOAuthState(false, true);
     }
   }
 
