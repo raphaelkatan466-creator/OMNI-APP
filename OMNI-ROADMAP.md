@@ -82,7 +82,7 @@ Après développement :
 - [ ] Ajouter des raccourcis personnalisables.
 - [x] Ajouter une recherche générale locale couvrant les pages, raccourcis et quatorze mini-jeux, avec navigation clavier et recherche sans service externe.
 - [x] Ajouter un historique local des pages visitées, avec raccourcis sur l’accueil et effacement à la demande.
-- [ ] Améliorer la navigation mobile et les menus.
+- [x] Réorganiser la navigation mobile et ordinateur en familles de rubriques cohérentes, avec une collection de cartes centralisée dans le Codex et des liens de raccourci.
 - [ ] Uniformiser le comportement du bouton retour et des changements d'onglet.
 
 ## 2. Profils et personnalisation
@@ -731,3 +731,15 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Respecter la réduction du mouvement et ne donner aucun Point OMNI.
 - [x] Ajouter des tests automatisés du paquet, des paires, du mélange, des statistiques et de l’intégration.
 - [ ] Vérifier manuellement une partie complète sur ordinateur et téléphone.
+
+
+## Journal d’avancement — réorganisation générale des pages
+
+- [x] Auditer les 19 pages principales et vérifier l’unicité de leurs identifiants.
+- [x] Réorganiser les rubriques secondaires en six groupes : espace personnel, collections, économie, outils/détente, exploration et communauté.
+- [x] Garder Accueil, Clicker, Arcade et Progression comme accès principaux.
+- [x] Centraliser les cartes obtenues et à découvrir dans le Codex ; la page Cartes rares ne garde que l’ouverture des boosters et un raccourci vers le filtre Collections.
+- [x] Clarifier le périmètre du Codex (découvertes, objets, cartes, défis) par rapport à Progression (missions, badges, trophées, niveaux, records).
+- [x] Corriger le compteur Arcade pour afficher quinze mini-jeux partout.
+- [x] Ajouter des tests de navigation pour vérifier qu’aucune page n’est oubliée ou dupliquée.
+- [ ] Parcours manuel complet de chaque page sur téléphone, tablette et ordinateur.
