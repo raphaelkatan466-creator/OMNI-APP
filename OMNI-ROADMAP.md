@@ -251,16 +251,16 @@ Après développement :
 
 ## 9. Notifications
 
-- [ ] Ajouter un centre de notifications.
+- [x] Ajouter un centre de notifications locales avec compteur non lu, historique et filtres.
 - [ ] Gérer notifications d'amis et de messages.
-- [ ] Gérer notifications d'événements et de récompenses.
-- [ ] Gérer notifications de succès et de nouveautés.
-- [ ] Ajouter « tout marquer comme lu ».
-- [ ] Ajouter catégories et filtres.
-- [ ] Ajouter préférences individuelles.
-- [ ] Ajouter historique.
+- [x] Gérer les notifications des contrats et de la roue réellement terminés ; événements futurs prêts à être reliés.
+- [x] Ajouter les notifications de trophées effectivement débloqués ; nouveautés à relier lors de futures publications.
+- [x] Ajouter « tout marquer comme lu ».
+- [x] Ajouter catégories et filtres.
+- [x] Ajouter préférences individuelles locales par catégorie.
+- [x] Ajouter historique local borné à 100 entrées.
 - [ ] Ajouter notifications discrètes et réglages de fréquence.
-- [ ] Éviter les notifications inutiles et les notifications sonores automatiques.
+- [x] Éviter les notifications sonores automatiques et signaler uniquement les événements confirmés.
 
 ## 10. Classements et compétitions
 
@@ -582,3 +582,14 @@ Le compte OMNI dispose maintenant d’un aperçu en direct du pseudonyme, de la 
 - [x] Design responsive, animations de révélation et respect de la réduction du mouvement.
 - [x] Tests automatisés des destinations, du filtrage des identifiants, du calcul de progression et de l'absence d'effet sur la monnaie.
 - [ ] Parcours manuel de toutes les zones dans un navigateur.
+
+
+## Journal d’avancement — Centre de notifications
+
+- [x] Ajout d'une page de notifications avec compteur de non-lues, filtres, lecture individuelle et « tout marquer comme lu ».
+- [x] Ajout de préférences locales par catégorie et d'un historique limité à 100 entrées, effaçable sans toucher aux achats ou aux trophées.
+- [x] Connexion aux événements confirmés : trophées débloqués, contrats réclamés, nouveaux achats cosmétiques et roue terminée.
+- [x] Ajout d'un bouton cloche avec compteur et raccourcis depuis la navigation, la recherche et le tableau de bord.
+- [x] Aucun son automatique, aucun envoi réseau et aucune notification de message privé ; les notifications sociales restent bloquées tant que la communauté n'est pas validée.
+- [x] Tests automatisés des catégories, doublons, limites, préférences et intégrations.
+- [ ] Parcours manuel de notification réelle, lecture et réinitialisation sur navigateur.
