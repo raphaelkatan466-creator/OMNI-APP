@@ -1,0 +1,17 @@
+.omni-purchase-history{display:grid;gap:12px;margin:18px 0 22px;padding:clamp(16px,3vw,22px);border:1px solid rgba(148,163,184,.24);border-radius:18px;background:rgba(7,15,30,.82)}
+.omni-purchase-history-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.omni-purchase-history-heading h3{margin:0;color:#e0f2fe}
+.omni-purchase-history-count{color:#bae6fd;font-size:.82rem}
+.omni-purchase-history-intro,.omni-purchase-history-status{margin:0;color:#cbd5e1;font-size:.88rem;line-height:1.5}
+.omni-purchase-history-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.omni-purchase-history-entry{display:flex;align-items:center;gap:12px;min-width:0;padding:10px 12px;border:1px solid rgba(148,163,184,.2);border-radius:11px;background:rgba(15,23,42,.72)}
+.omni-purchase-history-icon{display:grid;flex:0 0 38px;width:38px;height:38px;place-items:center;border-radius:10px;background:rgba(56,189,248,.12);font-size:1.2rem}
+.omni-purchase-history-copy{display:grid;gap:4px;min-width:0}
+.omni-purchase-history-copy strong{color:#f8fafc;overflow-wrap:anywhere}
+.omni-purchase-history-copy small{color:#a9bdd4}
+.omni-purchase-history-empty{margin:0;color:#a9bdd4;line-height:1.5}
+.omni-purchase-history-clear{justify-self:start;min-height:40px;padding:8px 12px;border:1px solid rgba(248,113,113,.42);border-radius:10px;background:rgba(127,29,29,.16);color:#fee2e2;font:inherit;font-weight:750;cursor:pointer}
+.omni-purchase-history-clear:disabled{opacity:.45;cursor:not-allowed}
+.omni-purchase-history-clear:focus-visible{outline:3px solid #fde047;outline-offset:3px}
+body.omni-high-contrast .omni-purchase-history{border-color:#fff;background:#000}
+body.omni-high-contrast .omni-purchase-history-intro,body.omni-high-contrast .omni-purchase-history-status,body.omni-high-contrast .omni-purchase-history-copy small{color:#fff}
