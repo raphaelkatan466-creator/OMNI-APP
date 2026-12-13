@@ -1,0 +1,88 @@
+<section id="page-cards" class="page omni-subpage omni-theme-cards">
+        <div class="omni-subpage-banner">
+          <div class="omni-subpage-banner-copy">
+            <span class="omni-eyebrow">OMNI COLLECTION SYSTEM</span>
+            <h2>CARTES <span>RARES</span></h2>
+            <p>Ouvre tes boosters cosmiques, découvre de nouvelles cartes et construis ta collection.</p>
+            <span class="omni-banner-tag">COLLECTION COSMIQUE • 3 CARTES À CHOISIR</span>
+          </div>
+          <div class="omni-subpage-banner-art" aria-hidden="true">
+            <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">🎴</span><span class="omni-subpage-spark">✦</span>
+          </div>
+        </div>
+
+        <div class="omni-booster-layout">
+          <div class="omni-booster-main card">
+            <div class="omni-booster-topline">
+              <div>
+                <span class="omni-eyebrow">COSMIC DROP SYSTEM</span>
+                <h3>Le booster mystère</h3>
+                <p>Chaque paquet contient trois cartes aléatoires. Choisis celle que tu veux révéler !</p>
+              </div>
+              <span class="omni-booster-stamp">✦ OMNI<br>PACK</span>
+            </div>
+            <div id="booster-container">
+              <button type="button" class="booster-pack" onclick="ouvrirBooster()">
+                <span class="booster-pack-orbit" aria-hidden="true"></span>
+                <span class="booster-pack-icon" aria-hidden="true">📦</span>
+                <strong>OUVRIR LE BOOSTER</strong>
+                <small>3 CARTES MYSTÈRES • 1 CHOIX</small>
+              </button>
+            </div>
+            <div id="cards-selection-container" style="display:none;">
+              <div class="omni-booster-select-heading">
+                <span class="omni-eyebrow">CHOISIS TON DESTIN</span>
+                <h3>Quelle carte se cache ici ?</h3>
+                <p>Chaque carte a sa propre rareté. La surprise t'attend !</p>
+              </div>
+              <div class="card-reveal-grid">
+                <button type="button" class="card-item" data-card-choice="1" aria-label="Révéler la carte mystère 1" onclick="revelerCarte(1)">
+                  <span class="card-back-glow"></span><span class="card-back-symbol">✦</span><small>OMNI • 01</small>
+                </button>
+                <button type="button" class="card-item" data-card-choice="2" aria-label="Révéler la carte mystère 2" onclick="revelerCarte(2)">
+                  <span class="card-back-glow"></span><span class="card-back-symbol">✧</span><small>OMNI • 02</small>
+                </button>
+                <button type="button" class="card-item" data-card-choice="3" aria-label="Révéler la carte mystère 3" onclick="revelerCarte(3)">
+                  <span class="card-back-glow"></span><span class="card-back-symbol">✦</span><small>OMNI • 03</small>
+                </button>
+              </div>
+            </div>
+            <div id="card-result" class="omni-card-result" style="display:none;">
+              <div id="card-result-icon" class="omni-card-result-icon">✨</div>
+              <span class="omni-eyebrow">NOUVELLE DÉCOUVERTE</span>
+              <h3 id="card-result-name"></h3>
+              <p id="card-result-rarity" class="omni-card-result-rarity"></p>
+              <button class="btn" type="button" onclick="reinitialiserBooster()">🔄 OUVRIR UN AUTRE BOOSTER</button>
+            </div>
+          </div>
+
+          <aside class="omni-booster-side">
+            <div class="omni-booster-side-card">
+              <span class="omni-booster-side-icon">💎</span>
+              <span class="omni-eyebrow">TA PROGRESSION</span>
+              <strong id="card-collection-count">0 / 6</strong>
+              <p>Cartes différentes découvertes</p>
+              <div class="omni-collection-progress"><span id="card-collection-progress"></span></div>
+            </div>
+            <div class="omni-booster-side-card omni-rarity-guide">
+              <span class="omni-eyebrow">ÉCHELLE DE RARETÉ</span>
+              <div><i class="rarity-dot rarity-common"></i> Commune <b>Fréquente</b></div>
+              <div><i class="rarity-dot rarity-rare"></i> Rare <b>Spéciale</b></div>
+              <div><i class="rarity-dot rarity-epic"></i> Épique <b>Précieuse</b></div>
+              <div><i class="rarity-dot rarity-legendary"></i> Légendaire <b>Très rare</b></div>
+              <div><i class="rarity-dot rarity-mythic"></i> Mythique <b>Exceptionnelle</b></div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="omni-collection-panel">
+          <div class="omni-collection-heading">
+            <div>
+              <span class="omni-eyebrow">YOUR COSMIC INVENTORY</span>
+              <h3>Ma collection</h3>
+            </div>
+            <span class="omni-collection-badge">🎴 CARTES OBTENUES</span>
+          </div>
+          <div id="card-collection-grid" class="omni-collection-grid" aria-live="polite"></div>
+        </section>
+      </section>
