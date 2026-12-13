@@ -1335,6 +1335,7 @@ assert.ok(achievementsJs.includes('new window.CustomEvent("omni:achievement-unlo
 assert.ok(notificationsJs.includes('document.addEventListener("omni:achievement-unlocked"'), "Le centre doit écouter les événements de trophées.");
 assert.ok(notificationsJs.includes("wrapDailyContracts") && notificationsJs.includes("wrapPurchase") && notificationsJs.includes("observeWheel"), "Le centre doit écouter les contrats, les achats et la roue.");
 assert.ok(notificationsJs.indexOf("wrapPurchase();") < notificationsJs.indexOf("if(!listNode||!filterNode)"), "Les notifications d’achat et de contrat doivent être installées même sur les pages sans liste de notifications.");
+assert.ok(notificationsJs.includes("let pendingNotifications = []") && notificationsJs.includes("queued.forEach(notify)") && notificationsJs.indexOf("queued.forEach(notify)") < notificationsJs.indexOf("if(!listNode||!filterNode)"), "Les notifications précoces doivent être chargées après l’historique puis traitées sur toutes les pages.");
 assert.ok(organizationPeriodicSource.indexOf("installHooks();") < organizationPeriodicSource.indexOf("if(!root)return;") && organizationPeriodicSource.includes("window.ouvrirPageOMNI=wrappedPageOpen") && organizationPeriodicSource.includes("recordPage(activeTab)"), "Les missions hebdomadaires et mensuelles doivent suivre les jeux et les pages sur toute l’application.");
 assert.ok(organizationPeriodicSource.includes("establishPizzaClicksBaseline"), "Le compteur de clics ne doit pas compter les anciennes parties lors du chargement d’une sauvegarde.");
 assert.ok(universeMapJs.indexOf("if (activeTab) recordVisit(activeTab)") < universeMapJs.indexOf("if (!page) return;") && universeMapJs.includes("window.ouvrirPageOMNI = wrapped"), "La carte Univers doit enregistrer les visites même lorsque sa carte n’est pas affichée.");
@@ -1348,6 +1349,33 @@ const notificationsSandbox={window:{},document:{readyState:"loading",addEventLis
 runInNewContext(notificationsJs,notificationsSandbox);
 const notificationsApi=notificationsSandbox.window.OMNI_NOTIFICATIONS_API;
 assert.ok(notificationsApi && notificationsApi.version===2 && notificationsApi.maxNotifications===100);
+const savedBeforeStartup=[{
+  id:"old-notification",category:"system",title:"Historique conservé",
+  message:"Notification déjà enregistrée.",createdAt:100,readAt:0
+}];
+const startupWrites=[];
+const startupListeners={};
+const notificationsStartupSandbox={
+  window:{
+    localStorage:{
+      getItem(key){return key==="omni_notifications_v1"?JSON.stringify(savedBeforeStartup):null;},
+      setItem(key,value){startupWrites.push({key,value});}
+    },
+    addEventListener(){}
+  },
+  document:{
+    readyState:"loading",hidden:false,
+    addEventListener(name,callback){(startupListeners[name]||(startupListeners[name]=[])).push(callback);},
+    getElementById(){return null;}
+  }
+};
+runInNewContext(notificationsJs,notificationsStartupSandbox);
+startupListeners["omni:achievement-unlocked"][0]({detail:{id:"queued-trophy",title:"Déjà débloqué"}});
+assert.equal(startupWrites.length,0,"Une notification reçue avant le chargement doit patienter sans écraser l’ancien historique.");
+startupListeners.DOMContentLoaded[0]();
+const startupHistoryWrite=startupWrites.find(item=>item.key==="omni_notifications_v1");
+assert.ok(startupHistoryWrite,"La notification en attente doit être sauvegardée après le chargement, même hors de la page Notifications.");
+assert.deepEqual(JSON.parse(startupHistoryWrite.value).map(item=>item.id),["achievement-queued-trophy","old-notification"],"L’ancien historique doit être conservé lorsque la première notification arrive au démarrage.");
 assert.deepEqual(
   JSON.parse(JSON.stringify(notificationsApi.normalizePreferences({achievement:false,reward:true,shop:false}))),
   {
