@@ -3,8 +3,8 @@
           <div class="omni-subpage-banner-copy">
             <span class="omni-eyebrow">OMNI COLLECTION SYSTEM</span>
             <h2>CARTES <span>RARES</span></h2>
-            <p>Ouvre tes boosters cosmiques, découvre de nouvelles cartes et construis ta collection.</p>
-            <span class="omni-banner-tag">COLLECTION COSMIQUE • 3 CARTES À CHOISIR</span>
+            <p>Ouvre tes boosters cosmiques et choisis une carte parmi trois propositions. Toutes tes cartes obtenues sont centralisées dans le Codex OMNI.</p>
+            <span class="omni-banner-tag">BOOSTER COSMIQUE • 3 CARTES À CHOISIR</span>
           </div>
           <div class="omni-subpage-banner-art" aria-hidden="true">
             <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">🎴</span><span class="omni-subpage-spark">✦</span>
@@ -57,12 +57,12 @@
           </div>
 
           <aside class="omni-booster-side">
-            <div class="omni-booster-side-card">
-              <span class="omni-booster-side-icon">💎</span>
-              <span class="omni-eyebrow">TA PROGRESSION</span>
-              <strong id="card-collection-count">0 / 6</strong>
-              <p>Cartes différentes découvertes</p>
-              <div class="omni-collection-progress"><span id="card-collection-progress"></span></div>
+            <div class="omni-booster-side-card omni-booster-codex-link">
+              <span class="omni-booster-side-icon">📚</span>
+              <span class="omni-eyebrow">TON CODEX</span>
+              <strong>Ta collection complète</strong>
+              <p>Cartes découvertes, cartes à trouver et détails des raretés : tout est regroupé dans le Codex OMNI.</p>
+              <button type="button" class="music-btn" onclick="switchTab('codex'); filtrerCodex('collection')">Ouvrir les collections ↗</button>
             </div>
             <div class="omni-booster-side-card omni-rarity-guide">
               <span class="omni-eyebrow">ÉCHELLE DE RARETÉ</span>
@@ -75,14 +75,5 @@
           </aside>
         </div>
 
-        <section class="omni-collection-panel">
-          <div class="omni-collection-heading">
-            <div>
-              <span class="omni-eyebrow">YOUR COSMIC INVENTORY</span>
-              <h3>Ma collection</h3>
-            </div>
-            <span class="omni-collection-badge">🎴 CARTES OBTENUES</span>
-          </div>
-          <div id="card-collection-grid" class="omni-collection-grid" aria-live="polite"></div>
-        </section>
+
       </section>
