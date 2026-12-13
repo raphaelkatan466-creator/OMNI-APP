@@ -2568,7 +2568,7 @@ function actualiserCompteurDilemmes() {
 const DILEMME_EMOJI_KEYWORDS = [
   { terms:["pizza","pancake","chocolat","glace","gateau","patisserie","brunch","repas","dessert","cuisine","plat","recette"], emoji:"🍕" },
   { terms:["chat","chien","panda","renard","pigeon","dauphin","elephant","loutre","papillon","dragon","animal","chiot"], emoji:"🐾" },
-  { terms:["voler","aigle","oiseau","ailes","ciel","nuage"], emoji:"🪽" },
+  { terms:["voler","aigle","oiseau","ailes","ciel","nuage"], emoji:"🐦" },
   { terms:["invisible","fantome","invisibilite","cache"], emoji:"👻" },
   { terms:["teleporter","teleportation","portail"], emoji:"🌀" },
   { terms:["train","gare","wagon","metro"], emoji:"🚆" },
@@ -2585,8 +2585,8 @@ const DILEMME_EMOJI_KEYWORDS = [
   { terms:["ami","equipe","groupe","ensemble","partager","collectif"], emoji:"🤝" },
   { terms:["sport","velo","basket","volley","badminton","escalade","skateboard","gymnastique","arc"], emoji:"🏅" },
   { terms:["temps","minute","heure","avenir","futur","epoque","souvenir"], emoji:"⏳" },
-  { terms:["detective","enquete","mystere","indice","chateau","secret","carte fragment"], emoji:"🕵️" },
-  { terms:["lampe","fauteuil","lecture","coussin","repos","detente","dimanche"], emoji:"🛋️" },
+  { terms:["detective","enquete","mystere","indice","chateau","secret","carte fragment"], emoji:"🔎" },
+  { terms:["lampe","fauteuil","lecture","coussin","repos","detente","dimanche"], emoji:"🏠" },
   { terms:["soleil","reveil","journee","quotidien","agenda","promenade"], emoji:"☀️" }
 ];
 
@@ -2665,13 +2665,17 @@ function creerIllustrationChoixDilemme(emoji, variante) {
     svg.appendChild(etoile);
   });
 
-  const icone = document.createElementNS(namespace, "text");
-  icone.setAttribute("x","120"); icone.setAttribute("y","58");
-  icone.setAttribute("text-anchor","middle"); icone.setAttribute("dominant-baseline","middle");
-  icone.setAttribute("font-size","53");
-  icone.setAttribute("font-family","Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif");
-  icone.textContent = emoji;
+  // Illustration vectorielle indépendante des polices emoji du navigateur.
+  const icone = document.createElementNS(namespace, "path");
+  icone.setAttribute("d","M120 15 L131 40 L158 52 L131 64 L120 89 L109 64 L82 52 L109 40 Z");
+  icone.setAttribute("fill",couleurs.light);
+  icone.setAttribute("opacity",".82");
   svg.appendChild(icone);
+  const pointCentral = document.createElementNS(namespace, "circle");
+  pointCentral.setAttribute("cx","120"); pointCentral.setAttribute("cy","52");
+  pointCentral.setAttribute("r","8"); pointCentral.setAttribute("fill",couleurs.glow);
+  pointCentral.setAttribute("stroke",couleurs.light); pointCentral.setAttribute("stroke-width","2");
+  svg.appendChild(pointCentral);
   return svg;
 }
 

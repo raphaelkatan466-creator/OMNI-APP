@@ -313,7 +313,7 @@
       ]
     },
     {
-      id: "detente", name: "Détente & confort", icon: "🛋️",
+      id: "detente", name: "Détente & confort", icon: "🏠",
       questions: [
         "Quel coin détente installerais-tu chez toi ?",
         "Pour une journée tranquille, tu choisis…",
@@ -335,7 +335,7 @@
       ]
     },
     {
-      id: "mysteres", name: "Mystères & enquêtes", icon: "🕵️",
+      id: "mysteres", name: "Mystères & enquêtes", icon: "🔎",
       questions: [
         "Quel rôle choisirais-tu dans une enquête mystérieuse ?",
         "Quel indice aimerais-tu savoir repérer ?",

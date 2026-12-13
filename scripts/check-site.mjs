@@ -9,7 +9,7 @@ const requiredFiles = [
   "templates/site-shell.html", "scripts/build-pages.mjs", "assets/css/omni-navigation.css",
   "pages/home.html", "pages/profile.html", "pages/progression.html", "pages/clicker.html", "pages/cards.html", "pages/arcade.html", "pages/pets.html", "pages/sandbox.html", "pages/community.html", "pages/dilemme.html", "pages/capsule.html", "pages/secrets.html", "pages/vent.html", "pages/shop.html", "pages/codex.html", "pages/wheel.html", "pages/points.html", "pages/universe.html", "pages/notifications.html"
 ];
-requiredFiles.push("assets/css/omni-visual-polish.css", "scripts/check-visual-quality.mjs",
+requiredFiles.push("assets/css/omni-visual-polish.css", "assets/css/omni-delight.css", "assets/js/omni-delight.js", "scripts/check-assets.mjs", "scripts/check-visual-quality.mjs",
   ...Object.keys(OMNI_GAME_META).map(id => "pages/games/" + id + ".html"));
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
 assert.ok(!existsSync("dist/docs"), "La documentation de développement ne doit pas être copiée dans le site publié.");
@@ -72,6 +72,8 @@ const pointsLedgerJs = readFileSync("assets/js/omni-points-ledger.js", "utf8");
 const pointsLedgerCss = readFileSync("assets/css/omni-points-ledger.css", "utf8");
 const motionJs = readFileSync("assets/js/omni-motion.js", "utf8");
 const motionCss = readFileSync("assets/css/omni-motion.css", "utf8");
+const delightJs = readFileSync("assets/js/omni-delight.js", "utf8");
+const delightCss = readFileSync("assets/css/omni-delight.css", "utf8");
 const logicGameJs = readFileSync("assets/js/omni-logic-game.js", "utf8");
 const logicGameCss = readFileSync("assets/css/omni-logic-game.css", "utf8");
 const slidePuzzleJs = readFileSync("assets/js/omni-slide-puzzle.js", "utf8");
@@ -1287,6 +1289,9 @@ assert.equal(monthEntries.count,2);
 
 // ANIMATIONS GLOBALES — styles variés, célébrations et respect de la réduction du mouvement.
 assert.ok(html.includes('href="./assets/css/omni-motion.css"') && html.includes('<script src="./assets/js/omni-motion.js"></script>'), "Le moteur d’animations doit être chargé.");
+assert.ok(html.includes('href="./assets/css/omni-delight.css"') && html.includes('<script src="./assets/js/omni-delight.js"></script>'), "La couche visuelle globale doit être chargée.");
+assert.ok(delightJs.includes("OMNI_DELIGHT_API") && delightJs.includes("showImageFallback") && delightJs.includes("wrapEmojiTextNode"), "Les images et emojis doivent disposer de mécanismes de repli.");
+assert.ok(delightCss.includes(".omni-media-fallback") && delightCss.includes(".omni-emoji"), "Les styles de repli des images et emojis doivent être présents.");
 assert.ok(motionCss.includes("@keyframes omniPageWelcome") && motionCss.includes("@keyframes omniCardReveal") && motionCss.includes("@keyframes omniParticleFly") && motionCss.includes("@keyframes omniRewardBurst"), "Les animations doivent couvrir pages, cartes, particules et récompenses.");
 assert.ok(motionCss.includes("@media(prefers-reduced-motion:reduce)") && motionCss.includes("body.omni-reduce-motion"), "La réduction du mouvement doit désactiver les animations globales.");
 const motionSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
