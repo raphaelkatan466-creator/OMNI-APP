@@ -1839,7 +1839,7 @@ const normalizedPersonalGoals = personalGoalsApi.normalizeGoals([
   ...Array.from({length:20},(_,index)=>({...personalGoal,id:"goal-extra-"+index,title:"Objectif supplémentaire"}))
 ]);
 assert.equal(normalizedPersonalGoals.length,12,"Les objectifs en double ou invalides doivent être rejetés et la limite respectée.");
-assert.equal(normalizedPersonalGoals.some(goal=>goal.id==="bad-date"),false);
+assert.equal(normalizedPersonalGoals.find(goal=>goal.id==="bad-date").dueDate,"","Une échéance invalide doit être ignorée sans perdre l’objectif.");
 assert.equal(normalizedPersonalGoals.some(goal=>goal.id==="bad-title"),false);
 assert.equal(normalizedPersonalGoals.some(goal=>goal.id==="unsafe id"),false);
 const completedPersonalGoals = personalGoalsApi.setGoalCompleted([personalGoal],personalGoal.id,true,new Date("2026-12-14T08:00:00.000Z"));
