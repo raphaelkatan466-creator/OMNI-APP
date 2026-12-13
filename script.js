@@ -1180,8 +1180,7 @@ function choisirPhotoProfil() {
   const remaining=capacity-(Array.isArray(state.profileGallery)?state.profileGallery.length:0);
   if (remaining<=0) {
     mettreAJourStatutPhotoProfil("Ta galerie est complète. Débloque un emplacement supplémentaire dans la boutique avec tes ⭐ Points OMNI.");
-    switchTab("shop");
-    changerCategorieBoutique("gallery");
+    ouvrirBoutiqueCategorie("gallery");
     return;
   }
   const input=document.getElementById("profile-image-input");
@@ -4006,6 +4005,28 @@ function ouvrirPageOMNI(tabId, fragment = "") {
 }
 window.ouvrirPageOMNI = ouvrirPageOMNI;
 
+function ouvrirBoutiqueCategorie(categorie) {
+  if (!Object.prototype.hasOwnProperty.call(SHOP_CATEGORIES, categorie)) return false;
+  const anchor = "shop-category-" + categorie;
+  const destination = new URL(OMNI_PAGE_ROUTES.shop, window.location.href);
+
+  if (destination.pathname === window.location.pathname) {
+    changerCategorieBoutique(categorie);
+    destination.hash = anchor;
+    window.history.pushState({ tab: "shop", shopCategory: categorie }, "", destination.href);
+    const button = document.querySelector('[data-shop-category="' + categorie + '"]');
+    if (button && typeof button.scrollIntoView === "function") {
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      button.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+    }
+    if (button && typeof button.focus === "function") button.focus({ preventScroll: true });
+    return true;
+  }
+
+  return ouvrirPageOMNI("shop", anchor);
+}
+window.ouvrirBoutiqueCategorie = ouvrirBoutiqueCategorie;
+
 function switchTab(tabId, mettreAJourURL = true) {
   if (!OMNI_PAGE_ROUTES[tabId]) return;
 
@@ -4092,9 +4113,19 @@ window.onload = () => {
   if (routeMatch && (!activePage || activePage.id !== "page-" + routeMatch[1])) {
     switchTab(routeMatch[1]);
   } else {
+    const shopCategoryMatch = window.location.hash.match(/^#shop-category-(skins|effects|themes|avatars|gallery)$/i);
     const codexMatch = window.location.hash.match(/^#codex-(all|secrets|collection|store|challenges)$/i);
     const gameMatch = window.location.hash.match(/^#game-([a-z0-9-]+)$/i);
-    if (codexMatch && activePage && activePage.id === "page-codex" &&
+    if (shopCategoryMatch && activePage && activePage.id === "page-shop" &&
+        typeof changerCategorieBoutique === "function") {
+      const category = shopCategoryMatch[1].toLowerCase();
+      changerCategorieBoutique(category);
+      const button = document.querySelector('[data-shop-category="' + category + '"]');
+      if (button && typeof button.scrollIntoView === "function") {
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.requestAnimationFrame(() => button.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" }));
+      }
+    } else if (codexMatch && activePage && activePage.id === "page-codex" &&
         typeof window.filtrerCodex === "function") {
       window.filtrerCodex(codexMatch[1].toLowerCase());
     } else if (gameMatch && activePage && activePage.id === "page-arcade" &&
@@ -6309,7 +6340,31 @@ if (omniMotionPreference.addEventListener) {
 }
 
 window.addEventListener("popstate", () => {
-  const match = window.location.hash.match(/^#page-([a-z0-9-]+)$/i);
-  switchTab(match ? match[1] : "home", false);
+  const legacyPageMatch = window.location.hash.match(/^#page-([a-z0-9-]+)$/i);
+  if (legacyPageMatch) {
+    const activePage = document.querySelector("main.content .page.active");
+    if (!activePage || activePage.id !== "page-" + legacyPageMatch[1]) {
+      switchTab(legacyPageMatch[1], false);
+    }
+    return;
+  }
+
+  const activePage = document.querySelector("main.content .page.active");
+  const activeTab = activePage && activePage.id.startsWith("page-")
+    ? activePage.id.slice(5)
+    : "home";
+
+  if (activeTab === "shop") {
+    const categoryMatch = window.location.hash.match(/^#shop-category-(skins|effects|themes|avatars|gallery)$/i);
+    changerCategorieBoutique(categoryMatch ? categoryMatch[1].toLowerCase() : "skins");
+    return;
+  }
+
+  if (activeTab === "codex") {
+    const codexMatch = window.location.hash.match(/^#codex-(all|secrets|collection|store|challenges)$/i);
+    if (typeof window.filtrerCodex === "function") {
+      window.filtrerCodex(codexMatch ? codexMatch[1].toLowerCase() : "all");
+    }
+  }
 });
 

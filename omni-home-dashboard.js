@@ -332,7 +332,29 @@
   function init() {
     buildUI();
     installRefreshHooks();
+    const activePage = document.querySelector("main.content .page.active");
+    if (activePage && activePage.id.startsWith("page-")) {
+      recordPage(activePage.id.slice(5));
+    }
+    const originalOpen = window.ouvrirPageOMNI;
+    if (typeof originalOpen === "function" && !originalOpen.__omniPageHistoryWrapped) {
+      const wrappedOpen = function (tabId) {
+        const result = originalOpen.apply(this, arguments);
+        if (result && PAGE_DETAILS[tabId]) {
+          recordPage(tabId);
+          render();
+        }
+        return result;
+      };
+      wrappedOpen.__omniPageHistoryWrapped = true;
+      window.ouvrirPageOMNI = wrappedOpen;
+    }
     render();
+    if (document.readyState === "complete") {
+      render();
+    } else {
+      window.addEventListener("load", render, { once: true });
+    }
   }
   window.OMNI_HOME_DASHBOARD_API = Object.freeze({ version: 1, normalizeIds, normalizeTrophyCount, createSnapshot, normalizePageHistory, pageIds: Object.freeze(Object.keys(PAGE_DETAILS)) });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });

@@ -123,31 +123,34 @@
     }
   }
   function installNavigationTracker() {
-    const original = window.switchTab;
+    const original = window.ouvrirPageOMNI;
     if (typeof original !== "function" || original.__omniUniverseWrapped) return;
     const wrapped = function (tabId) {
       const result = original.apply(this, arguments);
-      recordVisit(tabId);
+      if (result) recordVisit(tabId);
       return result;
     };
     wrapped.__omniUniverseWrapped = true;
-    window.switchTab = wrapped;
+    window.ouvrirPageOMNI = wrapped;
   }
   function initialize() {
     if (initialized) return;
     initialized = true;
-    const page = document.getElementById("page-universe");
-    if (!page) return;
     gridNode = document.getElementById("omni-universe-zones");
     countNode = document.getElementById("omni-universe-count");
     percentNode = document.getElementById("omni-universe-percent");
     progressNode = document.getElementById("omni-universe-progress");
     statusNode = document.getElementById("omni-universe-status");
+    visited = readVisited();
+    installNavigationTracker();
+    const activePage = document.querySelector("main.content .page.active");
+    const activeTab = activePage && activePage.id.startsWith("page-") ? activePage.id.slice(5) : "";
+    if (activeTab) recordVisit(activeTab);
+    const page = document.getElementById("page-universe");
+    if (!page) return;
     const reset = document.getElementById("omni-universe-reset");
     if (!gridNode || !countNode || !percentNode || !progressNode || !statusNode || !reset) return;
-    visited = readVisited();
     render();
-    installNavigationTracker();
     reset.addEventListener("click", () => {
       const previous = visited;
       visited = [];

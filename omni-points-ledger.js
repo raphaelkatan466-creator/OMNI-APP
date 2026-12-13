@@ -233,7 +233,6 @@
     initialized = true;
     const root = document.getElementById("page-points");
     const select = document.getElementById("omni-points-filter");
-    if (!root || !select) return;
     const currentBalance = getCurrentBalance();
     ledger = normalizeLedger(safeRead(), currentBalance);
     if (ledger.lastBalance !== currentBalance) {
@@ -249,6 +248,7 @@
     }
     installSaveObserver();
     installReasonHooks();
+    if (!root || !select) return;
     select.addEventListener("change", () => {
       filter = ["all", "gain", "spend"].includes(select.value) ? select.value : "all";
       render();
@@ -267,6 +267,6 @@
     normalizeLedger,
     summarize
   });
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize, { once: true });
-  else initialize();
+  if (document.readyState === "complete") initialize();
+  else window.addEventListener("load", initialize, { once: true });
 })();

@@ -224,6 +224,6 @@
     version: 1, storageKey: STORAGE_KEY, maxOutfits: MAX_OUTFITS,
     cleanName, getOwnedSets, normalizeOutfits, createOutfitSnapshot, applyOutfit
   });
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
-  else init();
+  if (document.readyState === "complete") init();
+  else window.addEventListener("load", init, { once: true });
 })();
