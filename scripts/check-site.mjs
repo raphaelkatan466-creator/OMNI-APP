@@ -1729,12 +1729,12 @@ const activitySample = {
   description: "Snake Cyber", at: "2026-12-13T12:00:00.000Z"
 };
 assert.deepEqual(JSON.parse(JSON.stringify(activityApi.normalizeEntries([activitySample]))), [activitySample]);
-assert.deepEqual(activityApi.normalizeEntries([
+assert.deepEqual(JSON.parse(JSON.stringify(activityApi.normalizeEntries([
   activitySample, { ...activitySample, title: "Doublon" },
   { ...activitySample, id: "bad", type: "social" },
   { ...activitySample, id: "bad-title", title: " " },
   { ...activitySample, id: "bad-date", at: "date invalide" }
-]).map(entry => entry.id), ["activity-1"], "Les entrées invalides et doublons doivent être écartés.");
+]).map(entry => entry.id))), ["activity-1"], "Les entrées invalides et doublons doivent être écartés.");
 const activityMany = Array.from({length: 40}, (_, index) => ({
   ...activitySample, id: "activity-" + index, at: new Date(1760000000000 + index).toISOString()
 }));
