@@ -25,6 +25,7 @@
   let preferences = { ...DEFAULT_PREFERENCES };
   let filter = "all";
   let initialized = false;
+  let pendingNotifications = [];
   let notifiedWheel = false;
   let listNode = null;
   let badgeNode = null;
@@ -138,6 +139,11 @@
       readAt:0
     });
     if(!candidate)return false;
+    if(!initialized){
+      if(pendingNotifications.some(item=>item.id===candidate.id))return false;
+      pendingNotifications.push(candidate);
+      return true;
+    }
     if(preferences[candidate.category]===false)return false;
     if(notifications.some(item=>item.id===candidate.id))return false;
     notifications=[candidate,...notifications].slice(0,MAX_NOTIFICATIONS);
@@ -324,7 +330,6 @@
   }
   function initialize() {
     if(initialized)return;
-    initialized=true;
     notifications=normalizeNotifications(safeRead(STORAGE_KEY));
     preferences=normalizePreferences(safeRead(PREFERENCES_KEY));
     listNode=document.getElementById("omni-local-notifications-list");
@@ -373,6 +378,10 @@
     bindPreference("omni-notifications-pref-event","event");
     bindPreference("omni-notifications-pref-system","system");
     bindQuietPreferences();
+    initialized=true;
+    const queued=pendingNotifications;
+    pendingNotifications=[];
+    queued.forEach(notify);
     render();
     setStatus("Notifications locales : trophées, contrats, achats et roue. Le mode discret masque le badge sans supprimer l’historique ; aucun son automatique.");
   }
