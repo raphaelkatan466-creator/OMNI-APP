@@ -6,11 +6,19 @@ const shell = readFileSync("templates/site-shell.html", "utf8");
 const polish = readFileSync("assets/css/omni-visual-polish.css", "utf8");
 const script = readFileSync("assets/js/script.js", "utf8");
 const arcade = readFileSync("pages/arcade.html", "utf8");
+const delightCss = readFileSync("assets/css/omni-delight.css", "utf8");
+const delightJs = readFileSync("assets/js/omni-delight.js", "utf8");
 
 assert.ok(shell.includes('href="./assets/css/style.css"'), "La feuille de style principale doit être chargée depuis assets/css.");
 assert.ok(shell.includes('src="./assets/js/script.js"'), "Le moteur principal doit être chargé depuis assets/js.");
 assert.ok(shell.includes('href="./assets/css/omni-visual-polish.css"'), "La finition globale doit être chargée sur toutes les pages.");
 assert.ok(polish.includes('"Apple Color Emoji"') && polish.includes('"Noto Color Emoji"'), "Les emojis doivent disposer de polices de secours.");
+assert.ok(delightCss.includes(".omni-emoji") && delightCss.includes('"Twemoji Mozilla"'), "Les emojis doivent être normalisés avec plusieurs polices de secours.");
+assert.ok(delightJs.includes("EMOJI_PATTERN") && delightJs.includes("wrapEmojiTextNode"), "Les emojis des contenus dynamiques doivent être fiabilisés.");
+assert.ok(delightJs.includes('addEventListener("error"') && delightJs.includes("showImageFallback"), "Les images cassées doivent afficher une illustration de remplacement.");
+assert.ok(delightJs.includes("omni-tilt-x") && delightJs.includes("omni-tilt-y"), "Les cartes doivent disposer d’un éclairage interactif.");
+assert.ok(shell.includes('href="./assets/css/omni-delight.css"') && shell.includes('<script src="./assets/js/omni-delight.js"></script>'), "La couche graphique globale doit être chargée sur toutes les pages.");
+assert.ok(delightCss.includes("@media (prefers-reduced-motion: reduce)") && delightCss.includes("body.omni-reduce-motion"), "Les nouveaux effets doivent respecter la réduction des animations.");
 assert.ok(polish.includes("font-size: clamp(12px, 1vw, 13px) !important"), "Les libellés de navigation doivent être lisibles.");
 assert.ok(polish.includes("font-size: 12px !important") && polish.includes("font-size: 14px !important"), "Les titres et liens des groupes Plus doivent être lisibles.");
 assert.ok(polish.includes("object-fit: cover;") && polish.includes("img,") && polish.includes("max-width: 100%;"), "Les images et médias doivent être responsive et correctement cadrés.");
@@ -23,6 +31,7 @@ assert.ok(script.includes("const OMNI_GAME_ROUTES = Object.freeze({") && script.
 assert.ok(script.includes('const snakeCtx = snakeCanvas ? snakeCanvas.getContext("2d") : null;'), "Les scripts globaux doivent fonctionner sans canvas Snake.");
 assert.ok(script.includes("if (snakeCanvas) {") && script.includes('snakeCanvas.addEventListener("pointerdown"'), "Les commandes tactiles Snake doivent être attachées seulement si le canvas existe.");
 assert.ok(script.includes('image.alt="Photo de profil personnalisée"') && script.includes('image.alt=photo.name || "Photo de la galerie"'), "Les images personnelles doivent avoir un texte alternatif.");
+assert.ok(script.includes('icone.setAttribute("d"') && !script.includes('icone.textContent = emoji;'), "Les illustrations de dilemmes doivent rester visibles même sans police emoji intégrée au SVG.");
 
 const imageFiles = [
   ...Object.keys(OMNI_PAGE_META).map(id => "pages/" + id + ".html"),

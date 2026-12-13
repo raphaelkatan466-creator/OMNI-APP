@@ -129,7 +129,11 @@
       ".omni-presence-panel", ".omni-community-access-card", ".omni-local-notice",
       ".omni-account-empty", ".omni-game-stats", ".omni-game-status",
       ".omni-periodic-section", ".omni-booster-side-card", ".omni-simon-score-card",
-      ".omni-maze-stat", ".omni-math-stat", ".omni-logic-stat", ".omni-memory-galaxy-stat", ".omni-memory-galaxy-board-frame"
+      ".omni-maze-stat", ".omni-math-stat", ".omni-logic-stat", ".omni-memory-galaxy-stat", ".omni-memory-galaxy-board-frame",
+      ".omni-dilemme-choice", ".omni-profile-gallery-card",
+      ".page.active article", ".page.active [class*='-card']",
+      ".page.active [class*='-panel']", ".page.active [class*='-tile']",
+      ".page.active .omni-section-heading", ".page.active .omni-subpage-heading"
     ].join(",");
     const items = [];
     if (root.matches && root.matches(selector)) items.push(root);

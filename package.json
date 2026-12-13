@@ -7,7 +7,7 @@
   },
   "scripts": {
     "check:syntax": "node scripts/check-syntax.mjs",
-    "check": "node scripts/check-site.mjs && node scripts/check-visual-quality.mjs",
+    "check": "node scripts/check-site.mjs && node scripts/check-visual-quality.mjs && node scripts/check-assets.mjs",
     "build": "node scripts/build-pages.mjs"
   }
 }
