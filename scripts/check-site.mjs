@@ -123,7 +123,7 @@ for (const [pageId, requiredIds] of Object.entries(requiredStandaloneElements)) 
 }
 for (const [gameId, meta] of Object.entries(OMNI_GAME_META)) {
   const built = readFileSync("dist/" + meta.file, "utf8");
-  const builtIds = [...built.matchAll(/<section\\b[^>]*\\bid=["']page-([a-z0-9-]+)["']/g)].map(match => match[1]);
+  const builtIds = [...built.matchAll(/<section id="page-([a-z0-9-]+)"/g)].map(match => match[1]);
   assert.deepEqual(builtIds, ["arcade"], "La page de jeu " + meta.file + " doit contenir uniquement son écran Arcade.");
   assert.ok(built.includes('data-omni-game-page="' + gameId + '"'), "La route dédiée doit identifier le mini-jeu " + gameId + ".");
   assert.ok(built.includes('id="omni-game-' + gameId + '"'), "La page dédiée doit publier le panneau " + gameId + ".");
