@@ -177,7 +177,7 @@ Après développement :
 - [x] Afficher les dépenses confirmées par une sauvegarde réussie.
 - [x] Associer un motif aux contrats, achats cosmétiques et déblocage de style ; les autres variations sont signalées comme activité OMNI.
 - [x] Afficher les gains confirmés de Points OMNI, les trophées et les badges de missions dans une chronologie locale combinée.
-- [ ] Ajouter des objectifs individuels de progression.
+- [x] Ajouter des objectifs personnels facultatifs (12 maximum), avec description/échéance optionnelles, filtres et état terminé, conservés sur l’appareil sans points ni récompense automatique.
 - [x] Ajouter douze niveaux de profil décoratifs, calculés depuis les trophées et badges locaux (XP non monétaire, sans effet sur la boutique ou les jeux).
 - [x] Ajouter une première salle de trophées décoratifs : 16 succès locaux déclenchés par la progression existante (clics, achats/améliorations, cartes, avatar, thème, contrats, Codex, secrets, capsules, galerie, jeux récents et temps de jeu).
 - [ ] Ajouter des succès secrets non intrusifs.
@@ -791,3 +791,15 @@ Précision sur le menu principal : la destination Jouer correspond à la page Pi
 - [x] Renforcer globalement la taille et la visibilité des libellés, des titres de menu, des emojis et des images.
 - [x] Vérifier automatiquement les 34 pages générées et les alternatives textuelles des images.
 - [ ] Vérifier manuellement l'affichage et les interactions sur téléphone, tablette et ordinateur.
+
+
+## Journal d’avancement — objectifs personnels privés (13 décembre 2026)
+
+- [x] Ajouter une liste de douze objectifs personnels maximum dans la page Progression.
+- [x] Permettre un titre, un détail et une échéance facultatifs, puis marquer/réouvrir ou supprimer chaque objectif.
+- [x] Ajouter des filtres « À faire », « Terminés » et « Tous », avec compteurs et messages d’état.
+- [x] Valider les dates, les identifiants, les doublons et les limites de longueur avant affichage/enregistrement.
+- [x] Conserver les objectifs dans un stockage local dédié, sans transmission cloud, sans partage et sans données de compte.
+- [x] N’attribuer aucun Point OMNI, aucun objet ni aucune récompense automatique.
+- [x] Ajouter des tests automatisés de normalisation, limite, échéance, création, achèvement et suppression.
+- [ ] Vérifier manuellement la création et la suppression d’objectifs sur téléphone et ordinateur.

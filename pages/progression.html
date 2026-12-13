@@ -46,6 +46,43 @@
  </section>
  <p id="omni-periodic-missions-status" class="omni-periodic-missions-status" role="status" aria-live="polite">Progression locale et facultative. Pas de passe payant, pas de série punitive et pas de monnaie supplémentaire.</p>
 </section>
+  <section id="omni-personal-goals" class="omni-personal-goals" aria-labelledby="omni-personal-goals-title">
+    <div class="omni-personal-goals-heading">
+      <div>
+        <span class="omni-section-label">✦ TON ESPACE • À TON RYTHME</span>
+        <h2 id="omni-personal-goals-title">MES OBJECTIFS PERSONNELS</h2>
+        <p>Crée tes propres objectifs, ajoute une échéance facultative et coche-les quand tu les as terminés. Ils restent privés sur cet appareil.</p>
+      </div>
+      <span class="omni-personal-goals-private" aria-label="Objectifs privés et conservés localement">🔒 Privé • Local</span>
+    </div>
+    <form id="omni-personal-goal-form" class="omni-personal-goals-form">
+      <label class="omni-personal-goals-field" for="omni-personal-goal-title">
+        Mon objectif
+        <input id="omni-personal-goal-title" name="title" type="text" maxlength="80" placeholder="Ex. Terminer un nouveau jeu" autocomplete="off" required>
+      </label>
+      <label class="omni-personal-goals-field" for="omni-personal-goal-description">
+        Détail (facultatif)
+        <input id="omni-personal-goal-description" name="description" type="text" maxlength="180" placeholder="Une petite précision…">
+      </label>
+      <label class="omni-personal-goals-field" for="omni-personal-goal-date">
+        Échéance (facultative)
+        <input id="omni-personal-goal-date" name="dueDate" type="date">
+      </label>
+      <button id="omni-personal-goal-submit" class="omni-personal-goal-submit" type="submit">＋ Ajouter mon objectif</button>
+    </form>
+    <div class="omni-personal-goals-toolbar">
+      <strong id="omni-personal-goals-count" class="omni-personal-goals-count" aria-live="polite">0 en cours • 0 terminés • 0/12</strong>
+      <label class="omni-personal-goals-filter" for="omni-personal-goals-filter">Afficher
+        <select id="omni-personal-goals-filter">
+          <option value="active">À faire</option>
+          <option value="completed">Terminés</option>
+          <option value="all">Tous</option>
+        </select>
+      </label>
+    </div>
+    <div id="omni-personal-goals-list" class="omni-personal-goals-list" aria-live="polite"></div>
+    <p id="omni-personal-goals-status" class="omni-personal-goals-status" role="status">Tes objectifs restent sur cet appareil : aucun point, paiement ou récompense automatique n’est associé.</p>
+  </section>
   <div id="omni-progression-statistics-anchor"></div>
   <p class="omni-progression-note">Ta progression reste personnelle. Les trophées, badges et niveaux sont décoratifs ; les scores non vérifiés ne deviennent pas des classements publics.</p>
 </section>

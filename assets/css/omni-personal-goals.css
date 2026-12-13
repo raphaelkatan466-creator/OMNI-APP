@@ -1,0 +1,52 @@
+/* OMNI-APP — objectifs personnels locaux. */
+.omni-personal-goals {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid rgba(56, 189, 248, .25);
+  border-radius: 20px;
+  background: radial-gradient(circle at 90% 0, rgba(124, 58, 237, .13), transparent 38%), linear-gradient(145deg, rgba(17, 26, 48, .96), rgba(7, 14, 29, .97));
+}
+.omni-personal-goals-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; }
+.omni-personal-goals-heading h2 { margin:4px 0; color:#f8fafc; font-size:clamp(1.15rem, 2.8vw, 1.55rem); }
+.omni-personal-goals-heading p { max-width:680px; margin:0; color:#b8c5d8; font-size:.86rem; line-height:1.55; }
+.omni-personal-goals-private { display:inline-flex; align-items:center; gap:6px; padding:7px 10px; border:1px solid rgba(52,211,153,.3); border-radius:999px; color:#a7f3d0; background:rgba(6,95,70,.18); font-size:.75rem; font-weight:800; }
+.omni-personal-goals-form { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1.7fr) minmax(150px,.8fr) auto; align-items:end; gap:10px; padding:14px; border:1px solid rgba(148,163,184,.18); border-radius:14px; background:rgba(15,23,42,.58); }
+.omni-personal-goals-field { display:grid; gap:6px; min-width:0; color:#cbd5e1; font-size:.78rem; font-weight:750; }
+.omni-personal-goals-field input { width:100%; min-width:0; min-height:42px; box-sizing:border-box; padding:9px 10px; border:1px solid rgba(148,163,184,.32); border-radius:9px; color:#f8fafc; background:rgba(2,6,23,.68); font:inherit; }
+.omni-personal-goals-field input:focus-visible { outline:3px solid #67e8f9; outline-offset:2px; }
+.omni-personal-goal-submit { min-height:42px; padding:9px 13px; border:1px solid rgba(34,211,238,.5); border-radius:10px; color:#ecfeff; background:linear-gradient(100deg,rgba(8,145,178,.42),rgba(79,70,229,.32)); font:inherit; font-size:.82rem; font-weight:800; cursor:pointer; }
+.omni-personal-goal-submit:disabled { opacity:.5; cursor:not-allowed; }
+.omni-personal-goals-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+.omni-personal-goals-count { color:#cbd5e1; font-size:.8rem; font-variant-numeric:tabular-nums; }
+.omni-personal-goals-filter { display:flex; align-items:center; gap:8px; color:#b8c5d8; font-size:.78rem; }
+.omni-personal-goals-filter select { min-height:36px; padding:6px 9px; border:1px solid rgba(148,163,184,.3); border-radius:9px; color:#e2e8f0; background:#0f172a; font:inherit; }
+.omni-personal-goals-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.omni-personal-goal-card { display:grid; align-content:start; gap:9px; min-width:0; padding:14px; border:1px solid rgba(125,211,252,.2); border-radius:13px; background:rgba(10,21,40,.75); }
+.omni-personal-goal-card.is-complete { border-color:rgba(52,211,153,.35); background:rgba(6,78,59,.16); }
+.omni-personal-goal-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.omni-personal-goal-title { margin:0; color:#f8fafc; font-size:.94rem; overflow-wrap:anywhere; }
+.omni-personal-goal-complete-label { color:#a7f3d0; font-size:.72rem; font-weight:800; }
+.omni-personal-goal-description,.omni-personal-goal-date { margin:0; color:#b8c5d8; font-size:.8rem; line-height:1.5; overflow-wrap:anywhere; }
+.omni-personal-goal-date { color:#93c5fd; }
+.omni-personal-goal-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:3px; }
+.omni-personal-goal-toggle { display:inline-flex; align-items:center; gap:7px; color:#dbeafe; font-size:.78rem; cursor:pointer; }
+.omni-personal-goal-toggle input { width:18px; height:18px; accent-color:#34d399; }
+.omni-personal-goal-delete { min-height:34px; padding:6px 10px; border:1px solid rgba(248,113,113,.3); border-radius:8px; color:#fecaca; background:rgba(127,29,29,.14); font:inherit; font-size:.75rem; cursor:pointer; }
+.omni-personal-goals-empty { grid-column:1/-1; margin:0; padding:14px; border:1px dashed rgba(148,163,184,.3); border-radius:12px; color:#aebed1; font-size:.82rem; text-align:center; }
+.omni-personal-goals-status { margin:0; color:#9fb4ca; font-size:.76rem; line-height:1.5; }
+.omni-personal-goals button:focus-visible,.omni-personal-goals input:focus-visible,.omni-personal-goals select:focus-visible { outline:3px solid #fde047; outline-offset:3px; }
+body.omni-light-mode .omni-personal-goals { border-color:rgba(8,145,178,.25); background:linear-gradient(145deg,#f8fbff,#edf4ff); }
+body.omni-light-mode .omni-personal-goals-heading h2,body.omni-light-mode .omni-personal-goal-title { color:#0f172a; }
+body.omni-light-mode .omni-personal-goals-heading p,body.omni-light-mode .omni-personal-goal-description,body.omni-light-mode .omni-personal-goals-count { color:#334155; }
+body.omni-light-mode .omni-personal-goals-form,body.omni-light-mode .omni-personal-goal-card { border-color:rgba(71,85,105,.2); background:#fff; }
+body.omni-light-mode .omni-personal-goals-field { color:#334155; }
+body.omni-light-mode .omni-personal-goals-field input,body.omni-light-mode .omni-personal-goals-filter select { color:#0f172a; background:#fff; }
+body.omni-light-mode .omni-personal-goal-toggle { color:#1e293b; }
+body.omni-high-contrast .omni-personal-goals,body.omni-high-contrast .omni-personal-goal-card { border-color:#fff; background:#000; }
+body.omni-high-contrast .omni-personal-goals-heading h2,body.omni-high-contrast .omni-personal-goal-title,body.omni-high-contrast .omni-personal-goal-description,body.omni-high-contrast .omni-personal-goals-count { color:#fff; }
+@media(max-width:900px) { .omni-personal-goals-form { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .omni-personal-goals-list { grid-template-columns:minmax(0,1fr); } .omni-personal-goals-form { grid-template-columns:minmax(0,1fr); } .omni-personal-goals-toolbar { align-items:flex-start; flex-direction:column; } }
+@media(prefers-reduced-motion:reduce) { .omni-personal-goals * { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
+body.omni-reduce-motion .omni-personal-goals * { transition:none !important; animation:none !important; }

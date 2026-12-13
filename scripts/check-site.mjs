@@ -9,6 +9,7 @@ const requiredFiles = [
   "templates/site-shell.html", "scripts/build-pages.mjs", "assets/css/omni-navigation.css",
   "pages/home.html", "pages/profile.html", "pages/progression.html", "pages/clicker.html", "pages/cards.html", "pages/arcade.html", "pages/pets.html", "pages/sandbox.html", "pages/community.html", "pages/dilemme.html", "pages/capsule.html", "pages/secrets.html", "pages/vent.html", "pages/shop.html", "pages/codex.html", "pages/wheel.html", "pages/points.html", "pages/universe.html", "pages/notifications.html"
 ];
+requiredFiles.push("assets/css/omni-personal-goals.css", "assets/js/omni-personal-goals.js");
 requiredFiles.push("assets/css/omni-visual-polish.css", "assets/css/omni-delight.css", "assets/js/omni-delight.js", "scripts/check-assets.mjs", "scripts/check-visual-quality.mjs",
   ...Object.keys(OMNI_GAME_META).map(id => "pages/games/" + id + ".html"));
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -1801,3 +1802,51 @@ assert.equal(datedBadge.length,1);
 assert.equal(datedBadge[0].unlockedAt,"2026-12-13T10:30:00.000Z","La migration ne doit pas écraser la date fiable d’un badge.");
 assert.equal(periodicLevelApi.normalizeBadgeHistory([{kind:"week",periodId:"bad",goalId:"arcade"}]).length,0,"Les périodes invalides doivent être rejetées.");
 console.log("OMNI-APP : archive locale combinée des gains, trophées et badges vérifiée en lecture seule.");
+
+
+// OBJECTIFS PERSONNELS — objectifs privés, locaux et sans lien avec l'économie OMNI.
+const personalGoalsJs = readFileSync("assets/js/omni-personal-goals.js", "utf8");
+const personalGoalsCss = readFileSync("assets/css/omni-personal-goals.css", "utf8");
+assert.ok(html.includes('href="./assets/css/omni-personal-goals.css"') && html.includes('<script src="./assets/js/omni-personal-goals.js"></script>'), "Le module d'objectifs personnels doit être chargé sur les pages autonomes.");
+for (const id of ["omni-personal-goals","omni-personal-goal-form","omni-personal-goal-title","omni-personal-goal-description","omni-personal-goal-date","omni-personal-goals-filter","omni-personal-goals-list","omni-personal-goals-count","omni-personal-goals-status"]) {
+  assert.ok(html.includes('id="' + id + '"'), "Contrôle d'objectif personnel absent : " + id);
+}
+assert.ok(!personalGoalsJs.includes("OMNI_SUPABASE_CLIENT") && !personalGoalsJs.includes("fetch(") && !personalGoalsJs.includes("omniPoints"), "Les objectifs personnels ne doivent appeler aucun service ni modifier les Points OMNI.");
+assert.ok(personalGoalsCss.includes(".omni-personal-goals-list") && personalGoalsCss.includes("@media(max-width:600px)") && personalGoalsCss.includes("omni-high-contrast"), "Les objectifs personnels doivent rester lisibles sur mobile et en contraste renforcé.");
+const personalGoalsSandbox = {window:{},document:{readyState:"loading",addEventListener(){}},Date,Math};
+runInNewContext(personalGoalsJs, personalGoalsSandbox);
+const personalGoalsApi = personalGoalsSandbox.window.OMNI_PERSONAL_GOALS_API;
+assert.ok(personalGoalsApi && personalGoalsApi.version === 1 && personalGoalsApi.maxGoals === 12, "L'API locale des objectifs doit être exposée et limitée.");
+assert.equal(personalGoalsApi.isValidDateOnly("2026-12-13"), true);
+assert.equal(personalGoalsApi.isValidDateOnly("2026-02-30"), false);
+assert.equal(personalGoalsApi.isValidDateOnly("13/12/2026"), false);
+const personalGoal = personalGoalsApi.createGoal({
+  title:"  Terminer le nouveau jeu  ",description:"  Tester le niveau final  ",dueDate:"2026-12-20"
+},new Date("2026-12-13T10:00:00.000Z"));
+assert.equal(personalGoal.title,"Terminer le nouveau jeu");
+assert.equal(personalGoal.description,"Tester le niveau final");
+assert.equal(personalGoal.dueDate,"2026-12-20");
+assert.equal(personalGoal.completed,false);
+assert.equal(personalGoalsApi.createGoal({title:"   "}),null);
+assert.equal(personalGoalsApi.createGoal({title:"Objectif",dueDate:"2026-02-30"}),null);
+const normalizedPersonalGoals = personalGoalsApi.normalizeGoals([
+  personalGoal,
+  {...personalGoal,title:"Doublon"},
+  {...personalGoal,id:"bad-date",dueDate:"2026-02-30"},
+  {...personalGoal,id:"bad-title",title:" "},
+  {...personalGoal,id:"unsafe id",title:"Non valide"},
+  {...personalGoal,id:"goal-2",title:"Deuxième objectif",dueDate:""},
+  ...Array.from({length:20},(_,index)=>({...personalGoal,id:"goal-extra-"+index,title:"Objectif supplémentaire"}))
+]);
+assert.equal(normalizedPersonalGoals.length,12,"Les objectifs en double ou invalides doivent être rejetés et la limite respectée.");
+assert.equal(normalizedPersonalGoals.some(goal=>goal.id==="bad-date"),false);
+assert.equal(normalizedPersonalGoals.some(goal=>goal.id==="bad-title"),false);
+assert.equal(normalizedPersonalGoals.some(goal=>goal.id==="unsafe id"),false);
+const completedPersonalGoals = personalGoalsApi.setGoalCompleted([personalGoal],personalGoal.id,true,new Date("2026-12-14T08:00:00.000Z"));
+assert.equal(completedPersonalGoals[0].completed,true);
+assert.equal(completedPersonalGoals[0].completedAt,"2026-12-14T08:00:00.000Z");
+const reopenedPersonalGoals = personalGoalsApi.setGoalCompleted(completedPersonalGoals,personalGoal.id,false,new Date("2026-12-15T08:00:00.000Z"));
+assert.equal(reopenedPersonalGoals[0].completed,false);
+assert.equal(reopenedPersonalGoals[0].completedAt,null);
+assert.equal(personalGoalsApi.removeGoal([personalGoal],personalGoal.id).length,0);
+console.log("OMNI-APP : objectifs personnels privés, validation, limite, dates et états terminés vérifiés.");
