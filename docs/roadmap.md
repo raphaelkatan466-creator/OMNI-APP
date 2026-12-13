@@ -176,7 +176,7 @@ Après développement :
 - [x] Afficher les gains confirmés par une sauvegarde réussie.
 - [x] Afficher les dépenses confirmées par une sauvegarde réussie.
 - [x] Associer un motif aux contrats, achats cosmétiques et déblocage de style ; les autres variations sont signalées comme activité OMNI.
-- [ ] Afficher les récompenses obtenues.
+- [x] Afficher les gains confirmés de Points OMNI, les trophées et les badges de missions dans une chronologie locale combinée.
 - [ ] Ajouter des objectifs individuels de progression.
 - [x] Ajouter douze niveaux de profil décoratifs, calculés depuis les trophées et badges locaux (XP non monétaire, sans effet sur la boutique ou les jeux).
 - [x] Ajouter une première salle de trophées décoratifs : 16 succès locaux déclenchés par la progression existante (clics, achats/améliorations, cartes, avatar, thème, contrats, Codex, secrets, capsules, galerie, jeux récents et temps de jeu).
@@ -186,7 +186,7 @@ Après développement :
 - [x] Ajouter des objectifs hebdomadaires et mensuels suivis localement, avec renouvellement automatique, historique de six périodes et badges décoratifs non monétaires.
 - [ ] Ajouter des récompenses de participation aux événements.
 - [ ] Ajouter des animations de récompenses.
-- [ ] Ajouter un historique des récompenses réclamées.
+- [x] Ajouter un historique local des récompenses effectivement obtenues, filtrable par source et en lecture seule.
 - [ ] Vérifier l'intégrité des transactions et prévenir les doubles attributions.
 - [ ] **Ne modifier aucun montant de gain, coût, solde ou règle économique existante sans accord explicite.**
 

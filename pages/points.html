@@ -17,7 +17,33 @@
    <p>Ce solde est lu depuis ta sauvegarde actuelle. Cette page ne crée aucun point et ne modifie aucun coût ou gain.</p>
   </div>
   <strong id="omni-points-current-balance" class="omni-points-balance-value">0 ⭐</strong>
+ 
+ <section id="omni-rewards-history" class="omni-rewards-history" aria-labelledby="omni-rewards-history-title">
+  <div class="omni-rewards-heading">
+   <div>
+    <span class="omni-eyebrow">OMNI REWARD ARCHIVE</span>
+    <h3 id="omni-rewards-history-title">🎁 Historique des récompenses</h3>
+    <p>Retrouve les gains de Points OMNI confirmés, les trophées et les badges débloqués. Les anciennes récompenses sans date fiable restent indiquées sans date.</p>
+   </div>
+   <span id="omni-rewards-count" class="omni-rewards-count">0 récompense(s)</span>
+  </div>
+  <div id="omni-rewards-summary" class="omni-rewards-summary" aria-live="polite"></div>
+  <div class="omni-rewards-tools">
+   <label for="omni-rewards-filter">Afficher
+    <select id="omni-rewards-filter">
+     <option value="all">Toutes les récompenses</option>
+     <option value="points">Gains de Points OMNI</option>
+     <option value="trophy">Trophées</option>
+     <option value="badge">Badges de mission</option>
+    </select>
+   </label>
+   <strong id="omni-rewards-total-points">0 ⭐</strong>
+   <button id="omni-rewards-refresh" class="omni-rewards-refresh" type="button">↻ Actualiser</button>
+  </div>
+  <div id="omni-rewards-list" class="omni-rewards-list" aria-live="polite"></div>
+  <p id="omni-rewards-status" class="omni-rewards-status" role="status">Historique local privé, en lecture seule. Les dépenses ne sont pas présentées comme des récompenses.</p>
  </section>
+</section>
  <div class="omni-points-ledger-stats">
   <article class="omni-points-ledger-stat"><span>GAINS ENREGISTRÉS</span><strong id="omni-points-total-gains">0 ⭐</strong></article>
   <article class="omni-points-ledger-stat"><span>DÉPENSES ENREGISTRÉES</span><strong id="omni-points-total-spends">0 ⭐</strong></article>
