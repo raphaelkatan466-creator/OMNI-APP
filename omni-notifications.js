@@ -332,25 +332,6 @@
     countNode=document.getElementById("omni-notifications-count");
     statusNode=document.getElementById("omni-notifications-status");
     filterNode=document.getElementById("omni-notifications-filter");
-    if(!listNode||!filterNode)return;
-    filterNode.addEventListener("change",()=>{
-      filter=["all","unread","achievement","reward","shop","event","system"].includes(filterNode.value)?filterNode.value:"all";
-      render();
-    });
-    const markAll=document.getElementById("omni-notifications-mark-all");
-    if(markAll)markAll.addEventListener("click",markAllRead);
-    const clear=document.getElementById("omni-notifications-clear");
-    if(clear)clear.addEventListener("click",()=>{
-      notifications=[];
-      if(saveNotifications())setStatus("Historique des notifications effacé. Les achats, les trophées et les sauvegardes n'ont pas été modifiés.");
-      render();
-    });
-    bindPreference("omni-notifications-pref-achievement","achievement");
-    bindPreference("omni-notifications-pref-reward","reward");
-    bindPreference("omni-notifications-pref-shop","shop");
-    bindPreference("omni-notifications-pref-event","event");
-    bindPreference("omni-notifications-pref-system","system");
-    bindQuietPreferences();
     const openButton=document.getElementById("omni-notifications-button");
     if(openButton)openButton.addEventListener("click",()=>window.switchTab&&window.switchTab("notifications"));
     const markPageOpen=window.switchTab;
@@ -370,6 +351,28 @@
     document.addEventListener("visibilitychange",()=>{
       if(!document.hidden)updateBadge();
     });
+    if(!listNode||!filterNode){
+      updateBadge();
+      return;
+    }
+    filterNode.addEventListener("change",()=>{
+      filter=["all","unread","achievement","reward","shop","event","system"].includes(filterNode.value)?filterNode.value:"all";
+      render();
+    });
+    const markAll=document.getElementById("omni-notifications-mark-all");
+    if(markAll)markAll.addEventListener("click",markAllRead);
+    const clear=document.getElementById("omni-notifications-clear");
+    if(clear)clear.addEventListener("click",()=>{
+      notifications=[];
+      if(saveNotifications())setStatus("Historique des notifications effacé. Les achats, les trophées et les sauvegardes n'ont pas été modifiés.");
+      render();
+    });
+    bindPreference("omni-notifications-pref-achievement","achievement");
+    bindPreference("omni-notifications-pref-reward","reward");
+    bindPreference("omni-notifications-pref-shop","shop");
+    bindPreference("omni-notifications-pref-event","event");
+    bindPreference("omni-notifications-pref-system","system");
+    bindQuietPreferences();
     render();
     setStatus("Notifications locales : trophées, contrats, achats et roue. Le mode discret masque le badge sans supprimer l’historique ; aucun son automatique.");
   }
