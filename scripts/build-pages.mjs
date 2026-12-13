@@ -1,5 +1,5 @@
 import {
-  cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
+  cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync
 } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,37 +27,7 @@ export const OMNI_PAGE_META = Object.freeze({
 });
 
 const BASE_URL = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
-
-function extractSections(html) {
-  const opening = /<section\b(?=[^>]*\bid=["']page-([a-z0-9-]+)["'])[^>]*>/gi;
-  const token = /<\/?section\b[^>]*>/gi;
-  const found = [];
-  let match;
-
-  while ((match = opening.exec(html)) !== null) {
-    const id = match[1];
-    let depth = 1;
-    token.lastIndex = opening.lastIndex;
-    let closing;
-
-    while ((closing = token.exec(html)) !== null) {
-      const isClosing = /^<\//.test(closing[0]);
-      const isSelfClosing = /\/\s*>$/.test(closing[0]);
-      if (isClosing) depth -= 1;
-      else if (!isSelfClosing) depth += 1;
-
-      if (depth === 0) {
-        found.push({ id, start: match.index, end: token.lastIndex });
-        opening.lastIndex = token.lastIndex;
-        break;
-      }
-    }
-
-    if (!closing) throw new Error("Balise <section> non refermée pour page-" + id);
-  }
-
-  return found;
-}
+const PLACEHOLDER = "<!-- OMNI_PAGE_CONTENT -->";
 
 function setSectionActive(markup, id) {
   const expression = new RegExp("(<section\\b(?=[^>]*\\bid=[\\"']page-" + id + "[\\"'])[^>]*>)", "i");
@@ -74,7 +44,8 @@ function setSectionActive(markup, id) {
 }
 
 function setNavigationState(markup, id) {
-  return markup.replace(/<button\b[^>]*>/gi, opening => {
+  const primary = new Set(["home", "clicker", "arcade", "community"]);
+  let result = markup.replace(/<button\b[^>]*>/gi, opening => {
     const match = opening.match(/\bid=["']btn-([a-z0-9-]+)["']/i);
     if (!match) return opening;
     const target = match[1];
@@ -82,13 +53,25 @@ function setNavigationState(markup, id) {
     const names = classMatch ? classMatch[2].split(/\s+/).filter(Boolean) : [];
     const clean = names.filter(name => name !== "active");
     if (target === id) clean.push("active");
-    let result = classMatch
+    let updated = classMatch
       ? opening.replace(classMatch[0], 'class="' + clean.join(" ") + '"')
       : opening.replace(/>$/, ' class="' + clean.join(" ") + '">');
-    result = result.replace(/\saria-current=(["'])page\1/gi, "");
-    if (target === id) result = result.replace(/>$/, ' aria-current="page">');
-    return result;
+    updated = updated.replace(/\saria-current=(["'])page\1/gi, "");
+    if (target === id) updated = updated.replace(/>$/, ' aria-current="page">');
+    return updated;
   });
+
+  result = result.replace(/<summary\b[^>]*class=(["'])([^"']*more-toggle[^"']*)\1[^>]*>/i, opening => {
+    const match = opening.match(/class=(["'])(.*?)\1/i);
+    const classes = match[2].split(/\s+/).filter(name => name && name !== "active");
+    if (!primary.has(id)) classes.push("active");
+    let updated = opening.replace(match[0], 'class="' + classes.join(" ") + '"');
+    updated = updated.replace(/\saria-current=(["'])page\1/gi, "");
+    if (!primary.has(id)) updated = updated.replace(/>$/, ' aria-current="page">');
+    return updated;
+  });
+
+  return result;
 }
 
 function updatePageMetadata(markup, id, meta) {
@@ -105,30 +88,31 @@ function updatePageMetadata(markup, id, meta) {
   return result;
 }
 
-export function createPageDocuments(sourceHtml) {
-  const sections = extractSections(sourceHtml);
+function assertPageSource(fragment, id) {
+  const pageIds = [...fragment.matchAll(/<section\b[^>]*\bid=["']page-([a-z0-9-]+)["']/gi)].map(match => match[1]);
+  if (pageIds.length !== 1 || pageIds[0] !== id) {
+    throw new Error("La source pages/" + id + ".html doit contenir exactement la section page-" + id + ".");
+  }
+  return fragment.trim();
+}
+
+export function createPageDocuments(shell, pageSources) {
+  if (typeof shell !== "string" || !shell.includes(PLACEHOLDER)) {
+    throw new Error("Le modèle partagé doit contenir exactement le marqueur " + PLACEHOLDER);
+  }
+  const documents = {};
   const expected = Object.keys(OMNI_PAGE_META);
-  const actual = sections.map(section => section.id);
 
-  if (actual.length !== expected.length || expected.some(id => !actual.includes(id))) {
-    throw new Error("Le nombre ou les identifiants des pages sources ne correspondent pas au manifeste OMNI.");
+  for (const id of expected) {
+    const fragment = assertPageSource(pageSources[id] || "", id);
+    const meta = OMNI_PAGE_META[id];
+    let document = shell.replace(PLACEHOLDER, setSectionActive(fragment, id));
+    document = setNavigationState(document, id);
+    document = updatePageMetadata(document, id, meta);
+    documents[meta.file] = document;
   }
 
-  const prefix = sourceHtml.slice(0, sections[0].start);
-  const suffix = sourceHtml.slice(sections[sections.length - 1].end);
-  const docs = {};
-
-  for (const section of sections) {
-    const meta = OMNI_PAGE_META[section.id];
-    const fragment = sourceHtml.slice(section.start, section.end);
-    let document = prefix + fragment + suffix;
-    document = setSectionActive(document, section.id);
-    document = setNavigationState(document, section.id);
-    document = updatePageMetadata(document, section.id, meta);
-    docs[meta.file] = document;
-  }
-
-  return docs;
+  return documents;
 }
 
 export function createSitemap() {
@@ -137,7 +121,6 @@ export function createSitemap() {
     priority: meta.file === "index.html" ? "1.0" : "0.7"
   }));
   urls.push({ url: BASE_URL + "privacy.html", priority: "0.3" });
-
   const entries = urls.map(item =>
     "  <url>\n    <loc>" + item.url + "</loc>\n    <changefreq>monthly</changefreq>\n    <priority>" + item.priority + "</priority>\n  </url>"
   );
@@ -148,24 +131,29 @@ export function createSitemap() {
 export function buildStandaloneSite(options = {}) {
   const sourceRoot = path.resolve(options.sourceRoot || process.cwd());
   const outputDir = path.resolve(options.outputDir || path.join(sourceRoot, "dist"));
-  const sourceHtml = readFileSync(path.join(sourceRoot, "index.html"), "utf8");
-  const documents = createPageDocuments(sourceHtml);
-
-  if (outputDir === sourceRoot || outputDir.startsWith(sourceRoot + path.sep)) {
-    if (outputDir === sourceRoot) throw new Error("Le répertoire de sortie ne peut pas remplacer les sources.");
+  if (outputDir === sourceRoot || outputDir.startsWith(sourceRoot + path.sep) === false) {
+    throw new Error("Le répertoire de sortie doit être un sous-dossier distinct du projet.");
   }
+
+  const shell = readFileSync(path.join(sourceRoot, "templates", "site-shell.html"), "utf8");
+  const pageSources = {};
+  for (const id of Object.keys(OMNI_PAGE_META)) {
+    pageSources[id] = readFileSync(path.join(sourceRoot, "pages", id + ".html"), "utf8");
+  }
+  const documents = createPageDocuments(shell, pageSources);
+
   if (existsSync(outputDir)) rmSync(outputDir, { recursive: true, force: true });
   mkdirSync(outputDir, { recursive: true });
 
   cpSync(sourceRoot, outputDir, {
     recursive: true,
     filter: source => {
-      const relative = path.relative(sourceRoot, path.resolve(source));
+      const absolute = path.resolve(source);
+      if (absolute === outputDir || absolute.startsWith(outputDir + path.sep)) return false;
+      const relative = path.relative(sourceRoot, absolute);
       if (!relative) return true;
       const first = relative.split(path.sep)[0];
-      if ([".git", ".github", "node_modules", "dist"].includes(first)) return false;
-      if (path.resolve(source) === outputDir) return false;
-      return true;
+      return ![".git", ".github", "node_modules", "dist", "pages", "templates", "scripts", "supabase"].includes(first);
     }
   });
 
@@ -180,5 +168,5 @@ const invokedPath = process.argv[1] ? path.resolve(process.argv[1]) : "";
 if (invokedPath === fileURLToPath(import.meta.url)) {
   const files = buildStandaloneSite();
   console.log("OMNI-APP : " + files.length + " pages HTML autonomes générées dans dist/.");
-  console.log("Chaque page contient une seule rubrique ; styles, scripts et navigation partagés sont conservés.");
+  console.log("Navigation commune conservée ; les fonctionnalités existantes restent dans leurs rubriques dédiées.");
 }
