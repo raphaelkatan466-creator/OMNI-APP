@@ -93,8 +93,29 @@ for (const [id, meta] of Object.entries(OMNI_PAGE_META)) {
   const built = readFileSync("dist/" + meta.file, "utf8");
   const builtIds = [...built.matchAll(/<section\b[^>]*\bid=["']page-([a-z0-9-]+)["']/g)].map(match => match[1]);
   assert.deepEqual(builtIds, [id], "La sortie " + meta.file + " ne doit contenir que page-" + id + ".");
+  const builtElementIds = [...built.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+  const duplicateBuiltIds = builtElementIds.filter((value,index) => builtElementIds.indexOf(value) !== index);
+  assert.deepEqual([...new Set(duplicateBuiltIds)], [], "Les identifiants doivent être uniques dans la page publiée " + meta.file + ".");
+  assert.ok(built.includes('id="main-content"'), "Chaque page publiée doit conserver l’accès au contenu principal.");
   assert.ok(built.includes('id="btn-' + id + '"'), "La navigation partagée doit proposer la rubrique " + id + ".");
 }
+const requiredStandaloneElements = {
+  profile: ["omni-account-title","profile-gallery-grid","omni-backup-title"],
+  progression: ["omni-daily-title","omni-periodic-missions","omni-profile-level-anchor","omni-progression-statistics-anchor"],
+  cards: ["booster-container","cards-selection-container"],
+  arcade: ["omni-arcade-menu","omni-game-stage"],
+  shop: ["shop-category-title","omni-saved-outfits","profile-gallery-shop-grid","omni-purchase-history"],
+  codex: ["codex-grid","codex-unlocked-count"],
+  community: ["omni-community-app","omni-community-admin-gate"],
+  notifications: ["omni-local-notifications-list"]
+};
+for (const [pageId, requiredIds] of Object.entries(requiredStandaloneElements)) {
+  const built = readFileSync("dist/" + OMNI_PAGE_META[pageId].file, "utf8");
+  for (const requiredId of requiredIds) {
+    assert.ok(built.includes('id="' + requiredId + '"'), "La page " + pageId + " doit réellement publier #" + requiredId + ".");
+  }
+}
+
 const generatedSitemap = readFileSync("dist/sitemap.xml", "utf8");
 const expectedSiteBase = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
 const actualSitemapUrls = [...generatedSitemap.matchAll(new RegExp("<loc>([^<]+)</loc>", "g"))].map(match => match[1].trim());
@@ -120,7 +141,7 @@ assert.ok(css.includes(".omni-profile-page .omni-profile-panel") && css.includes
 assert.ok(progressionMarkup.includes("omni-daily-title") && progressionMarkup.includes("omni-periodic-missions") && progressionMarkup.includes("omni-profile-level-anchor") && progressionMarkup.includes("omni-progression-statistics-anchor"), "Les missions, défis, niveaux et records doivent être réunis dans Progression.");
 assert.ok(sandboxMarkup.includes("omni-community-graffiti-card") && !communityMarkup.includes("omni-community-graffiti-card"), "L’atelier graffiti privé doit être dans Créatif et non dans la Communauté.");
 assert.ok(communityMarkup.includes("omni-community-app") && communityMarkup.includes("omni-community-safety-card"), "La Communauté doit rester dédiée aux espaces sociaux et à leur sécurité.");
-assert.ok(html.includes('id="btn-profile"') && html.includes('id="btn-progression"') && html.includes("Mon espace") && html.includes("Collections & boutique") && html.includes("Créer & souffler") && html.includes("Carnets & souvenirs") && html.includes("Explorer & informations"), "Le menu Plus doit regrouper les rubriques par fonction.");
+assert.ok(html.includes('id="btn-profile"') && html.includes('id="btn-progression"') && html.includes("Mon espace") && html.includes("Collections & personnalisation") && html.includes("Expériences & réflexion") && html.includes("Créer & souffler") && html.includes("Carnets & souvenirs") && html.includes("Explorer & alertes"), "Le menu Plus doit regrouper les rubriques par fonction.");
 const routeTargets = [...html.matchAll(/switchTab\(['"]([a-z0-9-]+)['"]\)/g)].map(match => match[1]);
 assert.ok(routeTargets.every(tab => pageIds.includes(tab)), "Aucun raccourci de navigation ne doit pointer vers une page absente.");
 assert.ok(globalSearchJs.includes('id: "profile", tab: "profile"') && globalSearchJs.includes('id: "progression", tab: "progression"'), "La recherche doit ouvrir les deux nouvelles pages.");
@@ -130,10 +151,23 @@ assert.ok(js.includes("function ouvrirBoutiqueCategorie(categorie)") && js.inclu
 assert.ok(js.includes('const activeTab = activePage && activePage.id.startsWith("page-")') && js.includes('if (activeTab === "shop")') && js.includes('categoryMatch ? categoryMatch[1].toLowerCase() : "skins"'), "Le bouton Retour doit conserver la page Boutique et restaurer son filtre.");
 assert.ok(!js.includes('switchTab(match ? match[1] : "home", false)'), "Un retour arrière sans ancien hash SPA ne doit plus renvoyer automatiquement à l’accueil.");
 assert.ok(profileMarkup.includes(`onclick="ouvrirBoutiqueCategorie('gallery')"`) && !profileMarkup.includes("switchTab('shop'); changerCategorieBoutique('gallery')"), "L’accès à la galerie depuis le profil doit ouvrir le bon onglet après navigation.");
+const menuCollectionsTitleIndex = html.indexOf('id="omni-more-collections-title"');
+const menuExperienceTitleIndex = html.indexOf('id="omni-more-experience-title"');
 const menuCreateTitleIndex = html.indexOf('id="omni-more-create-title"');
-const menuPetsIndex = html.indexOf('id="btn-pets"');
-const menuVentIndex = html.indexOf('id="btn-vent"');
-assert.ok(menuCreateTitleIndex >= 0 && menuCreateTitleIndex < menuPetsIndex && menuPetsIndex < menuVentIndex, "Le Cyber-Bot doit être rangé avec les outils créatifs et de détente.");
+const menuMemoriesTitleIndex = html.indexOf('id="omni-more-memories-title"');
+const menuExploreTitleIndex = html.indexOf('id="omni-more-explore-title"');
+assert.ok(menuCollectionsTitleIndex >= 0 && menuCollectionsTitleIndex < menuExperienceTitleIndex &&
+  menuExperienceTitleIndex < menuCreateTitleIndex && menuCreateTitleIndex < menuMemoriesTitleIndex &&
+  menuMemoriesTitleIndex < menuExploreTitleIndex, "Les familles du menu Plus doivent suivre un ordre clair.");
+const collectionsMenu = html.slice(menuCollectionsTitleIndex, menuExperienceTitleIndex);
+const experiencesMenu = html.slice(menuExperienceTitleIndex, menuCreateTitleIndex);
+const creativeMenu = html.slice(menuCreateTitleIndex, menuMemoriesTitleIndex);
+assert.ok(collectionsMenu.includes('id="btn-cards"') && collectionsMenu.includes('id="btn-codex"') &&
+  collectionsMenu.includes('id="btn-shop"') && collectionsMenu.includes('id="btn-wheel"'), "Cartes, Codex, Boutique et Roue doivent être regroupés.");
+assert.ok(experiencesMenu.includes('id="btn-pets"') && experiencesMenu.includes('id="btn-dilemme"') &&
+  !experiencesMenu.includes('id="btn-sandbox"'), "Cyber-Bot et Dilemmes doivent être rangés avec les expériences.");
+assert.ok(creativeMenu.includes('id="btn-sandbox"') && creativeMenu.includes('id="btn-vent"') &&
+  !creativeMenu.includes('id="btn-pets"') && !creativeMenu.includes('id="btn-dilemme"'), "Atelier créatif et pause doivent rester dans leur propre groupe.");
 
 const organizationAchievementsSource = readFileSync("omni-achievements.js", "utf8");
 const organizationLevelsSource = readFileSync("omni-profile-levels.js", "utf8");
