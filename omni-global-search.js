@@ -132,12 +132,17 @@
       currentResults = [];
       results.replaceChildren();
       status.textContent = "Ouverture de " + item.title + "…";
-      if (typeof window.switchTab === "function") window.switchTab(item.tab);
-      if (item.type === "game" && typeof window.ouvrirMiniJeu === "function") {
-        window.ouvrirMiniJeu(item.id);
-      } else if (item.anchor) {
-        const target = document.getElementById(item.anchor);
-        if (target && typeof target.scrollIntoView === "function") target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (typeof window.ouvrirPageOMNI === "function") {
+        const destination = item.type === "game" ? "game-" + item.id : (item.anchor || "");
+        window.ouvrirPageOMNI(item.tab, destination);
+      } else {
+        if (typeof window.switchTab === "function") window.switchTab(item.tab);
+        if (item.type === "game" && typeof window.ouvrirMiniJeu === "function") {
+          window.ouvrirMiniJeu(item.id);
+        } else if (item.anchor) {
+          const target = document.getElementById(item.anchor);
+          if (target && typeof target.scrollIntoView === "function") target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       }
       input.blur();
     }
