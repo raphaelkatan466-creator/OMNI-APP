@@ -1,0 +1,69 @@
+<section id="page-notifications" class="page omni-subpage omni-notifications-page">
+ <div class="omni-subpage-banner">
+  <div class="omni-subpage-banner-copy">
+   <span class="omni-eyebrow">OMNI ALERT CENTER</span>
+   <h2>CENTRE DES <span>NOTIFICATIONS</span></h2>
+   <p>Retrouve les réussites et activités importantes enregistrées sur cet appareil.</p>
+   <span class="omni-banner-tag">TROPHÉES • RÉCOMPENSES • BOUTIQUE</span>
+  </div>
+  <div class="omni-subpage-banner-art" aria-hidden="true">
+   <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">🔔</span><span class="omni-subpage-spark">✦</span>
+  </div>
+ </div>
+ <section class="omni-notifications-hero">
+  <div>
+   <span class="omni-eyebrow">TON HISTORIQUE LOCAL</span>
+   <h3>Les nouvelles de ton univers</h3>
+   <p>Les alertes sont générées uniquement après des actions confirmées. Aucun message privé, aucune donnée d'amis ou alerte sociale n'est activé ici.</p>
+  </div>
+  <strong id="omni-notifications-count" class="omni-notifications-count">0 / 100 notifications</strong>
+ </section>
+ <div class="omni-notifications-tools">
+  <label for="omni-notifications-filter">Afficher
+   <select id="omni-notifications-filter">
+    <option value="all">Toutes</option>
+    <option value="unread">Non lues</option>
+    <option value="achievement">Trophées</option>
+    <option value="reward">Récompenses</option>
+    <option value="shop">Boutique</option>
+    <option value="event">Événements</option>
+    <option value="system">Application</option>
+   </select>
+  </label>
+  <div class="omni-notifications-actions">
+   <button id="omni-notifications-mark-all" type="button">✓ Tout marquer comme lu</button>
+   <button id="omni-notifications-clear" class="omni-notifications-clear" type="button">Effacer l’historique</button>
+  </div>
+ </div>
+ <div id="omni-local-notifications-list" class="omni-local-notifications-list" aria-live="polite"></div>
+ <section class="omni-notifications-settings" aria-labelledby="omni-notifications-settings-title">
+  <h3 id="omni-notifications-settings-title">Préférences de notifications</h3>
+  <label class="omni-notification-preference"><input id="omni-notifications-pref-achievement" type="checkbox" checked> <span>Trophées et réussites</span></label>
+  <label class="omni-notification-preference"><input id="omni-notifications-pref-reward" type="checkbox" checked> <span>Contrats et récompenses</span></label>
+  <label class="omni-notification-preference"><input id="omni-notifications-pref-shop" type="checkbox" checked> <span>Achats cosmétiques</span></label>
+  <label class="omni-notification-preference"><input id="omni-notifications-pref-event" type="checkbox" checked> <span>Événements (lorsqu'ils seront disponibles)</span></label>
+  <label class="omni-notification-preference"><input id="omni-notifications-pref-system" type="checkbox" checked> <span>Nouveautés de l'application</span></label>
+  <div class="omni-notifications-quiet-settings" aria-labelledby="omni-notifications-quiet-title">
+   <h4 id="omni-notifications-quiet-title">Mode discret et heures silencieuses</h4>
+   <label class="omni-notification-preference">
+    <input id="omni-notifications-quiet-mode" type="checkbox">
+    <span><strong>Mode discret</strong><small>Masquer le compteur de notifications non lues. L’historique reste disponible dans le centre.</small></span>
+   </label>
+   <label class="omni-notification-preference">
+    <input id="omni-notifications-quiet-hours-enabled" type="checkbox">
+    <span><strong>Activer les heures silencieuses</strong><small>Masquer le compteur pendant une plage horaire. Les notifications continuent d’être enregistrées.</small></span>
+   </label>
+   <div class="omni-notifications-quiet-times">
+    <label class="omni-notifications-quiet-time" for="omni-notifications-quiet-start">Début
+     <input id="omni-notifications-quiet-start" type="time" value="22:00" disabled>
+    </label>
+    <label class="omni-notifications-quiet-time" for="omni-notifications-quiet-end">Fin
+     <input id="omni-notifications-quiet-end" type="time" value="08:00" disabled>
+    </label>
+   </div>
+   <p class="omni-notifications-quiet-note">La plage peut traverser minuit. Les alertes ne sont ni effacées ni envoyées ailleurs ; aucun son ou notification système n’est déclenché.</p>
+  </div>
+  <p class="omni-notifications-status" id="omni-notifications-status" role="status">Les préférences sont enregistrées localement. Pas de son automatique.</p>
+ </section>
+ <p class="omni-notifications-status">La communauté reste protégée : les notifications d'amis et de messages ne seront ajoutées qu'après validation de l'ouverture et de la modération.</p>
+</section>
