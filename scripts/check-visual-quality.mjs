@@ -16,7 +16,7 @@ assert.ok(polish.includes("outline: 3px solid #8cecff"), "Les commandes doivent 
 assert.ok(!arcade.includes('id="omni-game-stage"'), "Arcade doit rester un catalogue, sans les panneaux de jeux.");
 assert.equal(Object.keys(OMNI_PAGE_META).length, 19, "Les dix-neuf rubriques doivent être conservées.");
 assert.equal(Object.keys(OMNI_GAME_META).length, 15, "Les quinze jeux doivent avoir leurs pages dédiées.");
-assert.ok(script.includes("const OMNI_GAME_ROUTES = Object.freeze({") && script.includes("data-omni-game-page"), "La navigation doit reconnaître les pages de jeux.");
+assert.ok(script.includes("const OMNI_GAME_ROUTES = Object.freeze({") && script.includes("dedicatedGameId") && script.includes("OMNI_GAME_ROUTES[nom]"), "La navigation doit reconnaître les pages de jeux.");
 assert.ok(script.includes('const snakeCtx = snakeCanvas ? snakeCanvas.getContext("2d") : null;'), "Les scripts globaux doivent fonctionner sans canvas Snake.");
 assert.ok(script.includes("if (snakeCanvas) {") && script.includes('snakeCanvas.addEventListener("pointerdown"'), "Les commandes tactiles Snake doivent être attachées seulement si le canvas existe.");
 assert.ok(script.includes('image.alt="Photo de profil personnalisée"') && script.includes('image.alt=photo.name || "Photo de la galerie"'), "Les images personnelles doivent avoir un texte alternatif.");
