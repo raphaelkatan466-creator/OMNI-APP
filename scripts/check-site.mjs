@@ -93,7 +93,7 @@ for (const [id, meta] of Object.entries(OMNI_PAGE_META)) {
   const built = readFileSync("dist/" + meta.file, "utf8");
   const builtIds = [...built.matchAll(/<section\b[^>]*\bid=["']page-([a-z0-9-]+)["']/g)].map(match => match[1]);
   assert.deepEqual(builtIds, [id], "La sortie " + meta.file + " ne doit contenir que page-" + id + ".");
-  const builtElementIds = [...built.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+  const builtElementIds = [...built.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
   const duplicateBuiltIds = builtElementIds.filter((value,index) => builtElementIds.indexOf(value) !== index);
   assert.deepEqual([...new Set(duplicateBuiltIds)], [], "Les identifiants doivent rester uniques dans la vraie page publiée " + meta.file + ".");
   assert.ok(built.includes('id="main-content"'), "Chaque page publiée doit conserver le point d’accès au contenu principal.");
