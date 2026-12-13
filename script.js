@@ -1180,8 +1180,7 @@ function choisirPhotoProfil() {
   const remaining=capacity-(Array.isArray(state.profileGallery)?state.profileGallery.length:0);
   if (remaining<=0) {
     mettreAJourStatutPhotoProfil("Ta galerie est complète. Débloque un emplacement supplémentaire dans la boutique avec tes ⭐ Points OMNI.");
-    switchTab("shop");
-    changerCategorieBoutique("gallery");
+    ouvrirCategorieBoutique("gallery");
     return;
   }
   const input=document.getElementById("profile-image-input");
@@ -4006,6 +4005,26 @@ function ouvrirPageOMNI(tabId, fragment = "") {
 }
 window.ouvrirPageOMNI = ouvrirPageOMNI;
 
+// Ouvre une catégorie de la boutique, y compris depuis une autre page autonome.
+function ouvrirCategorieBoutique(categorie) {
+  const targetCategory = String(categorie || "").toLowerCase();
+  if (!Object.prototype.hasOwnProperty.call(SHOP_CATEGORIES, targetCategory)) return false;
+
+  if (document.getElementById("page-shop")) {
+    changerCategorieBoutique(targetCategory);
+    const panel = document.querySelector('[data-shop-panel="' + targetCategory + '"]');
+    if (panel && typeof panel.scrollIntoView === "function") {
+      const reduceMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      panel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+    return true;
+  }
+
+  return ouvrirPageOMNI("shop", "shop-category-" + targetCategory);
+}
+window.ouvrirCategorieBoutique = ouvrirCategorieBoutique;
+
 function switchTab(tabId, mettreAJourURL = true) {
   if (!OMNI_PAGE_ROUTES[tabId]) return;
 
@@ -4094,12 +4113,15 @@ window.onload = () => {
   } else {
     const codexMatch = window.location.hash.match(/^#codex-(all|secrets|collection|store|challenges)$/i);
     const gameMatch = window.location.hash.match(/^#game-([a-z0-9-]+)$/i);
+    const shopCategoryMatch = window.location.hash.match(/^#shop-category-([a-z0-9-]+)$/i);
     if (codexMatch && activePage && activePage.id === "page-codex" &&
         typeof window.filtrerCodex === "function") {
       window.filtrerCodex(codexMatch[1].toLowerCase());
     } else if (gameMatch && activePage && activePage.id === "page-arcade" &&
         typeof window.ouvrirMiniJeu === "function") {
       window.ouvrirMiniJeu(gameMatch[1]);
+    } else if (shopCategoryMatch && activePage && activePage.id === "page-shop") {
+      ouvrirCategorieBoutique(shopCategoryMatch[1].toLowerCase());
     } else if (window.location.hash && !routeMatch) {
       const anchorId = decodeURIComponent(window.location.hash.slice(1));
       const target = document.getElementById(anchorId);
@@ -6309,7 +6331,27 @@ if (omniMotionPreference.addEventListener) {
 }
 
 window.addEventListener("popstate", () => {
-  const match = window.location.hash.match(/^#page-([a-z0-9-]+)$/i);
-  switchTab(match ? match[1] : "home", false);
+  const activePage = document.querySelector("main.content .page.active");
+  if (!activePage) return;
+
+  const codexMatch = window.location.hash.match(/^#codex-(all|secrets|collection|store|challenges)$/i);
+  const gameMatch = window.location.hash.match(/^#game-([a-z0-9-]+)$/i);
+
+  // Les filtres du Codex utilisent l'historique sans changer de document.
+  if (activePage.id === "page-codex") {
+    if (typeof window.filtrerCodex === "function") {
+      window.filtrerCodex(codexMatch ? codexMatch[1].toLowerCase() : "all");
+    }
+    return;
+  }
+
+  // Sur l'Arcade, retour navigateur = retour au hub si aucun jeu n'est ciblé.
+  if (activePage.id === "page-arcade") {
+    if (gameMatch && typeof window.ouvrirMiniJeu === "function") {
+      window.ouvrirMiniJeu(gameMatch[1]);
+    } else if (typeof window.retourMenuArcade === "function") {
+      window.retourMenuArcade();
+    }
+  }
 });
 
