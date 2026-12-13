@@ -1,5 +1,5 @@
 import {
-  cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync
+  cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -145,17 +145,15 @@ export function buildStandaloneSite(options = {}) {
   if (existsSync(outputDir)) rmSync(outputDir, { recursive: true, force: true });
   mkdirSync(outputDir, { recursive: true });
 
-  cpSync(sourceRoot, outputDir, {
-    recursive: true,
-    filter: source => {
-      const absolute = path.resolve(source);
-      if (absolute === outputDir || absolute.startsWith(outputDir + path.sep)) return false;
-      const relative = path.relative(sourceRoot, absolute);
-      if (!relative) return true;
-      const first = relative.split(path.sep)[0];
-      return ![".git", ".github", "node_modules", "dist", "pages", "templates", "scripts", "supabase"].includes(first);
-    }
-  });
+  const excludedEntries = new Set([
+    ".git", ".github", "node_modules", "dist", "pages", "templates", "scripts", "supabase"
+  ]);
+  for (const entry of readdirSync(sourceRoot, { withFileTypes: true })) {
+    if (excludedEntries.has(entry.name)) continue;
+    const source = path.join(sourceRoot, entry.name);
+    const destination = path.join(outputDir, entry.name);
+    cpSync(source, destination, { recursive: entry.isDirectory() });
+  }
 
   for (const [file, document] of Object.entries(documents)) {
     writeFileSync(path.join(outputDir, file), document, "utf8");
