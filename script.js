@@ -3985,25 +3985,73 @@ function tournerLaGrandeRoue() {
   wheelSpinTimeout = window.setTimeout(terminer, duration);
 }
 
+const OMNI_PAGE_ROUTES = Object.freeze({
+  home: "./index.html",
+  profile: "./profile.html",
+  progression: "./progression.html",
+  clicker: "./clicker.html",
+  cards: "./cards.html",
+  arcade: "./arcade.html",
+  pets: "./pets.html",
+  sandbox: "./sandbox.html",
+  community: "./community.html",
+  dilemme: "./dilemme.html",
+  capsule: "./capsule.html",
+  secrets: "./secrets.html",
+  vent: "./vent.html",
+  shop: "./shop.html",
+  codex: "./codex.html",
+  wheel: "./wheel.html",
+  points: "./points.html",
+  universe: "./universe.html",
+  notifications: "./notifications.html"
+});
+window.OMNI_PAGE_ROUTES = OMNI_PAGE_ROUTES;
+
+function ouvrirPageOMNI(tabId, fragment = "") {
+  const route = OMNI_PAGE_ROUTES[tabId];
+  if (!route) return false;
+
+  const destination = new URL(route, window.location.href);
+  const anchor = String(fragment || "").replace(/^#/, "");
+  if (anchor) destination.hash = anchor;
+
+  if (destination.pathname === window.location.pathname) {
+    if (anchor.startsWith("game-")) {
+      const gameId = anchor.slice(5);
+      if (typeof window.ouvrirMiniJeu === "function") window.ouvrirMiniJeu(gameId);
+    } else if (anchor) {
+      const target = document.getElementById(anchor);
+      if (target && typeof target.scrollIntoView === "function") {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    } else if (window.location.hash) {
+      window.history.pushState({ tab: tabId }, "", destination.pathname);
+    }
+    return true;
+  }
+
+  window.location.assign(destination.href);
+  return true;
+}
+window.ouvrirPageOMNI = ouvrirPageOMNI;
+
 function switchTab(tabId, mettreAJourURL = true) {
-  const page = document.getElementById("page-" + tabId);
-  if (!page) return;
+  if (!OMNI_PAGE_ROUTES[tabId]) return;
 
   ajouterProgressionContratOMNI("explore", tabId);
   jouerEffetSonore("nav");
   const moreMenu = document.querySelector(".more-nav");
   if (moreMenu) moreMenu.open = false;
 
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".menu-btn").forEach(b => b.classList.remove("active"));
-  const b = document.getElementById("btn-" + tabId);
-  page.classList.add("active");
-  if(b) b.classList.add("active");
-
-  const fragment = "#page-" + tabId;
-  if (mettreAJourURL && window.location.hash !== fragment) {
-    window.history.pushState({ tab: tabId }, "", fragment);
+  const currentPage = document.querySelector("main.content .page.active");
+  if (currentPage && currentPage.id === "page-" + tabId) {
+    const button = document.getElementById("btn-" + tabId);
+    if (button) button.classList.add("active");
+    return;
   }
+
+  ouvrirPageOMNI(tabId);
 }
 
 window.onload = () => {
@@ -4068,10 +4116,17 @@ window.onload = () => {
   const pizzaEl = document.getElementById("pizza-gigante");
   if(pizzaEl) pizzaEl.innerText = state.activeSkin;
 
-  // Restaure un onglet si l'utilisateur ouvre un lien interne partagé.
+  // Compatibilité avec les anciens liens #page-... et ouverture directe des mini-jeux.
+  const activePage = document.querySelector("main.content .page.active");
   const routeMatch = window.location.hash.match(/^#page-([a-z0-9-]+)$/i);
-  if (routeMatch && document.getElementById("page-" + routeMatch[1])) {
+  if (routeMatch && (!activePage || activePage.id !== "page-" + routeMatch[1])) {
     switchTab(routeMatch[1]);
+  } else {
+    const gameMatch = window.location.hash.match(/^#game-([a-z0-9-]+)$/i);
+    if (gameMatch && activePage && activePage.id === "page-arcade" &&
+        typeof window.ouvrirMiniJeu === "function") {
+      window.ouvrirMiniJeu(gameMatch[1]);
+    }
   }
 };
 
