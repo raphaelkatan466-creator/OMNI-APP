@@ -983,8 +983,9 @@ assert.ok(html.includes('id="omni-profile-preview-nickname"') && html.includes('
 assert.ok(html.includes('id="omni-profile-public" type="checkbox"') && !html.includes('id="omni-profile-public" type="checkbox" checked'), "La visibilité publique doit être désactivée par défaut dans le formulaire.");
 assert.ok(platformJs.includes('data.is_public === true'), "Le chargement doit préserver uniquement le choix public explicite d’un profil existant.");
 const profilePrivacyMigration = readFileSync("supabase/migrations/20261213210439_omni_private_profile_default.sql", "utf8");
-assert.match(profilePrivacyMigration, /ALTER TABLE public\\.omni_profiles ALTER COLUMN is_public SET DEFAULT false;/i);
-assert.ok(!/UPDATE\\s+public\\.omni_profiles/i.test(profilePrivacyMigration), "La migration ne doit pas modifier la visibilité des profils existants.");
+const normalizedProfilePrivacyMigration = profilePrivacyMigration.toUpperCase().replaceAll("\n", " ").replaceAll("  ", " ");
+assert.ok(normalizedProfilePrivacyMigration.includes("ALTER TABLE PUBLIC.OMNI_PROFILES ALTER COLUMN IS_PUBLIC SET DEFAULT FALSE;"), "La migration doit rendre les nouveaux profils privés par défaut.");
+assert.ok(!profilePrivacyMigration.toUpperCase().includes("UPDATE PUBLIC.OMNI_PROFILES"), "La migration ne doit pas modifier la visibilité des profils existants.");
 assert.ok(platformJs.includes("actualiserApercuProfilOMNI"), "La lecture et l’enregistrement du profil doivent actualiser l’aperçu.");
 assert.ok(profilePreviewCss.includes(".omni-profile-preview-card") && profilePreviewCss.includes("@media (max-width: 480px)"), "L’aperçu du profil doit être lisible sur petits écrans.");
 assert.ok(!profilePreviewJs.includes("innerHTML"), "Les informations du profil doivent être rendues comme du texte, jamais comme du HTML.");
