@@ -288,12 +288,21 @@
     if(typeof originalSwitch==="function"&&!originalSwitch.__omniPeriodicWrapped){
       const wrapped=function(tabId){
         const result=originalSwitch.apply(this,arguments);
-        const page=document.getElementById("page-"+tabId);
-        if(page&&page.classList.contains("active"))recordPage(tabId);
+        if(PAGE_IDS.includes(tabId))recordPage(tabId);
         return result;
       };
       wrapped.__omniPeriodicWrapped=true;
       window.switchTab=wrapped;
+    }
+    const originalPageOpen=window.ouvrirPageOMNI;
+    if(typeof originalPageOpen==="function"&&!originalPageOpen.__omniPeriodicWrapped){
+      const wrappedPageOpen=function(tabId){
+        const result=originalPageOpen.apply(this,arguments);
+        if(result&&PAGE_IDS.includes(tabId))recordPage(tabId);
+        return result;
+      };
+      wrappedPageOpen.__omniPeriodicWrapped=true;
+      window.ouvrirPageOMNI=wrappedPageOpen;
     }
     const originalOpen=window.ouvrirMiniJeu;
     if(typeof originalOpen==="function"&&!originalOpen.__omniPeriodicWrapped){
@@ -323,12 +332,21 @@
     }
     const originalSave=window.sauvegarderDonnees;
     if(typeof originalSave==="function"&&!originalSave.__omniPeriodicWrapped){
-      const state=window.OMNI_STATE||{};
-      lastObservedPizzaClicks=safeCount(state.pizzaClicks);
+      let pizzaClicksBaselineReady=false;
+      const establishPizzaClicksBaseline=()=>{
+        lastObservedPizzaClicks=safeCount(window.OMNI_STATE&&window.OMNI_STATE.pizzaClicks);
+        pizzaClicksBaselineReady=true;
+      };
+      if(document.readyState==="complete")establishPizzaClicksBaseline();
+      else window.addEventListener("load",establishPizzaClicksBaseline,{once:true});
       const wrapped=function(){
         const result=originalSave.apply(this,arguments);
         if(result===true){
           const current=safeCount(window.OMNI_STATE&&window.OMNI_STATE.pizzaClicks);
+          if(!pizzaClicksBaselineReady){
+            lastObservedPizzaClicks=current;
+            return result;
+          }
           const delta=current>=lastObservedPizzaClicks?current-lastObservedPizzaClicks:0;
           lastObservedPizzaClicks=current;
           if(delta>0)recordPizzaClicks(delta);
@@ -536,13 +554,16 @@
     if(initialized)return;
     initialized=true;
     const root=document.getElementById("omni-periodic-missions");
-    if(!root)return;
     statusNode=document.getElementById("omni-periodic-missions-status");
     store=normalizeStore(safeRead());
     if(!safeWrite())setStatus("Les objectifs restent visibles, mais leur progression ne peut pas être enregistrée sur cet appareil.");
+    installHooks();
+    const activePage=document.querySelector("main.content .page.active");
+    const activeTab=activePage&&activePage.id.startsWith("page-")?activePage.id.slice(5):"";
+    if(PAGE_IDS.includes(activeTab))recordPage(activeTab);
+    if(!root)return;
     buildCalendarUI(root);
     render();
-    installHooks();
     setStatus("Objectifs personnels facultatifs. Les badges sont locaux et décoratifs ; aucun Point OMNI n’est gagné ou dépensé ici.");
   }
 
