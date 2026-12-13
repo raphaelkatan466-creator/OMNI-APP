@@ -125,6 +125,14 @@ const routeTargets = [...html.matchAll(/switchTab\(['"]([a-z0-9-]+)['"]\)/g)].ma
 assert.ok(routeTargets.every(tab => pageIds.includes(tab)), "Aucun raccourci de navigation ne doit pointer vers une page absente.");
 assert.ok(globalSearchJs.includes('id: "profile", tab: "profile"') && globalSearchJs.includes('id: "progression", tab: "progression"'), "La recherche doit ouvrir les deux nouvelles pages.");
 assert.ok(homeDashboardJs.includes('["🏆 Progression", "progression"]') && homeDashboardJs.includes('["👤 Mon profil", "profile"]'), "Les raccourcis du tableau de bord doivent pointer vers les rubriques autonomes.");
+assert.ok(homeDashboardJs.includes("window.ouvrirPageOMNI = wrappedOpen") && homeDashboardJs.includes('activePage.id.slice(5)') && homeDashboardJs.includes('window.addEventListener("load", render'), "L’historique du tableau de bord doit suivre les ouvertures directes et afficher les données après restauration.");
+assert.ok(js.includes("function ouvrirBoutiqueCategorie(categorie)") && js.includes("shop-category-(skins|effects|themes|avatars|gallery)"), "La boutique doit pouvoir ouvrir directement une catégorie depuis une autre page.");
+assert.ok(profileMarkup.includes(`onclick="ouvrirBoutiqueCategorie('gallery')"`) && !profileMarkup.includes("switchTab('shop'); changerCategorieBoutique('gallery')"), "L’accès à la galerie depuis le profil doit ouvrir le bon onglet après navigation.");
+const menuCreateTitleIndex = html.indexOf('id="omni-more-create-title"');
+const menuPetsIndex = html.indexOf('id="btn-pets"');
+const menuVentIndex = html.indexOf('id="btn-vent"');
+assert.ok(menuCreateTitleIndex >= 0 && menuCreateTitleIndex < menuPetsIndex && menuPetsIndex < menuVentIndex, "Le Cyber-Bot doit être rangé avec les outils créatifs et de détente.");
+
 const organizationAchievementsSource = readFileSync("omni-achievements.js", "utf8");
 const organizationLevelsSource = readFileSync("omni-profile-levels.js", "utf8");
 const organizationStatisticsSource = readFileSync("omni-arcade-statistics.js", "utf8");
@@ -1039,7 +1047,7 @@ assert.ok(savedOutfitsCss.includes(".omni-outfit-card") && savedOutfitsCss.inclu
 assert.ok(!savedOutfitsJs.includes("omniPoints") && !savedOutfitsJs.includes("acheterCosmetique") && !savedOutfitsJs.includes("cost"), "Les tenues ne doivent ni acheter d’objets ni modifier les Points OMNI ou les prix.");
 assert.ok(!savedOutfitsJs.includes("innerHTML"), "Les noms des tenues doivent être rendus comme du texte.");
 
-const outfitsSandbox = { window: {}, document: { readyState: "loading", addEventListener() {}, getElementById() { return null; } } };
+const outfitsSandbox = { window: { addEventListener() {} }, document: { readyState: "loading", addEventListener() {}, getElementById() { return null; } } };
 runInNewContext(savedOutfitsJs, outfitsSandbox);
 const outfitsApi = outfitsSandbox.window.OMNI_SAVED_OUTFITS_API;
 assert.ok(outfitsApi && outfitsApi.version === 1 && outfitsApi.maxOutfits === 8, "L’API des tenues doit limiter la collection à huit éléments.");
@@ -1153,7 +1161,7 @@ assert.ok(homeDashboardJs.includes('["⭐ Points OMNI", "points"]'), "Le tableau
 assert.ok(pointsLedgerJs.includes("window.sauvegarderDonnees") && pointsLedgerJs.includes("result === true"), "L’historique doit attendre une sauvegarde réussie.");
 assert.ok(!pointsLedgerJs.includes("state.omniPoints =") && !pointsLedgerJs.includes("state.omniPoints+=") && !pointsLedgerJs.includes("state.omniPoints-="), "Le journal ne doit jamais modifier le solde de Points OMNI.");
 assert.ok(pointsLedgerCss.includes(".omni-points-transaction") && pointsLedgerCss.includes("@media(max-width:480px)"), "La page Points OMNI doit être responsive.");
-const pointsSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+const pointsSandbox = { window: { addEventListener() {} }, document: { readyState: "loading", addEventListener() {} } };
 runInNewContext(pointsLedgerJs, pointsSandbox);
 const pointsApi = pointsSandbox.window.OMNI_POINTS_LEDGER_API;
 assert.ok(pointsApi && pointsApi.version === 1 && pointsApi.maxEntries === 100);
@@ -1324,6 +1332,13 @@ assert.ok(globalSearchJs.includes('id: "notifications", tab: "notifications"'), 
 assert.ok(achievementsJs.includes('new window.CustomEvent("omni:achievement-unlocked"'), "Les trophées doivent signaler les nouveaux déblocages au centre de notifications.");
 assert.ok(notificationsJs.includes('document.addEventListener("omni:achievement-unlocked"'), "Le centre doit écouter les événements de trophées.");
 assert.ok(notificationsJs.includes("wrapDailyContracts") && notificationsJs.includes("wrapPurchase") && notificationsJs.includes("observeWheel"), "Le centre doit écouter les contrats, les achats et la roue.");
+assert.ok(notificationsJs.indexOf("wrapPurchase();") < notificationsJs.indexOf("if(!listNode||!filterNode)"), "Les notifications d’achat et de contrat doivent être installées même sur les pages sans liste de notifications.");
+assert.ok(organizationPeriodicSource.indexOf("installHooks();") < organizationPeriodicSource.indexOf("if(!root)return;") && organizationPeriodicSource.includes("window.ouvrirPageOMNI=wrappedPageOpen") && organizationPeriodicSource.includes("recordPage(activeTab)"), "Les missions hebdomadaires et mensuelles doivent suivre les jeux et les pages sur toute l’application.");
+assert.ok(organizationPeriodicSource.includes("establishPizzaClicksBaseline"), "Le compteur de clics ne doit pas compter les anciennes parties lors du chargement d’une sauvegarde.");
+assert.ok(universeMapJs.indexOf("if (activeTab) recordVisit(activeTab)") < universeMapJs.indexOf("if (!page) return;") && universeMapJs.includes("window.ouvrirPageOMNI = wrapped"), "La carte Univers doit enregistrer les visites même lorsque sa carte n’est pas affichée.");
+assert.ok(pointsLedgerJs.indexOf("installSaveObserver();") < pointsLedgerJs.indexOf("if (!root || !select) return;") && pointsLedgerJs.includes('window.addEventListener("load", initialize'), "Le journal Points OMNI doit suivre les transactions depuis toutes les pages et attendre le chargement du solde sauvegardé.");
+assert.ok(savedOutfitsJs.includes('window.addEventListener("load", init'), "Les tenues doivent être comparées à l’inventaire restauré avant leur affichage.");
+
 assert.ok(!notificationsJs.includes("omniPoints") && !notificationsJs.includes("sendMessage") && !notificationsJs.includes("supabase"), "Le centre local ne doit modifier ni la monnaie ni envoyer de messages ou données vers un serveur.");
 assert.ok(html.includes("aucune donnée d'amis ou alerte sociale n'est activé ici") && html.includes("La communauté reste protégée"), "L’interface doit expliquer les limites des notifications sociales.");
 assert.ok(notificationsCss.includes(".omni-notification-card.is-unread") && notificationsCss.includes("@media(max-width:620px)"), "Le centre doit distinguer les non-lues et être adapté au mobile.");
@@ -1516,7 +1531,7 @@ assert.equal(levelsApi.calculateLevel(-10,1.5).xp,0);
 assert.ok(profileLevelsCss.includes(".omni-profile-level-track") && profileLevelsCss.includes("@media(max-width:520px)"));
 assert.ok(profileLevelsJs.includes("omni_achievements_unlocked_v1") && profileLevelsJs.includes("omni_periodic_missions_v1"));
 const periodicLevelTestSource=readFileSync("omni-periodic-missions.js","utf8");
-const periodicLevelTestSandbox={window:{},document:{readyState:"loading",addEventListener(){}},Date};
+const periodicLevelTestSandbox={window:{addEventListener(){}},document:{readyState:"loading",addEventListener(){}},Date};
 runInNewContext(periodicLevelTestSource,periodicLevelTestSandbox);
 const periodicLevelApi=periodicLevelTestSandbox.window.OMNI_PERIODIC_MISSIONS_API;
 assert.ok(periodicLevelApi && periodicLevelApi.version===2);
