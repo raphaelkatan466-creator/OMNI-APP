@@ -96,7 +96,17 @@ for (const [id, meta] of Object.entries(OMNI_PAGE_META)) {
   assert.ok(built.includes('id="btn-' + id + '"'), "La navigation partagée doit proposer la rubrique " + id + ".");
 }
 const generatedSitemap = readFileSync("dist/sitemap.xml", "utf8");
-assert.ok(Object.values(OMNI_PAGE_META).every(meta => generatedSitemap.includes(meta.file === "index.html" ? "https://raphaelkatan466-creator.github.io/OMNI-APP/" : "https://raphaelkatan466-creator.github.io/OMNI-APP/" + meta.file)), "Le sitemap doit référencer toutes les pages séparées.");
+const expectedSiteBase = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
+const actualSitemapUrls = [...generatedSitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(match => match[1].trim());
+const expectedSitemapUrls = [
+  ...Object.values(OMNI_PAGE_META).map(meta => expectedSiteBase + (meta.file === "index.html" ? "" : meta.file)),
+  expectedSiteBase + "privacy.html"
+];
+assert.deepEqual(
+  actualSitemapUrls.sort(),
+  expectedSitemapUrls.sort(),
+  "Le sitemap doit contenir exactement les URL autonomes attendues."
+);
 
 const pageStart = id => html.indexOf('<section id="page-' + id + '"');
 const homeMarkup = html.slice(pageStart("home"), pageStart("profile"));
