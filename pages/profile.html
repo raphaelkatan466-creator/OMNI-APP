@@ -82,12 +82,12 @@
               <input id="omni-profile-nickname" type="text" minlength="2" maxlength="20" autocomplete="nickname">
               <label for="omni-profile-bio">Petite présentation (facultatif)</label>
               <textarea id="omni-profile-bio" maxlength="120" rows="2" placeholder="120 caractères maximum. Ne mets pas d'informations personnelles."></textarea>
-              <label class="omni-profile-privacy-toggle"><input id="omni-profile-public" type="checkbox" checked> Mon profil peut être trouvé dans la communauté</label>
-              <button id="omni-profile-save" type="button" class="music-btn">Enregistrer mon profil public</button>
+              <label class="omni-profile-privacy-toggle"><input id="omni-profile-public" type="checkbox"> Autoriser la découverte de mon profil dans la communauté (facultatif, désactivé par défaut)</label>
+              <button id="omni-profile-save" type="button" class="music-btn">Enregistrer mon profil</button>
               <section id="omni-profile-preview" class="omni-profile-preview" aria-label="Aperçu du profil" aria-live="polite">
                 <div class="omni-profile-preview-heading">
                   <strong>APERÇU DE TON PROFIL</strong>
-                  <span class="omni-profile-preview-visibility" id="omni-profile-preview-visibility">Visible dans la communauté</span>
+                  <span class="omni-profile-preview-visibility" id="omni-profile-preview-visibility">Profil masqué dans la communauté</span>
                 </div>
                 <div class="omni-profile-preview-card">
                   <span id="omni-profile-preview-avatar" class="omni-profile-preview-avatar" aria-hidden="true">🤖</span>
@@ -96,7 +96,7 @@
                     <p id="omni-profile-preview-bio" hidden></p>
                   </div>
                 </div>
-                <p class="omni-profile-preview-note">L’aperçu se met à jour pendant ta saisie. Enregistre pour appliquer tes changements. Évite les noms complets, établissements scolaires, adresses, réseaux sociaux et coordonnées.</p>
+                <p class="omni-profile-preview-note">Ton profil reste privé par défaut : rends-le trouvable uniquement si tu le souhaites. L’aperçu se met à jour pendant ta saisie. Évite les noms complets, établissements scolaires, adresses, réseaux sociaux et coordonnées.</p>
               </section>
             </div>
             <div class="omni-cloud-sync-card">

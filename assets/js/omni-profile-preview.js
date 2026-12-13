@@ -9,7 +9,7 @@
       .trim()
       .slice(0, 20) || "Joueur OMNI";
     const bio = String(source.bio || "").trim().slice(0, 120);
-    const isPublic = source.isPublic !== false;
+    const isPublic = source.isPublic === true;
     const avatar = String(source.avatar || "🤖").trim().slice(0, 16) || "🤖";
 
     return {
@@ -33,7 +33,7 @@
     const preview = normalizeProfilePreview({
       nickname: nicknameInput && nicknameInput.value || state.username,
       bio: bioInput && bioInput.value,
-      isPublic: publicInput ? publicInput.checked : true,
+      isPublic: publicInput ? publicInput.checked : false,
       avatar: accountAvatar && accountAvatar.textContent || state.userAvatar || "🤖"
     });
 

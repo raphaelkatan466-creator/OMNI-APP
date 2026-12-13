@@ -94,7 +94,7 @@ Après développement :
 - [ ] Ajouter des badges et titres visibles.
 - [ ] Ajouter un niveau général et des statistiques.
 - [ ] Afficher les jeux favoris et les succès choisis.
-- [ ] Ajouter des options de visibilité et un profil privé.
+- [x] Prévoir un profil privé par défaut pour les nouveaux comptes ; la visibilité publique reste un choix explicite.
 - [x] Ajouter un aperçu avant validation du profil, actualisé en direct et respectant le réglage privé.
 - [ ] Ajouter des animations de profil avec option de réduction.
 - [ ] Ajouter un historique des modifications.
@@ -803,3 +803,13 @@ Précision sur le menu principal : la destination Jouer correspond à la page Pi
 - [x] N’attribuer aucun Point OMNI, aucun objet ni aucune récompense automatique.
 - [x] Ajouter des tests automatisés de normalisation, limite, échéance, création, achèvement et suppression.
 - [ ] Vérifier manuellement la création et la suppression d’objectifs sur téléphone et ordinateur.
+
+
+## Journal d’avancement — confidentialité par défaut du profil (13 décembre 2026)
+
+- [x] Définir `omni_profiles.is_public` à `false` par défaut pour les nouveaux profils cloud.
+- [x] Conserver sans modification les réglages de visibilité déjà enregistrés pour les comptes existants.
+- [x] Décocher par défaut l’option publique et présenter la visibilité comme un choix facultatif dans Mon profil.
+- [x] Masquer la biographie dans l’aperçu tant que la visibilité publique n’a pas été explicitement activée.
+- [x] Ajouter une migration Supabase et des tests de non-régression sur le défaut privé et la conservation des préférences existantes.
+- [ ] Vérifier manuellement la création d’un compte et le basculement privé/public dans un navigateur.

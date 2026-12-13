@@ -365,7 +365,7 @@
     const nickname = cleanNickname(data.nickname || (window.OMNI_STATE && window.OMNI_STATE.username) || "Joueur OMNI");
     if ($("omni-profile-nickname")) $("omni-profile-nickname").value = nickname;
     if ($("omni-profile-bio")) $("omni-profile-bio").value = data.bio || "";
-    if ($("omni-profile-public")) $("omni-profile-public").checked = data.is_public !== false;
+    if ($("omni-profile-public")) $("omni-profile-public").checked = data.is_public === true;
     setText("omni-account-nickname", nickname);
     const avatar = $("omni-account-logged-in") && $("omni-account-logged-in").querySelector(".omni-account-avatar");
     if (avatar) avatar.textContent = data.avatar || "🤖";

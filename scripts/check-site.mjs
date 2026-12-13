@@ -4,7 +4,7 @@ import { runInNewContext } from "node:vm";
 import { OMNI_PAGE_META, OMNI_GAME_META, buildStandaloneSite } from "./build-pages.mjs";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "assets/css/style.css", "assets/js/script.js", "assets/js/omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "docs/backend-setup.md", "assets/js/dilemmes.js", "assets/css/omni-enhancements.css", "assets/js/omni-enhancements.js", "assets/css/omni-world-themes.css", "assets/js/omni-world-themes.js", "assets/css/omni-arcade-discovery.css", "assets/js/omni-arcade-discovery.js", "assets/css/omni-achievements.css", "assets/js/omni-achievements.js", "assets/css/omni-word-game.css", "assets/js/omni-word-game.js", "assets/css/omni-maze-game.css", "assets/js/omni-maze-game.js", "assets/css/omni-global-search.css", "assets/js/omni-global-search.js", "assets/css/omni-home-dashboard.css", "assets/js/omni-home-dashboard.js", "assets/css/omni-activity-feed.css", "assets/js/omni-activity-feed.js", "assets/css/omni-math-game.css", "assets/js/omni-math-game.js", "assets/css/omni-shop-wishlist.css", "assets/js/omni-shop-wishlist.js", "assets/css/omni-profile-preview.css", "assets/js/omni-profile-preview.js", "assets/css/omni-accessibility.css", "assets/js/omni-accessibility.js", "assets/css/omni-arcade-guides.css", "assets/js/omni-arcade-guides.js", "assets/css/omni-saved-outfits.css", "assets/js/omni-saved-outfits.js", "assets/css/omni-shop-history.css", "assets/js/omni-shop-history.js", "assets/css/omni-points-ledger.css", "assets/js/omni-points-ledger.js", "assets/css/omni-rewards-history.css", "assets/js/omni-rewards-history.js", "assets/css/omni-motion.css", "assets/js/omni-motion.js", "assets/css/omni-logic-game.css", "assets/js/omni-logic-game.js", "assets/css/omni-slide-puzzle.css", "assets/js/omni-slide-puzzle.js", "assets/css/omni-memory-galaxy.css", "assets/js/omni-memory-galaxy.js", "assets/css/omni-universe-map.css", "assets/js/omni-universe-map.js", "assets/css/omni-notifications.css", "assets/js/omni-notifications.js", "assets/css/omni-periodic-missions.css", "assets/js/omni-periodic-missions.js", "assets/css/omni-profile-levels.css", "assets/js/omni-profile-levels.js", "assets/css/omni-arcade-statistics.css", "assets/js/omni-arcade-statistics.js", "assets/js/omni-presence-config.js", "assets/js/omni-live-presence.js", "docs/community-rules.md", "docs/presence-setup.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "assets/css/style.css", "assets/js/script.js", "assets/js/omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261213210439_omni_private_profile_default.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "docs/backend-setup.md", "assets/js/dilemmes.js", "assets/css/omni-enhancements.css", "assets/js/omni-enhancements.js", "assets/css/omni-world-themes.css", "assets/js/omni-world-themes.js", "assets/css/omni-arcade-discovery.css", "assets/js/omni-arcade-discovery.js", "assets/css/omni-achievements.css", "assets/js/omni-achievements.js", "assets/css/omni-word-game.css", "assets/js/omni-word-game.js", "assets/css/omni-maze-game.css", "assets/js/omni-maze-game.js", "assets/css/omni-global-search.css", "assets/js/omni-global-search.js", "assets/css/omni-home-dashboard.css", "assets/js/omni-home-dashboard.js", "assets/css/omni-activity-feed.css", "assets/js/omni-activity-feed.js", "assets/css/omni-math-game.css", "assets/js/omni-math-game.js", "assets/css/omni-shop-wishlist.css", "assets/js/omni-shop-wishlist.js", "assets/css/omni-profile-preview.css", "assets/js/omni-profile-preview.js", "assets/css/omni-accessibility.css", "assets/js/omni-accessibility.js", "assets/css/omni-arcade-guides.css", "assets/js/omni-arcade-guides.js", "assets/css/omni-saved-outfits.css", "assets/js/omni-saved-outfits.js", "assets/css/omni-shop-history.css", "assets/js/omni-shop-history.js", "assets/css/omni-points-ledger.css", "assets/js/omni-points-ledger.js", "assets/css/omni-rewards-history.css", "assets/js/omni-rewards-history.js", "assets/css/omni-motion.css", "assets/js/omni-motion.js", "assets/css/omni-logic-game.css", "assets/js/omni-logic-game.js", "assets/css/omni-slide-puzzle.css", "assets/js/omni-slide-puzzle.js", "assets/css/omni-memory-galaxy.css", "assets/js/omni-memory-galaxy.js", "assets/css/omni-universe-map.css", "assets/js/omni-universe-map.js", "assets/css/omni-notifications.css", "assets/js/omni-notifications.js", "assets/css/omni-periodic-missions.css", "assets/js/omni-periodic-missions.js", "assets/css/omni-profile-levels.css", "assets/js/omni-profile-levels.js", "assets/css/omni-arcade-statistics.css", "assets/js/omni-arcade-statistics.js", "assets/js/omni-presence-config.js", "assets/js/omni-live-presence.js", "docs/community-rules.md", "docs/presence-setup.md", "manifest.json", "robots.txt",
   "sitemap.xml", "assets/images/omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html",
   "templates/site-shell.html", "scripts/build-pages.mjs", "assets/css/omni-navigation.css",
   "pages/home.html", "pages/profile.html", "pages/progression.html", "pages/clicker.html", "pages/cards.html", "pages/arcade.html", "pages/pets.html", "pages/sandbox.html", "pages/community.html", "pages/dilemme.html", "pages/capsule.html", "pages/secrets.html", "pages/vent.html", "pages/shop.html", "pages/codex.html", "pages/wheel.html", "pages/points.html", "pages/universe.html", "pages/notifications.html"
@@ -980,6 +980,11 @@ const profilePreviewJs = readFileSync("assets/js/omni-profile-preview.js", "utf8
 const profilePreviewCss = readFileSync("assets/css/omni-profile-preview.css", "utf8");
 assert.ok(html.includes('href="./assets/css/omni-profile-preview.css"') && html.includes('src="./assets/js/omni-profile-preview.js"'), "Le module d’aperçu du profil doit être chargé.");
 assert.ok(html.includes('id="omni-profile-preview-nickname"') && html.includes('id="omni-profile-preview-bio"') && html.includes('id="omni-profile-preview-visibility"'), "Les éléments de l’aperçu du profil doivent être présents.");
+assert.ok(html.includes('id="omni-profile-public" type="checkbox"') && !html.includes('id="omni-profile-public" type="checkbox" checked'), "La visibilité publique doit être désactivée par défaut dans le formulaire.");
+assert.ok(platformJs.includes('data.is_public === true'), "Le chargement doit préserver uniquement le choix public explicite d’un profil existant.");
+const profilePrivacyMigration = readFileSync("supabase/migrations/20261213210439_omni_private_profile_default.sql", "utf8");
+assert.match(profilePrivacyMigration, /ALTER TABLE public\\.omni_profiles ALTER COLUMN is_public SET DEFAULT false;/i);
+assert.ok(!/UPDATE\\s+public\\.omni_profiles/i.test(profilePrivacyMigration), "La migration ne doit pas modifier la visibilité des profils existants.");
 assert.ok(platformJs.includes("actualiserApercuProfilOMNI"), "La lecture et l’enregistrement du profil doivent actualiser l’aperçu.");
 assert.ok(profilePreviewCss.includes(".omni-profile-preview-card") && profilePreviewCss.includes("@media (max-width: 480px)"), "L’aperçu du profil doit être lisible sur petits écrans.");
 assert.ok(!profilePreviewJs.includes("innerHTML"), "Les informations du profil doivent être rendues comme du texte, jamais comme du HTML.");
@@ -1002,7 +1007,7 @@ for (const id of [
 ]) previewElements.set(id, makePreviewElement());
 previewElements.get("omni-profile-nickname").value = "Nexor";
 previewElements.get("omni-profile-bio").value = "Bienvenue dans OMNI";
-previewElements.get("omni-profile-public").checked = true;
+previewElements.get("omni-profile-public").checked = false;
 const previewDocument = {
   readyState: "complete",
   getElementById(id) { return previewElements.get(id) || null; },
@@ -1013,6 +1018,12 @@ const previewSandbox = { window: { OMNI_STATE: { username: "Nexor", userAvatar: 
 runInNewContext(profilePreviewJs, previewSandbox);
 assert.equal(previewElements.get("omni-profile-preview-nickname").textContent, "Nexor");
 assert.equal(previewElements.get("omni-profile-preview-avatar").textContent, "🦊");
+assert.equal(previewElements.get("omni-profile-preview-visibility").textContent, "Profil masqué dans la communauté");
+assert.equal(previewElements.get("omni-profile-preview-bio").textContent, "");
+assert.equal(previewElements.get("omni-profile-preview-bio").hidden, true, "Un nouveau profil doit commencer en mode privé.");
+previewElements.get("omni-profile-public").checked = true;
+previewElements.get("omni-profile-public").listeners.change();
+assert.equal(previewElements.get("omni-profile-preview-visibility").textContent, "Visible dans la communauté");
 assert.equal(previewElements.get("omni-profile-preview-bio").textContent, "Bienvenue dans OMNI");
 assert.equal(previewElements.get("omni-profile-preview-bio").hidden, false);
 previewElements.get("omni-profile-nickname").value = "Nexor <demo>";
@@ -1030,6 +1041,11 @@ const normalizedPreview = previewSandbox.window.OMNI_PROFILE_PREVIEW_API.normali
 assert.equal(normalizedPreview.nickname.length, 20);
 assert.equal(normalizedPreview.bio.length, 120);
 assert.equal(normalizedPreview.visibleBio.length, 120);
+const defaultPrivatePreview = previewSandbox.window.OMNI_PROFILE_PREVIEW_API.normalizeProfilePreview({
+  nickname: "Nouveau joueur", bio: "Texte à garder privé"
+});
+assert.equal(defaultPrivatePreview.isPublic, false, "Un profil sans préférence doit être privé par défaut.");
+assert.equal(defaultPrivatePreview.visibleBio, "");
 const privatePreview = previewSandbox.window.OMNI_PROFILE_PREVIEW_API.normalizeProfilePreview({
   nickname: "Joueur", bio: "Texte privé", isPublic: false
 });
