@@ -4126,6 +4126,12 @@ window.onload = () => {
     if (gameMatch && activePage && activePage.id === "page-arcade" &&
         typeof window.ouvrirMiniJeu === "function") {
       window.ouvrirMiniJeu(gameMatch[1]);
+    } else if (window.location.hash && !routeMatch) {
+      const anchorId = decodeURIComponent(window.location.hash.slice(1));
+      const target = document.getElementById(anchorId);
+      if (target && typeof target.scrollIntoView === "function") {
+        window.requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "start" }));
+      }
     }
   }
 };
