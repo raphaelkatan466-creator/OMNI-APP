@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <link rel="manifest" href="./manifest.json">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="OMNI-APP : un univers de mini-jeux, de créativité, de collections et de surprises. Entre dans ton univers !">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="NEXOR">
+  <meta name="application-name" content="OMNI-APP">
+  <link rel="canonical" href="https://raphaelkatan466-creator.github.io/OMNI-APP/">
+  <link rel="icon" type="image/png" href="./omni-app-icon-transparent.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="OMNI-APP">
+  <meta property="og:title" content="OMNI-APP — Mini-jeux, arcade et créativité">
+  <meta property="og:description" content="Découvre OMNI-APP : mini-jeux, arcade, Pizza Clicker, cartes à collectionner et outils créatifs gratuits dans ton navigateur.">
+  <meta property="og:url" content="https://raphaelkatan466-creator.github.io/OMNI-APP/">
+  <meta property="og:image" content="https://raphaelkatan466-creator.github.io/OMNI-APP/omni-app-icon-transparent.png">
+  <meta property="og:image:alt" content="Icône lumineuse OMNI-APP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OMNI-APP — Mini-jeux, arcade et créativité">
+  <meta name="twitter:description" content="Des mini-jeux, des défis et un studio créatif cyberpunk gratuits dans ton navigateur.">
+  <meta name="twitter:image" content="https://raphaelkatan466-creator.github.io/OMNI-APP/omni-app-icon-transparent.png">
+  <title>OMNI-APP — Ton univers de jeux et de créativité</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./omni-enhancements.css">
+  <link rel="stylesheet" href="./omni-world-themes.css">
+  <link rel="stylesheet" href="./omni-arcade-discovery.css">
+  <link rel="stylesheet" href="./omni-achievements.css">
+  <link rel="stylesheet" href="./omni-word-game.css">
+  <link rel="stylesheet" href="./omni-maze-game.css">
+  <link rel="stylesheet" href="./omni-global-search.css">
+  <link rel="stylesheet" href="./omni-home-dashboard.css">
+  <link rel="stylesheet" href="./omni-shop-wishlist.css">
+  <link rel="stylesheet" href="./omni-saved-outfits.css">
+  <link rel="stylesheet" href="./omni-shop-history.css">
+  <link rel="stylesheet" href="./omni-points-ledger.css">
+  <link rel="stylesheet" href="./omni-motion.css">
+  <link rel="stylesheet" href="./omni-logic-game.css">
+  <link rel="stylesheet" href="./omni-slide-puzzle.css">
+  <link rel="stylesheet" href="./omni-memory-galaxy.css">
+  <link rel="stylesheet" href="./omni-universe-map.css">
+  <link rel="stylesheet" href="./omni-notifications.css">
+  <link rel="stylesheet" href="./omni-periodic-missions.css">
+  <link rel="stylesheet" href="./omni-profile-levels.css">
+  <link rel="stylesheet" href="./omni-profile-preview.css">
+  <link rel="stylesheet" href="./omni-accessibility.css">
+  <link rel="stylesheet" href="./omni-arcade-guides.css">
+  <link rel="stylesheet" href="./omni-arcade-statistics.css">
+  <link rel="stylesheet" href="./omni-math-game.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "OMNI-APP",
+    "url": "https://raphaelkatan466-creator.github.io/OMNI-APP/",
+    "description": "Une application web gratuite en français qui réunit des mini-jeux, une arcade, un clicker, des cartes à collectionner et des outils créatifs.",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "fr-FR",
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body>
+
+  <a class="omni-skip-link" href="#main-content">Aller au contenu principal</a>
+  <div id="crt-overlay"></div>
+  <div id="rave-background-layer"></div>
+  <div id="rave-emoji-container"></div>
+  <div id="matrix-canvas-container"><canvas id="matrix-canvas"></canvas></div>
+
+  <div class="omni-utility-bar" aria-label="Effets visuels">
+    <button id="crt-toggle-btn" class="music-btn" aria-pressed="false" onclick="toggleCRTMode()">📺 Filtre CRT</button>
+    <button id="rave-btn" class="music-btn" aria-pressed="false" onclick="toggleRaveMode()">🔴 Mode Rave : OFF</button>
+    <button id="omni-notifications-button" class="music-btn omni-notifications-button" type="button" aria-label="Notifications">🔔 <span>Notifications</span> <span id="omni-notifications-badge" class="omni-notifications-badge" hidden>0</span></button>
+  </div>
+  <button id="omni-accessibility-toggle" class="music-btn omni-accessibility-toggle" type="button" aria-expanded="false" aria-controls="omni-accessibility-panel">♿ Confort & accessibilité</button>
+  <aside id="omni-accessibility-panel" class="omni-accessibility-panel" aria-label="Réglages de confort et d’accessibilité" hidden>
+    <div class="omni-accessibility-heading">
+      <h2>Confort & accessibilité</h2>
+      <button id="omni-accessibility-close" class="omni-accessibility-close" type="button" aria-label="Fermer les réglages">✕</button>
+    </div>
+    <label class="omni-accessibility-field" for="omni-accessibility-text-size">
+      Taille du texte
+      <select id="omni-accessibility-text-size">
+        <option value="normal">Normale</option>
+        <option value="large">Grande</option>
+        <option value="xlarge">Très grande</option>
+      </select>
+    </label>
+    <label class="omni-accessibility-field" for="omni-accessibility-appearance">
+      Apparence de l’application
+      <select id="omni-accessibility-appearance">
+        <option value="system">Selon mon appareil</option>
+        <option value="dark">Sombre OMNI</option>
+        <option value="light">Clair</option>
+      </select>
+    </label>
+    <label class="omni-accessibility-field" for="omni-accessibility-accent">
+      Couleur d’accent gratuite
+      <select id="omni-accessibility-accent">
+        <option value="default">Couleur du thème actuel</option>
+        <option value="cyan">Cyan électrique</option>
+        <option value="violet">Violet plasma</option>
+        <option value="mint">Menthe</option>
+        <option value="amber">Ambre</option>
+      </select>
+    </label>
+    <label class="omni-accessibility-check"><input id="omni-accessibility-contrast" type="checkbox"> <span>Renforcer le contraste</span></label>
+    <label class="omni-accessibility-check"><input id="omni-accessibility-motion" type="checkbox"> <span>Réduire les animations et transitions</span></label>
+    <label class="omni-accessibility-motion-style" for="omni-accessibility-motion-style">
+      Style des animations
+      <select id="omni-accessibility-motion-style">
+        <option value="soft">Doux et discret</option>
+        <option value="dynamic">Dynamique</option>
+        <option value="cinematic">Cinématique et spectaculaire</option>
+      </select>
+    </label>
+    <label class="omni-accessibility-check"><input id="omni-accessibility-ambience" type="checkbox"> <span>Masquer les ambiances visuelles animées (Matrix, Rave, CRT)</span></label>
+    <button id="omni-accessibility-reset" class="omni-accessibility-reset" type="button">Réinitialiser les réglages</button>
+    <p id="omni-accessibility-status" class="omni-accessibility-status" role="status" aria-live="polite">Les préférences sont enregistrées uniquement sur cet appareil.</p>
+  </aside>
+
+  <div class="app-container">
+    <header>
+      <h1 id="main-title" onclick="compterClicsTitre()">🚀 OMNI-APP</h1>
+      <p id="user-title-tag" style="color:var(--neon-blue); font-weight:bold;">🌌 Cyberpunk Ultimate Mega Edition — 👑 Débutant Cyber</p>
+    </header>
+
+  <section id="omni-radio-player" class="omni-radio-player" aria-label="Cyber Radio et effets sonores">
+    <div class="omni-radio-main">
+      <div class="omni-radio-brand">
+        <span class="omni-radio-icon" aria-hidden="true">📻</span>
+        <div class="omni-radio-brand-copy">
+          <span class="omni-radio-eyebrow">OMNI AUDIO SYSTEM</span>
+          <strong id="radio-current-station">NEON DRIVE</strong>
+          <small id="radio-current-style">Synthwave originale • En pause</small>
+        </div>
+      </div>
+      <div class="omni-radio-actions">
+        <button id="radio-play-btn" class="omni-radio-play" type="button" onclick="toggleCyberRadioPlayback()" aria-label="Lancer la radio">▶</button>
+        <button id="omni-sfx-toggle-btn" class="omni-radio-tool" type="button" onclick="toggleSoundEffects()" aria-pressed="true" aria-label="Activer ou couper les effets sonores">🔊 SONS ON</button>
+        <button id="omni-radio-settings-btn" class="omni-radio-tool omni-radio-settings-toggle" type="button" onclick="toggleCyberRadioPanel()" aria-expanded="false" aria-controls="omni-radio-settings">⚙️</button>
+      </div>
+    </div>
+    <div class="omni-radio-visualizer" id="omni-radio-visualizer" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="omni-radio-bottomline">
+      <span id="radio-status" role="status" aria-live="polite">RADIO EN VEILLE — Choisis une ambiance et appuie sur lecture.</span>
+      <span class="omni-radio-original-tag">MUSIQUE ORIGINALE GÉNÉRÉE EN DIRECT</span>
+    </div>
+    <div id="omni-radio-settings" class="omni-radio-settings" hidden>
+      <label class="omni-radio-field">
+        <span>STATION</span>
+        <select id="radio-station-select" onchange="changerStationRadio(this.value)">
+          <option value="0">🌃 Neon Drive — Synthwave</option>
+          <option value="1">🌌 Space Dreams — Ambient</option>
+          <option value="2">🕹️ Arcade Rush — Chiptune</option>
+          <option value="3">💜 Rave Circuit — Electro</option>
+          <option value="4">🌙 Midnight Pulse — Deep House</option>
+          <option value="5">🧬 Quantum Bloom — Future Bass</option>
+        </select>
+      </label>
+      <label class="omni-radio-field omni-radio-volume">
+        <span>VOLUME MUSIQUE <strong id="radio-volume-value">32%</strong></span>
+        <input id="radio-volume" type="range" min="0" max="60" step="1" value="32" oninput="modifierVolumeRadio(this.value)">
+      </label>
+      <label class="omni-radio-field omni-radio-volume">
+        <span>VOLUME DES EFFETS <strong id="radio-sfx-volume-value">78%</strong></span>
+        <input id="radio-sfx-volume" type="range" min="0" max="100" step="1" value="78" oninput="modifierVolumeEffets(this.value)">
+      </label>
+      <p class="omni-radio-note">La radio crée ses propres boucles électroniques dans ton navigateur. Rien ne démarre automatiquement : tu gardes le contrôle du son.</p>
+    </div>
+  </section>
+
+
+    
+<nav class="bottom-nav" aria-label="Navigation principale">
+  <button id="btn-home" class="menu-btn nav-item active" type="button" onclick="switchTab('home')">
+    <span class="nav-icon" aria-hidden="true">🏠</span><span>Accueil</span>
+  </button>
+  <button id="btn-clicker" class="menu-btn nav-item" type="button" onclick="switchTab('clicker')">
+    <span class="nav-icon" aria-hidden="true">🍕</span><span>Clicker</span>
+  </button>
+  <button id="btn-arcade" class="menu-btn nav-item" type="button" onclick="switchTab('arcade')">
+    <span class="nav-icon" aria-hidden="true">🎮</span><span>Arcade</span>
+  </button>
+  <button id="btn-progression" class="menu-btn nav-item" type="button" onclick="switchTab('progression')">
+    <span class="nav-icon" aria-hidden="true">🏆</span><span>Progression</span>
+  </button>
+  <details class="more-nav">
+    <summary class="nav-item more-toggle">
+      <span class="nav-icon" aria-hidden="true">☰</span><span>Plus</span>
+    </summary>
+    <div class="more-menu" aria-label="Autres rubriques OMNI">
+      <div class="omni-more-nav-group" aria-labelledby="omni-more-profile-title">
+        <h3 id="omni-more-profile-title" class="omni-more-nav-group-title">Mon espace</h3>
+        <button id="btn-profile" class="menu-btn more-menu-item" type="button" onclick="switchTab('profile'); this.closest('details').open=false;">👤 Mon profil</button>
+      </div>
+      <div class="omni-more-nav-group" aria-labelledby="omni-more-collection-title">
+        <h3 id="omni-more-collection-title" class="omni-more-nav-group-title">Collections & économie</h3>
+        <button id="btn-cards" class="menu-btn more-menu-item" type="button" onclick="switchTab('cards'); this.closest('details').open=false;">🎴 Cartes rares</button>
+        <button id="btn-codex" class="menu-btn more-menu-item" type="button" onclick="switchTab('codex'); this.closest('details').open=false;">◈ Codex OMNI</button>
+        <button id="btn-shop" class="menu-btn more-menu-item" type="button" onclick="switchTab('shop'); this.closest('details').open=false;">🛍️ Boutique</button>
+        <button id="btn-wheel" class="menu-btn more-menu-item" type="button" onclick="switchTab('wheel'); this.closest('details').open=false;">🎡 Roue OMNI</button>
+        <button id="btn-points" class="menu-btn more-menu-item" type="button" onclick="switchTab('points'); this.closest('details').open=false;">⭐ Points OMNI</button>
+      </div>
+      <div class="omni-more-nav-group" aria-labelledby="omni-more-discovery-title">
+        <h3 id="omni-more-discovery-title" class="omni-more-nav-group-title">Créer & découvrir</h3>
+        <button id="btn-sandbox" class="menu-btn more-menu-item" type="button" onclick="switchTab('sandbox'); this.closest('details').open=false;">🎨 Créatif & Chill</button>
+        <button id="btn-pets" class="menu-btn more-menu-item" type="button" onclick="switchTab('pets'); this.closest('details').open=false;">🤖 Cyber-Bot démo</button>
+        <button id="btn-dilemme" class="menu-btn more-menu-item" type="button" onclick="switchTab('dilemme'); this.closest('details').open=false;">⚖️ Dilemmes</button>
+        <button id="btn-capsule" class="menu-btn more-menu-item" type="button" onclick="switchTab('capsule'); this.closest('details').open=false;">⏳ Capsule temporelle</button>
+        <button id="btn-secrets" class="menu-btn more-menu-item" type="button" onclick="switchTab('secrets'); this.closest('details').open=false;">📓 Carnet personnel</button>
+        <button id="btn-vent" class="menu-btn more-menu-item" type="button" onclick="switchTab('vent'); this.closest('details').open=false;">🌿 Anti-Stress</button>
+        <button id="btn-universe" class="menu-btn more-menu-item" type="button" onclick="switchTab('universe'); this.closest('details').open=false;">🌌 Univers OMNI</button>
+      </div>
+      <div class="omni-more-nav-group" aria-labelledby="omni-more-network-title">
+        <h3 id="omni-more-network-title" class="omni-more-nav-group-title">Réseau & alertes</h3>
+        <button id="btn-community" class="menu-btn more-menu-item" type="button" onclick="switchTab('community'); this.closest('details').open=false;">🌐 Communauté</button>
+        <button id="btn-notifications" class="menu-btn more-menu-item" type="button" onclick="switchTab('notifications'); this.closest('details').open=false;">🔔 Notifications</button>
+      </div>
+    </div>
+  </details>
+</nav>
+
+
+   <main class="content" id="main-content" tabindex="-1">
+      <!-- 1. PROFIL -->
+      <!-- OMNI_PAGE_CONTENT -->
+    </main>
+  </div>
+
+  <script src="dilemmes.js"></script>
+  <script src="script.js"></script>
+  <script src="omni-enhancements.js"></script>
+  <script src="omni-world-themes.js"></script>
+  <script src="omni-presence-config.js"></script>
+  <script src="omni-platform.js"></script>
+  <script src="omni-live-presence.js"></script>
+  <script src="omni-word-game.js"></script>
+  <script src="omni-maze-game.js"></script>
+  <script src="omni-math-game.js"></script>
+  <script src="omni-arcade-discovery.js"></script>
+  <script src="omni-achievements.js"></script>
+  <script src="omni-global-search.js"></script>
+  <script src="omni-home-dashboard.js"></script>
+  <script src="omni-shop-wishlist.js"></script>
+<script src="omni-saved-outfits.js"></script>
+<script src="omni-shop-history.js"></script>
+<script src="omni-profile-preview.js"></script>
+<script src="omni-accessibility.js"></script>
+<script src="omni-arcade-guides.js"></script>
+<script src="omni-points-ledger.js"></script>
+<script src="omni-motion.js"></script>
+<script src="omni-logic-game.js"></script>
+<script src="omni-slide-puzzle.js"></script>
+<script src="omni-memory-galaxy.js"></script>
+<script src="omni-universe-map.js"></script>
+<script src="omni-notifications.js"></script>
+<script src="omni-periodic-missions.js"></script>
+<script src="omni-arcade-statistics.js"></script>
+<script src="omni-profile-levels.js"></script>
+</body>
+</html>
