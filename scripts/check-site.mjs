@@ -127,6 +127,8 @@ assert.ok(globalSearchJs.includes('id: "profile", tab: "profile"') && globalSear
 assert.ok(homeDashboardJs.includes('["🏆 Progression", "progression"]') && homeDashboardJs.includes('["👤 Mon profil", "profile"]'), "Les raccourcis du tableau de bord doivent pointer vers les rubriques autonomes.");
 assert.ok(homeDashboardJs.includes("window.ouvrirPageOMNI = wrappedOpen") && homeDashboardJs.includes('activePage.id.slice(5)') && homeDashboardJs.includes('window.addEventListener("load", render'), "L’historique du tableau de bord doit suivre les ouvertures directes et afficher les données après restauration.");
 assert.ok(js.includes("function ouvrirBoutiqueCategorie(categorie)") && js.includes("shop-category-(skins|effects|themes|avatars|gallery)"), "La boutique doit pouvoir ouvrir directement une catégorie depuis une autre page.");
+assert.ok(js.includes('const activeTab = activePage && activePage.id.startsWith("page-")') && js.includes('if (activeTab === "shop")') && js.includes('categoryMatch ? categoryMatch[1].toLowerCase() : "skins"'), "Le bouton Retour doit conserver la page Boutique et restaurer son filtre.");
+assert.ok(!js.includes('switchTab(match ? match[1] : "home", false)'), "Un retour arrière sans ancien hash SPA ne doit plus renvoyer automatiquement à l’accueil.");
 assert.ok(profileMarkup.includes(`onclick="ouvrirBoutiqueCategorie('gallery')"`) && !profileMarkup.includes("switchTab('shop'); changerCategorieBoutique('gallery')"), "L’accès à la galerie depuis le profil doit ouvrir le bon onglet après navigation.");
 const menuCreateTitleIndex = html.indexOf('id="omni-more-create-title"');
 const menuPetsIndex = html.indexOf('id="btn-pets"');
