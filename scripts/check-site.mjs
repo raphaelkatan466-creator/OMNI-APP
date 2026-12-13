@@ -626,6 +626,41 @@ assert.deepEqual(
   ["first-click"],
   "Les trophées sauvegardés doivent rejeter doublons, identifiants inconnus et dates invalides."
 );
+const globalAchievementEvents = [];
+const globalAchievementStorage = new Map();
+const globalAchievementSandbox = {
+  window: {
+    OMNI_STATE: { pizzaClicks: 0 },
+    localStorage: {
+      getItem(key) { return globalAchievementStorage.get(key) ?? null; },
+      setItem(key, value) { globalAchievementStorage.set(key, String(value)); }
+    },
+    CustomEvent: class {
+      constructor(type, options = {}) { this.type = type; this.detail = options.detail || null; }
+    },
+    sauvegarderDonnees() { return true; }
+  },
+  document: {
+    readyState: "complete",
+    getElementById() { return null; },
+    addEventListener() {},
+    dispatchEvent(event) { globalAchievementEvents.push(event); return true; }
+  },
+  console: { warn() {} },
+  Date
+};
+runInNewContext(achievementsJs, globalAchievementSandbox);
+assert.equal(globalAchievementEvents.length, 0, "Aucun trophée ne doit être attribué avant que le critère soit atteint.");
+globalAchievementSandbox.window.OMNI_STATE.pizzaClicks = 1;
+assert.equal(globalAchievementSandbox.window.sauvegarderDonnees(), true);
+assert.equal(globalAchievementEvents.length, 1, "Un trophée doit être détecté même lorsque la page Progression n'est pas chargée.");
+assert.equal(globalAchievementEvents[0].type, "omni:achievement-unlocked");
+assert.equal(globalAchievementEvents[0].detail.id, "first-click");
+const globalAchievementRecords = JSON.parse(globalAchievementStorage.get("omni_achievements_unlocked_v1"));
+assert.deepEqual(globalAchievementRecords.map(item => item.id), ["first-click"]);
+globalAchievementSandbox.window.sauvegarderDonnees();
+assert.equal(globalAchievementEvents.length, 1, "Un trophée déjà attribué ne doit pas déclencher deux notifications.");
+assert.ok(achievementsJs.includes("function refreshAchievements()") && achievementsJs.indexOf("const { earnedIds, newlyUnlocked } = refreshAchievements();") < achievementsJs.indexOf("if (!root || !status) return;"), "Le calcul des trophées doit être indépendant de l'interface Progression.");
 const arcadeDiscoverySandbox = {
   window: {},
   document: { readyState: "loading", addEventListener() {} }
