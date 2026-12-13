@@ -745,3 +745,18 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Clarifier les libellés afin de distinguer défis communautaires, progression personnelle, améliorations du Clicker et boutique cosmétique.
 - [x] Ajouter des tests d’intégration qui vérifient les 19 pages, l’absence de contenu complet dupliqué, les cibles de navigation et les modules déplacés.
 - [ ] Parcours manuel de chaque page sur téléphone, tablette et ordinateur.
+
+
+## Journal d’avancement — pages indépendantes et rangement sans perte
+
+- [x] Créer 19 sources de pages distinctes dans `pages/`, avec un cadre commun réutilisable dans `templates/site-shell.html`.
+- [x] Générer les 19 documents HTML indépendants dans `dist/` pour GitHub Pages ; la page d’accueil source ne contient que l’Accueil.
+- [x] Conserver la barre principale demandée : Accueil, Jouer, Arcade, Communauté et Plus.
+- [x] Regrouper les autres rubriques dans Plus : Mon espace ; Collections & boutique ; Créer & souffler ; Carnets & souvenirs ; Explorer & informations.
+- [x] Centraliser l’inventaire des cartes dans le Codex : la page Cartes rares garde les boosters et un raccourci vers le filtre Collections, sans seconde galerie.
+- [x] Préserver les données `cardsCollection`, les identifiants de sauvegarde et les fonctions d’achat ; seul l’affichage du doublon est retiré.
+- [x] Garder la recherche globale disponible sur chaque page et permettre les liens directs vers les jeux et le filtre Collections du Codex.
+- [x] Ajouter des tests de build qui vérifient qu’un seul identifiant `page-...` se trouve dans chaque page publiée.
+- [ ] Parcours manuel de toutes les pages sur téléphone, tablette et ordinateur ; vérifier navigation, jeux, sauvegardes et retour navigateur.
+
+Précision sur le menu principal : la destination Jouer correspond à la page Pizza Clicker. Communauté est accessible depuis la barre principale mais son espace social reste protégé tant que les règles et la modération ne sont pas validées.
