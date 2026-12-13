@@ -30,7 +30,7 @@ const BASE_URL = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
 const PLACEHOLDER = "<!-- OMNI_PAGE_CONTENT -->";
 
 function setSectionActive(markup, id) {
-  const expression = new RegExp(String.raw`(<section\\b(?=[^>]*\\bid=["']page-${id}["'])[^>]*>)`, "i");
+  const expression = new RegExp(String.raw`(<section\b(?=[^>]*\bid=["']page-${id}["'])[^>]*>)`, "i");
   return markup.replace(expression, opening => {
     const classMatch = opening.match(/\bclass=(["'])(.*?)\1/i);
     const names = classMatch ? classMatch[2].split(/\s+/).filter(Boolean) : ["page"];
