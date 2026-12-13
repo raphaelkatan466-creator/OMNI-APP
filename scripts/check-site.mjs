@@ -83,7 +83,7 @@ const pageIds = [...html.matchAll(/<section\b[^>]*\bid="page-([a-z0-9-]+)"/g)].m
 assert.deepEqual(pageIds, ["home","profile","progression","clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel","points","universe","notifications"], "Chaque grande rubrique doit être une page autonome et unique.");
 assert.equal((html.match(/id="card-collection-grid"/g) || []).length, 0, "La grille des cartes doit être centralisée dans le Codex, pas dupliquée sur la page des boosters.");
 assert.ok(html.includes('onclick="ouvrirPageOMNI(\'codex\', \'codex-collection\')"') && html.includes("Ouvrir les collections"), "La page des boosters doit proposer un raccourci direct vers la collection centralisée du Codex.");
-assert.ok(js.includes("function afficherCollectionCartes() {\\n  // La collection unique est affichée dans le Codex"), "La page des boosters doit renvoyer vers la collection unique du Codex.");
+assert.ok(js.includes("function afficherCollectionCartes() {\n  // La collection unique est affichée dans le Codex"), "La page des boosters doit renvoyer vers la collection unique du Codex.");
 assert.ok(html.includes('data-codex-filter="collection"'), "Le Codex doit conserver la vue centralisée des cartes.");
 assert.ok(html.includes('href="./omni-navigation.css"'), "Les styles responsives du menu Plus doivent être chargés.");
 
