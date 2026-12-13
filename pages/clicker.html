@@ -1,0 +1,191 @@
+<section id="page-clicker" class="page">
+
+  <!-- BANDEAU PRINCIPAL -->
+
+  <div class="omni-page-banner omni-clicker-banner">
+
+    <div class="omni-banner-content">
+
+      <span class="omni-eyebrow">
+        🍕 OMNI ORIGINAL GAME
+      </span>
+
+      <h2>
+        PIZZA <span>CLICKER</span>
+      </h2>
+
+      <p>
+        Clique, accumule des pizzas et développe
+        ton propre empire culinaire !
+      </p>
+
+      <span class="omni-banner-tag">
+        ⚡ PRÊT À JOUER ?
+      </span>
+
+    </div>
+
+    <div class="omni-banner-art" aria-hidden="true">
+      <span class="omni-banner-orbit"></span>
+      <span class="omni-banner-emoji">🍕</span>
+      <span class="omni-banner-spark">✦</span>
+    </div>
+
+  </div>
+
+
+  <!-- STATISTIQUES -->
+
+  <div class="omni-stat-grid">
+
+    <div class="omni-stat-card">
+      <span class="omni-stat-icon">🍕</span>
+      <span class="omni-stat-label">MES PIZZAS</span>
+      <strong>
+        <span id="score-pieces">0</span>
+      </strong>
+    </div>
+
+    <div class="omni-stat-card">
+      <span class="omni-stat-icon">⚡</span>
+      <span class="omni-stat-label">PRODUCTION</span>
+      <strong>
+        <span id="pieces-par-seconde">0</span>
+        <small>/ SEC</small>
+      </strong>
+    </div>
+
+    <div class="omni-stat-card">
+      <span class="omni-stat-icon">💥</span>
+      <span class="omni-stat-label">PUISSANCE</span>
+      <strong>
+        +<span id="click-power-display">1</span>
+        <small>/ CLIC</small>
+      </strong>
+    </div>
+
+  </div>
+
+  <p id="offline-reward-banner" class="omni-offline-reward" role="status" hidden></p>
+
+  <!-- ZONE DE JEU -->
+
+  <div class="omni-clicker-layout">
+
+    <div class="omni-panel omni-clicker-main">
+
+      <div class="omni-panel-heading">
+
+        <div>
+          <span class="omni-eyebrow">
+            ZONE DE JEU
+          </span>
+
+          <h3>Ta pizza géante</h3>
+        </div>
+
+        <span class="omni-live-pill">
+          <span></span> EN JEU
+        </span>
+
+      </div>
+
+      <div id="pizza-container" class="omni-pizza-stage">
+
+        <div class="omni-pizza-halo"></div>
+
+        <div id="pizza-rotation-wrapper">
+
+          <div
+            id="pizza-gigante"
+            onclick="cliquerPizza(event)">
+            🍕
+          </div>
+
+        </div>
+
+        <p class="omni-click-instruction">
+          👆 CLIQUE SUR LA PIZZA POUR GAGNER !
+        </p>
+
+        <span class="omni-pizza-decoration decoration-one">✦</span>
+        <span class="omni-pizza-decoration decoration-two">⚡</span>
+
+      </div>
+
+    </div>
+
+
+    <!-- PANNEAU CONSEILS -->
+
+    <aside class="omni-panel omni-clicker-tips">
+
+      <span class="omni-eyebrow">
+        💡 GUIDE DU JOUEUR
+      </span>
+
+      <h3>Comment progresser ?</h3>
+
+      <div class="omni-tip">
+
+        <span>🍕</span>
+
+        <div>
+          <strong>1. Clique</strong>
+          <p>Accumule des pizzas en cliquant.</p>
+        </div>
+
+      </div>
+
+      <div class="omni-tip">
+
+        <span>🛒</span>
+
+        <div>
+          <strong>2. Améliore-toi</strong>
+          <p>Achète des améliorations de production.</p>
+        </div>
+
+      </div>
+
+      <div class="omni-tip">
+
+        <span>🚀</span>
+
+        <div>
+          <strong>3. Progresse</strong>
+          <p>Augmente ta puissance et ta production.</p>
+        </div>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+
+  <!-- BOUTIQUE -->
+
+  <section class="omni-upgrades-section">
+
+    <div class="omni-upgrades-heading">
+
+      <div>
+        <span class="omni-eyebrow">
+          🛒 CENTRE D'AMÉLIORATIONS
+        </span>
+
+        <h3>Centre d’améliorations</h3>
+
+        <p>Développe ton empire pizza !</p>
+      </div>
+
+      <span class="omni-shop-icon">💎</span>
+
+    </div>
+
+    <div id="shop-container" class="shop-grid"></div>
+
+  </section>
+
+</section>

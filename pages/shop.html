@@ -1,0 +1,95 @@
+<section id="page-shop" class="page omni-subpage omni-theme-shop">
+ <div class="omni-subpage-banner omni-shop-banner">
+  <div class="omni-subpage-banner-copy">
+   <span class="omni-eyebrow">OMNI CUSTOMIZATION LAB</span>
+   <h2>OMNI <span>MEGA STORE</span></h2>
+   <p>Personnalise ton univers : skins, effets, avatars et six ambiances complètes qui transforment le design de toute l’application.</p>
+   <span class="omni-banner-tag">28 COSMÉTIQUES • 4 CATÉGORIES + GALERIE</span>
+  </div>
+  <div class="omni-subpage-banner-art" aria-hidden="true">
+   <span class="omni-subpage-orbit"></span>
+   <span class="omni-subpage-icon omni-logo-mark omni-logo-shop">
+    <svg viewBox="0 0 120 120"><path d="M27 43h66l-6 55H33z" fill="url(#shopBagLarge)" stroke="#d7f6ff" stroke-width="2.5" stroke-linejoin="round"/><path d="M43 45c0-14 7-23 17-23s17 9 17 23" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="m60 53 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#fff1a8" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><defs><linearGradient id="shopBagLarge" x1="25" y1="35" x2="95" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#4de7ff"/><stop offset="1" stop-color="#7255ff"/></linearGradient></defs></svg>
+   </span>
+   <span class="omni-subpage-spark">✦</span>
+  </div>
+ </div>
+
+ <div class="omni-shop-wallet card">
+  <div class="omni-shop-wallet-copy">
+   <span class="omni-eyebrow">TON PORTE-MONNAIE OMNI</span>
+   <strong><span id="shop-points-value">0</span> <small>⭐ POINTS OMNI</small></strong>
+   <p>Gagne des points en explorant le Codex, en jouant et avec la roue quotidienne.</p>
+  </div>
+  <div class="omni-shop-wallet-symbol" aria-hidden="true">✦</div>
+ </div>
+
+ <div class="omni-shop-toolbar">
+  <div>
+   <span class="omni-eyebrow">CATALOGUE COSMIQUE</span>
+   <h3 id="shop-category-title">Skins de pizza</h3>
+  </div>
+  <span id="shop-owned-count" class="omni-shop-owned-count">1 objet possédé</span>
+ </div>
+
+ <div class="omni-shop-tabs" role="tablist" aria-label="Catégories de la boutique">
+  <button type="button" class="omni-shop-tab active" data-shop-category="skins" role="tab" aria-selected="true" onclick="changerCategorieBoutique('skins')"><span>🍕</span> Skins</button>
+  <button type="button" class="omni-shop-tab" data-shop-category="effects" role="tab" aria-selected="false" onclick="changerCategorieBoutique('effects')"><span>✨</span> Effets</button>
+  <button type="button" class="omni-shop-tab" data-shop-category="themes" role="tab" aria-selected="false" onclick="changerCategorieBoutique('themes')"><span>🌌</span> Thèmes</button>
+  <button type="button" class="omni-shop-tab" data-shop-category="avatars" role="tab" aria-selected="false" onclick="changerCategorieBoutique('avatars')"><span>🤖</span> Avatars</button>
+  <button type="button" class="omni-shop-tab" data-shop-category="gallery" role="tab" aria-selected="false" onclick="changerCategorieBoutique('gallery')"><span>📸</span> Galerie</button>
+ </div>
+
+ <p id="shop-feedback" class="omni-shop-feedback" role="status" aria-live="polite">Bienvenue dans la boutique OMNI. Choisis une catégorie pour explorer les objets.</p>
+ <section id="omni-saved-outfits" class="omni-saved-outfits" aria-labelledby="omni-saved-outfits-title">
+  <div class="omni-saved-outfits-heading">
+   <h3 id="omni-saved-outfits-title">👕 Mes tenues sauvegardées</h3>
+   <span id="omni-outfits-count" class="omni-outfits-count">0 / 8 tenues</span>
+  </div>
+  <p class="omni-saved-outfits-intro">Enregistre des combinaisons de skins, effets, thèmes et avatars déjà débloqués. Les tenues restent privées sur cet appareil : les créer ou les appliquer ne coûte aucun Point OMNI.</p>
+  <div class="omni-saved-outfits-form">
+   <input id="omni-outfit-name" type="text" maxlength="24" autocomplete="off" placeholder="Nom de ma tenue (facultatif)" aria-label="Nom de la tenue">
+   <button id="omni-save-current-outfit" class="omni-save-current-outfit" type="button">＋ Sauvegarder la tenue actuelle</button>
+  </div>
+  <div id="omni-outfits-list" class="omni-outfits-list" aria-live="polite"></div>
+  <p id="omni-outfits-status" class="omni-outfits-status" role="status">Tenues enregistrées localement. Aucun achat ni changement de prix.</p>
+ </section>
+
+ <section class="omni-shop-panel" data-shop-panel="skins" role="tabpanel">
+  <div class="omni-shop-panel-heading"><div><h3>🍕 Collection de skins</h3><p>Change l'apparence de ta pizza géante.</p></div><span>8 ITEMS</span></div>
+  <div id="pizza-skins-grid" class="shop-cosmetic-grid omni-shop-grid"></div>
+ </section>
+ <section class="omni-shop-panel" data-shop-panel="effects" role="tabpanel" hidden>
+  <div class="omni-shop-panel-heading"><div><h3>💥 Effets de clic</h3><p>Personnalise les étincelles et les animations à chaque clic.</p></div><span>6 ITEMS</span></div>
+  <div id="click-effects-grid" class="shop-cosmetic-grid omni-shop-grid"></div>
+ </section>
+ <section class="omni-shop-panel" data-shop-panel="themes" role="tabpanel" hidden>
+  <div class="omni-shop-panel-heading"><div><h3>🌌 Les six mondes OMNI</h3><p>Change les couleurs, les panneaux, les bordures, les boutons, les polices et les animations de toute l’application.</p></div><span>6 STYLES • 5 À DÉBLOQUER</span></div>
+  <div id="theme-shop-grid" class="shop-cosmetic-grid omni-shop-grid"></div>
+ </section>
+ <section class="omni-shop-panel" data-shop-panel="avatars" role="tabpanel" hidden>
+  <div class="omni-shop-panel-heading"><div><h3>🤖 Avatars de profil</h3><p>Débloque un compagnon pour représenter ton profil OMNI.</p></div><span>8 ITEMS</span></div>
+  <div id="avatar-shop-grid" class="shop-cosmetic-grid omni-shop-grid"></div>
+ </section>
+ <section class="omni-shop-panel" data-shop-panel="gallery" role="tabpanel" hidden>
+  <div class="omni-shop-panel-heading"><div><h3>📸 Extensions de galerie</h3><p>Achète des emplacements supplémentaires avec tes ⭐ Points OMNI pour conserver plusieurs photos dans ton album personnel.</p></div><span>6 PHOTOS MAX</span></div>
+  <div class="omni-shop-gallery-note">🔐 Tes images restent enregistrées localement sur cet appareil. Les emplacements achetés restent débloqués.</div>
+  <div id="profile-gallery-shop-grid" class="shop-cosmetic-grid omni-shop-grid"></div>
+ </section>
+
+ <section id="omni-purchase-history" class="omni-purchase-history" aria-labelledby="omni-purchase-history-title">
+  <div class="omni-purchase-history-heading">
+   <h3 id="omni-purchase-history-title">🧾 Historique des achats</h3>
+   <span id="omni-purchase-history-count" class="omni-purchase-history-count">0 / 40 achats</span>
+  </div>
+  <p class="omni-purchase-history-intro">Retrouve les cosmétiques et extensions que tu as réellement débloqués. Cet historique privé est local à cet appareil et ne modifie pas ton inventaire.</p>
+  <ul id="omni-purchase-history-list" class="omni-purchase-history-list" aria-live="polite"></ul>
+  <button id="omni-purchase-history-clear" class="omni-purchase-history-clear" type="button" disabled>Effacer l’historique</button>
+  <p id="omni-purchase-history-status" class="omni-purchase-history-status" role="status">Les rééquipements d’objets possédés ne sont pas enregistrés comme de nouveaux achats.</p>
+ </section>
+ <div class="omni-shop-footer-card">
+  <span>◈</span>
+  <div><strong>Une collection qui évolue avec toi</strong><p>Les objets achetés restent enregistrés sur cet appareil. Tes découvertes et récompenses sont réunies dans le Codex OMNI.</p></div>
+  <button type="button" onclick="switchTab('codex')">OUVRIR LE CODEX ↗</button>
+ </div>
+</section>

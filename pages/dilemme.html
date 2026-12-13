@@ -1,0 +1,81 @@
+<section id="page-dilemme" class="page omni-subpage omni-theme-dilemme">
+        <div class="omni-subpage-banner">
+  <div class="omni-subpage-banner-copy">
+   <span class="omni-eyebrow">OMNI DECISION SYSTEM</span>
+   <h2>TRIBUNAL DES <span>DILEMMES</span></h2>
+   <p>Fais ton choix, assume-le et découvre ce que les autres options auraient pu changer.</p>
+   <span class="omni-banner-tag">1 000 DILEMMES • 20 THÈMES • À TOI DE TRANCHER</span>
+  </div>
+  <div class="omni-subpage-banner-art" aria-hidden="true">
+   <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">⚖️</span><span class="omni-subpage-spark">✦</span>
+  </div>
+ </div>
+        <div class="omni-dilemme-controls">
+          <div class="omni-dilemme-library-stat">
+            <span class="omni-eyebrow">BIBLIOTHÈQUE OMNI</span>
+            <strong><span id="dilemme-total">1000</span><small> DILEMMES ORIGINAUX</small></strong>
+            <p>20 thèmes • 50 choix par thème</p>
+          </div>
+          <div class="omni-dilemme-theme-picker">
+            <label for="dilemme-theme-select">CHOISIR UN THÈME</label>
+            <select id="dilemme-theme-select" onchange="changerThemeDilemme(this.value)">
+              <option value="all">🌈 Tous les thèmes</option>
+              <option value="absurde">😂 Humour & absurdité</option>
+              <option value="gourmandises">🍕 Cuisine & gourmandises</option>
+              <option value="animaux">🐾 Animaux & compagnons</option>
+              <option value="voyages">🧭 Voyages & aventures</option>
+              <option value="pouvoirs">🦸 Super-pouvoirs</option>
+              <option value="technologie">💡 Technologie & futur</option>
+              <option value="ecole">📚 École & apprentissages</option>
+              <option value="amitie">🤝 Amitié & moments partagés</option>
+              <option value="creation">🎨 Art & créativité</option>
+              <option value="jeux">🎮 Jeux & défis</option>
+              <option value="nature">🌿 Nature & plein air</option>
+              <option value="sport">🏅 Sports & mouvement</option>
+              <option value="musique">🎵 Musique & spectacles</option>
+              <option value="temps">⏳ Temps & imagination</option>
+              <option value="detente">🛋️ Détente & confort</option>
+              <option value="mysteres">🕵️ Mystères & enquêtes</option>
+              <option value="espace">🚀 Espace & galaxies</option>
+              <option value="inventions">🔧 Inventions & robots</option>
+              <option value="quotidien">☀️ Vie quotidienne</option>
+              <option value="curiosite">🧠 Curiosité & grandes idées</option>
+            </select>
+          </div>
+        </div>
+        <p id="dilemme-library-status" class="omni-dilemme-library-status" role="status" aria-live="polite">Les dilemmes déjà vus sont mis de côté pour te proposer de nouvelles questions.</p>
+        <div class="card omni-dilemme-card">
+          <div class="omni-dilemme-card-top">
+            <div class="omni-dilemme-meta">
+              <span id="dilemme-category">🌈 Tous les thèmes</span>
+              <span><strong id="dilemme-count">0 / 1000 découverts</strong></span>
+            </div>
+            <span class="omni-dilemme-live-tag"><i aria-hidden="true"></i> DUEL EN COURS</span>
+          </div>
+          <div class="omni-dilemme-progress" aria-label="Progression dans la bibliothèque">
+            <div class="omni-dilemme-progress-copy"><span>COLLECTION DES DILEMMES</span><strong id="dilemme-progress-value">0 %</strong></div>
+            <div class="omni-dilemme-progress-track" role="progressbar" aria-label="Dilemmes découverts" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="dilemme-progress-bar">
+              <span id="dilemme-progress-fill"></span>
+            </div>
+          </div>
+          <div class="omni-dilemme-question-panel">
+            <div class="omni-dilemme-question-kicker"><span>⚖️</span><span id="dilemme-question-emoji" aria-hidden="true">✨</span> LE GRAND CHOIX</div>
+            <p class="dilemme-giant-title" id="dilemme-question">Chargement des 1 000 dilemmes...</p>
+            <p class="omni-dilemme-question-hint">Prends quelques secondes pour imaginer les deux situations… puis choisis ton camp.</p>
+          </div>
+          <div class="omni-dilemme-pick-heading"><span>À TOI DE TRANCHER</span><span>UN SEUL CHOIX POSSIBLE</span></div>
+          <div id="dilemme-options" class="omni-dilemme-options">
+            <button class="dilemme-giant-btn omni-dilemme-choice omni-dilemme-choice-a" id="opt-1" type="button" aria-pressed="false" onclick="voterDilemme(1)">Option 1</button>
+            <div class="omni-dilemme-versus" aria-hidden="true">OU</div>
+            <button class="dilemme-giant-btn omni-dilemme-choice omni-dilemme-choice-b" id="opt-2" type="button" aria-pressed="false" onclick="voterDilemme(2)">Option 2</button>
+          </div>
+          <div id="dilemme-resultats" class="omni-dilemme-results" style="display:none;">
+            <div class="omni-dilemme-result-icon" aria-hidden="true">✓</div>
+            <span class="omni-dilemme-result-kicker">CHOIX VALIDÉ</span>
+            <p id="res-texte"></p>
+            <p class="omni-dilemme-vote-note">Il n'y a pas de bonne ou de mauvaise réponse : c'est ton dilemme, ton avis !</p>
+            <button class="btn" id="dilemme-next-btn" type="button" onclick="prochainDilemmeIA()">DÉCOUVRIR LE SUIVANT <span class="omni-inline-arrow" aria-hidden="true">→</span></button>
+          </div>
+          <div class="omni-dilemme-footer-note"><span aria-hidden="true">✦</span> 1 000 dilemmes t'attendent. Arriveras-tu au bout ?</div>
+        </div>
+      </section>

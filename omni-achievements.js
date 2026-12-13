@@ -3,7 +3,7 @@
   "use strict";
 
   const STORAGE_KEY = "omni_achievements_unlocked_v1";
-  const KNOWN_GAMES = ["simon", "snake", "memory", "reflex", "pong", "2048", "morpion", "space", "quiz", "word", "maze", "math", "logic", "slide"];
+  const KNOWN_GAMES = ["simon", "snake", "memory", "reflex", "pong", "2048", "morpion", "space", "quiz", "word", "maze", "math", "logic", "slide", "memory-pro"];
 
   const definitions = [
     { id: "first-click", icon: "🍕", title: "Premier clic", category: "Pizza Clicker", description: "Effectue ton tout premier clic dans Pizza Clicker.", test: state => number(state.pizzaClicks) >= 1 },
@@ -21,6 +21,7 @@
     { id: "first-capsule", icon: "⏳", title: "Message pour demain", category: "Exploration", description: "Crée une première capsule.", test: (state, metrics) => metrics.capsules >= 1 },
     { id: "first-photo", icon: "📸", title: "Souvenir enregistré", category: "Profil", description: "Ajoute une photo à ta galerie de profil.", test: (state, metrics) => metrics.photos >= 1 },
     { id: "three-arcade-games", icon: "🕹️", title: "Explorateur d'arcade", category: "Arcade", description: "Lance trois mini-jeux différents.", test: (state, metrics) => metrics.recentGames >= 3 },
+    { id: "first-memory-galaxy", icon: "🌌", title: "Première orbite", category: "Arcade", description: "Découvre Memory Galaxy et lance ta première partie.", test: (state, metrics) => metrics.recentGameIds.includes("memory-pro") },
     { id: "playtime-10-min", icon: "⌛", title: "Le temps passe vite", category: "Progression", description: "Cumule dix minutes de présence de jeu enregistrée.", test: state => number(state.playTimeSeconds) >= 600 }
   ];
 
@@ -75,7 +76,8 @@
       secrets: safeArray(state.secrets).length,
       capsules: safeArray(state.capsules).length,
       photos: safeArray(state.profileGallery).length,
-      recentGames: recentGames.length
+      recentGames: recentGames.length,
+      recentGameIds: recentGames
     };
   }
 
@@ -196,9 +198,9 @@
   }
 
   function buildUI() {
-    const home = document.getElementById("page-home");
-    const anchor = home && home.querySelector(".omni-daily-missions");
-    if (!home || home.querySelector(".omni-achievements-panel")) return;
+    const progression = document.getElementById("page-progression");
+    const anchor = progression && progression.querySelector(".omni-periodic-missions");
+    if (!progression || progression.querySelector(".omni-achievements-panel")) return;
     root = document.createElement("section");
     root.className = "omni-achievements-panel";
     root.setAttribute("aria-labelledby", "omni-achievements-title");
@@ -235,7 +237,7 @@
 
     root.append(heading, progress, grid, status);
     if (anchor) anchor.insertAdjacentElement("afterend", root);
-    else home.append(root);
+    else progression.append(root);
   }
 
   function installRefreshHooks() {
@@ -267,6 +269,9 @@
     buildUI();
     readRecords();
     installRefreshHooks();
+    document.addEventListener("omni:arcade-game-opened", event => {
+      if (event && event.detail && event.detail.gameId === "memory-pro") render();
+    });
     render();
   }
 

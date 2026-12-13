@@ -3,7 +3,9 @@
   "use strict";
 
   const CATALOG = Object.freeze([
-    { type: "page", id: "home", tab: "home", title: "Accueil", icon: "🏠", description: "Tableau de bord, profil et raccourcis.", keywords: "maison tableau de bord démarrage" },
+    { type: "page", id: "home", tab: "home", title: "Accueil", icon: "🏠", description: "Tableau de bord, nouveautés et raccourcis.", keywords: "maison tableau de bord démarrage" },
+    { type: "page", id: "profile", tab: "profile", title: "Mon profil", icon: "👤", description: "Identité de jeu, compte cloud, galerie et sauvegardes.", keywords: "profil compte avatar pseudo cloud galerie sauvegarde export import" },
+    { type: "page", id: "progression", tab: "progression", title: "Progression", icon: "🏆", description: "Missions, défis, trophées, niveau et records Arcade.", keywords: "progression missions défis badges trophées succès niveau statistiques records" },
     { type: "page", id: "clicker", tab: "clicker", title: "Pizza Clicker", icon: "🍕", description: "Clics, pizzas, améliorations et production.", keywords: "pizza cliquer boutique production upgrades" },
     { type: "page", id: "arcade", tab: "arcade", title: "Arcade Hub", icon: "🕹️", description: "Tous les mini-jeux et les défis.", keywords: "jeux jeux video jouer" },
     { type: "page", id: "community", tab: "community", title: "Communauté", icon: "🌐", description: "Espace communautaire et amis, accès protégé.", keywords: "amis messages salon social" },
@@ -12,7 +14,7 @@
     { type: "page", id: "sandbox", tab: "sandbox", title: "Créatif & Chill", icon: "🎨", description: "Pixel art, dessin et outils créatifs.", keywords: "dessin peinture graffiti pixel art création" },
     { type: "page", id: "dilemme", tab: "dilemme", title: "Dilemmes", icon: "⚖️", description: "Questions et choix amusants.", keywords: "question choix vote dilemme" },
     { type: "page", id: "capsule", tab: "capsule", title: "Capsule temporelle", icon: "⏳", description: "Tes messages à retrouver plus tard.", keywords: "temps message capsule souvenir" },
-    { type: "page", id: "secrets", tab: "secrets", title: "Secrets OMNI", icon: "🏝️", description: "Découvertes et secrets à explorer.", keywords: "secret découverte caché exploration" },
+    { type: "page", id: "secrets", tab: "secrets", title: "Carnet personnel", icon: "📓", description: "Tes notes privées et tes rappels personnels.", keywords: "carnet notes privé personnel écrire" },
     { type: "page", id: "vent", tab: "vent", title: "Anti-Stress", icon: "🔥", description: "Petits outils pour faire une pause.", keywords: "pause détente stress calmer" },
     { type: "page", id: "shop", tab: "shop", title: "Boutique", icon: "🛍️", description: "Avatars, skins, thèmes et effets cosmétiques.", keywords: "acheter cosmétiques avatar skin thèmes effets" },
     { type: "page", id: "codex", tab: "codex", title: "Codex OMNI", icon: "◈", description: "Tes découvertes et ta collection.", keywords: "encyclopédie découverte inventaire" },
@@ -20,14 +22,15 @@
     { type: "page", id: "points", tab: "points", title: "Points OMNI", icon: "⭐", description: "Solde, gains, dépenses et historique des opérations.", keywords: "points solde gain dépense transaction historique économie récompense" },
     { type: "page", id: "universe", tab: "universe", title: "Univers OMNI", icon: "🌌", description: "Carte interactive, mondes et lieux à explorer.", keywords: "univers carte monde exploration musée zones aventures espace" },
     { type: "page", id: "notifications", tab: "notifications", title: "Notifications", icon: "🔔", description: "Trophées, récompenses, achats et historique local.", keywords: "notifications alertes non lues trophées récompenses boutique historique" },
-    { type: "anchor", id: "account", tab: "home", anchor: "omni-account-title", title: "Mon compte OMNI", icon: "☁️", description: "Connexion et sauvegarde multi-appareils.", keywords: "compte connexion google email cloud" },
-    { type: "anchor", id: "backup", tab: "home", anchor: "omni-backup-title", title: "Sauvegarde et récupération", icon: "💾", description: "Exporter ou restaurer ta progression locale.", keywords: "export import sauvegarde restaurer fichier" },
-    { type: "anchor", id: "trophies", tab: "home", anchor: "omni-achievements-title", title: "Salle des trophées", icon: "🏆", description: "Succès, badges et progression.", keywords: "succès trophées badges réussite" },
-    { type: "anchor", id: "missions", tab: "home", anchor: "omni-daily-title", title: "Missions du jour", icon: "📋", description: "Contrats et objectifs quotidiens.", keywords: "missions contrats défis quotidien points" },
-    { type: "anchor", id: "gallery", tab: "home", anchor: "profile-gallery-title", title: "Galerie de profil", icon: "📸", description: "Tes photos et emplacements de galerie.", keywords: "photo profil album images" },
+    { type: "anchor", id: "account", tab: "profile", anchor: "omni-account-title", title: "Mon compte OMNI", icon: "☁️", description: "Connexion et sauvegarde multi-appareils.", keywords: "compte connexion google email cloud" },
+    { type: "anchor", id: "backup", tab: "profile", anchor: "omni-backup-title", title: "Sauvegarde et récupération", icon: "💾", description: "Exporter ou restaurer ta progression locale.", keywords: "export import sauvegarde restaurer fichier" },
+    { type: "anchor", id: "trophies", tab: "progression", anchor: "omni-achievements-title", title: "Salle des trophées", icon: "🏆", description: "Succès, badges et progression.", keywords: "succès trophées badges réussite" },
+    { type: "anchor", id: "missions", tab: "progression", anchor: "omni-daily-title", title: "Missions du jour", icon: "📋", description: "Contrats et objectifs quotidiens.", keywords: "missions contrats défis quotidien points" },
+    { type: "anchor", id: "gallery", tab: "profile", anchor: "profile-gallery-title", title: "Galerie de profil", icon: "📸", description: "Tes photos et emplacements de galerie.", keywords: "photo profil album images" },
     { type: "game", id: "simon", tab: "arcade", title: "Simon Says", icon: "🧠", description: "Mémorise les séquences lumineuses.", keywords: "mémoire séquence couleur" },
     { type: "game", id: "snake", tab: "arcade", title: "Snake Cyber", icon: "🐍", description: "Mange les bonus et grandis.", keywords: "serpent arcade classique" },
     { type: "game", id: "memory", tab: "arcade", title: "Memory Matrix", icon: "🧩", description: "Retrouve les paires cachées.", keywords: "mémoire cartes paires puzzle" },
+    { type: "game", id: "memory-pro", tab: "arcade", title: "Memory Galaxy", icon: "🌌", description: "Retrouve 8 ou 18 paires de symboles cosmiques.", keywords: "mémoire memory galaxy cosmos cartes symboles paires" },
     { type: "game", id: "reflex", tab: "arcade", title: "Réflexe Néon", icon: "⚡", description: "Teste ta vitesse de réaction.", keywords: "réflexes vitesse réaction rapidité" },
     { type: "game", id: "pong", tab: "arcade", title: "Pong Neon", icon: "🏓", description: "Renvoie la balle face à l'ordinateur.", keywords: "raquette balle duel sport" },
     { type: "game", id: "2048", tab: "arcade", title: "2048 Cyber", icon: "🔢", description: "Combine les tuiles numérotées.", keywords: "nombres calcul puzzle logique" },
@@ -68,9 +71,9 @@
   }
 
   function init() {
-    const home = document.getElementById("page-home");
-    const hero = home && home.querySelector(".omni-hero");
-    if (!home || !hero || home.querySelector(".omni-global-search")) return;
+    const page = document.querySelector("main.content .page.active");
+    if (!page || page.querySelector(".omni-global-search")) return;
+    const hero = page.querySelector(".omni-hero");
 
     const root = document.createElement("section");
     root.className = "omni-global-search";
@@ -111,7 +114,8 @@
     status.textContent = "Recherche locale : rien n'est envoyé à un service externe.";
 
     root.append(label, row, results, status);
-    hero.insertAdjacentElement("afterend", root);
+    if (hero) hero.insertAdjacentElement("afterend", root);
+    else page.insertAdjacentElement("afterbegin", root);
 
     let activeIndex = -1;
     let currentResults = [];
@@ -129,12 +133,17 @@
       currentResults = [];
       results.replaceChildren();
       status.textContent = "Ouverture de " + item.title + "…";
-      if (typeof window.switchTab === "function") window.switchTab(item.tab);
-      if (item.type === "game" && typeof window.ouvrirMiniJeu === "function") {
-        window.ouvrirMiniJeu(item.id);
-      } else if (item.anchor) {
-        const target = document.getElementById(item.anchor);
-        if (target && typeof target.scrollIntoView === "function") target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (typeof window.ouvrirPageOMNI === "function") {
+        const destination = item.type === "game" ? "game-" + item.id : (item.anchor || "");
+        window.ouvrirPageOMNI(item.tab, destination);
+      } else {
+        if (typeof window.switchTab === "function") window.switchTab(item.tab);
+        if (item.type === "game" && typeof window.ouvrirMiniJeu === "function") {
+          window.ouvrirMiniJeu(item.id);
+        } else if (item.anchor) {
+          const target = document.getElementById(item.anchor);
+          if (target && typeof target.scrollIntoView === "function") target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       }
       input.blur();
     }

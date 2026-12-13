@@ -95,6 +95,14 @@
       if (button.id === "btn-" + pageName) button.setAttribute("aria-current", "page");
       else button.removeAttribute("aria-current");
     });
+    var moreToggle = document.querySelector(".bottom-nav .more-toggle");
+    var primaryTabs = ["home", "clicker", "arcade", "community"];
+    if (moreToggle) {
+      var moreIsCurrent = primaryTabs.indexOf(pageName) === -1;
+      moreToggle.classList.toggle("active", moreIsCurrent);
+      if (moreIsCurrent) moreToggle.setAttribute("aria-current", "page");
+      else moreToggle.removeAttribute("aria-current");
+    }
   }
 
   var main = document.querySelector("main.content");

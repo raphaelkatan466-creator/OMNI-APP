@@ -1,0 +1,78 @@
+/* OMNI-APP — navigation regroupée et responsive */
+.bottom-nav .more-menu {
+  width: min(390px, calc(100vw - 24px));
+  max-height: min(72vh, 620px);
+  padding: 10px;
+  border-radius: 18px;
+}
+.bottom-nav .more-nav[open] .more-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 9px;
+}
+.bottom-nav .omni-more-nav-group {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #f8fafc;
+}
+.bottom-nav .omni-more-nav-group-title {
+  margin: 2px 6px 6px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.bottom-nav .omni-more-nav-group .more-menu-item {
+  min-height: 40px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: normal;
+}
+.bottom-nav .omni-more-nav-group .more-menu-item:focus-visible,
+.bottom-nav .more-toggle:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+.omni-booster-codex-link {
+  align-content: start;
+  min-height: 170px;
+}
+.omni-booster-codex-link strong {
+  color: #f8fafc;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.omni-booster-codex-link p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.omni-booster-codex-link .music-btn {
+  justify-self: start;
+  margin-top: 5px;
+}
+@media (max-width: 560px) {
+  .bottom-nav .more-menu {
+    width: min(340px, calc(100vw - 20px));
+    max-height: min(72vh, 620px);
+    right: -2px;
+  }
+  .bottom-nav .more-nav[open] .more-menu {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .bottom-nav .omni-more-nav-group {
+    padding: 7px;
+  }
+}

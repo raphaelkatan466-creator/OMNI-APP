@@ -1,0 +1,166 @@
+<section id="page-profile" class="page omni-subpage omni-profile-page">
+  <div class="omni-subpage-banner">
+    <div class="omni-subpage-banner-copy">
+      <span class="omni-eyebrow">OMNI ID • MY SPACE</span>
+      <h2>MON <span>PROFIL</span></h2>
+      <p>Rassemble ici ton identité de jeu, ton compte cloud, ta galerie personnelle et les outils de sauvegarde.</p>
+      <span class="omni-banner-tag">IDENTITÉ • COMPTE • GALERIE • SAUVEGARDE</span>
+    </div>
+    <div class="omni-subpage-banner-art" aria-hidden="true">
+      <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">👤</span><span class="omni-subpage-spark">✦</span>
+    </div>
+  </div>
+  <div class="omni-profile-page-layout">
+    <div class="omni-profile-page-primary">
+      <section class="omni-profile-organized-section" aria-labelledby="omni-local-profile-heading">
+        <div class="omni-profile-organized-heading">
+          <h3 id="omni-local-profile-heading">Identité de jeu sur cet appareil</h3>
+          <p>Ton pseudonyme et ton avatar utilisés sur cet appareil.</p>
+        </div>
+        <div class="card omni-profile-panel">
+          <div class="omni-profile-avatar-column">
+            <button type="button" id="profile-avatar" class="omni-profile-avatar" onclick="changerAvatar()" aria-label="Changer parmi les avatars OMNI débloqués" title="Clique pour faire défiler tes avatars débloqués">🤖</button>
+            <span class="omni-profile-avatar-hint">TON AVATAR</span>
+          </div>
+          <div class="omni-profile-details">
+            <input type="text" id="username-input" value="Joueur Cyber" maxlength="24" autocomplete="nickname" onchange="sauvegarderProfil()">
+            <p id="profile-title-display" style="margin:8px 0 0 0; color:var(--neon-gold); font-weight:bold;">👑 Titre : Débutant Cyber | ⭐ Points OMNI : <span id="omni-points-display">100</span> pts</p>
+            <div class="omni-profile-photo-actions">
+              <button type="button" id="profile-gallery-add-btn" class="music-btn" onclick="choisirPhotoProfil()">📷 Ajouter des photos</button>
+              <button type="button" id="profile-photo-remove-btn" class="music-btn" onclick="retirerPhotoProfil()" hidden>↩ Revenir à l’avatar</button>
+              <button type="button" class="music-btn" onclick="switchTab('shop'); changerCategorieBoutique('gallery')">🔓 Agrandir la galerie</button>
+              <input type="file" id="profile-image-input" accept="image/png,image/jpeg,image/webp,image/gif" multiple onchange="importerPhotoProfil(event)" hidden>
+            </div>
+            <p id="profile-photo-status" class="omni-profile-photo-status" role="status" aria-live="polite">Les emplacements de la galerie se débloquent dans la boutique avec tes ⭐ Points OMNI.</p>
+          </div>
+        </div>
+      </section>
+      <section class="card omni-account-panel" aria-labelledby="omni-account-title">
+          <div class="omni-account-heading">
+            <div class="omni-account-orb" aria-hidden="true">◈</div>
+            <div>
+              <span class="omni-eyebrow">OMNI ID • CLOUD PROFILE</span>
+              <h3 id="omni-account-title">☁️ Mon compte OMNI</h3>
+              <p>Retrouve ta progression sur tes appareils. Ton adresse e-mail reste privée : seul ton pseudonyme peut apparaître dans les espaces publics.</p>
+            </div>
+            <span id="omni-account-connection" class="omni-account-connection"><i aria-hidden="true"></i> CONNEXION…</span>
+          </div>
+
+          <div id="omni-account-logged-out" class="omni-auth-zone">
+            <div class="omni-auth-mode" role="group" aria-label="Type de connexion">
+              <button id="omni-auth-mode-signup" type="button" class="is-active" aria-pressed="true">Créer un compte</button>
+              <button id="omni-auth-mode-login" type="button" aria-pressed="false">Se connecter</button>
+            </div>
+            <form id="omni-auth-form" class="omni-auth-form">
+              <label for="omni-auth-email">Adresse e-mail</label>
+              <input id="omni-auth-email" type="email" autocomplete="email" maxlength="254" required placeholder="ton-adresse@exemple.fr">
+              <label for="omni-auth-password">Mot de passe</label>
+              <input id="omni-auth-password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required placeholder="10 caractères minimum">
+              <div id="omni-auth-nickname-wrap">
+                <label for="omni-auth-nickname">Pseudonyme OMNI public</label>
+                <input id="omni-auth-nickname" type="text" minlength="2" maxlength="20" autocomplete="nickname" placeholder="Ton pseudo (2 à 20 caractères)">
+              </div>
+              <button id="omni-auth-submit" class="omni-auth-submit" type="submit">✨ Créer mon compte OMNI</button>
+            </form>
+            <div class="omni-auth-provider-divider" aria-hidden="true"><span>OU</span></div>
+            <button id="omni-auth-google-btn" class="omni-auth-google-btn" type="button" disabled aria-describedby="omni-auth-google-note">
+              Google • activation requise
+            </button>
+            <p id="omni-auth-google-note" class="omni-auth-provider-note" role="status">OMNI vérifie automatiquement si Google est activé dans Supabase.</p>
+            <p id="omni-auth-free-limit-note" class="omni-auth-provider-note">ℹ️ Mode gratuit : le serveur e-mail de test Supabase n’envoie qu’aux adresses de l’équipe du projet, avec une limite de 2 e-mails par heure. Google sera l’option publique gratuite une fois activé.</p>
+            <button id="omni-auth-reset-btn" type="button" class="omni-auth-reset">Mot de passe oublié ?</button>
+          </div>
+
+          <div id="omni-account-logged-in" class="omni-account-signed-in" hidden>
+            <div class="omni-account-signed-title">
+              <span class="omni-account-avatar">🤖</span>
+              <div><strong id="omni-account-nickname">Joueur OMNI</strong><small>Compte OMNI connecté</small></div>
+              <button id="omni-account-signout" type="button" class="music-btn">Déconnexion</button>
+            </div>
+            <div class="omni-profile-cloud-settings">
+              <label for="omni-profile-nickname">Pseudonyme public</label>
+              <input id="omni-profile-nickname" type="text" minlength="2" maxlength="20" autocomplete="nickname">
+              <label for="omni-profile-bio">Petite présentation (facultatif)</label>
+              <textarea id="omni-profile-bio" maxlength="120" rows="2" placeholder="120 caractères maximum. Ne mets pas d'informations personnelles."></textarea>
+              <label class="omni-profile-privacy-toggle"><input id="omni-profile-public" type="checkbox" checked> Mon profil peut être trouvé dans la communauté</label>
+              <button id="omni-profile-save" type="button" class="music-btn">Enregistrer mon profil public</button>
+              <section id="omni-profile-preview" class="omni-profile-preview" aria-label="Aperçu du profil" aria-live="polite">
+                <div class="omni-profile-preview-heading">
+                  <strong>APERÇU DE TON PROFIL</strong>
+                  <span class="omni-profile-preview-visibility" id="omni-profile-preview-visibility">Visible dans la communauté</span>
+                </div>
+                <div class="omni-profile-preview-card">
+                  <span id="omni-profile-preview-avatar" class="omni-profile-preview-avatar" aria-hidden="true">🤖</span>
+                  <div class="omni-profile-preview-copy">
+                    <strong id="omni-profile-preview-nickname">Joueur OMNI</strong>
+                    <p id="omni-profile-preview-bio" hidden></p>
+                  </div>
+                </div>
+                <p class="omni-profile-preview-note">L’aperçu se met à jour pendant ta saisie. Enregistre pour appliquer tes changements. Évite les noms complets, établissements scolaires, adresses, réseaux sociaux et coordonnées.</p>
+              </section>
+            </div>
+            <div class="omni-cloud-sync-card">
+              <div><strong>☁️ Synchronisation de progression</strong><p id="omni-cloud-sync-status">Vérification de ta sauvegarde cloud…</p></div>
+              <div id="omni-cloud-sync-choices" class="omni-cloud-sync-actions" hidden>
+                <button id="omni-cloud-upload-btn" type="button" class="music-btn">⬆️ Envoyer cette progression au cloud</button>
+                <button id="omni-cloud-restore-btn" type="button" class="music-btn">⬇️ Restaurer la sauvegarde cloud</button>
+              </div>
+              <button id="omni-cloud-disable-btn" type="button" class="omni-auth-reset" hidden>Mettre en pause la synchronisation automatique</button>
+            </div>
+            <div class="omni-account-notifications">
+              <div class="omni-account-notifications-heading"><strong>🔔 Notifications</strong><button id="omni-notifications-refresh" type="button" class="omni-auth-reset">Actualiser</button></div>
+              <div id="omni-notifications-list"><p class="omni-account-empty">Connecte-toi pour consulter tes notifications.</p></div>
+            </div>
+          </div>
+
+          <div id="omni-password-recovery" class="omni-password-recovery" hidden>
+            <label for="omni-recovery-password">Nouveau mot de passe</label>
+            <input id="omni-recovery-password" type="password" minlength="10" maxlength="128" autocomplete="new-password">
+            <button id="omni-recovery-submit" type="button" class="music-btn">Enregistrer le nouveau mot de passe</button>
+          </div>
+          <p id="omni-account-status" class="omni-account-status" role="status" aria-live="polite">Initialisation sécurisée du compte OMNI…</p>
+          <p class="omni-account-privacy-note">🔒 L'adresse e-mail et le mot de passe ne sont jamais affichés sur ton profil public. Aucun message privé n'est activé. Pour la création du compte et la gestion de l'adresse e-mail, fais-toi accompagner par un parent ou responsable.</p>
+          <p class="omni-account-privacy-note"><a href="./privacy.html" target="_blank" rel="noopener noreferrer">Lire la politique de confidentialité et de sécurité OMNI ↗</a></p>
+        </section>
+    </div>
+    <div class="omni-profile-page-secondary">
+      <section class="omni-profile-gallery" aria-labelledby="profile-gallery-title">
+          <div class="omni-profile-gallery-heading">
+            <div>
+              <span class="omni-eyebrow">TES SOUVENIRS • TON STYLE</span>
+              <h3 id="profile-gallery-title">📸 Galerie de profil</h3>
+              <p>Importe plusieurs images, choisis celle affichée sur ton profil et garde les autres dans ton album.</p>
+            </div>
+            <span id="profile-gallery-count" class="omni-profile-gallery-count">0 photo enregistrée</span>
+          </div>
+          <div id="profile-gallery-grid" class="omni-profile-gallery-grid">
+            <p class="omni-profile-gallery-empty">Ta galerie est vide. Ajoute ta première image !</p>
+          </div>
+          <div class="omni-profile-gallery-footer">
+            <span id="profile-gallery-slots">0 / 6 emplacements débloqués</span>
+            <button type="button" class="music-btn" onclick="switchTab('shop'); changerCategorieBoutique('gallery')">🪙 Débloquer des emplacements</button>
+          </div>
+        </section>
+      <section class="card omni-backup-panel" aria-labelledby="omni-backup-title">
+          <div>
+            <span class="omni-eyebrow">PROTECTION DE TA PROGRESSION</span>
+            <h3 id="omni-backup-title">💾 Sauvegarde et récupération</h3>
+            <p>Exporte tes pizzas, Points OMNI, achats, avatars, thèmes, records, découvertes et photos. Le fichier reste sur ton appareil : conserve-le dans un endroit sûr.</p>
+          </div>
+          <div class="omni-backup-actions">
+            <button type="button" class="music-btn" onclick="exporterSauvegardeOMNI()">⬇️ Télécharger ma sauvegarde</button>
+            <label class="music-btn omni-backup-import-label" for="omni-backup-file">⬆️ Importer une sauvegarde</label>
+            <input id="omni-backup-file" type="file" accept=".json,application/json" onchange="importerSauvegardeOMNI(event)" hidden>
+            <button id="omni-backup-undo-btn" type="button" class="music-btn" onclick="restaurerAvantImportOMNI()" hidden>↩ Annuler le dernier import</button>
+          </div>
+          <p id="omni-backup-status" class="omni-storage-status" role="status" aria-live="polite">La sauvegarde locale reste disponible. Connecte ton compte OMNI pour choisir explicitement la synchronisation multi-appareils.</p>
+          <p class="omni-backup-note">L’import remplace la progression de cet appareil après confirmation. La progression précédente est conservée pour permettre une annulation.</p>
+        </section>
+<div class="card omni-profile-reset-panel" style="text-align:center;">
+          <p id="app-save-status" class="omni-storage-status" role="status" aria-live="polite">✅ Sauvegarde automatique locale activée sur cet appareil.</p>
+          <button class="btn" style="background:#ef4444; color:white; width:auto; max-width:350px;" onclick="reinitialiserTout()">🗑️ Réinitialiser ma partie</button>
+        </div>
+
+    </div>
+  </div>
+</section>

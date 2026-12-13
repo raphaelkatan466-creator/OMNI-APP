@@ -1,0 +1,50 @@
+<section id="page-codex" class="page omni-subpage omni-theme-codex">
+ <div class="omni-subpage-banner">
+  <div class="omni-subpage-banner-copy">
+   <span class="omni-eyebrow">OMNI ARCHIVE SYSTEM</span>
+   <h2>CODEX <span>OMNI</span></h2>
+   <p>Retrouve les secrets découverts, les objets gagnés, les collections et les défis accomplis.</p>
+   <span class="omni-banner-tag">TON HISTOIRE • TES TROPHÉES • TES SECRETS</span>
+  </div>
+  <div class="omni-subpage-banner-art" aria-hidden="true">
+   <span class="omni-subpage-orbit"></span>
+   <span class="omni-subpage-icon omni-logo-mark omni-logo-codex">
+    <svg viewBox="0 0 120 120"><path d="M20 31q22-10 40 4v62q-18-14-40-4z" fill="url(#codexBookLeft)" stroke="#e9fbff" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 31q-22-10-40 4v62q18-14 40-4z" fill="url(#codexBookRight)" stroke="#e9fbff" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 35v62" stroke="#f4ffff" stroke-width="3"/><path d="m60 12 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#fff1a8" stroke="#fff" stroke-width="1.5"/><defs><linearGradient id="codexBookLeft" x1="20" y1="20" x2="60" y2="99"><stop stop-color="#35e4ff"/><stop offset="1" stop-color="#2551a5"/></linearGradient><linearGradient id="codexBookRight" x1="60" y1="20" x2="100" y2="99"><stop stop-color="#b47bff"/><stop offset="1" stop-color="#5a36bb"/></linearGradient></defs></svg>
+   </span>
+   <span class="omni-subpage-spark">✧</span>
+  </div>
+ </div>
+
+ <div class="omni-codex-overview card">
+  <div class="omni-codex-overview-main">
+   <span class="omni-eyebrow">PROGRESSION GLOBALE</span>
+   <strong><span id="codex-unlocked-count">0</span><small> / <span id="codex-total-count">18</span> TROUVÉS</small></strong>
+   <div class="omni-codex-progress"><span id="codex-progress-fill"></span></div>
+   <p id="codex-progress-label">Ton aventure commence ici.</p>
+  </div>
+  <div class="omni-codex-orb" aria-hidden="true"><span>◈</span></div>
+ </div>
+
+ <div class="omni-codex-stats">
+  <article><span>🕵️</span><strong id="codex-secret-count">0</strong><small>SECRETS</small></article>
+  <article><span>🎴</span><strong id="codex-collection-count">0</strong><small>COLLECTIONS</small></article>
+  <article><span>🏆</span><strong id="codex-challenge-count">0</strong><small>DÉFIS</small></article>
+  <article><span>🎁</span><strong id="codex-reward-count">0</strong><small>RÉCOMPENSES</small></article>
+ </div>
+
+ <div class="omni-codex-tools">
+  <div class="omni-codex-filter-row" role="group" aria-label="Filtrer le Codex">
+   <button type="button" class="active" data-codex-filter="all" aria-pressed="true" onclick="filtrerCodex('all')">Tout</button>
+   <button type="button" data-codex-filter="secrets" aria-pressed="false" onclick="filtrerCodex('secrets')">Secrets</button>
+   <button type="button" data-codex-filter="collection" aria-pressed="false" onclick="filtrerCodex('collection')">Collections</button>
+   <button type="button" data-codex-filter="store" aria-pressed="false" onclick="filtrerCodex('store')">Objets</button>
+   <button type="button" data-codex-filter="challenges" aria-pressed="false" onclick="filtrerCodex('challenges')">Défis</button>
+  </div>
+  <label class="omni-codex-search"><span aria-hidden="true">⌕</span><input id="codex-search" type="search" placeholder="Rechercher une découverte..." oninput="rechercherCodex(this.value)"></label>
+ </div>
+ <div id="codex-grid" class="omni-codex-grid" aria-live="polite"></div>
+
+ <div class="omni-codex-private-note">
+  <span>🔒</span><div><strong>Ton carnet personnel reste privé</strong><p><span id="codex-private-note-count">0</span> note(s) sont conservées dans ton espace Secrets. Leur contenu n'est jamais affiché dans cette collection.</p></div><button type="button" onclick="switchTab('secrets')">OUVRIR MES NOTES ↗</button>
+ </div>
+</section>

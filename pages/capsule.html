@@ -1,0 +1,29 @@
+<section id="page-capsule" class="page omni-subpage omni-theme-capsule">
+        <div class="omni-subpage-banner">
+  <div class="omni-subpage-banner-copy">
+   <span class="omni-eyebrow">OMNI TIME CAPSULE</span>
+   <h2>CAPSULE <span>TEMPORELLE</span></h2>
+   <p>Écris un message pour ton futur toi et choisis quand tu souhaites le retrouver.</p>
+   <span class="omni-banner-tag">UN MESSAGE POUR PLUS TARD</span>
+  </div>
+  <div class="omni-subpage-banner-art" aria-hidden="true">
+   <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">⏳</span><span class="omni-subpage-spark">✦</span>
+  </div>
+ </div>
+        <div class="card">
+          <p style="color:#94a3b8; font-size:15px;">Crée une capsule qui se déverrouille après le délai choisi. Les textes restent dans le stockage de ce navigateur et ne sont pas chiffrés : évite les informations très personnelles.</p>
+          <textarea id="capsule-text" class="xl-textarea" maxlength="500" placeholder="✍️ Écris ton message pour le futur ici..."></textarea>
+          <p id="capsule-status" class="omni-local-notice" aria-live="polite">Maximum 500 caractères. Les capsules restent sur cet appareil.</p>
+          <div style="margin: 20px 0; display:flex; gap:15px; align-items:center; flex-wrap:wrap;">
+            <label style="font-weight:bold; color:var(--neon-gold); font-size:16px;">⏱️ Déverrouillage dans : </label>
+            <select id="capsule-delay" style="background:#090d16; color:white; border:2px solid var(--neon-purple); padding:12px; border-radius:10px; font-size:15px;">
+              <option value="1">⚡ 1 Minute</option>
+              <option value="5">🔥 5 Minutes</option>
+              <option value="60">🌌 1 Heure</option>
+            </select>
+          </div>
+          <button class="btn" style="background:var(--neon-purple); color:white; font-size:18px; padding:15px;" onclick="creerCapsule()">🔒 Verrouiller la Capsule</button>
+        </div>
+        <h3 style="color:var(--neon-purple);">📦 Tes Capsules Archives</h3>
+        <div id="capsules-list"></div>
+      </section>

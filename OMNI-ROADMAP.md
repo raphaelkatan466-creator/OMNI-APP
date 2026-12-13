@@ -137,7 +137,7 @@ Après développement :
 
 ### Nouveaux mini-jeux envisagés
 
-- [ ] Jeu de mémoire avancé.
+- [x] Memory Galaxy : jeu de mémoire avancé avec plateaux 4×4 et 6×6, animations, statistiques locales et tutoriel.
 - [x] Puzzle Logique de type grille lumineuse : tailles 3×3 et 5×5, annulation du dernier coup, records locaux et génération réversible ; aucun Point OMNI.
 - [ ] Quiz thématiques.
 - [x] Jeu de calcul mental à dix questions, avec additions, soustractions et multiplications, réponses multiples, niveaux progressifs et records locaux.
@@ -717,5 +717,46 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Réussir la validation GitHub Actions de cette branche (syntaxe JS et tests anti-régression).
 - [x] Remplacer le modèle générique de SECURITY.md par une procédure de signalement adaptée au dépôt et rappeler de garder les secrets hors du code.
 - [x] Revue CodeQL de la branche (analyses Actions et JavaScript/TypeScript réussies).
-- [x] Fusionner cette tranche de travail dans `main` après validation automatique.
+- [ ] Fusionner cette tranche de travail dans `main` après validation automatique et revue manuelle.
 - [ ] Parcours manuel du nouveau jeu et de ses animations sur ordinateur et téléphone.
+
+
+## Journal d’avancement — Memory Galaxy
+
+- [x] Ajouter un jeu de mémoire avancé distinct de Memory Matrix.
+- [x] Proposer deux plateaux, 4×4 (8 paires) et 6×6 (18 paires).
+- [x] Ajouter retours accessibles, commandes tactiles/clavier via boutons natifs et fermeture temporisée des paires non identiques.
+- [x] Conserver les parties, victoires et meilleurs nombres de coups localement par taille de plateau.
+- [x] Relier le jeu au menu, aux favoris/récents, aux défis, à la recherche, aux trophées, aux guides et au tableau des statistiques.
+- [x] Respecter la réduction du mouvement et ne donner aucun Point OMNI.
+- [x] Ajouter des tests automatisés du paquet, des paires, du mélange, des statistiques et de l’intégration.
+- [ ] Vérifier manuellement une partie complète sur ordinateur et téléphone.
+
+
+## Journal d’avancement — réorganisation générale des pages OMNI
+
+- [x] Séparer l’accueil, le profil et la progression en trois pages autonomes.
+- [x] Regrouper identité locale, compte cloud, galerie et sauvegarde dans Mon profil.
+- [x] Regrouper missions quotidiennes, défis périodiques, trophées, niveau et records dans Progression.
+- [x] Déplacer les statistiques Arcade hors du menu des jeux.
+- [x] Déplacer l’atelier graffiti privé de la Communauté vers Créatif & Chill.
+- [x] Regrouper la navigation « Plus » par familles fonctionnelles et conserver la Communauté derrière son accès protégé.
+- [x] Relier les nouvelles pages à la recherche, à l’historique de navigation, aux défis d’exploration et à la carte Univers.
+- [x] Clarifier les libellés afin de distinguer défis communautaires, progression personnelle, améliorations du Clicker et boutique cosmétique.
+- [x] Ajouter des tests d’intégration qui vérifient les 19 pages, l’absence de contenu complet dupliqué, les cibles de navigation et les modules déplacés.
+- [ ] Parcours manuel de chaque page sur téléphone, tablette et ordinateur.
+
+
+## Journal d’avancement — pages indépendantes et rangement sans perte
+
+- [x] Créer 19 sources de pages distinctes dans `pages/`, avec un cadre commun réutilisable dans `templates/site-shell.html`.
+- [x] Générer les 19 documents HTML indépendants dans `dist/` pour GitHub Pages ; la page d’accueil source ne contient que l’Accueil.
+- [x] Conserver la barre principale demandée : Accueil, Jouer, Arcade, Communauté et Plus.
+- [x] Regrouper les autres rubriques dans Plus : Mon espace ; Collections & boutique ; Créer & souffler ; Carnets & souvenirs ; Explorer & informations.
+- [x] Centraliser l’inventaire des cartes dans le Codex : la page Cartes rares garde les boosters et un raccourci vers le filtre Collections, sans seconde galerie.
+- [x] Préserver les données `cardsCollection`, les identifiants de sauvegarde et les fonctions d’achat ; seul l’affichage du doublon est retiré.
+- [x] Garder la recherche globale disponible sur chaque page et permettre les liens directs vers les jeux et le filtre Collections du Codex.
+- [x] Ajouter des tests de build qui vérifient qu’un seul identifiant `page-...` se trouve dans chaque page publiée.
+- [ ] Parcours manuel de toutes les pages sur téléphone, tablette et ordinateur ; vérifier navigation, jeux, sauvegardes et retour navigateur.
+
+Précision sur le menu principal : la destination Jouer correspond à la page Pizza Clicker. Communauté est accessible depuis la barre principale mais son espace social reste protégé tant que les règles et la modération ne sont pas validées.

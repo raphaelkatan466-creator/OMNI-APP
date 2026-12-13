@@ -121,7 +121,7 @@
       ".omni-universe-zone", ".omni-codex-card", ".omni-achievement-card",
       ".omni-arcade-stat-card", ".omni-arcade-stat-summary-card",
       ".omni-periodic-goal", ".omni-periodic-history-card", ".omni-notification-card",
-      ".omni-profile-level-panel", ".omni-profile-level-home", ".omni-profile-level-points",
+      ".omni-profile-level-panel", "#omni-profile-level-progression",
       ".omni-arcade-guide", ".omni-wheel-machine-card", ".omni-wheel-rewards-card",
       ".omni-wheel-premium-card", ".omni-subpage-banner", ".omni-points-balance-card",
       ".omni-codex-stats article", ".omni-social-card", ".omni-community-topic-card",
@@ -129,7 +129,7 @@
       ".omni-presence-panel", ".omni-community-access-card", ".omni-local-notice",
       ".omni-account-empty", ".omni-game-stats", ".omni-game-status",
       ".omni-periodic-section", ".omni-booster-side-card", ".omni-simon-score-card",
-      ".omni-maze-stat", ".omni-math-stat", ".omni-logic-stat"
+      ".omni-maze-stat", ".omni-math-stat", ".omni-logic-stat", ".omni-memory-galaxy-stat", ".omni-memory-galaxy-board-frame"
     ].join(",");
     const items = [];
     if (root.matches && root.matches(selector)) items.push(root);
@@ -261,20 +261,20 @@
     });
     document.addEventListener("omni:achievement-unlocked", event => {
       const toast = document.getElementById("omni-achievement-toast");
-      const panel = document.getElementById("omni-achievements-panel") || document.getElementById("page-home");
+      const panel = document.querySelector(".omni-achievements-panel") || document.getElementById("page-progression");
       play("unlock", toast || panel);
     });
     document.addEventListener("omni:mission-badge-unlocked", () => {
-      const target = document.getElementById("omni-profile-level-panel") ||
-        document.getElementById("omni-periodic-missions") || document.getElementById("page-home");
+      const target = document.getElementById("omni-profile-level-progression") ||
+        document.getElementById("omni-periodic-missions") || document.getElementById("page-progression");
       play("levelup", target);
       if (!isReduced()) emitParticles(target, "unlock");
     });
     document.addEventListener("omni:profile-level-up", event => {
       const detail = event && event.detail || {};
-      const target = typeof detail.targetId === "string" ? document.getElementById(detail.targetId.slice(0, 80)) : document.getElementById("omni-profile-level-panel");
-      play("levelup", target || document.getElementById("page-home"));
-      if (!isReduced()) emitParticles(target || document.getElementById("page-home"), "unlock");
+      const target = typeof detail.targetId === "string" ? document.getElementById(detail.targetId.slice(0, 80)) : document.getElementById("omni-profile-level-progression");
+      play("levelup", target || document.getElementById("page-progression"));
+      if (!isReduced()) emitParticles(target || document.getElementById("page-progression"), "unlock");
     });
     document.addEventListener("omni:game-complete", event => {
       const detail = event && event.detail || {};

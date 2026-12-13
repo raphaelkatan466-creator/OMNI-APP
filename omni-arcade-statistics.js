@@ -4,6 +4,7 @@
     simon:{key:"omni_simon_best_score",title:"Simon Says",icon:"🧠",label:"Meilleure séquence",format:v=>v+" séquences"},
     snake:{key:"omni_snake_best",title:"Snake Cyber",icon:"🐍",label:"Meilleur score",format:v=>v+" bonus"},
     memory:{key:"omni_memory_best_moves",title:"Memory Matrix",icon:"🧩",label:"Meilleure partie",format:v=>v+" coups",lower:true},
+    "memory-pro":{key:"omni_memory_galaxy_stats_v1",title:"Memory Galaxy",icon:"🌌",label:"Meilleurs parcours",shape:"memoryGalaxy",lower:true},
     reflex:{key:"omni_reflex_best",title:"Réflexe Néon",icon:"⚡",label:"Meilleur temps",format:v=>v+" ms",lower:true},
     pong:{title:"Pong Neon",icon:"🏓",label:"Record personnel"},
     "2048":{key:"omni_2048_best",title:"2048 Cyber",icon:"🔢",label:"Meilleur score",format:v=>v.toLocaleString("fr-FR")+" points"},
@@ -16,7 +17,7 @@
     logic:{key:"omni_logic_grid_stats_v1",title:"Puzzle Logique",icon:"💠",label:"Meilleurs parcours",shape:"logic",lower:true},
     slide:{key:"omni_slide_puzzle_stats_v1",title:"Puzzle Glissant",icon:"🔢",label:"Meilleur parcours",shape:"slide",lower:true}
   });
-  const GAME_IDS=Object.freeze(["simon","snake","memory","reflex","pong","2048","morpion","space","quiz","word","maze","math","logic","slide"]);
+  const GAME_IDS=Object.freeze(["simon","snake","memory","reflex","pong","2048","morpion","space","quiz","word","maze","math","logic","slide","memory-pro"]);
   function count(value){
     const n=Number(value);
     return Number.isSafeInteger(n)&&n>=0?n:0;
@@ -61,6 +62,15 @@
     });
     return {played,wins,bestMoves};
   }
+  function normalizeMemoryGalaxyStats(raw){
+    const s=object(raw)||{},played={},wins={},bestMoves={};
+    [4,6].forEach(size=>{
+      played[size]=count(s.played&&s.played[size]);
+      wins[size]=Math.min(played[size],count(s.wins&&s.wins[size]));
+      bestMoves[size]=record(s.bestMoves&&s.bestMoves[size]);
+    });
+    return {played,wins,bestMoves};
+  }
   function buildReport(readValue){
     const read=typeof readValue==="function"?readValue:()=>null;
     function readRecord(key){if(!key)return null;try{return record(read(key));}catch{return null;}}
@@ -70,6 +80,7 @@
     const math=normalizeMathStats(readJson(SOURCES.math.key));
     const logic=normalizeLogicStats(readJson(SOURCES.logic.key));
     const slide=normalizeSlideStats(readJson(SOURCES.slide.key));
+    const memoryGalaxy=normalizeMemoryGalaxyStats(readJson(SOURCES["memory-pro"].key));
     const games=GAME_IDS.map(id=>{
       const source=SOURCES[id];
       let best=readRecord(source.key),played=null,wins=null,recordText="Aucun record enregistré";
@@ -85,6 +96,9 @@
       }else if(id==="slide"){
         const candidates=[slide.bestMoves[3],slide.bestMoves[4]].filter(v=>v!==null);
         best=candidates.length?Math.min(...candidates):null;
+      }else if(id==="memory-pro"){
+        const candidates=[memoryGalaxy.bestMoves[4],memoryGalaxy.bestMoves[6]].filter(v=>v!==null);
+        best=candidates.length?Math.min(...candidates):null;
       }
       if(id==="logic"){
         const parts=[3,5].filter(n=>logic.bestMoves[n]!==null).map(n=>n+"×"+n+" : "+logic.bestMoves[n]+" coups");
@@ -96,6 +110,11 @@
         recordText=parts.length?parts.join(" • "):"Aucun record enregistré";
         played=slide.played[3]+slide.played[4];
         wins=slide.wins[3]+slide.wins[4];
+      }else if(id==="memory-pro"){
+        const parts=[4,6].filter(n=>memoryGalaxy.bestMoves[n]!==null).map(n=>n+"×"+n+" : "+memoryGalaxy.bestMoves[n]+" coups");
+        recordText=parts.length?parts.join(" • "):"Aucun record enregistré";
+        played=memoryGalaxy.played[4]+memoryGalaxy.played[6];
+        wins=memoryGalaxy.wins[4]+memoryGalaxy.wins[6];
       }else if(best!==null&&source.format){recordText=source.format(best);}
       const hasData=best!==null||(played!==null&&played>0);
       return {
@@ -118,9 +137,9 @@
   function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n;}
   function animate(node,effect){const api=window.OMNI_MOTION_API;if(api&&typeof api.play==="function")api.play(effect,node);}
   function init(){
-    const menu=document.getElementById("omni-arcade-menu");
-    const heading=menu&&menu.querySelector(".omni-arcade-menu-heading");
-    if(!menu||!heading||menu.querySelector(".omni-arcade-statistics"))return;
+    const progression=document.getElementById("page-progression");
+    const anchor=progression&&progression.querySelector("#omni-progression-statistics-anchor");
+    if(!progression||!anchor||progression.querySelector(".omni-arcade-statistics"))return;
     const root=el("section","omni-arcade-statistics");
     root.setAttribute("aria-labelledby","omni-arcade-statistics-title");
     const top=el("div","omni-arcade-statistics-top");
@@ -133,7 +152,7 @@
     const grid=el("div","omni-arcade-statistics-grid");grid.setAttribute("aria-live","polite");
     const note=el("p","omni-arcade-statistics-note","");
     root.append(top,summary,grid,note);
-    heading.insertAdjacentElement("afterend",root);
+    anchor.insertAdjacentElement("afterend",root);
     function render(){
       const report=buildReport(safeRead);
       summary.replaceChildren();grid.replaceChildren();
@@ -176,7 +195,7 @@
     refresh.addEventListener("click",render);
     const originalSwitch=window.switchTab;
     if(typeof originalSwitch==="function"&&!originalSwitch.__omniArcadeStatisticsWrapped){
-      const wrapped=function(tab){const result=originalSwitch.apply(this,arguments);if(tab==="arcade")render();return result;};
+      const wrapped=function(tab){const result=originalSwitch.apply(this,arguments);if(tab==="progression")render();return result;};
       wrapped.__omniArcadeStatisticsWrapped=true;window.switchTab=wrapped;
     }
     window.addEventListener("storage",event=>{if(event.key&&event.key.startsWith("omni_")&&/best|stats|score/.test(event.key))render();});
@@ -184,7 +203,7 @@
   }
   window.OMNI_ARCADE_STATISTICS_API=Object.freeze({
     version:1,gameIds:GAME_IDS,normalizeWordStats,normalizeMazeStats,
-    normalizeMathStats,normalizeLogicStats,normalizeSlideStats,buildReport
+    normalizeMathStats,normalizeLogicStats,normalizeSlideStats,normalizeMemoryGalaxyStats,buildReport
   });
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();

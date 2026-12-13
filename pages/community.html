@@ -1,0 +1,118 @@
+<section id="page-community" class="page omni-subpage omni-theme-community">
+  <div class="omni-subpage-banner">
+    <div class="omni-subpage-banner-copy">
+      <span class="omni-eyebrow">OMNI SOCIAL HUB</span>
+      <h2>LA COMMUNAUTÉ <span>OMNI</span></h2>
+      <p>Des échanges publics et partagés pour parler des jeux, proposer des idées et montrer tes créations.</p>
+      <span class="omni-banner-tag">VRAIES DISCUSSIONS • PAS DE FAUX CHAT</span>
+    </div>
+    <div class="omni-subpage-banner-art" aria-hidden="true">
+      <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">🌐</span><span class="omni-subpage-spark">✦</span>
+    </div>
+  </div>
+
+
+
+  <section id="omni-community-login-needed" class="card omni-community-access-card">
+    <span class="omni-eyebrow">OMNI ACCOUNT REQUIRED</span>
+    <h3>🔐 Connecte-toi pour rejoindre OMNI</h3>
+    <p>Les salons et les discussions sont intégrés au site. Connecte-toi avec ton compte OMNI pour lire et publier lorsque la modération est prête.</p>
+    <button type="button" class="omni-community-open-link" onclick="switchTab('profile')"><span>◈ OUVRIR MON COMPTE OMNI</span><span aria-hidden="true">↗</span></button>
+  </section>
+
+  <section id="omni-community-admin-gate" class="card omni-community-access-card omni-community-admin-gate" hidden>
+    <span class="omni-eyebrow">COMMUNITY SAFETY GATE</span>
+    <h3>🛡️ La communauté se prépare</h3>
+    <p>Les salons sont créés dans la base OMNI, mais la publication reste verrouillée tant qu'un compte administrateur OMNI n'a pas été désigné. Cette étape garantit qu'une modération est prête avant l'ouverture.</p>
+    <p class="omni-community-gate-status">Aucun message public ne sera accepté avant cette configuration.</p>
+  </section>
+
+  <section id="omni-community-app" class="omni-community-app" hidden>
+    <div class="omni-community-toolbar">
+      <label for="omni-community-channel">SALON OMNI</label>
+      <select id="omni-community-channel"><option value="">Chargement des salons…</option></select>
+      <button id="omni-community-refresh" type="button" class="music-btn">↻ Actualiser</button>
+    </div>
+    <div class="omni-community-feed-card">
+      <div class="omni-community-feed-heading">
+        <div><span class="omni-eyebrow">LIVE COMMUNITY FEED</span><h3 id="omni-community-channel-title">Place centrale</h3><p id="omni-community-channel-description">Échanges publics, pseudonymes uniquement.</p></div>
+        <span class="omni-community-live-indicator"><i></i> EN DIRECT</span>
+      </div>
+      <div id="omni-community-messages" class="omni-community-messages" aria-live="polite"><p class="omni-account-empty">Chargement des messages…</p></div>
+      <div id="omni-community-reply-context" class="omni-community-reply-context" hidden><span id="omni-community-reply-label">Réponse en cours</span><button id="omni-community-reply-cancel" type="button" aria-label="Annuler la réponse">×</button></div>
+      <form id="omni-community-message-form" class="omni-community-message-form">
+        <label for="omni-community-message-input">Ton message public (500 caractères maximum)</label>
+        <textarea id="omni-community-message-input" maxlength="500" rows="3" required placeholder="Écris quelque chose de sympa… Pas de lien, d'e-mail ni d'information personnelle."></textarea>
+        <div class="omni-community-compose-footer"><span id="omni-community-char-count">0 / 500</span><button type="submit" class="omni-auth-submit">Envoyer le message ↗</button></div>
+      </form>
+      <p class="omni-community-no-dm">Les messages sont publics. Il n'y a pas de messagerie privée, de partage de photos ni de partage de localisation.</p>
+      <p id="omni-community-runtime-status" class="omni-community-runtime-status" role="status" aria-live="polite">Connexion au flux de la communauté…</p>
+    </div>
+
+    <div class="omni-social-grid">
+      <section class="card omni-social-card">
+        <span class="omni-eyebrow">OMNI FRIENDS</span><h3>👥 Amis</h3>
+        <form id="omni-friend-search-form"><label for="omni-friend-search">Trouver un pseudonyme public</label><div class="omni-social-inline"><input id="omni-friend-search" type="search" minlength="2" maxlength="20" placeholder="Pseudonyme…" required><button type="submit" class="music-btn">Chercher</button></div></form>
+        <div id="omni-friend-search-results" class="omni-social-results"></div>
+        <div id="omni-friend-list" class="omni-social-results"><p class="omni-account-empty">Chargement des amis…</p></div>
+      </section>
+      <section class="card omni-social-card">
+        <span class="omni-eyebrow">WEEKLY QUESTS</span><h3>🏆 Défis communautaires</h3>
+        <div id="omni-weekly-challenges" class="omni-social-results"><p class="omni-account-empty">Chargement des défis…</p></div>
+      </section>
+      <section class="card omni-social-card">
+        <span class="omni-eyebrow">FRIEND CHALLENGES</span><h3>⚡ Défis entre amis</h3>
+        <form id="omni-friend-challenge-form">
+          <label for="omni-challenge-friend">Ami</label><select id="omni-challenge-friend" required><option value="">Ajoute d'abord un ami</option></select>
+          <label for="omni-challenge-game">Jeu</label><select id="omni-challenge-game"><option value="snake">Snake</option><option value="simon">Simon</option><option value="memory">Memory</option><option value="pong">Pong</option><option value="2048">2048</option><option value="space">Space Dodger</option><option value="quiz">Quiz</option><option value="pizza">Pizza Clicker</option></select>
+          <label for="omni-challenge-target">Objectif</label><input id="omni-challenge-target" type="number" min="1" max="1000000000" value="100" required>
+          <button type="submit" class="music-btn">Lancer un défi</button>
+        </form>
+        <div id="omni-friend-challenges" class="omni-social-results"></div>
+      </section>
+      <section class="card omni-social-card">
+        <span class="omni-eyebrow">SAFETY CONTROLS</span><h3>🛡️ Comptes bloqués</h3>
+        <button id="omni-blocks-refresh" type="button" class="music-btn">Afficher mes blocages</button>
+        <div id="omni-blocked-list" class="omni-social-results"><p class="omni-account-empty">Tes blocages restent privés.</p></div>
+      </section>
+      <section class="card omni-social-card">
+        <span class="omni-eyebrow">OMNI EVENTS</span><h3>🎉 Événements</h3>
+        <div id="omni-events-list" class="omni-social-results"><p class="omni-account-empty">Aucun événement annoncé pour le moment.</p></div>
+      </section>
+    </div>
+    <section id="omni-moderation-panel" class="card omni-moderation-panel" hidden>
+      <span class="omni-eyebrow">OMNI STAFF TOOLS</span><h3>🛡️ Console de modération</h3>
+      <p>Zone réservée aux comptes explicitement désignés. Les actions sont vérifiées par les règles de sécurité de la base OMNI.</p>
+      <div id="omni-moderation-reports" class="omni-social-results"></div>
+    </section>
+  </section>
+
+  <div class="omni-community-topics">
+    <article class="omni-community-topic-card">
+      <span>👋</span><h3>Présentations</h3>
+      <p>Dis ce que tu aimes dans OMNI sans révéler d'informations personnelles.</p>
+    </article>
+    <article class="omni-community-topic-card">
+      <span>💡</span><h3>Idées & améliorations</h3>
+      <p>Propose des fonctionnalités, signale un bug ou vote avec les réactions.</p>
+    </article>
+    <article class="omni-community-topic-card">
+      <span>🎮</span><h3>Jeux & astuces</h3>
+      <p>Parle de tes mini-jeux préférés et partage des conseils adaptés à tous.</p>
+    </article>
+    <article class="omni-community-topic-card">
+      <span>🎨</span><h3>Créations</h3>
+      <p>Présente tes créations sans publier de photo privée ni de coordonnées.</p>
+    </article>
+  </div>
+
+  <article class="card omni-community-safety-card">
+    <h3>🛡️ Les règles pour garder OMNI agréable</h3>
+    <p>Respecte les autres. Ne publie jamais ton nom complet, ton adresse, ton établissement, ton numéro, ta localisation précise, tes mots de passe ou des photos personnelles.</p>
+    <p>Ne partage pas de coordonnées privées et ne suis pas quelqu'un qui te demande de quitter l'espace public pour discuter en secret. En cas de message inquiétant, ne réponds pas, signale-le et demande l'aide d'un adulte de confiance.</p>
+    <a href="https://github.com/raphaelkatan466-creator/OMNI-APP/blob/main/COMMUNITY_RULES.md" target="_blank" rel="noopener noreferrer">Lire les règles complètes de la communauté ↗</a>
+    <p><a href="./privacy.html" target="_blank" rel="noopener noreferrer">Consulter la politique de confidentialité ↗</a></p>
+  </article>
+
+  
+</section>

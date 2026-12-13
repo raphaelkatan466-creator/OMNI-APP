@@ -1,0 +1,48 @@
+<section id="page-sandbox" class="page omni-subpage omni-theme-sandbox">
+        <div class="omni-subpage-banner">
+  <div class="omni-subpage-banner-copy">
+   <span class="omni-eyebrow">OMNI CREATIVE STUDIO</span>
+   <h2>ZONE <span>CRÉATIVE</span></h2>
+   <p>Détends-toi, expérimente et laisse libre cours à ton imagination avec les outils créatifs.</p>
+   <span class="omni-banner-tag">CRÉE À TA FAÇON</span>
+  </div>
+  <div class="omni-subpage-banner-art" aria-hidden="true">
+   <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">🎨</span><span class="omni-subpage-spark">✦</span>
+  </div>
+ </div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="margin:0; color:var(--neon-blue);">💥 Papier Bulle (Glisse ton doigt/souris)</h3>
+            <button class="music-btn" onclick="initPapierBulle()">🔄 Régénérer</button>
+          </div>
+          <div id="bubble-wrap-container" style="display:grid; grid-template-columns: repeat(10, 1fr); gap:8px; max-width:380px; margin:0 auto;"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0; color:var(--neon-pink);">🖼️ Pixel Art Pro (Palette dédiée & Glissement)</h3>
+          <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center; align-items:center;">
+            <div id="pixel-grid" style="display:grid; grid-template-columns: repeat(12, 1fr); gap:2px; background:#090d16; padding:8px; border-radius:10px; border:1px solid #334155;"></div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <span style="font-size:12px; font-weight:bold; color:#94a3b8;">Palette :</span>
+              <div id="palette-container" style="display:grid; grid-template-columns: repeat(2, 1fr); gap:8px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="text-align:center;">
+          <h3 style="color:var(--neon-purple);">🔮 Générateur de Citations IA</h3>
+          <p id="citation-display" style="font-style:italic; color:var(--neon-blue); min-height:40px; font-size:16px;">"Clique ci-dessous pour générer une citation rétro-futuriste infinie..."</p>
+          <button class="btn" style="background:var(--neon-purple); color:white; width:auto;" onclick="genererCitationIA()">🔮 Générer avec l'IA</button>
+        </div>
+      
+
+  <article class="card omni-community-graffiti-card">
+    <h3 style="color:var(--neon-green);">🎨 Atelier graffiti personnel</h3>
+    <p class="omni-local-notice">Ce tableau reste uniquement sur ton appareil : il n'est pas publié dans les discussions.</p>
+    <canvas id="graffiti-canvas" width="340" height="200" style="background:#090d16; border:2px solid var(--neon-blue); border-radius:10px; display:block; margin:0 auto; cursor:crosshair; touch-action:none;"></canvas>
+    <div class="omni-community-graffiti-footer">
+      <span>Ton dessin reste local jusqu'à ce que tu l'effaces ou quittes la page.</span>
+      <button class="menu-btn" onclick="effacerGraffiti()" style="padding:6px 12px; font-size:12px;">🗑️ Effacer</button>
+    </div>
+  </article>
+</section>
