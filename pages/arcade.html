@@ -1,0 +1,514 @@
+<section id="page-arcade" class="page omni-arcade-page">
+
+  <div class="omni-arcade-heading">
+    <div class="omni-arcade-eyebrow">
+      <span class="omni-arcade-online-dot"></span>
+      OMNI ARCADE SYSTEM ONLINE
+    </div>
+    <h2 class="omni-arcade-title">ARCADE <span>HUB</span></h2>
+    <p class="omni-arcade-subtitle">
+  14 mini-jeux disponibles. Des défis. Des records. À toi de jouer !
+</p>
+  </div>
+
+  <!-- MENU PRINCIPAL -->
+  <div id="omni-arcade-menu" class="omni-arcade-menu">
+
+    <div class="omni-arcade-menu-heading">
+      <h3>🎮 CHOISIS TON MINI-JEU</h3>
+      <span>15 JEUX DISPONIBLES</span>
+    </div>
+
+    <div class="omni-game-grid">
+
+      <button class="omni-game-card" onclick="ouvrirMiniJeu('simon')">
+        <span class="omni-game-icon">🧠</span>
+        <strong>SIMON SAYS</strong>
+        <span>Mémorise les séquences lumineuses.</span>
+        <small>JEU DE MÉMOIRE</small>
+      </button>
+
+      <button class="omni-game-card" onclick="ouvrirMiniJeu('snake')">
+        <span class="omni-game-icon">🐍</span>
+        <strong>SNAKE CYBER</strong>
+        <span>Mange les bonus et grandis sans te mordre.</span>
+        <small>ARCADE CLASSIQUE</small>
+      </button>
+
+      <button class="omni-game-card" onclick="ouvrirMiniJeu('memory')">
+        <span class="omni-game-icon">🧩</span>
+        <strong>MEMORY MATRIX</strong>
+        <span>Retrouve toutes les paires cachées.</span>
+        <small>JEU DE MÉMOIRE</small>
+      </button>
+
+      <button class="omni-game-card" onclick="ouvrirMiniJeu('reflex')">
+        <span class="omni-game-icon">⚡</span>
+        <strong>RÉFLEXE NÉON</strong>
+        <span>Teste ta vitesse de réaction.</span>
+        <small>TEST DE RÉFLEXES</small>
+      </button>
+
+      <button class="omni-game-card" onclick="ouvrirMiniJeu('pong')">
+        <span class="omni-game-icon">🏓</span>
+        <strong>PONG NEON</strong>
+        <span>Affronte une intelligence artificielle.</span>
+        <small>DUEL ARCADE</small>
+      </button>
+
+      <button class="omni-game-card" onclick="ouvrirMiniJeu('2048')">
+        <span class="omni-game-icon">🔢</span>
+        <strong>2048 CYBER</strong>
+        <span>Combine les nombres jusqu'à 2048.</span>
+        <small>PUZZLE</small>
+      </button>
+
+      <button class="omni-game-card" onclick="ouvrirMiniJeu('morpion')">
+        <span class="omni-game-icon">⭕</span>
+        <strong>MORPION CYBER</strong>
+        <span>Aligne trois symboles pour gagner.</span>
+        <small>JEU DE STRATÉGIE</small>
+      </button>
+
+      <button class="omni-game-card" onclick="ouvrirMiniJeu('space')">
+        <span class="omni-game-icon">🚀</span>
+        <strong>SPACE DODGER</strong>
+        <span>Évite les obstacles dans l'espace.</span>
+        <small>ESQUIVE SPATIALE</small>
+      </button>
+
+      <button class="omni-game-card" onclick="ouvrirMiniJeu('quiz')">
+        <span class="omni-game-icon">💡</span>
+        <strong>QUIZ CYBER</strong>
+        <span>Réponds aux questions et cumule des points.</span>
+        <small>QUIZ</small>
+      </button>
+
+      <button class="omni-game-card" type="button" onclick="ouvrirMiniJeu('word')">
+        <span class="omni-game-icon">🔤</span>
+        <strong>MOT MYSTÈRE</strong>
+        <span>Trouve le mot secret en six essais.</span>
+        <small>JEU DE MOTS</small>
+      </button>
+
+      <button class="omni-game-card" type="button" onclick="ouvrirMiniJeu('maze')">
+        <span class="omni-game-icon">🧭</span>
+        <strong>LABYRINTHE CYBER</strong>
+        <span>Trouve la sortie dans un labyrinthe nouveau.</span>
+        <small>PUZZLE & EXPLORATION</small>
+      </button>
+
+      <button class="omni-game-card" type="button" onclick="ouvrirMiniJeu('math')">
+        <span class="omni-game-icon">🧮</span>
+        <strong>CALCUL MENTAL</strong>
+        <span>Résous dix opérations et améliore ton record.</span>
+        <small>LOGIQUE & CALCUL</small>
+      </button>
+      <button class="omni-game-card" type="button" onclick="ouvrirMiniJeu('logic')">
+        <span class="omni-game-icon">💡</span>
+        <strong>PUZZLE LOGIQUE</strong>
+        <span>Éteins toutes les cases avec le moins de coups possible.</span>
+        <small>LOGIQUE • PUZZLE</small>
+      </button>
+      <button class="omni-game-card" type="button" onclick="ouvrirMiniJeu('slide')">
+        <span class="omni-game-icon">🔢</span>
+        <strong>PUZZLE GLISSANT</strong>
+        <span>Range les tuiles dans l'ordre avec le moins de coups possible.</span>
+        <small>PUZZLE • RÉFLEXION</small>
+      </button>
+      <button class="omni-game-card" type="button" onclick="ouvrirMiniJeu('memory-pro')">
+        <span class="omni-game-icon">🌌</span>
+        <strong>MEMORY GALAXY</strong>
+        <span>Retrouve les paires cosmiques en 4×4 ou 6×6.</span>
+        <small>MÉMOIRE • GALAXIE</small>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ZONE DES MINI-JEUX -->
+  <div id="omni-game-stage" class="omni-game-stage" hidden>
+
+    <button class="omni-back-button" onclick="retourMenuArcade()">
+      <span class="omni-back-arrow" aria-hidden="true">←</span><span>RETOUR À L'ARCADE</span>
+    </button>
+
+    <!-- 1. SIMON SAYS -->
+    <div id="omni-game-simon" class="omni-game-panel" hidden>
+      <h3>🧠 SIMON SAYS</h3>
+      <p>Mémorise et reproduis la séquence lumineuse !</p>
+
+      <div class="omni-simon-console">
+        <div class="omni-simon-status-panel">
+          <span class="omni-simon-status-label">ÉTAT DU SYSTÈME</span>
+          <h3 id="simon-status" aria-live="polite">
+            🔴 Simon Says - Appuie sur Jouer
+          </h3>
+        </div>
+
+        <div class="omni-simon-scoreboard">
+          <div class="omni-simon-score-card">
+            <span>🎯 MANCHES</span>
+            <strong id="simon-round-score">0</strong>
+          </div>
+          <div class="omni-simon-score-card">
+            <span>🏆 RECORD PERSONNEL</span>
+            <strong id="simon-best-score">0</strong>
+          </div>
+        </div>
+
+        <div id="simon-grid" class="omni-simon-grid">
+          <button id="simon-0" type="button"
+            class="music-btn omni-simon-pad simon-pad-red"
+            onclick="cliquerSimon(0)">01</button>
+
+          <button id="simon-1" type="button"
+            class="music-btn omni-simon-pad simon-pad-blue"
+            onclick="cliquerSimon(1)">02</button>
+
+          <button id="simon-2" type="button"
+            class="music-btn omni-simon-pad simon-pad-green"
+            onclick="cliquerSimon(2)">03</button>
+
+          <button id="simon-3" type="button"
+            class="music-btn omni-simon-pad simon-pad-yellow"
+            onclick="cliquerSimon(3)">04</button>
+        </div>
+
+        <button class="btn omni-simon-start"
+          onclick="demarrerSimonGame()">
+          ▶ LANCER UNE PARTIE
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. SNAKE CYBER -->
+    <div id="omni-game-snake" class="omni-game-panel" hidden>
+      <h3>🐍 SNAKE CYBER</h3>
+      <p>Mange les bonus et évite les collisions.</p>
+      <p id="snake-status" class="omni-storage-status" role="status" aria-live="polite">Appuie sur Jouer pour commencer.</p>
+      <div class="omni-game-stats">
+        SCORE : <strong id="snake-score">0</strong>
+        RECORD : <strong id="snake-best">0</strong>
+      </div>
+      <canvas id="snake-canvas" width="360" height="360" tabindex="0" aria-label="Snake Cyber : dirige le serpent avec les flèches, les boutons ou le pointeur."></canvas>
+      <button class="btn" onclick="demarrerSnake()">▶ JOUER</button>
+      
+<div class="omni-direction-pad omni-snake-controls">
+
+  <button type="button"
+    class="omni-arrow-btn arrow-up"
+    aria-label="Aller en haut"
+    onclick="changerDirectionSnake('up')">
+    <span>↑</span>
+  </button>
+
+  <div>
+    <button type="button"
+      class="omni-arrow-btn"
+      aria-label="Aller à gauche"
+      onclick="changerDirectionSnake('left')">
+      <span>←</span>
+    </button>
+
+    <button type="button"
+      class="omni-arrow-btn"
+      aria-label="Aller en bas"
+      onclick="changerDirectionSnake('down')">
+      <span>↓</span>
+    </button>
+
+    <button type="button"
+      class="omni-arrow-btn"
+      aria-label="Aller à droite"
+      onclick="changerDirectionSnake('right')">
+      <span>→</span>
+    </button>
+  </div>
+
+</div>
+</div>
+
+<!-- 3. MEMORY MATRIX -->
+    <div id="omni-game-memory" class="omni-game-panel" hidden>
+      <h3>🧩 MEMORY MATRIX</h3>
+      <p>Retrouve les 8 paires de cartes à collectionner OMNI !</p>
+
+      <div class="omni-game-stats">
+        COUPS : <strong id="memory-moves">0</strong>
+        PAIRES : <strong id="memory-pairs">0</strong>
+        RECORD : <strong id="memory-best">--</strong>
+      </div>
+
+      <p id="memory-status" class="omni-memory-status" aria-live="polite">
+        Découvre les 8 paires de cartes OMNI !
+      </p>
+
+      <div id="memory-grid" class="omni-memory-grid"></div>
+
+      <button class="btn" onclick="demarrerMemory()">
+        🔄 NOUVELLE PARTIE
+      </button>
+
+    </div>
+
+    <div id="omni-game-memory-pro" class="omni-game-panel omni-memory-galaxy-panel" hidden>
+      <h3>🌌 MEMORY GALAXY</h3>
+      <p class="omni-memory-galaxy-intro">Explore deux galaxies de symboles. Mémorise leur position et retrouve toutes les paires avec le moins de coups possible.</p>
+      <div class="omni-memory-galaxy-toolbar">
+        <label for="omni-memory-galaxy-size">TAILLE DE LA GALAXIE
+          <select id="omni-memory-galaxy-size">
+            <option value="4" selected>4 × 4 • 8 paires</option>
+            <option value="6">6 × 6 • 18 paires</option>
+          </select>
+        </label>
+      </div>
+      <div class="omni-memory-galaxy-scoreboard" aria-label="Statistiques de Memory Galaxy">
+        <div class="omni-memory-galaxy-stat"><span>COUPS</span><strong id="omni-memory-galaxy-moves">0</strong></div>
+        <div class="omni-memory-galaxy-stat"><span>PAIRES</span><strong id="omni-memory-galaxy-pairs">0</strong></div>
+        <div class="omni-memory-galaxy-stat"><span>PARTIES</span><strong id="omni-memory-galaxy-played">0</strong></div>
+        <div class="omni-memory-galaxy-stat"><span>VICTOIRES</span><strong id="omni-memory-galaxy-wins">0</strong></div>
+        <div class="omni-memory-galaxy-stat"><span>RECORD</span><strong id="omni-memory-galaxy-best">—</strong></div>
+      </div>
+      <div class="omni-memory-galaxy-board-frame">
+        <div id="omni-memory-galaxy-grid" class="omni-memory-galaxy-grid" role="group" aria-label="Plateau Memory Galaxy"></div>
+      </div>
+      <p id="omni-memory-galaxy-status" class="omni-memory-galaxy-status" role="status" aria-live="polite">Ouvre le jeu pour lancer ta première galaxie.</p>
+      <div class="omni-memory-galaxy-actions">
+        <button id="omni-memory-galaxy-new" class="music-btn" type="button">↻ Nouvelle galaxie</button>
+      </div>
+      <p class="omni-memory-galaxy-note">Les records restent sur cet appareil. Aucun achat, aucun coût et aucun Point OMNI gagné ou dépensé.</p>
+    </div>
+
+
+
+    <!-- 4. RÉFLEXE NÉON -->
+    <div id="omni-game-reflex" class="omni-game-panel" hidden>
+      <h3>⚡ RÉFLEXE NÉON</h3>
+      <p>Attends le signal vert, puis clique le plus vite possible.</p>
+      <div class="omni-game-stats">
+        TEMPS : <strong id="reflex-time">--</strong>
+        RECORD : <strong id="reflex-best">--</strong>
+      </div>
+      <div id="reflex-target" class="omni-reflex-target" role="button" tabindex="0"
+        aria-label="Zone de test de réflexe" onclick="cliquerReflexe()"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cliquerReflexe();}">
+        <span id="reflex-status">APPUIE SUR DÉMARRER</span>
+      </div>
+      <button id="reflex-start" class="btn" onclick="demarrerReflexe()">
+        ▶ DÉMARRER
+      </button>
+    </div>
+
+    <!-- 5. PONG NEON -->
+    <div id="omni-game-pong" class="omni-game-panel" hidden>
+      <h3>🏓 PONG NEON</h3>
+      <p>Renvoie la balle et bats l'ordinateur !</p>
+      <div class="omni-game-stats">
+        TOI : <strong id="pong-player-score">0</strong>
+        ADVERSAIRE : <strong id="pong-cpu-score">0</strong>
+      </div>
+      <p id="pong-status" class="omni-game-status" aria-live="polite">Défie l'ordinateur : le premier à 5 points gagne.</p>
+      <canvas id="pong-canvas" width="480" height="320" tabindex="0" aria-label="Pong : déplace la raquette en faisant glisser le doigt ou la souris sur le terrain."></canvas>
+      <button id="pong-start" class="btn" onclick="demarrerPong()">▶ JOUER</button>
+      <div class="omni-pong-controls">
+        <button class="omni-control-arrow" type="button" aria-label="Déplacer la raquette à gauche" onclick="deplacerRaquettePong('left')"><span aria-hidden="true">←</span></button>
+        <button class="omni-control-arrow" type="button" aria-label="Déplacer la raquette à droite" onclick="deplacerRaquettePong('right')"><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+
+    <!-- 6. 2048 CYBER -->
+    <div id="omni-game-2048" class="omni-game-panel" hidden>
+      <h3>🔢 2048 CYBER</h3>
+      <p>Fusionne les nombres pour atteindre 2048.</p>
+      <div class="omni-game-stats">
+        SCORE : <strong id="2048-score">0</strong>
+        RECORD : <strong id="2048-best">0</strong>
+      </div>
+      <p id="2048-status" class="omni-game-status" aria-live="polite">Fusionne deux tuiles identiques.</p>
+      <div id="2048-grid" class="omni-2048-grid" aria-label="Plateau 2048 : glisse dans une direction pour déplacer les tuiles."></div>
+      <div class="omni-direction-pad">
+        <button class="omni-control-arrow" type="button" aria-label="Déplacer vers le haut" onclick="deplacer2048('up')"><span aria-hidden="true">↑</span></button>
+        <div>
+          <button class="omni-control-arrow" type="button" aria-label="Déplacer vers la gauche" onclick="deplacer2048('left')"><span aria-hidden="true">←</span></button>
+          <button class="omni-control-arrow" type="button" aria-label="Déplacer vers le bas" onclick="deplacer2048('down')"><span aria-hidden="true">↓</span></button>
+          <button class="omni-control-arrow" type="button" aria-label="Déplacer vers la droite" onclick="deplacer2048('right')"><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <button class="btn" onclick="demarrer2048()">🔄 RECOMMENCER</button>
+    </div>
+
+    <!-- 7. MORPION CYBER -->
+    <div id="omni-game-morpion" class="omni-game-panel" hidden>
+      <h3>⭕ MORPION CYBER</h3>
+      <p>Affronte un ami sur le même écran.</p>
+      <div id="morpion-status" class="omni-game-status" aria-live="polite">À toi de jouer, joueur X !</div>
+      <div id="morpion-grid" class="omni-morpion-grid">
+        <button onclick="jouerMorpion(0)"></button>
+        <button onclick="jouerMorpion(1)"></button>
+        <button onclick="jouerMorpion(2)"></button>
+        <button onclick="jouerMorpion(3)"></button>
+        <button onclick="jouerMorpion(4)"></button>
+        <button onclick="jouerMorpion(5)"></button>
+        <button onclick="jouerMorpion(6)"></button>
+        <button onclick="jouerMorpion(7)"></button>
+        <button onclick="jouerMorpion(8)"></button>
+      </div>
+      <button class="btn" onclick="recommencerMorpion()">🔄 REJOUER</button>
+    </div>
+
+    <!-- 8. SPACE DODGER -->
+    <div id="omni-game-space" class="omni-game-panel" hidden>
+      <h3>🚀 SPACE DODGER</h3>
+      <p>Pilote ton vaisseau et évite les obstacles.</p>
+      <div class="omni-game-stats">
+        SCORE : <strong id="space-score">0</strong>
+        RECORD : <strong id="space-best">0</strong>
+      </div>
+      <p id="space-status" class="omni-game-status" aria-live="polite">Appuie sur DÉCOLLER et évite les astéroïdes.</p>
+      <canvas id="space-canvas" width="420" height="420" tabindex="0" aria-label="Space Dodger : guide ton vaisseau avec le doigt, la souris ou les flèches."></canvas>
+      <button class="btn" onclick="demarrerSpaceDodger()">▶ DÉCOLLER</button>
+      <div class="omni-pong-controls">
+        <button class="omni-control-arrow" type="button" aria-label="Déplacer le vaisseau à gauche" onclick="deplacerVaisseau(-1)"><span aria-hidden="true">←</span></button>
+        <button class="omni-control-arrow" type="button" aria-label="Déplacer le vaisseau à droite" onclick="deplacerVaisseau(1)"><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+
+    <!-- 9. QUIZ CYBER -->
+    <div id="omni-game-quiz" class="omni-game-panel" hidden>
+      <h3>💡 QUIZ CYBER</h3>
+      <p>Teste tes connaissances et cumule des points.</p>
+      <div class="omni-game-stats">
+        SCORE : <strong id="quiz-score">0</strong>
+        RECORD : <strong id="quiz-best">0</strong>
+      </div>
+      <p id="quiz-status" class="omni-game-status" aria-live="polite">10 questions • 10 points par bonne réponse.</p>
+      <h4 id="quiz-question">Prêt à relever le défi ?</h4>
+      <div id="quiz-answers" class="omni-quiz-answers"></div>
+      <button id="quiz-start" class="btn" onclick="demarrerQuiz()">▶ COMMENCER LE QUIZ</button>
+    </div>
+
+    <!-- 10. MOT MYSTÈRE -->
+    <div id="omni-game-word" class="omni-game-panel omni-word-panel" hidden>
+      <h3>🔤 MOT MYSTÈRE</h3>
+      <p class="omni-word-intro">Trouve le mot caché de cinq lettres en six essais. Chaque partie utilise un mot choisi dans le dictionnaire du jeu.</p>
+      <div class="omni-word-stats" aria-label="Statistiques du Mot Mystère">
+        <div class="omni-word-stat"><span>PARTIES</span><strong id="word-played">0</strong></div>
+        <div class="omni-word-stat"><span>VICTOIRES</span><strong id="word-wins">0</strong></div>
+        <div class="omni-word-stat"><span>MEILLEURE SÉRIE</span><strong id="word-best-streak">0</strong></div>
+      </div>
+      <div id="omni-word-board" class="omni-word-board" aria-label="Tes six tentatives"></div>
+      <div class="omni-word-legend" aria-label="Légende des lettres"><span><strong>✓</strong> bonne place</span><span><strong>•</strong> ailleurs</span><span><strong>×</strong> absente</span></div>
+      <form id="omni-word-form" class="omni-word-entry">
+        <label for="omni-word-input">Mot de cinq lettres</label>
+        <input id="omni-word-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="5" minlength="5" pattern="[A-Za-zÀ-ÿ]{5}" spellcheck="false" aria-label="Saisis un mot de cinq lettres">
+        <button id="omni-word-submit" class="btn" type="submit">Valider</button>
+      </form>
+      <p id="omni-word-status" class="omni-word-status" role="status" aria-live="polite">Un mot de cinq lettres est choisi. Tu as six essais.</p>
+      <button id="omni-word-reset" class="music-btn" type="button" hidden>↻ Nouvelle partie</button>
+      <p class="omni-word-note">Jeu de réflexion sans achat, sans Points OMNI et sans récompense aléatoire.</p>
+    </div>
+
+    <!-- 11. LABYRINTHE CYBER -->
+    <div id="omni-game-maze" class="omni-game-panel omni-maze-panel" hidden>
+      <h3>🧭 LABYRINTHE CYBER</h3>
+      <p class="omni-maze-intro">Trouve la sortie du labyrinthe généré à chaque partie. Utilise les flèches du clavier ou les commandes tactiles.</p>
+      <div class="omni-maze-stats" aria-label="Statistiques du labyrinthe">
+        <div class="omni-maze-stat"><span>DÉPLACEMENTS</span><strong id="maze-moves">0</strong></div>
+        <div class="omni-maze-stat"><span>PARTIES</span><strong id="maze-played">0</strong></div>
+        <div class="omni-maze-stat"><span>VICTOIRES</span><strong id="maze-wins">0</strong></div>
+        <div class="omni-maze-stat"><span>RECORD</span><strong id="maze-best">—</strong></div>
+      </div>
+      <div id="omni-maze-grid" class="omni-maze-grid" role="grid" tabindex="0" aria-label="Labyrinthe : utilise les flèches pour déplacer le robot vers la sortie"></div>
+      <p id="omni-maze-status" class="omni-maze-status" role="status" aria-live="polite">Trouve la sortie 🏁.</p>
+      <div class="omni-maze-controls" aria-label="Commandes de déplacement">
+        <button type="button" data-omni-maze-direction="up" aria-label="Aller en haut">↑</button>
+        <button type="button" data-omni-maze-direction="left" aria-label="Aller à gauche">←</button>
+        <button type="button" data-omni-maze-direction="down" aria-label="Aller en bas">↓</button>
+        <button type="button" data-omni-maze-direction="right" aria-label="Aller à droite">→</button>
+      </div>
+      <button id="omni-maze-reset" class="music-btn" type="button">↻ Nouveau labyrinthe</button>
+      <p class="omni-maze-note">Le labyrinthe est généré localement. Aucun achat ni Point OMNI n'est utilisé.</p>
+    </div>
+
+    <!-- 12. CALCUL MENTAL -->
+    <div id="omni-game-math" class="omni-game-panel omni-math-panel" hidden>
+      <h3>🧮 CALCUL MENTAL</h3>
+      <p class="omni-math-intro">Résous dix opérations de difficulté progressive. Choisis la bonne réponse parmi quatre propositions.</p>
+      <div class="omni-math-stats" aria-label="Statistiques de calcul mental">
+        <div class="omni-math-stat"><span>QUESTION</span><strong id="math-question-number">0 / 10</strong></div>
+        <div class="omni-math-stat"><span>SCORE</span><strong id="math-score">0</strong></div>
+        <div class="omni-math-stat"><span>PARTIES</span><strong id="math-played">0</strong></div>
+        <div class="omni-math-stat"><span>RECORD</span><strong id="math-best">0 / 10</strong></div>
+      </div>
+      <div class="omni-math-question-card">
+        <span id="math-level" class="omni-math-level">NIVEAU 1</span>
+        <strong id="math-question" class="omni-math-question" aria-live="polite">Prêt à calculer ?</strong>
+      </div>
+      <div id="math-answer-grid" class="omni-math-answer-grid" role="group" aria-label="Quatre réponses possibles"></div>
+      <p id="math-status" class="omni-math-status" role="status" aria-live="polite">Tu peux aussi utiliser les touches 1, 2, 3 et 4.</p>
+      <button id="math-next" class="music-btn" type="button" hidden>Question suivante →</button>
+      <button id="math-restart" class="music-btn" type="button" hidden>↻ Recommencer</button>
+      <p class="omni-math-note">Jeu de réflexion sans achat, sans Points OMNI et sans récompense de monnaie virtuelle.</p>
+    <div id="omni-game-logic" class="omni-game-panel omni-logic-panel" hidden>
+      <h3>💡 PUZZLE LOGIQUE</h3>
+      <p class="omni-logic-intro">Éteins toutes les cases lumineuses. Quand tu touches une case, elle change d’état avec ses voisines du haut, du bas, de gauche et de droite. Chaque grille a une solution.</p>
+      <div class="omni-logic-stats" aria-label="Statistiques du puzzle logique">
+        <div class="omni-logic-stat"><span>COUPS</span><strong id="logic-moves">0</strong></div>
+        <div class="omni-logic-stat"><span>PARTIES</span><strong id="logic-played">0</strong></div>
+        <div class="omni-logic-stat"><span>VICTOIRES</span><strong id="logic-wins">0</strong></div>
+        <div class="omni-logic-stat"><span>RECORD</span><strong id="logic-best">—</strong></div>
+      </div>
+      <div class="omni-logic-toolbar">
+        <label for="omni-logic-size">TAILLE DE LA GRILLE
+          <select id="omni-logic-size">
+            <option value="3">3 × 3 • découverte</option>
+            <option value="5" selected>5 × 5 • défi</option>
+          </select>
+        </label>
+      </div>
+      <div id="omni-logic-grid" class="omni-logic-grid" role="grid" aria-label="Grille de logique : sélectionne une case pour la retourner ainsi que ses voisines"></div>
+      <p id="omni-logic-status" class="omni-logic-status" role="status" aria-live="polite">Ouvre le jeu pour générer ta première grille.</p>
+      <div class="omni-logic-actions">
+        <button id="omni-logic-undo" class="music-btn" type="button" disabled>↶ Annuler le dernier coup</button>
+        <button id="omni-logic-new" class="music-btn" type="button">↻ Nouvelle grille</button>
+      </div>
+      <p class="omni-logic-note">Record conservé localement. Pas de chronomètre, pas d’achat, aucun Point OMNI gagné ou dépensé.</p>
+    </div>
+
+      <div id="omni-game-slide" class="omni-game-panel omni-slide-panel" hidden>
+        <h3>🔢 PUZZLE GLISSANT</h3>
+        <p class="omni-slide-intro">Range les nombres dans l'ordre, de gauche à droite et de haut en bas. La case vide sert à déplacer les tuiles voisines. Chaque grille est créée par des déplacements légaux : elle possède toujours une solution.</p>
+        <div class="omni-slide-toolbar">
+          <label for="omni-slide-size">TAILLE DU PUZZLE
+            <select id="omni-slide-size">
+              <option value="3" selected>3 × 3 • découverte</option>
+              <option value="4">4 × 4 • défi</option>
+            </select>
+          </label>
+        </div>
+        <div class="omni-slide-scoreboard" aria-label="Statistiques du Puzzle Glissant">
+          <div class="omni-slide-stat"><span>COUPS</span><strong id="omni-slide-moves">0</strong></div>
+          <div class="omni-slide-stat"><span>PARTIES</span><strong id="omni-slide-played">0</strong></div>
+          <div class="omni-slide-stat"><span>VICTOIRES</span><strong id="omni-slide-wins">0</strong></div>
+          <div class="omni-slide-stat"><span>RECORD</span><strong id="omni-slide-best">—</strong></div>
+        </div>
+        <div class="omni-slide-board-frame">
+          <div id="omni-slide-grid" class="omni-slide-grid" role="group" tabindex="0" aria-label="Plateau du Puzzle Glissant. Utilise les flèches du clavier ou sélectionne une tuile voisine de la case vide."></div>
+        </div>
+        <p id="omni-slide-status" class="omni-slide-status" role="status" aria-live="polite">Ouvre le jeu pour générer ta première grille.</p>
+        <div class="omni-slide-actions">
+          <button id="omni-slide-new" class="music-btn" type="button">↻ Nouvelle grille</button>
+        </div>
+        <p class="omni-slide-note">Tes statistiques restent sur cet appareil. Aucun achat, aucun coût et aucun Point OMNI gagné ou dépensé.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="omni-arcade-footer">
+    ✦ OMNI-APP ARCADE DIVISION ✦
+  </div>
+
+</section>
