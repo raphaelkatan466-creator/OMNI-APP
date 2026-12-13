@@ -1,0 +1,47 @@
+<div id="omni-game-simon" class="omni-game-panel" hidden>
+      <h3>🧠 SIMON SAYS</h3>
+      <p>Mémorise et reproduis la séquence lumineuse !</p>
+
+      <div class="omni-simon-console">
+        <div class="omni-simon-status-panel">
+          <span class="omni-simon-status-label">ÉTAT DU SYSTÈME</span>
+          <h3 id="simon-status" aria-live="polite">
+            🔴 Simon Says - Appuie sur Jouer
+          </h3>
+        </div>
+
+        <div class="omni-simon-scoreboard">
+          <div class="omni-simon-score-card">
+            <span>🎯 MANCHES</span>
+            <strong id="simon-round-score">0</strong>
+          </div>
+          <div class="omni-simon-score-card">
+            <span>🏆 RECORD PERSONNEL</span>
+            <strong id="simon-best-score">0</strong>
+          </div>
+        </div>
+
+        <div id="simon-grid" class="omni-simon-grid">
+          <button id="simon-0" type="button"
+            class="music-btn omni-simon-pad simon-pad-red"
+            onclick="cliquerSimon(0)">01</button>
+
+          <button id="simon-1" type="button"
+            class="music-btn omni-simon-pad simon-pad-blue"
+            onclick="cliquerSimon(1)">02</button>
+
+          <button id="simon-2" type="button"
+            class="music-btn omni-simon-pad simon-pad-green"
+            onclick="cliquerSimon(2)">03</button>
+
+          <button id="simon-3" type="button"
+            class="music-btn omni-simon-pad simon-pad-yellow"
+            onclick="cliquerSimon(3)">04</button>
+        </div>
+
+        <button class="btn omni-simon-start"
+          onclick="demarrerSimonGame()">
+          ▶ LANCER UNE PARTIE
+        </button>
+      </div>
+    </div>

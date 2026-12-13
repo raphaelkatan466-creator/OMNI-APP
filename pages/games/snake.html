@@ -1,0 +1,45 @@
+<div id="omni-game-snake" class="omni-game-panel" hidden>
+      <h3>🐍 SNAKE CYBER</h3>
+      <p>Mange les bonus et évite les collisions.</p>
+      <p id="snake-status" class="omni-storage-status" role="status" aria-live="polite">Appuie sur Jouer pour commencer.</p>
+      <div class="omni-game-stats">
+        SCORE : <strong id="snake-score">0</strong>
+        RECORD : <strong id="snake-best">0</strong>
+      </div>
+      <canvas id="snake-canvas" width="360" height="360" tabindex="0" aria-label="Snake Cyber : dirige le serpent avec les flèches, les boutons ou le pointeur."></canvas>
+      <button class="btn" onclick="demarrerSnake()">▶ JOUER</button>
+      
+<div class="omni-direction-pad omni-snake-controls">
+
+  <button type="button"
+    class="omni-arrow-btn arrow-up"
+    aria-label="Aller en haut"
+    onclick="changerDirectionSnake('up')">
+    <span>↑</span>
+  </button>
+
+  <div>
+    <button type="button"
+      class="omni-arrow-btn"
+      aria-label="Aller à gauche"
+      onclick="changerDirectionSnake('left')">
+      <span>←</span>
+    </button>
+
+    <button type="button"
+      class="omni-arrow-btn"
+      aria-label="Aller en bas"
+      onclick="changerDirectionSnake('down')">
+      <span>↓</span>
+    </button>
+
+    <button type="button"
+      class="omni-arrow-btn"
+      aria-label="Aller à droite"
+      onclick="changerDirectionSnake('right')">
+      <span>→</span>
+    </button>
+  </div>
+
+</div>
+</div>

@@ -1,0 +1,19 @@
+<div id="omni-game-word" class="omni-game-panel omni-word-panel" hidden>
+      <h3>🔤 MOT MYSTÈRE</h3>
+      <p class="omni-word-intro">Trouve le mot caché de cinq lettres en six essais. Chaque partie utilise un mot choisi dans le dictionnaire du jeu.</p>
+      <div class="omni-word-stats" aria-label="Statistiques du Mot Mystère">
+        <div class="omni-word-stat"><span>PARTIES</span><strong id="word-played">0</strong></div>
+        <div class="omni-word-stat"><span>VICTOIRES</span><strong id="word-wins">0</strong></div>
+        <div class="omni-word-stat"><span>MEILLEURE SÉRIE</span><strong id="word-best-streak">0</strong></div>
+      </div>
+      <div id="omni-word-board" class="omni-word-board" aria-label="Tes six tentatives"></div>
+      <div class="omni-word-legend" aria-label="Légende des lettres"><span><strong>✓</strong> bonne place</span><span><strong>•</strong> ailleurs</span><span><strong>×</strong> absente</span></div>
+      <form id="omni-word-form" class="omni-word-entry">
+        <label for="omni-word-input">Mot de cinq lettres</label>
+        <input id="omni-word-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="5" minlength="5" pattern="[A-Za-zÀ-ÿ]{5}" spellcheck="false" aria-label="Saisis un mot de cinq lettres">
+        <button id="omni-word-submit" class="btn" type="submit">Valider</button>
+      </form>
+      <p id="omni-word-status" class="omni-word-status" role="status" aria-live="polite">Un mot de cinq lettres est choisi. Tu as six essais.</p>
+      <button id="omni-word-reset" class="music-btn" type="button" hidden>↻ Nouvelle partie</button>
+      <p class="omni-word-note">Jeu de réflexion sans achat, sans Points OMNI et sans récompense aléatoire.</p>
+    </div>

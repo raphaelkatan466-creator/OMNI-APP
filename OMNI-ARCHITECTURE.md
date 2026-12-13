@@ -60,3 +60,12 @@ GitHub Pages doit publier le contenu de \`dist/\`, jamais les fragments \`pages/
 - **Progression** reste dédié aux missions, badges, trophées, niveaux et records. Le Codex ne remplace donc pas la progression.
 - **Plus** regroupe les pages secondaires par familles ; les fonctionnalités restent accessibles mais ne prennent plus toutes de place dans la barre du bas.
 - Les fragments de pages sont dans `pages/`, le cadre partagé dans `templates/site-shell.html`, et `scripts/build-pages.mjs` produit les URL HTML autonomes.
+
+
+## Pages individuelles des mini-jeux
+
+- La page Arcade est un catalogue : elle sert à rechercher, filtrer, enregistrer les favoris et ouvrir les jeux.
+- Chaque jeu possède son propre fragment dans `pages/games/` et sa propre adresse HTML générée (par exemple `snake.html` ou `memory-galaxy.html`).
+- Les règles, scores et sauvegardes restent dans les moteurs JavaScript existants ; le déplacement de l'écran ne change ni les clés de stockage ni l'économie.
+- Les pages individuelles gardent le cadre partagé et un bouton de retour vers Arcade.
+- `omni-visual-polish.css` harmonise les tailles de texte, les polices emoji, l'affichage des images, le focus et la navigation sur toutes les pages.

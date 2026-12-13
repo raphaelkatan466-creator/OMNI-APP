@@ -1,0 +1,19 @@
+<div id="omni-game-2048" class="omni-game-panel" hidden>
+      <h3>🔢 2048 CYBER</h3>
+      <p>Fusionne les nombres pour atteindre 2048.</p>
+      <div class="omni-game-stats">
+        SCORE : <strong id="2048-score">0</strong>
+        RECORD : <strong id="2048-best">0</strong>
+      </div>
+      <p id="2048-status" class="omni-game-status" aria-live="polite">Fusionne deux tuiles identiques.</p>
+      <div id="2048-grid" class="omni-2048-grid" aria-label="Plateau 2048 : glisse dans une direction pour déplacer les tuiles."></div>
+      <div class="omni-direction-pad">
+        <button class="omni-control-arrow" type="button" aria-label="Déplacer vers le haut" onclick="deplacer2048('up')"><span aria-hidden="true">↑</span></button>
+        <div>
+          <button class="omni-control-arrow" type="button" aria-label="Déplacer vers la gauche" onclick="deplacer2048('left')"><span aria-hidden="true">←</span></button>
+          <button class="omni-control-arrow" type="button" aria-label="Déplacer vers le bas" onclick="deplacer2048('down')"><span aria-hidden="true">↓</span></button>
+          <button class="omni-control-arrow" type="button" aria-label="Déplacer vers la droite" onclick="deplacer2048('right')"><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <button class="btn" onclick="demarrer2048()">🔄 RECOMMENCER</button>
+    </div>

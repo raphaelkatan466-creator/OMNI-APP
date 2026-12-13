@@ -1,0 +1,26 @@
+<div id="omni-game-slide" class="omni-game-panel omni-slide-panel" hidden>
+        <h3>🔢 PUZZLE GLISSANT</h3>
+        <p class="omni-slide-intro">Range les nombres dans l'ordre, de gauche à droite et de haut en bas. La case vide sert à déplacer les tuiles voisines. Chaque grille est créée par des déplacements légaux : elle possède toujours une solution.</p>
+        <div class="omni-slide-toolbar">
+          <label for="omni-slide-size">TAILLE DU PUZZLE
+            <select id="omni-slide-size">
+              <option value="3" selected>3 × 3 • découverte</option>
+              <option value="4">4 × 4 • défi</option>
+            </select>
+          </label>
+        </div>
+        <div class="omni-slide-scoreboard" aria-label="Statistiques du Puzzle Glissant">
+          <div class="omni-slide-stat"><span>COUPS</span><strong id="omni-slide-moves">0</strong></div>
+          <div class="omni-slide-stat"><span>PARTIES</span><strong id="omni-slide-played">0</strong></div>
+          <div class="omni-slide-stat"><span>VICTOIRES</span><strong id="omni-slide-wins">0</strong></div>
+          <div class="omni-slide-stat"><span>RECORD</span><strong id="omni-slide-best">—</strong></div>
+        </div>
+        <div class="omni-slide-board-frame">
+          <div id="omni-slide-grid" class="omni-slide-grid" role="group" tabindex="0" aria-label="Plateau du Puzzle Glissant. Utilise les flèches du clavier ou sélectionne une tuile voisine de la case vide."></div>
+        </div>
+        <p id="omni-slide-status" class="omni-slide-status" role="status" aria-live="polite">Ouvre le jeu pour générer ta première grille.</p>
+        <div class="omni-slide-actions">
+          <button id="omni-slide-new" class="music-btn" type="button">↻ Nouvelle grille</button>
+        </div>
+        <p class="omni-slide-note">Tes statistiques restent sur cet appareil. Aucun achat, aucun coût et aucun Point OMNI gagné ou dépensé.</p>
+      </div>

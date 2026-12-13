@@ -3973,12 +3973,42 @@ const OMNI_PAGE_ROUTES = Object.freeze({
 });
 window.OMNI_PAGE_ROUTES = OMNI_PAGE_ROUTES;
 
+const OMNI_GAME_ROUTES = Object.freeze({
+  "2048": "./2048.html",
+  "simon": "./simon.html",
+  "snake": "./snake.html",
+  "memory": "./memory.html",
+  "reflex": "./reflexe.html",
+  "pong": "./pong.html",
+  "morpion": "./morpion.html",
+  "space": "./space-dodger.html",
+  "quiz": "./quiz.html",
+  "word": "./mot-mystere.html",
+  "maze": "./labyrinthe.html",
+  "math": "./calcul-mental.html",
+  "logic": "./puzzle-logique.html",
+  "slide": "./puzzle-glissant.html",
+  "memory-pro": "./memory-galaxy.html",
+});
+window.OMNI_GAME_ROUTES = OMNI_GAME_ROUTES;
+
+
 function ouvrirPageOMNI(tabId, fragment = "") {
   const route = OMNI_PAGE_ROUTES[tabId];
   if (!route) return false;
 
-  const destination = new URL(route, window.location.href);
   const anchor = String(fragment || "").replace(/^#/, "");
+  if (tabId === "arcade" && anchor.startsWith("game-")) {
+    const gameId = anchor.slice(5);
+    const gameRoute = OMNI_GAME_ROUTES[gameId];
+    if (gameRoute) {
+      const gameDestination = new URL(gameRoute, window.location.href);
+      if (gameDestination.pathname !== window.location.pathname) window.location.assign(gameDestination.href);
+      return true;
+    }
+  }
+
+  const destination = new URL(route, window.location.href);
   if (anchor) destination.hash = anchor;
 
   if (destination.pathname === window.location.pathname) {
@@ -4036,7 +4066,9 @@ function switchTab(tabId, mettreAJourURL = true) {
   if (moreMenu) moreMenu.open = false;
 
   const currentPage = document.querySelector("main.content .page.active");
-  if (currentPage && currentPage.id === "page-" + tabId) {
+  const destination = new URL(OMNI_PAGE_ROUTES[tabId], window.location.href);
+  if (destination.pathname === window.location.pathname &&
+      currentPage && currentPage.id === "page-" + tabId) {
     const button = document.getElementById("btn-" + tabId);
     if (button) button.classList.add("active");
     return;
@@ -4116,7 +4148,11 @@ window.onload = () => {
     const shopCategoryMatch = window.location.hash.match(/^#shop-category-(skins|effects|themes|avatars|gallery)$/i);
     const codexMatch = window.location.hash.match(/^#codex-(all|secrets|collection|store|challenges)$/i);
     const gameMatch = window.location.hash.match(/^#game-([a-z0-9-]+)$/i);
-    if (shopCategoryMatch && activePage && activePage.id === "page-shop" &&
+    const dedicatedGameId = activePage && activePage.dataset ? activePage.dataset.omniGamePage : "";
+    if (dedicatedGameId && activePage && activePage.id === "page-arcade" &&
+        typeof window.ouvrirMiniJeu === "function") {
+      window.ouvrirMiniJeu(dedicatedGameId);
+    } else if (shopCategoryMatch && activePage && activePage.id === "page-shop" &&
         typeof changerCategorieBoutique === "function") {
       const category = shopCategoryMatch[1].toLowerCase();
       changerCategorieBoutique(category);
@@ -4174,8 +4210,16 @@ const omniJeuxDisponibles = ["simon", "snake", "memory", "reflex", "pong", "2048
 
 // Ouvrir un mini-jeu depuis le menu
 function ouvrirMiniJeu(nom) {
-  if (!omniJeuxDisponibles.includes(nom)) {
+  if (!omniJeuxDisponibles.includes(nom) || !OMNI_GAME_ROUTES[nom]) {
     alert("🚧 Ce mini-jeu arrive dans une prochaine mise à jour !");
+    return;
+  }
+
+  const destination = new URL(OMNI_GAME_ROUTES[nom], window.location.href);
+  if (destination.pathname !== window.location.pathname) {
+    jouerEffetSonore("open");
+    destination.hash = "game-" + nom;
+    window.location.assign(destination.href);
     return;
   }
 
@@ -4239,6 +4283,11 @@ function retourMenuArcade() {
 
   arreterMiniJeuActif();
 
+  if (document.querySelector("main.content .omni-arcade-game-page")) {
+    window.location.assign(OMNI_PAGE_ROUTES.arcade);
+    return;
+  }
+
   const menu = document.getElementById("omni-arcade-menu");
   const stage = document.getElementById("omni-game-stage");
 
@@ -4285,12 +4334,14 @@ function arreterMiniJeuActif() {
 // SNAKE CYBER — VERSION FLUIDE
 
 const snakeCanvas = document.getElementById("snake-canvas");
-const snakeCtx = snakeCanvas.getContext("2d");
+const snakeCtx = snakeCanvas ? snakeCanvas.getContext("2d") : null;
 
-snakeCanvas.width = 720;
-snakeCanvas.height = 720;
-snakeCanvas.style.width = "min(100%, 420px)";
-snakeCanvas.style.height = "auto";
+if (snakeCanvas) {
+  snakeCanvas.width = 720;
+  snakeCanvas.height = 720;
+  snakeCanvas.style.width = "min(100%, 420px)";
+  snakeCanvas.style.height = "auto";
+}
 
 const SNAKE_CASE = 36;
 const SNAKE_TAILLE = 20;
@@ -4339,6 +4390,7 @@ function placerNourritureSnake() {
 }
 
 function demarrerSnake() {
+  if (!snakeCanvas || !snakeCtx) return;
   jouerEffetSonore("start");
 
   arreterSnake();
@@ -4515,6 +4567,7 @@ function dessinerPommeSnake(x, y, temps) {
 }
 
 function dessinerSnake(progression = 1) {
+  if (!snakeCanvas || !snakeCtx) return;
   const temps = performance.now();
   const ctx = snakeCtx;
   const taille = snakeCanvas.width;
@@ -4692,36 +4745,38 @@ function arreterSnake(redessiner = false) {
   }
 }
 
-// Commandes au pointeur : souris, doigt ou stylet.
-snakeCanvas.style.touchAction = "none";
-function orienterSnakeDepuisPointeur(event) {
-  if (!snakeEnCours || snakeCorps.length === 0) return;
-  const rect = snakeCanvas.getBoundingClientRect();
-  if (!rect.width || !rect.height) return;
-
-  const x = (event.clientX - rect.left) * (snakeCanvas.width / rect.width);
-  const y = (event.clientY - rect.top) * (snakeCanvas.height / rect.height);
-  const tete = snakeCorps[0];
-  const dx = x - (tete.x + 0.5) * SNAKE_CASE;
-  const dy = y - (tete.y + 0.5) * SNAKE_CASE;
-  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
-
-  if (Math.abs(dx) > Math.abs(dy)) {
-    changerDirectionSnake(dx > 0 ? "right" : "left");
-  } else {
-    changerDirectionSnake(dy > 0 ? "down" : "up");
+if (snakeCanvas) {
+  // Commandes au pointeur : souris, doigt ou stylet.
+  snakeCanvas.style.touchAction = "none";
+  function orienterSnakeDepuisPointeur(event) {
+    if (!snakeEnCours || snakeCorps.length === 0) return;
+    const rect = snakeCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+  
+    const x = (event.clientX - rect.left) * (snakeCanvas.width / rect.width);
+    const y = (event.clientY - rect.top) * (snakeCanvas.height / rect.height);
+    const tete = snakeCorps[0];
+    const dx = x - (tete.x + 0.5) * SNAKE_CASE;
+    const dy = y - (tete.y + 0.5) * SNAKE_CASE;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+  
+    if (Math.abs(dx) > Math.abs(dy)) {
+      changerDirectionSnake(dx > 0 ? "right" : "left");
+    } else {
+      changerDirectionSnake(dy > 0 ? "down" : "up");
+    }
   }
-}
-snakeCanvas.addEventListener("pointerdown", event => {
-  if (event.pointerType === "touch" || event.pointerType === "pen") {
-    event.preventDefault();
+  snakeCanvas.addEventListener("pointerdown", event => {
+    if (event.pointerType === "touch" || event.pointerType === "pen") {
+      event.preventDefault();
+      orienterSnakeDepuisPointeur(event);
+    }
+  });
+  snakeCanvas.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse" && event.buttons === 0) return;
     orienterSnakeDepuisPointeur(event);
-  }
-});
-snakeCanvas.addEventListener("pointermove", event => {
-  if (event.pointerType !== "mouse" && event.buttons === 0) return;
-  orienterSnakeDepuisPointeur(event);
-});
+  });
+}
 
 // Commandes au clavier : flèches et ZQSD
 document.addEventListener("keydown", event => {

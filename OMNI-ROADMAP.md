@@ -780,3 +780,14 @@ Précision sur le menu principal : la destination Jouer correspond à la page Pi
 - [x] Déclencher l'événement de trophée une seule fois, afin que le centre de notifications global puisse l'enregistrer immédiatement.
 - [x] Ajouter un test qui simule une autre page sans panneau Progression et vérifie l'enregistrement ainsi que l'absence de doublon.
 - [ ] Vérifier manuellement la notification d'un trophée dans plusieurs pages et appareils.
+
+
+## Journal d’avancement — pages Arcade individuelles et lisibilité globale (13 décembre 2026)
+
+- [x] Transformer Arcade en catalogue de découverte plutôt qu'en page contenant les quinze jeux.
+- [x] Créer un fragment et une URL autonome pour chacun des quinze mini-jeux.
+- [x] Conserver les moteurs, guides, records locaux, identifiants de sauvegarde et commandes existants.
+- [x] Rendre les scripts du jeu Snake sûrs lorsque son canvas est absent des autres pages autonomes.
+- [x] Renforcer globalement la taille et la visibilité des libellés, des titres de menu, des emojis et des images.
+- [x] Vérifier automatiquement les 34 pages générées et les alternatives textuelles des images.
+- [ ] Vérifier manuellement l'affichage et les interactions sur téléphone, tablette et ordinateur.
