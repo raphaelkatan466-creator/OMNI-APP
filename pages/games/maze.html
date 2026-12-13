@@ -1,0 +1,20 @@
+<div id="omni-game-maze" class="omni-game-panel omni-maze-panel" hidden>
+      <h3>🧭 LABYRINTHE CYBER</h3>
+      <p class="omni-maze-intro">Trouve la sortie du labyrinthe généré à chaque partie. Utilise les flèches du clavier ou les commandes tactiles.</p>
+      <div class="omni-maze-stats" aria-label="Statistiques du labyrinthe">
+        <div class="omni-maze-stat"><span>DÉPLACEMENTS</span><strong id="maze-moves">0</strong></div>
+        <div class="omni-maze-stat"><span>PARTIES</span><strong id="maze-played">0</strong></div>
+        <div class="omni-maze-stat"><span>VICTOIRES</span><strong id="maze-wins">0</strong></div>
+        <div class="omni-maze-stat"><span>RECORD</span><strong id="maze-best">—</strong></div>
+      </div>
+      <div id="omni-maze-grid" class="omni-maze-grid" role="grid" tabindex="0" aria-label="Labyrinthe : utilise les flèches pour déplacer le robot vers la sortie"></div>
+      <p id="omni-maze-status" class="omni-maze-status" role="status" aria-live="polite">Trouve la sortie 🏁.</p>
+      <div class="omni-maze-controls" aria-label="Commandes de déplacement">
+        <button type="button" data-omni-maze-direction="up" aria-label="Aller en haut">↑</button>
+        <button type="button" data-omni-maze-direction="left" aria-label="Aller à gauche">←</button>
+        <button type="button" data-omni-maze-direction="down" aria-label="Aller en bas">↓</button>
+        <button type="button" data-omni-maze-direction="right" aria-label="Aller à droite">→</button>
+      </div>
+      <button id="omni-maze-reset" class="music-btn" type="button">↻ Nouveau labyrinthe</button>
+      <p class="omni-maze-note">Le labyrinthe est généré localement. Aucun achat ni Point OMNI n'est utilisé.</p>
+    </div>

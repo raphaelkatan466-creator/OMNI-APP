@@ -1,0 +1,15 @@
+<div id="omni-game-space" class="omni-game-panel" hidden>
+      <h3>🚀 SPACE DODGER</h3>
+      <p>Pilote ton vaisseau et évite les obstacles.</p>
+      <div class="omni-game-stats">
+        SCORE : <strong id="space-score">0</strong>
+        RECORD : <strong id="space-best">0</strong>
+      </div>
+      <p id="space-status" class="omni-game-status" aria-live="polite">Appuie sur DÉCOLLER et évite les astéroïdes.</p>
+      <canvas id="space-canvas" width="420" height="420" tabindex="0" aria-label="Space Dodger : guide ton vaisseau avec le doigt, la souris ou les flèches."></canvas>
+      <button class="btn" onclick="demarrerSpaceDodger()">▶ DÉCOLLER</button>
+      <div class="omni-pong-controls">
+        <button class="omni-control-arrow" type="button" aria-label="Déplacer le vaisseau à gauche" onclick="deplacerVaisseau(-1)"><span aria-hidden="true">←</span></button>
+        <button class="omni-control-arrow" type="button" aria-label="Déplacer le vaisseau à droite" onclick="deplacerVaisseau(1)"><span aria-hidden="true">→</span></button>
+      </div>
+    </div>

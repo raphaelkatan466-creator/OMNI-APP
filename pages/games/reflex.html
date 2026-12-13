@@ -1,0 +1,16 @@
+<div id="omni-game-reflex" class="omni-game-panel" hidden>
+      <h3>⚡ RÉFLEXE NÉON</h3>
+      <p>Attends le signal vert, puis clique le plus vite possible.</p>
+      <div class="omni-game-stats">
+        TEMPS : <strong id="reflex-time">--</strong>
+        RECORD : <strong id="reflex-best">--</strong>
+      </div>
+      <div id="reflex-target" class="omni-reflex-target" role="button" tabindex="0"
+        aria-label="Zone de test de réflexe" onclick="cliquerReflexe()"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cliquerReflexe();}">
+        <span id="reflex-status">APPUIE SUR DÉMARRER</span>
+      </div>
+      <button id="reflex-start" class="btn" onclick="demarrerReflexe()">
+        ▶ DÉMARRER
+      </button>
+    </div>

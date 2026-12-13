@@ -1,0 +1,25 @@
+<div id="omni-game-logic" class="omni-game-panel omni-logic-panel" hidden>
+      <h3>💡 PUZZLE LOGIQUE</h3>
+      <p class="omni-logic-intro">Éteins toutes les cases lumineuses. Quand tu touches une case, elle change d’état avec ses voisines du haut, du bas, de gauche et de droite. Chaque grille a une solution.</p>
+      <div class="omni-logic-stats" aria-label="Statistiques du puzzle logique">
+        <div class="omni-logic-stat"><span>COUPS</span><strong id="logic-moves">0</strong></div>
+        <div class="omni-logic-stat"><span>PARTIES</span><strong id="logic-played">0</strong></div>
+        <div class="omni-logic-stat"><span>VICTOIRES</span><strong id="logic-wins">0</strong></div>
+        <div class="omni-logic-stat"><span>RECORD</span><strong id="logic-best">—</strong></div>
+      </div>
+      <div class="omni-logic-toolbar">
+        <label for="omni-logic-size">TAILLE DE LA GRILLE
+          <select id="omni-logic-size">
+            <option value="3">3 × 3 • découverte</option>
+            <option value="5" selected>5 × 5 • défi</option>
+          </select>
+        </label>
+      </div>
+      <div id="omni-logic-grid" class="omni-logic-grid" role="grid" aria-label="Grille de logique : sélectionne une case pour la retourner ainsi que ses voisines"></div>
+      <p id="omni-logic-status" class="omni-logic-status" role="status" aria-live="polite">Ouvre le jeu pour générer ta première grille.</p>
+      <div class="omni-logic-actions">
+        <button id="omni-logic-undo" class="music-btn" type="button" disabled>↶ Annuler le dernier coup</button>
+        <button id="omni-logic-new" class="music-btn" type="button">↻ Nouvelle grille</button>
+      </div>
+      <p class="omni-logic-note">Record conservé localement. Pas de chronomètre, pas d’achat, aucun Point OMNI gagné ou dépensé.</p>
+    </div>

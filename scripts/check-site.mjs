@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
-import { OMNI_PAGE_META, buildStandaloneSite } from "./build-pages.mjs";
+import { OMNI_PAGE_META, OMNI_GAME_META, buildStandaloneSite } from "./build-pages.mjs";
 
 const requiredFiles = [
   "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-slide-puzzle.css", "omni-slide-puzzle.js", "omni-memory-galaxy.css", "omni-memory-galaxy.js", "omni-universe-map.css", "omni-universe-map.js", "omni-notifications.css", "omni-notifications.js", "omni-periodic-missions.css", "omni-periodic-missions.js", "omni-profile-levels.css", "omni-profile-levels.js", "omni-arcade-statistics.css", "omni-arcade-statistics.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
@@ -9,16 +9,22 @@ const requiredFiles = [
   "templates/site-shell.html", "scripts/build-pages.mjs", "omni-navigation.css",
   "pages/home.html", "pages/profile.html", "pages/progression.html", "pages/clicker.html", "pages/cards.html", "pages/arcade.html", "pages/pets.html", "pages/sandbox.html", "pages/community.html", "pages/dilemme.html", "pages/capsule.html", "pages/secrets.html", "pages/vent.html", "pages/shop.html", "pages/codex.html", "pages/wheel.html", "pages/points.html", "pages/universe.html", "pages/notifications.html"
 ];
+requiredFiles.push("omni-visual-polish.css", "scripts/check-visual-quality.mjs",
+  ...Object.keys(OMNI_GAME_META).map(id => "pages/games/" + id + ".html"));
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
 
 const sourceIndex = readFileSync("index.html", "utf8");
 const rootPageIds = [...sourceIndex.matchAll(/<section\b[^>]*\bid=["']page-([a-z0-9-]+)["']/g)].map(match => match[1]);
 assert.deepEqual(rootPageIds, ["home"], "La racine publiée doit être uniquement l’Accueil.");
 const pageSourceIds = Object.keys(OMNI_PAGE_META);
+const gameSourceIds = Object.keys(OMNI_GAME_META);
 const pageSources = Object.fromEntries(pageSourceIds.map(id => [id, readFileSync("pages/" + id + ".html", "utf8")]));
+const gameSources = Object.fromEntries(gameSourceIds.map(id => [id, readFileSync("pages/games/" + id + ".html", "utf8")]));
+const gamePanelsForChecks = gameSourceIds.map(id => gameSources[id]).join("\n");
 const html = readFileSync("templates/site-shell.html", "utf8").replace(
   "<!-- OMNI_PAGE_CONTENT -->",
-  pageSourceIds.map(id => pageSources[id]).join("\n")
+  pageSourceIds.map(id => pageSources[id]).join("\n") +
+    '\n<div id="omni-game-stage" class="omni-game-stage">\n' + gamePanelsForChecks + '\n</div>'
 );
 const js = readFileSync("script.js", "utf8");
 const dilemmesSource = readFileSync("dilemmes.js", "utf8");
@@ -88,7 +94,7 @@ assert.ok(html.includes('data-codex-filter="collection"'), "Le Codex doit conser
 assert.ok(html.includes('href="./omni-navigation.css"'), "Les styles responsives du menu Plus doivent être chargés.");
 
 const generatedFiles = buildStandaloneSite();
-assert.equal(generatedFiles.length, pageSourceIds.length, "Le build doit générer une URL par rubrique.");
+assert.equal(generatedFiles.length, pageSourceIds.length + gameSourceIds.length, "Le build doit générer une URL par rubrique et par mini-jeu.");
 for (const [id, meta] of Object.entries(OMNI_PAGE_META)) {
   const built = readFileSync("dist/" + meta.file, "utf8");
   const builtIds = [...built.matchAll(/<section\b[^>]*\bid=["']page-([a-z0-9-]+)["']/g)].map(match => match[1]);
@@ -103,7 +109,7 @@ const requiredStandaloneElements = {
   profile: ["omni-account-title","profile-gallery-grid","omni-backup-title"],
   progression: ["omni-daily-title","omni-periodic-missions","omni-profile-level-anchor","omni-progression-statistics-anchor"],
   cards: ["booster-container","cards-selection-container"],
-  arcade: ["omni-arcade-menu","omni-game-stage"],
+  arcade: ["omni-arcade-menu"],
   shop: ["shop-category-title","omni-saved-outfits","profile-gallery-shop-grid","omni-purchase-history"],
   codex: ["codex-grid","codex-unlocked-count"],
   community: ["omni-community-app","omni-community-admin-gate"],
@@ -115,12 +121,25 @@ for (const [pageId, requiredIds] of Object.entries(requiredStandaloneElements)) 
     assert.ok(built.includes('id="' + requiredId + '"'), "La page " + pageId + " doit réellement publier #" + requiredId + ".");
   }
 }
+for (const [gameId, meta] of Object.entries(OMNI_GAME_META)) {
+  const built = readFileSync("dist/" + meta.file, "utf8");
+  const builtIds = [...built.matchAll(/<section\\b[^>]*\\bid=["']page-([a-z0-9-]+)["']/g)].map(match => match[1]);
+  assert.deepEqual(builtIds, ["arcade"], "La page de jeu " + meta.file + " doit contenir uniquement son écran Arcade.");
+  assert.ok(built.includes('data-omni-game-page="' + gameId + '"'), "La route dédiée doit identifier le mini-jeu " + gameId + ".");
+  assert.ok(built.includes('id="omni-game-' + gameId + '"'), "La page dédiée doit publier le panneau " + gameId + ".");
+  assert.ok(built.includes('class="omni-back-button"'), "La page dédiée doit proposer un retour à l'Arcade.");
+  for (const otherId of Object.keys(OMNI_GAME_META)) {
+    if (otherId === gameId) continue;
+    assert.ok(!built.includes('id="omni-game-' + otherId + '"'), "La page " + gameId + " ne doit pas embarquer le jeu " + otherId + ".");
+  }
+}
 
 const generatedSitemap = readFileSync("dist/sitemap.xml", "utf8");
 const expectedSiteBase = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
 const actualSitemapUrls = [...generatedSitemap.matchAll(new RegExp("<loc>([^<]+)</loc>", "g"))].map(match => match[1].trim());
 const expectedSitemapUrls = [
   ...Object.values(OMNI_PAGE_META).map(meta => expectedSiteBase + (meta.file === "index.html" ? "" : meta.file)),
+  ...Object.values(OMNI_GAME_META).map(meta => expectedSiteBase + meta.file),
   expectedSiteBase + "privacy.html"
 ];
 assert.deepEqual(

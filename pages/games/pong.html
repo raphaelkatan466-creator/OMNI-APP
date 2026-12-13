@@ -1,0 +1,15 @@
+<div id="omni-game-pong" class="omni-game-panel" hidden>
+      <h3>🏓 PONG NEON</h3>
+      <p>Renvoie la balle et bats l'ordinateur !</p>
+      <div class="omni-game-stats">
+        TOI : <strong id="pong-player-score">0</strong>
+        ADVERSAIRE : <strong id="pong-cpu-score">0</strong>
+      </div>
+      <p id="pong-status" class="omni-game-status" aria-live="polite">Défie l'ordinateur : le premier à 5 points gagne.</p>
+      <canvas id="pong-canvas" width="480" height="320" tabindex="0" aria-label="Pong : déplace la raquette en faisant glisser le doigt ou la souris sur le terrain."></canvas>
+      <button id="pong-start" class="btn" onclick="demarrerPong()">▶ JOUER</button>
+      <div class="omni-pong-controls">
+        <button class="omni-control-arrow" type="button" aria-label="Déplacer la raquette à gauche" onclick="deplacerRaquettePong('left')"><span aria-hidden="true">←</span></button>
+        <button class="omni-control-arrow" type="button" aria-label="Déplacer la raquette à droite" onclick="deplacerRaquettePong('right')"><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
