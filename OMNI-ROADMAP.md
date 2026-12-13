@@ -752,7 +752,7 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Créer 19 sources de pages distinctes dans `pages/`, avec un cadre commun réutilisable dans `templates/site-shell.html`.
 - [x] Générer les 19 documents HTML indépendants dans `dist/` pour GitHub Pages ; la page d’accueil source ne contient que l’Accueil.
 - [x] Conserver la barre principale demandée : Accueil, Jouer, Arcade, Communauté et Plus.
-- [x] Regrouper les autres rubriques dans Plus : Mon espace ; Collections & boutique ; Créer & souffler ; Carnets & souvenirs ; Explorer & informations.
+- [x] Regrouper les autres rubriques dans Plus : Mon espace ; Collections & personnalisation ; Expériences & réflexion ; Créer & souffler ; Carnets & souvenirs ; Explorer & alertes.
 - [x] Centraliser l’inventaire des cartes dans le Codex : la page Cartes rares garde les boosters et un raccourci vers le filtre Collections, sans seconde galerie.
 - [x] Préserver les données `cardsCollection`, les identifiants de sauvegarde et les fonctions d’achat ; seul l’affichage du doublon est retiré.
 - [x] Garder la recherche globale disponible sur chaque page et permettre les liens directs vers les jeux et le filtre Collections du Codex.
@@ -760,3 +760,14 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [ ] Parcours manuel de toutes les pages sur téléphone, tablette et ordinateur ; vérifier navigation, jeux, sauvegardes et retour navigateur.
 
 Précision sur le menu principal : la destination Jouer correspond à la page Pizza Clicker. Communauté est accessible depuis la barre principale mais son espace social reste protégé tant que les règles et la modération ne sont pas validées.
+
+
+## Journal d’avancement — menu Plus clarifié et contrôles page par page (13 décembre 2026)
+
+- [x] Séparer les collections et la personnalisation des expériences et dilemmes.
+- [x] Réunir Cyber-Bot et Dilemmes dans « Expériences & réflexion ».
+- [x] Réunir l’Atelier créatif et Pause & détente dans « Créer & souffler ».
+- [x] Garder les groupes Profil, Collections, Expériences, Création, Carnets et Exploration dans un ordre cohérent.
+- [x] Vérifier les identifiants HTML uniques dans chaque document autonome réellement généré.
+- [x] Vérifier la présence d’éléments essentiels sur les pages Profil, Progression, Cartes, Arcade, Boutique, Codex, Communauté et Notifications.
+- [ ] Contrôle visuel manuel du menu Plus sur téléphone, tablette et ordinateur.
