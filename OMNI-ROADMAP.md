@@ -684,7 +684,7 @@ Précision technique : le centre de notifications locales utilise un stockage et
 
 ## Journal d'avancement — calendrier des défis
 
-- [x] Ajout d'une vue mensuelle des périodes de défis hebdomadaires et mensuels sur l'accueil.
+- [x] Ajout d'une vue mensuelle des périodes de défis hebdomadaires et mensuels dans Progression.
 - [x] Navigation entre le mois courant et les cinq mois précédents ; aucun affichage d'événement futur inventé.
 - [x] Marqueurs pour la semaine active, aujourd'hui, les périodes archivées et les badges déjà obtenus.
 - [x] Affichage des dates de renouvellement hebdomadaire et mensuel, calculées en heure locale.
@@ -752,7 +752,7 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [x] Créer 19 sources de pages distinctes dans `pages/`, avec un cadre commun réutilisable dans `templates/site-shell.html`.
 - [x] Générer les 19 documents HTML indépendants dans `dist/` pour GitHub Pages ; la page d’accueil source ne contient que l’Accueil.
 - [x] Conserver la barre principale demandée : Accueil, Jouer, Arcade, Communauté et Plus.
-- [x] Regrouper les autres rubriques dans Plus : Mon espace ; Collections & boutique ; Créer & souffler ; Carnets & souvenirs ; Explorer & informations.
+- [x] Regrouper les autres rubriques dans Plus : Mon espace ; Collections ; Boutique & récompenses ; Expériences & détente ; Carnets & souvenirs ; Explorer & informations.
 - [x] Centraliser l’inventaire des cartes dans le Codex : la page Cartes rares garde les boosters et un raccourci vers le filtre Collections, sans seconde galerie.
 - [x] Préserver les données `cardsCollection`, les identifiants de sauvegarde et les fonctions d’achat ; seul l’affichage du doublon est retiré.
 - [x] Garder la recherche globale disponible sur chaque page et permettre les liens directs vers les jeux et le filtre Collections du Codex.
@@ -760,3 +760,21 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [ ] Parcours manuel de toutes les pages sur téléphone, tablette et ordinateur ; vérifier navigation, jeux, sauvegardes et retour navigateur.
 
 Précision sur le menu principal : la destination Jouer correspond à la page Pizza Clicker. Communauté est accessible depuis la barre principale mais son espace social reste protégé tant que les règles et la modération ne sont pas validées.
+
+
+## Journal d’avancement — audit de rangement et de fonctionnement (13 décembre 2026)
+
+- [x] Comparer les 17 anciennes pages principales avec les 19 pages autonomes et retrouver les sections déplacées dans Profil, Progression, Codex, Boutique et Créatif.
+- [x] Vérifier les commandes globales dans le cadre partagé : radio, effets, accessibilité, notifications, Matrix et CRT.
+- [x] Centraliser la collection de cartes dans le Codex ; la page Cartes rares conserve l’ouverture des boosters et le raccourci vers la collection unique.
+- [x] Corriger les deux accès à la catégorie Galerie depuis le Profil ainsi que l’ouverture de la boutique lorsque la galerie est pleine.
+- [x] Raccorder le suivi des missions, des jeux, des visites de l’Univers, des notifications, des Points OMNI et de l’historique de navigation à l’architecture multi-pages.
+- [x] Attendre la restauration de l’inventaire et du solde avant d’initialiser les tenues enregistrées et le journal des Points OMNI.
+- [x] Préserver l’historique existant lorsque des notifications arrivent avant la fin de l’initialisation.
+- [x] Corriger le retour navigateur des filtres Boutique et Codex afin qu’une page autonome ne soit pas renvoyée automatiquement à l’accueil.
+- [x] Séparer le menu Plus en familles lisibles : Mon espace, Collections, Boutique & récompenses, Expériences & détente, Carnets & souvenirs, Explorer & informations.
+- [x] Étendre les tests aux identifiants et aux éléments essentiels des documents HTML réellement générés.
+- [x] Vérifier les tests de syntaxe et de régression, les analyses CodeQL et le déploiement GitHub Pages après les corrections.
+- [ ] Vérifier manuellement tous les parcours sur téléphone, tablette et ordinateur ; notamment Galerie depuis Profil, retour navigateur, recherche globale, jeux et sauvegardes.
+
+Précision : les trois anciens identifiants de la galerie de cartes ont été remplacés par la collection unifiée du Codex ; les cartes, leur progression et les données de sauvegarde sont conservées. Aucun prix, gain, solde ou règle économique n’a été modifié. La Communauté reste protégée jusqu’à validation de la modération.
