@@ -107,7 +107,7 @@ const requiredStandaloneElements = {
   shop: ["shop-category-title","omni-saved-outfits","profile-gallery-shop-grid","omni-purchase-history"],
   codex: ["codex-grid","codex-unlocked-count"],
   community: ["omni-community-app","omni-community-admin-gate"],
-  notifications: ["omni-notifications-list"]
+  notifications: ["omni-local-notifications-list"]
 };
 for (const [pageId, requiredIds] of Object.entries(requiredStandaloneElements)) {
   const built = readFileSync("dist/" + OMNI_PAGE_META[pageId].file, "utf8");
