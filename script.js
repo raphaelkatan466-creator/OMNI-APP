@@ -3986,6 +3986,10 @@ function ouvrirPageOMNI(tabId, fragment = "") {
     if (anchor.startsWith("game-")) {
       const gameId = anchor.slice(5);
       if (typeof window.ouvrirMiniJeu === "function") window.ouvrirMiniJeu(gameId);
+    } else if (anchor.startsWith("codex-")) {
+      const filter = anchor.slice(6);
+      if (typeof window.filtrerCodex === "function") window.filtrerCodex(filter);
+      window.history.pushState({ tab: tabId }, "", destination.href);
     } else if (anchor) {
       const target = document.getElementById(anchor);
       if (target && typeof target.scrollIntoView === "function") {
@@ -4088,8 +4092,12 @@ window.onload = () => {
   if (routeMatch && (!activePage || activePage.id !== "page-" + routeMatch[1])) {
     switchTab(routeMatch[1]);
   } else {
+    const codexMatch = window.location.hash.match(/^#codex-(all|secrets|collection|store|challenges)$/i);
     const gameMatch = window.location.hash.match(/^#game-([a-z0-9-]+)$/i);
-    if (gameMatch && activePage && activePage.id === "page-arcade" &&
+    if (codexMatch && activePage && activePage.id === "page-codex" &&
+        typeof window.filtrerCodex === "function") {
+      window.filtrerCodex(codexMatch[1].toLowerCase());
+    } else if (gameMatch && activePage && activePage.id === "page-arcade" &&
         typeof window.ouvrirMiniJeu === "function") {
       window.ouvrirMiniJeu(gameMatch[1]);
     } else if (window.location.hash && !routeMatch) {
