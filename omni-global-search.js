@@ -71,9 +71,9 @@
   }
 
   function init() {
-    const home = document.getElementById("page-home");
-    const hero = home && home.querySelector(".omni-hero");
-    if (!home || !hero || home.querySelector(".omni-global-search")) return;
+    const page = document.querySelector("main.content .page.active");
+    if (!page || page.querySelector(".omni-global-search")) return;
+    const hero = page.querySelector(".omni-hero");
 
     const root = document.createElement("section");
     root.className = "omni-global-search";
@@ -114,7 +114,8 @@
     status.textContent = "Recherche locale : rien n'est envoyé à un service externe.";
 
     root.append(label, row, results, status);
-    hero.insertAdjacentElement("afterend", root);
+    if (hero) hero.insertAdjacentElement("afterend", root);
+    else page.insertAdjacentElement("afterbegin", root);
 
     let activeIndex = -1;
     let currentResults = [];
