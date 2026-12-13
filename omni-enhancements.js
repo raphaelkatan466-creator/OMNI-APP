@@ -96,7 +96,7 @@
       else button.removeAttribute("aria-current");
     });
     var moreToggle = document.querySelector(".bottom-nav .more-toggle");
-    var primaryTabs = ["home", "clicker", "arcade", "progression"];
+    var primaryTabs = ["home", "clicker", "arcade", "community"];
     if (moreToggle) {
       var moreIsCurrent = primaryTabs.indexOf(pageName) === -1;
       moreToggle.classList.toggle("active", moreIsCurrent);
