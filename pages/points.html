@@ -1,0 +1,40 @@
+<section id="page-points" class="page omni-subpage omni-theme-codex omni-points-page">
+ <div class="omni-subpage-banner">
+  <div class="omni-subpage-banner-copy">
+   <span class="omni-eyebrow">OMNI ECONOMY • PERSONAL LEDGER</span>
+   <h2>MES <span>POINTS OMNI</span></h2>
+   <p>Consulte ton solde et retrouve les gains et dépenses réellement enregistrés par le jeu.</p>
+   <span class="omni-banner-tag">SOLDE • HISTORIQUE • TRANSPARENCE</span>
+  </div>
+  <div class="omni-subpage-banner-art" aria-hidden="true">
+   <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">⭐</span><span class="omni-subpage-spark">✦</span>
+  </div>
+ </div>
+ <section class="omni-points-balance-card" aria-label="Solde Points OMNI">
+  <div class="omni-points-balance-copy">
+   <span class="omni-eyebrow">TON SOLDE ACTUEL</span>
+   <h2>Solde et activité Points OMNI</h2>
+   <p>Ce solde est lu depuis ta sauvegarde actuelle. Cette page ne crée aucun point et ne modifie aucun coût ou gain.</p>
+  </div>
+  <strong id="omni-points-current-balance" class="omni-points-balance-value">0 ⭐</strong>
+ </section>
+ <div class="omni-points-ledger-stats">
+  <article class="omni-points-ledger-stat"><span>GAINS ENREGISTRÉS</span><strong id="omni-points-total-gains">0 ⭐</strong></article>
+  <article class="omni-points-ledger-stat"><span>DÉPENSES ENREGISTRÉES</span><strong id="omni-points-total-spends">0 ⭐</strong></article>
+  <article class="omni-points-ledger-stat"><span>GAINS CE MOIS-CI</span><strong id="omni-points-month-gains">0 ⭐</strong></article>
+  <article class="omni-points-ledger-stat"><span>DÉPENSES CE MOIS-CI</span><strong id="omni-points-month-spends">0 ⭐</strong></article>
+ </div>
+ <div class="omni-points-ledger-tools">
+  <h3>Historique des opérations</h3>
+  <label for="omni-points-filter" class="omni-points-filter-label">Afficher
+   <select id="omni-points-filter">
+    <option value="all">Tous les mouvements</option>
+    <option value="gain">Gains uniquement</option>
+    <option value="spend">Dépenses uniquement</option>
+   </select>
+  </label>
+  <span id="omni-points-history-count" class="omni-points-history-count">0 / 100 opérations</span>
+ </div>
+ <div id="omni-points-transactions" class="omni-points-transactions" aria-live="polite"></div>
+ <p id="omni-points-status" class="omni-points-ledger-note" role="status">Historique local privé : seules les variations confirmées par une sauvegarde réussie sont affichées.</p>
+</section>
