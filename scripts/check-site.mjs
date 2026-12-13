@@ -97,7 +97,7 @@ for (const [id, meta] of Object.entries(OMNI_PAGE_META)) {
 }
 const generatedSitemap = readFileSync("dist/sitemap.xml", "utf8");
 const expectedSiteBase = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
-const actualSitemapUrls = [...generatedSitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(match => match[1].trim());
+const actualSitemapUrls = [...generatedSitemap.matchAll(new RegExp("<loc>([^<]+)</loc>", "g"))].map(match => match[1].trim());
 const expectedSitemapUrls = [
   ...Object.values(OMNI_PAGE_META).map(meta => expectedSiteBase + (meta.file === "index.html" ? "" : meta.file)),
   expectedSiteBase + "privacy.html"
