@@ -120,6 +120,10 @@
     return { id, title: title ? title.textContent.trim() : id, icon: icon ? icon.textContent.trim() : "🎮" };
   }
   function openGame(id) {
+    if (typeof window.ouvrirPageOMNI === "function") {
+      window.ouvrirPageOMNI("arcade", "game-" + id);
+      return;
+    }
     openTab("arcade");
     if (typeof window.ouvrirMiniJeu === "function") window.ouvrirMiniJeu(id);
   }
