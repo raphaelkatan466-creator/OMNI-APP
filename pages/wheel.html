@@ -1,0 +1,65 @@
+<section id="page-wheel" class="page omni-subpage omni-theme-wheel">
+  <div class="omni-subpage-banner omni-wheel-banner">
+    <div class="omni-subpage-banner-copy">
+      <span class="omni-eyebrow">OMNI DAILY REWARDS • SYSTEM 2.0</span>
+      <h2>LA GRANDE <span>ROUE OMNI</span></h2>
+      <p>Un tirage gratuit par jour, six gains visibles et une roue cosmique à débloquer avec tes Points OMNI.</p>
+      <span class="omni-banner-tag">🎁 1 TENTATIVE GRATUITE • TOUS LES SEGMENTS GAGNANTS</span>
+    </div>
+    <div class="omni-subpage-banner-art" aria-hidden="true">
+      <span class="omni-subpage-orbit"></span><span class="omni-subpage-icon">🎡</span><span class="omni-subpage-spark">✦</span>
+    </div>
+  </div>
+
+  <div class="omni-wheel-topline">
+    <div class="omni-wheel-mode-card">
+      <span class="omni-eyebrow">MODE ACTUEL</span>
+      <strong id="wheel-mode-label">ROUE CLASSIQUE</strong>
+      <small><span id="wheel-omni-balance">100</span> ⭐ Points OMNI disponibles</small>
+    </div>
+    <div class="omni-wheel-daily-card">
+      <span class="omni-wheel-daily-dot" aria-hidden="true"></span>
+      <div><strong>Roue quotidienne</strong><small id="wheel-page-status">Vérification de ta tentative quotidienne…</small></div>
+    </div>
+  </div>
+
+  <div class="omni-wheel-layout">
+    <section class="omni-wheel-machine-card" aria-label="Roue de récompenses OMNI">
+      <div class="omni-wheel-machine-header">
+        <div><span class="omni-eyebrow">SPIN • WIN • REPEAT</span><h3>La roue des récompenses</h3></div>
+        <span class="omni-wheel-live-tag"><i></i> 6 SEGMENTS</span>
+      </div>
+      <div class="omni-wheel-stage">
+        <div class="omni-wheel-pointer" aria-hidden="true"><span></span></div>
+        <canvas id="wheel-canvas" width="600" height="600" aria-label="Roue à six segments : chaque segment correspond à une récompense affichée ci-dessous."></canvas>
+        <div class="omni-wheel-hub" aria-hidden="true"><span>✦</span><strong>OMNI</strong><small>SPIN</small></div>
+      </div>
+      <p id="wheel-status" class="omni-wheel-status" role="status" aria-live="polite">Ta tentative gratuite est prête. Les six récompenses possibles sont affichées et ont la même probabilité.</p>
+      <div class="omni-wheel-actions">
+        <button id="wheel-open-btn" class="omni-wheel-spin-btn" type="button" onclick="tournerLaGrandeRoue()">🎡 LANCER MA TENTATIVE GRATUITE</button>
+      </div>
+      <p class="omni-wheel-footnote">La tentative est gratuite. Les récompenses sont virtuelles et ta progression reste enregistrée dans ce navigateur.</p>
+    </section>
+
+    <aside class="omni-wheel-side-column">
+      <section class="omni-wheel-rewards-card">
+        <div class="omni-wheel-side-heading"><div><span class="omni-eyebrow">TABLE DES GAINS</span><h3>Ce que tu peux gagner</h3></div><span class="omni-wheel-rewards-icon">🎁</span></div>
+        <ul id="wheel-reward-list" class="omni-wheel-reward-list" aria-live="polite"></ul>
+        <p id="wheel-odds-note" class="omni-wheel-odds-note">6 gains visibles • 1 chance sur 6 pour chaque segment.</p>
+      </section>
+
+      <section class="omni-wheel-premium-card">
+        <div class="omni-wheel-premium-art" aria-hidden="true"><span>✦</span><strong>NEBULA</strong><small>EDITION</small></div>
+        <span class="omni-eyebrow">UPGRADE COSMIQUE</span>
+        <h3>Débloque la roue premium</h3>
+        <p>Un achat unique en Points OMNI pour changer le style et afficher une nouvelle table de récompenses. Ton tirage quotidien reste gratuit et unique.</p>
+        <div class="omni-wheel-premium-price"><strong>180</strong><span>⭐ Points OMNI</span></div>
+        <button id="wheel-premium-btn" class="omni-wheel-premium-btn" type="button" onclick="acheterOuChangerRouePremium()">🔓 Débloquer la roue cosmique • 180 ⭐</button>
+        <p id="wheel-premium-status" class="omni-wheel-premium-status" role="status" aria-live="polite">Déblocage unique : cela change le design et les gains affichés, mais n'ajoute aucun tirage.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section id="wheel-result" class="omni-wheel-result" role="status" aria-live="polite" aria-label="Résultat de la roue"></section>
+  <div class="omni-wheel-transparency"><strong>🔍 Transparence OMNI :</strong> les six segments sont visibles avant de tourner et ont chacun exactement la même probabilité (1/6). Aucun segment « Rien ». Les Points OMNI et les pizzas sont des récompenses virtuelles, sans valeur monétaire.</div>
+</section>
