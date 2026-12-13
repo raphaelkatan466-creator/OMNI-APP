@@ -9,9 +9,10 @@ const arcade = readFileSync("pages/arcade.html", "utf8");
 
 assert.ok(shell.includes('href="./omni-visual-polish.css"'), "La finition globale doit être chargée sur toutes les pages.");
 assert.ok(polish.includes('"Apple Color Emoji"') && polish.includes('"Noto Color Emoji"'), "Les emojis doivent disposer de polices de secours.");
-assert.ok(polish.includes("font-size: clamp(11px, 1vw, 12px) !important"), "Les libellés de navigation doivent être lisibles.");
-assert.ok(polish.includes("font-size: 11px !important"), "Les titres des groupes Plus ne doivent pas rester minuscules.");
-assert.ok(polish.includes("object-fit: cover;") && polish.includes("max-width: 100%;"), "Les images doivent être responsive et correctement cadrées.");
+assert.ok(polish.includes("font-size: clamp(12px, 1vw, 13px) !important"), "Les libellés de navigation doivent être lisibles.");
+assert.ok(polish.includes("font-size: 12px !important") && polish.includes("font-size: 14px !important"), "Les titres et liens des groupes Plus doivent être lisibles.");
+assert.ok(polish.includes("object-fit: cover;") && polish.includes("img,") && polish.includes("max-width: 100%;"), "Les images et médias doivent être responsive et correctement cadrés.");
+assert.ok(polish.includes("[hidden] { display: none !important; }"), "Les panneaux et médias masqués doivent rester masqués.");
 assert.ok(polish.includes("outline: 3px solid #8cecff"), "Les commandes doivent conserver un focus clavier visible.");
 assert.ok(!arcade.includes('id="omni-game-stage"'), "Arcade doit rester un catalogue, sans les panneaux de jeux.");
 assert.equal(Object.keys(OMNI_PAGE_META).length, 19, "Les dix-neuf rubriques doivent être conservées.");
