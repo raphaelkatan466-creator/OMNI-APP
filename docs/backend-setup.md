@@ -2,7 +2,7 @@
 
 ## Projet connecté
 
-Le projet Supabase OMNI-APP est créé dans la région Europe (Paris). Le dépôt utilise son URL de projet et sa clé publishable dans `omni-presence-config.js`. Cette clé est destinée au navigateur ; aucune clé secrète ou `service_role` ne doit être publiée.
+Le projet Supabase OMNI-APP est créé dans la région Europe (Paris). Le dépôt utilise son URL de projet et sa clé publishable dans `assets/js/omni-presence-config.js`. Cette clé est destinée au navigateur ; aucune clé secrète ou `service_role` ne doit être publiée.
 
 Les neuf migrations suivantes sont appliquées sur le projet et conservées dans le dépôt dans le même ordre :
 
@@ -88,7 +88,7 @@ Avec un parent ou responsable :
 5. Dans Supabase → Authentication → URL Configuration, autorise https://raphaelkatan466-creator.github.io/OMNI-APP/.
 6. Laisse la vérification du nonce activée.
 
-Le Client Secret Google doit rester uniquement dans le tableau de bord Supabase. Ne le mets jamais dans GitHub, dans omni-presence-config.js, dans le navigateur ou dans une conversation. OMNI ne demande que l'authentification de base et aucun accès aux services Google personnels.
+Le Client Secret Google doit rester uniquement dans le tableau de bord Supabase. Ne le mets jamais dans GitHub, dans assets/js/omni-presence-config.js, dans le navigateur ou dans une conversation. OMNI ne demande que l'authentification de base et aucun accès aux services Google personnels.
 
 ## Contraintes pour rester entièrement gratuit
 

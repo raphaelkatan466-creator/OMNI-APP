@@ -207,7 +207,7 @@ export function buildStandaloneSite(options = {}) {
   mkdirSync(outputDir, { recursive: true });
 
   const excludedEntries = new Set([
-    ".git", ".github", "node_modules", "dist", "pages", "templates", "scripts", "supabase"
+    ".git", ".github", "node_modules", "dist", "pages", "templates", "scripts", "supabase", "docs"
   ]);
   for (const entry of readdirSync(sourceRoot, { withFileTypes: true })) {
     if (excludedEntries.has(entry.name)) continue;
