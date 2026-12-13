@@ -12,13 +12,13 @@ const requiredFiles = [
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
 
 const sourceIndex = readFileSync("index.html", "utf8");
-const rootPageIds = [...sourceIndex.matchAll(/<section\\b[^>]*\\bid=["']page-([a-z0-9-]+)["']/g)].map(match => match[1]);
+const rootPageIds = [...sourceIndex.matchAll(/<section\b[^>]*\bid=["']page-([a-z0-9-]+)["']/g)].map(match => match[1]);
 assert.deepEqual(rootPageIds, ["home"], "La racine publiée doit être uniquement l’Accueil.");
 const pageSourceIds = Object.keys(OMNI_PAGE_META);
 const pageSources = Object.fromEntries(pageSourceIds.map(id => [id, readFileSync("pages/" + id + ".html", "utf8")]));
 const html = readFileSync("templates/site-shell.html", "utf8").replace(
   "<!-- OMNI_PAGE_CONTENT -->",
-  pageSourceIds.map(id => pageSources[id]).join("\\n")
+  pageSourceIds.map(id => pageSources[id]).join("\n")
 );
 const js = readFileSync("script.js", "utf8");
 const dilemmesSource = readFileSync("dilemmes.js", "utf8");
@@ -85,7 +85,7 @@ const generatedFiles = buildStandaloneSite();
 assert.equal(generatedFiles.length, pageSourceIds.length, "Le build doit générer une URL par rubrique.");
 for (const [id, meta] of Object.entries(OMNI_PAGE_META)) {
   const built = readFileSync("dist/" + meta.file, "utf8");
-  const builtIds = [...built.matchAll(/<section\\b[^>]*\\bid=["']page-([a-z0-9-]+)["']/g)].map(match => match[1]);
+  const builtIds = [...built.matchAll(/<section\b[^>]*\bid=["']page-([a-z0-9-]+)["']/g)].map(match => match[1]);
   assert.deepEqual(builtIds, [id], "La sortie " + meta.file + " ne doit contenir que page-" + id + ".");
   assert.ok(built.includes('id="btn-' + id + '"'), "La navigation partagée doit proposer la rubrique " + id + ".");
 }
@@ -600,8 +600,8 @@ assert.ok(enhancementCss.includes("omni-account-orb") && enhancementCss.includes
 
 function readLiteralDeclaration(name, kind = "array") {
   const pattern = kind === "object"
-    ? new RegExp("const\\s+" + name + "\\s*=\\s*(\\{[\\s\\S]*?\\n\\});")
-    : new RegExp("const\\s+" + name + "\\s*=\\s*(\\[[\\s\\S]*?\\n\\]);");
+    ? new RegExp("const\\s+" + name + "\\s*=\\s*(\\{[\\s\\S]*?\n\\});")
+    : new RegExp("const\\s+" + name + "\\s*=\\s*(\\[[\\s\\S]*?\n\\]);");
   const match = js.match(pattern);
   assert.ok(match, "Déclaration économique absente : " + name);
   return JSON.parse(JSON.stringify(runInNewContext("(" + match[1] + ")", {})));
