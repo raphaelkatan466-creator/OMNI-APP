@@ -1,0 +1,13 @@
+{
+  "name": "omni-app",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check:syntax": "node scripts/check-syntax.mjs",
+    "check": "node scripts/check-site.mjs && node scripts/check-visual-quality.mjs",
+    "build": "node scripts/build-pages.mjs"
+  }
+}

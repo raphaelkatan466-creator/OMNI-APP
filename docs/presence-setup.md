@@ -12,7 +12,7 @@ Ne copie jamais une clé **secret**, une clé service_role, un mot de passe de b
 
 ## 2. Renseigner la configuration
 
-Dans le fichier omni-presence-config.js, renseigne :
+Dans le fichier assets/js/omni-presence-config.js, renseigne :
 - supabaseUrl avec l'URL HTTPS du projet ;
 - supabasePublishableKey avec la clé publishable.
 

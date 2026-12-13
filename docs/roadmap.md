@@ -503,7 +503,7 @@ Une fonction n'est terminée que si elle est implémentée, accessible dans l'in
 
 ## Journal d'avancement — tableau de bord personnel
 
-Le module omni-home-dashboard.js lit les données déjà disponibles sans modifier la progression :
+Le module assets/js/omni-home-dashboard.js lit les données déjà disponibles sans modifier la progression :
 - accueil personnalisé avec pseudonyme et solde réel de Points OMNI ;
 - reprise du dernier mini-jeu joué et raccourcis vers les pages principales ;
 - raccourcis des jeux favoris et liste des jeux récents ;

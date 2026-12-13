@@ -10,7 +10,7 @@
   ],
   "icons": [
     {
-      "src": "./omni-app-icon-transparent.png",
+      "src": "./assets/images/omni-app-icon-transparent.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"

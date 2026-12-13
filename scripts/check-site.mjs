@@ -4,14 +4,15 @@ import { runInNewContext } from "node:vm";
 import { OMNI_PAGE_META, OMNI_GAME_META, buildStandaloneSite } from "./build-pages.mjs";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-slide-puzzle.css", "omni-slide-puzzle.js", "omni-memory-galaxy.css", "omni-memory-galaxy.js", "omni-universe-map.css", "omni-universe-map.js", "omni-notifications.css", "omni-notifications.js", "omni-periodic-missions.css", "omni-periodic-missions.js", "omni-profile-levels.css", "omni-profile-levels.js", "omni-arcade-statistics.css", "omni-arcade-statistics.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
-  "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html",
-  "templates/site-shell.html", "scripts/build-pages.mjs", "omni-navigation.css",
+  "index.html", "privacy.html", "assets/css/style.css", "assets/js/script.js", "assets/js/omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "docs/backend-setup.md", "assets/js/dilemmes.js", "assets/css/omni-enhancements.css", "assets/js/omni-enhancements.js", "assets/css/omni-world-themes.css", "assets/js/omni-world-themes.js", "assets/css/omni-arcade-discovery.css", "assets/js/omni-arcade-discovery.js", "assets/css/omni-achievements.css", "assets/js/omni-achievements.js", "assets/css/omni-word-game.css", "assets/js/omni-word-game.js", "assets/css/omni-maze-game.css", "assets/js/omni-maze-game.js", "assets/css/omni-global-search.css", "assets/js/omni-global-search.js", "assets/css/omni-home-dashboard.css", "assets/js/omni-home-dashboard.js", "assets/css/omni-math-game.css", "assets/js/omni-math-game.js", "assets/css/omni-shop-wishlist.css", "assets/js/omni-shop-wishlist.js", "assets/css/omni-profile-preview.css", "assets/js/omni-profile-preview.js", "assets/css/omni-accessibility.css", "assets/js/omni-accessibility.js", "assets/css/omni-arcade-guides.css", "assets/js/omni-arcade-guides.js", "assets/css/omni-saved-outfits.css", "assets/js/omni-saved-outfits.js", "assets/css/omni-shop-history.css", "assets/js/omni-shop-history.js", "assets/css/omni-points-ledger.css", "assets/js/omni-points-ledger.js", "assets/css/omni-motion.css", "assets/js/omni-motion.js", "assets/css/omni-logic-game.css", "assets/js/omni-logic-game.js", "assets/css/omni-slide-puzzle.css", "assets/js/omni-slide-puzzle.js", "assets/css/omni-memory-galaxy.css", "assets/js/omni-memory-galaxy.js", "assets/css/omni-universe-map.css", "assets/js/omni-universe-map.js", "assets/css/omni-notifications.css", "assets/js/omni-notifications.js", "assets/css/omni-periodic-missions.css", "assets/js/omni-periodic-missions.js", "assets/css/omni-profile-levels.css", "assets/js/omni-profile-levels.js", "assets/css/omni-arcade-statistics.css", "assets/js/omni-arcade-statistics.js", "assets/js/omni-presence-config.js", "assets/js/omni-live-presence.js", "docs/community-rules.md", "docs/presence-setup.md", "manifest.json", "robots.txt",
+  "sitemap.xml", "assets/images/omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html",
+  "templates/site-shell.html", "scripts/build-pages.mjs", "assets/css/omni-navigation.css",
   "pages/home.html", "pages/profile.html", "pages/progression.html", "pages/clicker.html", "pages/cards.html", "pages/arcade.html", "pages/pets.html", "pages/sandbox.html", "pages/community.html", "pages/dilemme.html", "pages/capsule.html", "pages/secrets.html", "pages/vent.html", "pages/shop.html", "pages/codex.html", "pages/wheel.html", "pages/points.html", "pages/universe.html", "pages/notifications.html"
 ];
-requiredFiles.push("omni-visual-polish.css", "scripts/check-visual-quality.mjs",
+requiredFiles.push("assets/css/omni-visual-polish.css", "scripts/check-visual-quality.mjs",
   ...Object.keys(OMNI_GAME_META).map(id => "pages/games/" + id + ".html"));
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
+assert.ok(!existsSync("dist/docs"), "La documentation de développement ne doit pas être copiée dans le site publié.");
 
 const sourceIndex = readFileSync("index.html", "utf8");
 const rootPageIds = [...sourceIndex.matchAll(/<section\b[^>]*\bid=["']page-([a-z0-9-]+)["']/g)].map(match => match[1]);
@@ -26,9 +27,9 @@ const html = readFileSync("templates/site-shell.html", "utf8").replace(
   pageSourceIds.map(id => pageSources[id]).join("\n") +
     '\n<div id="omni-game-stage" class="omni-game-stage">\n' + gamePanelsForChecks + '\n</div>'
 );
-const js = readFileSync("script.js", "utf8");
-const dilemmesSource = readFileSync("dilemmes.js", "utf8");
-const css = readFileSync("style.css", "utf8");
+const js = readFileSync("assets/js/script.js", "utf8");
+const dilemmesSource = readFileSync("assets/js/dilemmes.js", "utf8");
+const css = readFileSync("assets/css/style.css", "utf8");
 const manifest = JSON.parse(readFileSync("manifest.json", "utf8"));
 const robots = readFileSync("robots.txt", "utf8");
 const sitemap = readFileSync("sitemap.xml", "utf8");
@@ -42,45 +43,45 @@ const platformStaffNotifications = readFileSync("supabase/migrations/20261212151
 const platformPolicyConsolidation = readFileSync("supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "utf8");
 const platformIndexPrivacy = readFileSync("supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "utf8");
 const platformRlsHelper = readFileSync("supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "utf8");
-const platformJs = readFileSync("omni-platform.js", "utf8");
-const arcadeDiscoveryJs = readFileSync("omni-arcade-discovery.js", "utf8");
-const arcadeDiscoveryCss = readFileSync("omni-arcade-discovery.css", "utf8");
-const achievementsJs = readFileSync("omni-achievements.js", "utf8");
-const achievementsCss = readFileSync("omni-achievements.css", "utf8");
-const wordGameJs = readFileSync("omni-word-game.js", "utf8");
-const wordGameCss = readFileSync("omni-word-game.css", "utf8");
-const mazeGameJs = readFileSync("omni-maze-game.js", "utf8");
-const mazeGameCss = readFileSync("omni-maze-game.css", "utf8");
-const globalSearchJs = readFileSync("omni-global-search.js", "utf8");
-const globalSearchCss = readFileSync("omni-global-search.css", "utf8");
-const homeDashboardJs = readFileSync("omni-home-dashboard.js", "utf8");
-const homeDashboardCss = readFileSync("omni-home-dashboard.css", "utf8");
-const mathGameJs = readFileSync("omni-math-game.js", "utf8");
-const mathGameCss = readFileSync("omni-math-game.css", "utf8");
-const shopWishlistJs = readFileSync("omni-shop-wishlist.js", "utf8");
-const shopWishlistCss = readFileSync("omni-shop-wishlist.css", "utf8");
-const accessibilityJs = readFileSync("omni-accessibility.js", "utf8");
-const accessibilityCss = readFileSync("omni-accessibility.css", "utf8");
-const arcadeGuidesJs = readFileSync("omni-arcade-guides.js", "utf8");
-const arcadeGuidesCss = readFileSync("omni-arcade-guides.css", "utf8");
-const savedOutfitsJs = readFileSync("omni-saved-outfits.js", "utf8");
-const savedOutfitsCss = readFileSync("omni-saved-outfits.css", "utf8");
-const shopHistoryJs = readFileSync("omni-shop-history.js", "utf8");
-const shopHistoryCss = readFileSync("omni-shop-history.css", "utf8");
-const pointsLedgerJs = readFileSync("omni-points-ledger.js", "utf8");
-const pointsLedgerCss = readFileSync("omni-points-ledger.css", "utf8");
-const motionJs = readFileSync("omni-motion.js", "utf8");
-const motionCss = readFileSync("omni-motion.css", "utf8");
-const logicGameJs = readFileSync("omni-logic-game.js", "utf8");
-const logicGameCss = readFileSync("omni-logic-game.css", "utf8");
-const slidePuzzleJs = readFileSync("omni-slide-puzzle.js", "utf8");
-const slidePuzzleCss = readFileSync("omni-slide-puzzle.css", "utf8");
-const memoryGalaxyJs = readFileSync("omni-memory-galaxy.js", "utf8");
-const memoryGalaxyCss = readFileSync("omni-memory-galaxy.css", "utf8");
-const universeMapJs = readFileSync("omni-universe-map.js", "utf8");
-const universeMapCss = readFileSync("omni-universe-map.css", "utf8");
-const notificationsJs = readFileSync("omni-notifications.js", "utf8");
-const notificationsCss = readFileSync("omni-notifications.css", "utf8");
+const platformJs = readFileSync("assets/js/omni-platform.js", "utf8");
+const arcadeDiscoveryJs = readFileSync("assets/js/omni-arcade-discovery.js", "utf8");
+const arcadeDiscoveryCss = readFileSync("assets/css/omni-arcade-discovery.css", "utf8");
+const achievementsJs = readFileSync("assets/js/omni-achievements.js", "utf8");
+const achievementsCss = readFileSync("assets/css/omni-achievements.css", "utf8");
+const wordGameJs = readFileSync("assets/js/omni-word-game.js", "utf8");
+const wordGameCss = readFileSync("assets/css/omni-word-game.css", "utf8");
+const mazeGameJs = readFileSync("assets/js/omni-maze-game.js", "utf8");
+const mazeGameCss = readFileSync("assets/css/omni-maze-game.css", "utf8");
+const globalSearchJs = readFileSync("assets/js/omni-global-search.js", "utf8");
+const globalSearchCss = readFileSync("assets/css/omni-global-search.css", "utf8");
+const homeDashboardJs = readFileSync("assets/js/omni-home-dashboard.js", "utf8");
+const homeDashboardCss = readFileSync("assets/css/omni-home-dashboard.css", "utf8");
+const mathGameJs = readFileSync("assets/js/omni-math-game.js", "utf8");
+const mathGameCss = readFileSync("assets/css/omni-math-game.css", "utf8");
+const shopWishlistJs = readFileSync("assets/js/omni-shop-wishlist.js", "utf8");
+const shopWishlistCss = readFileSync("assets/css/omni-shop-wishlist.css", "utf8");
+const accessibilityJs = readFileSync("assets/js/omni-accessibility.js", "utf8");
+const accessibilityCss = readFileSync("assets/css/omni-accessibility.css", "utf8");
+const arcadeGuidesJs = readFileSync("assets/js/omni-arcade-guides.js", "utf8");
+const arcadeGuidesCss = readFileSync("assets/css/omni-arcade-guides.css", "utf8");
+const savedOutfitsJs = readFileSync("assets/js/omni-saved-outfits.js", "utf8");
+const savedOutfitsCss = readFileSync("assets/css/omni-saved-outfits.css", "utf8");
+const shopHistoryJs = readFileSync("assets/js/omni-shop-history.js", "utf8");
+const shopHistoryCss = readFileSync("assets/css/omni-shop-history.css", "utf8");
+const pointsLedgerJs = readFileSync("assets/js/omni-points-ledger.js", "utf8");
+const pointsLedgerCss = readFileSync("assets/css/omni-points-ledger.css", "utf8");
+const motionJs = readFileSync("assets/js/omni-motion.js", "utf8");
+const motionCss = readFileSync("assets/css/omni-motion.css", "utf8");
+const logicGameJs = readFileSync("assets/js/omni-logic-game.js", "utf8");
+const logicGameCss = readFileSync("assets/css/omni-logic-game.css", "utf8");
+const slidePuzzleJs = readFileSync("assets/js/omni-slide-puzzle.js", "utf8");
+const slidePuzzleCss = readFileSync("assets/css/omni-slide-puzzle.css", "utf8");
+const memoryGalaxyJs = readFileSync("assets/js/omni-memory-galaxy.js", "utf8");
+const memoryGalaxyCss = readFileSync("assets/css/omni-memory-galaxy.css", "utf8");
+const universeMapJs = readFileSync("assets/js/omni-universe-map.js", "utf8");
+const universeMapCss = readFileSync("assets/css/omni-universe-map.css", "utf8");
+const notificationsJs = readFileSync("assets/js/omni-notifications.js", "utf8");
+const notificationsCss = readFileSync("assets/css/omni-notifications.css", "utf8");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
@@ -91,7 +92,7 @@ assert.equal((html.match(/id="card-collection-grid"/g) || []).length, 0, "La gri
 assert.ok(html.includes('onclick="ouvrirPageOMNI(\'codex\', \'codex-collection\')"') && html.includes("Ouvrir les collections"), "La page des boosters doit proposer un raccourci direct vers la collection centralisée du Codex.");
 assert.ok(js.includes("function afficherCollectionCartes() {\n  // La collection unique est affichée dans le Codex"), "La page des boosters doit renvoyer vers la collection unique du Codex.");
 assert.ok(html.includes('data-codex-filter="collection"'), "Le Codex doit conserver la vue centralisée des cartes.");
-assert.ok(html.includes('href="./omni-navigation.css"'), "Les styles responsives du menu Plus doivent être chargés.");
+assert.ok(html.includes('href="./assets/css/omni-navigation.css"'), "Les styles responsives du menu Plus doivent être chargés.");
 
 const generatedFiles = buildStandaloneSite();
 assert.equal(generatedFiles.length, pageSourceIds.length + gameSourceIds.length, "Le build doit générer une URL par rubrique et par mini-jeu.");
@@ -188,10 +189,10 @@ assert.ok(experiencesMenu.includes('id="btn-pets"') && experiencesMenu.includes(
 assert.ok(creativeMenu.includes('id="btn-sandbox"') && creativeMenu.includes('id="btn-vent"') &&
   !creativeMenu.includes('id="btn-pets"') && !creativeMenu.includes('id="btn-dilemme"'), "Atelier créatif et pause doivent rester dans leur propre groupe.");
 
-const organizationAchievementsSource = readFileSync("omni-achievements.js", "utf8");
-const organizationLevelsSource = readFileSync("omni-profile-levels.js", "utf8");
-const organizationStatisticsSource = readFileSync("omni-arcade-statistics.js", "utf8");
-const organizationPeriodicSource = readFileSync("omni-periodic-missions.js", "utf8");
+const organizationAchievementsSource = readFileSync("assets/js/omni-achievements.js", "utf8");
+const organizationLevelsSource = readFileSync("assets/js/omni-profile-levels.js", "utf8");
+const organizationStatisticsSource = readFileSync("assets/js/omni-arcade-statistics.js", "utf8");
+const organizationPeriodicSource = readFileSync("assets/js/omni-periodic-missions.js", "utf8");
 assert.ok(organizationAchievementsSource.includes('getElementById("page-progression")') && !organizationAchievementsSource.includes('getElementById("page-home")'), "La salle des trophées doit être montée dans Progression.");
 assert.ok(organizationLevelsSource.includes('getElementById("page-progression")') && organizationLevelsSource.includes('omni-profile-level-progression') && !organizationLevelsSource.includes("homePanel") && !organizationLevelsSource.includes("pointsPanel"), "Le niveau global ne doit plus être dupliqué sur l’accueil et les Points.");
 assert.ok(organizationStatisticsSource.includes('getElementById("page-progression")') && organizationStatisticsSource.includes("omni-progression-statistics-anchor"), "Les records Arcade doivent appartenir à Progression, pas au menu des jeux.");
@@ -230,7 +231,7 @@ const dilemmeCompositeKeys = dilemmes.map(item =>
   [item.q, item.o1, item.o2].join("||").toLocaleLowerCase("fr")
 );
 assert.equal(new Set(dilemmeCompositeKeys).size, 1000, "Les dilemmes question/choix doivent tous être différents.");
-assert.ok(html.includes('src="dilemmes.js"'), "Le fichier des dilemmes doit être chargé avant l'application.");
+assert.ok(html.includes('src="./assets/js/dilemmes.js"'), "Le fichier des dilemmes doit être chargé avant l'application.");
 assert.ok(html.includes('id="dilemme-theme-select"') && html.includes('id="dilemme-count"'), "Les filtres et la progression des dilemmes doivent être présents.");
 assert.ok(js.includes("function changerThemeDilemme("), "Le filtre par thème des dilemmes est absent.");
 assert.ok(js.includes("omni_dilemme_seen_v1"), "L'historique anti-répétition des dilemmes est absent.");
@@ -248,29 +249,29 @@ for (const page of ["home","clicker","cards","arcade","pets","sandbox","communit
 const canonical = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
 assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), "URL canonique manquante ou incorrecte.");
 assert.ok(/<meta name="robots" content="index, follow/.test(html), "Meta robots index/follow absente.");
-assert.ok(html.includes('href="./style.css"'), "Feuille de style absente.");
-assert.ok(html.includes('href="./omni-arcade-discovery.css"') && html.includes('src="omni-arcade-discovery.js"'), "Les commandes de recherche et de favoris de l'Arcade doivent être chargées.");
-assert.ok(html.includes('href="./omni-achievements.css"') && html.includes('src="omni-achievements.js"'), "La salle des trophées doit être chargée.");
-assert.ok(html.includes('href="./omni-word-game.css"') && html.includes('src="omni-word-game.js"'), "Le jeu Mot Mystère doit être chargé.");
-assert.ok(html.includes('href="./omni-maze-game.css"') && html.includes('src="omni-maze-game.js"'), "Le Labyrinthe Cyber doit être chargé.");
-assert.ok(html.includes('href="./omni-global-search.css"') && html.includes('src="omni-global-search.js"'), "La recherche générale OMNI doit être chargée.");
-assert.ok(html.includes('href="./omni-math-game.css"') && html.includes('src="omni-math-game.js"'), "Le Calcul Mental doit être chargé.");
-assert.ok(html.includes('href="./omni-enhancements.css"'), "Couche de finition visuelle absente.");
-assert.ok(html.includes('src="omni-enhancements.js"'), "Interactions de finition absentes.");
+assert.ok(html.includes('href="./assets/css/style.css"'), "Feuille de style absente.");
+assert.ok(html.includes('href="./assets/css/omni-arcade-discovery.css"') && html.includes('src="./assets/js/omni-arcade-discovery.js"'), "Les commandes de recherche et de favoris de l'Arcade doivent être chargées.");
+assert.ok(html.includes('href="./assets/css/omni-achievements.css"') && html.includes('src="./assets/js/omni-achievements.js"'), "La salle des trophées doit être chargée.");
+assert.ok(html.includes('href="./assets/css/omni-word-game.css"') && html.includes('src="./assets/js/omni-word-game.js"'), "Le jeu Mot Mystère doit être chargé.");
+assert.ok(html.includes('href="./assets/css/omni-maze-game.css"') && html.includes('src="./assets/js/omni-maze-game.js"'), "Le Labyrinthe Cyber doit être chargé.");
+assert.ok(html.includes('href="./assets/css/omni-global-search.css"') && html.includes('src="./assets/js/omni-global-search.js"'), "La recherche générale OMNI doit être chargée.");
+assert.ok(html.includes('href="./assets/css/omni-math-game.css"') && html.includes('src="./assets/js/omni-math-game.js"'), "Le Calcul Mental doit être chargé.");
+assert.ok(html.includes('href="./assets/css/omni-enhancements.css"'), "Couche de finition visuelle absente.");
+assert.ok(html.includes('src="./assets/js/omni-enhancements.js"'), "Interactions de finition absentes.");
 assert.ok(html.includes('id="main-content"') && html.includes("omni-skip-link"), "Lien d’accès direct au contenu absent.");
-const enhancementCss = readFileSync("omni-enhancements.css", "utf8");
-const baseCss = readFileSync("style.css", "utf8");
+const enhancementCss = readFileSync("assets/css/omni-enhancements.css", "utf8");
+const baseCss = readFileSync("assets/css/style.css", "utf8");
 assert.ok(enhancementCss.includes(".omni-dilemme-options.has-answer") && enhancementCss.includes("@keyframes omniDilemmeParticle"), "Animations de sélection des dilemmes absentes.");
 assert.ok(enhancementCss.includes(".omni-dilemme-versus { grid-column: 1; grid-row: auto; }"), "Disposition verticale des duels sur mobile absente.");
-const enhancements = readFileSync("omni-enhancements.js", "utf8");
-const presenceJs = readFileSync("omni-live-presence.js", "utf8");
-const presenceConfig = readFileSync("omni-presence-config.js", "utf8");
-const communityRules = readFileSync("COMMUNITY_RULES.md", "utf8");
-const presenceSetup = readFileSync("PRESENCE_SETUP.md", "utf8");
+const enhancements = readFileSync("assets/js/omni-enhancements.js", "utf8");
+const presenceJs = readFileSync("assets/js/omni-live-presence.js", "utf8");
+const presenceConfig = readFileSync("assets/js/omni-presence-config.js", "utf8");
+const communityRules = readFileSync("docs/community-rules.md", "utf8");
+const presenceSetup = readFileSync("docs/presence-setup.md", "utf8");
 assert.ok(enhancements.includes("window.voterDilemme = function"), "Animation et maintien des choix après validation absents.");
 assert.ok(enhancements.includes("synchroniserNavigation"), "Synchronisation accessible de la navigation absente.");
 assert.ok(enhancements.includes("CLAVIER : A / B OU 1 / 2"), "Aide clavier des dilemmes absente.");
-assert.ok(html.includes('src="script.js"'), "JavaScript principal absent.");
+assert.ok(html.includes('src="./assets/js/script.js"'), "JavaScript principal absent.");
 assert.equal(manifest.start_url, "./");
 assert.equal(manifest.scope, "./");
 assert.ok(robots.includes(`Sitemap: ${canonical}sitemap.xml`), "Référence sitemap absente de robots.txt.");
@@ -299,8 +300,8 @@ assert.ok(js.includes("function acheterCosmetique("), "Moteur d'achat cosmétiqu
 for (const marker of ['name:"Pizza Magma"','name:"Étincelles Cyan"','name:"Nebula Violet"','name:"Dragon Nova"']) {
   assert.ok(js.includes(marker), "Catalogue cosmétique incomplet : " + marker);
 }
-assert.ok(html.includes('href="./omni-world-themes.css"') && html.includes('src="omni-world-themes.js"'), "Système des six thèmes complets absent.");
-const worldCss = readFileSync("omni-world-themes.css", "utf8");
+assert.ok(html.includes('href="./assets/css/omni-world-themes.css"') && html.includes('src="./assets/js/omni-world-themes.js"'), "Système des six thèmes complets absent.");
+const worldCss = readFileSync("assets/css/omni-world-themes.css", "utf8");
 assert.ok(worldCss.includes("body::before") && worldCss.includes("background: none !important"), "Les textures globales en lignes/pixels doivent être supprimées.");
 assert.ok(worldCss.includes("--world-arcade-outline:#559fe0"), "Contour bleu lisible de l'Arcade absent.");
 assert.ok(css.includes("#matrix-canvas-container") && css.includes("z-index: 0; opacity: 0"), "Positionnement initial du canvas Matrix absent.");
@@ -460,7 +461,7 @@ assert.ok(achievementsJs.includes("ne modifient pas les Points OMNI") && achieve
 assert.ok(achievementsCss.includes(".omni-achievement-grid") && achievementsCss.includes("@media (prefers-reduced-motion: reduce)"), "La salle des trophées doit être responsive et respecter la réduction des animations.");
 
 assert.ok(html.includes("15 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('word')") && html.includes('id="omni-game-word"') && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"') && html.includes("ouvrirMiniJeu('logic')") && html.includes('id="omni-game-logic"') && html.includes("ouvrirMiniJeu('slide')") && html.includes('id="omni-game-slide"') && html.includes("ouvrirMiniJeu('memory-pro')") && html.includes('id="omni-game-memory-pro"'), "Les quinze mini-jeux doivent être intégrés au menu et à leurs panneaux.");
-assert.ok(html.includes('href="./omni-slide-puzzle.css"') && html.includes('<script src="omni-slide-puzzle.js"></script>'), "Le Puzzle Glissant doit charger ses fichiers dédiés.");
+assert.ok(html.includes('href="./assets/css/omni-slide-puzzle.css"') && html.includes('<script src="./assets/js/omni-slide-puzzle.js"></script>'), "Le Puzzle Glissant doit charger ses fichiers dédiés.");
 assert.ok(slidePuzzleCss.includes(".omni-slide-grid") && slidePuzzleCss.includes("@media(max-width:560px)") && slidePuzzleCss.includes("@keyframes omniSlideTileIn"), "Le Puzzle Glissant doit être stylé, animé et responsive.");
 for (const id of ["omni-game-slide","omni-slide-size","omni-slide-moves","omni-slide-played","omni-slide-wins","omni-slide-best","omni-slide-grid","omni-slide-status","omni-slide-new"]) {
   assert.ok(html.includes('id="' + id + '"'), "Contrôle HTML du Puzzle Glissant absent : " + id);
@@ -487,7 +488,7 @@ assert.equal(slidePuzzleApi.isSolvable([1,2,3,4,5,6,8,7,0],3),false, "Une permut
 const slideStats = slidePuzzleApi.normalizeStats({played:{3:5,4:-2},wins:{3:8,4:7},bestMoves:{3:22,4:"bad"}});
 assert.deepEqual(JSON.parse(JSON.stringify(slideStats)), {played:{3:5,4:0},wins:{3:5,4:0},bestMoves:{3:22,4:null}});
 console.log("OMNI-APP : Puzzle Glissant intégré, mélanges solvables, mouvements légaux et statistiques locales vérifiés.");
-assert.ok(html.includes('href="./omni-memory-galaxy.css"') && html.includes('<script src="omni-memory-galaxy.js"></script>'), "Memory Galaxy doit charger ses fichiers dédiés.");
+assert.ok(html.includes('href="./assets/css/omni-memory-galaxy.css"') && html.includes('<script src="./assets/js/omni-memory-galaxy.js"></script>'), "Memory Galaxy doit charger ses fichiers dédiés.");
 assert.ok(memoryGalaxyCss.includes(".omni-memory-galaxy-grid") && memoryGalaxyCss.includes("@media(max-width:680px)") && memoryGalaxyCss.includes("@keyframes omniMemoryGalaxyCardIn"), "Memory Galaxy doit être responsive, animé et lisible sur mobile.");
 for (const id of ["omni-game-memory-pro","omni-memory-galaxy-size","omni-memory-galaxy-moves","omni-memory-galaxy-pairs","omni-memory-galaxy-played","omni-memory-galaxy-wins","omni-memory-galaxy-best","omni-memory-galaxy-grid","omni-memory-galaxy-status","omni-memory-galaxy-new"]) {
   assert.ok(html.includes('id="' + id + '"'), "Contrôle HTML de Memory Galaxy absent : " + id);
@@ -512,7 +513,7 @@ assert.equal(memoryGalaxyApi.resolvePair({pairId:2},{pairId:3}),"mismatch");
 assert.equal(memoryGalaxyApi.resolvePair(null,{pairId:2}),"invalid");
 const galaxyStats = memoryGalaxyApi.normalizeStats({played:{4:5,6:-2},wins:{4:8,6:7},bestMoves:{4:22,6:"bad"}});
 assert.deepEqual(JSON.parse(JSON.stringify(galaxyStats)),{played:{4:5,6:0},wins:{4:5,6:0},bestMoves:{4:22,6:null}});
-assert.ok(arcadeDiscoveryJs.includes('"memory-pro": "memory"') && globalSearchJs.includes('id: "memory-pro"') && arcadeGuidesJs.includes('"memory-pro": {') && readFileSync("omni-periodic-missions.js","utf8").includes('"memory-pro"'), "Memory Galaxy doit être relié aux filtres, guides et défis.");
+assert.ok(arcadeDiscoveryJs.includes('"memory-pro": "memory"') && globalSearchJs.includes('id: "memory-pro"') && arcadeGuidesJs.includes('"memory-pro": {') && readFileSync("assets/js/omni-periodic-missions.js","utf8").includes('"memory-pro"'), "Memory Galaxy doit être relié aux filtres, guides et défis.");
 
 assert.ok(arcadeDiscoveryJs.includes('word: "puzzle"'), "Mot Mystère doit être présent dans le filtre et l'historique de l'Arcade.");
 assert.ok(achievementsJs.includes('"quiz", "word"'), "Mot Mystère doit être reconnu dans les activités récentes des trophées.");
@@ -835,7 +836,7 @@ console.log("OMNI-APP : contrôles statiques réussis (modules existants, missio
 
 
 // TABLEAU DE BORD PERSONNEL — lecture seule des données de progression existantes.
-assert.ok(html.includes('href="./omni-home-dashboard.css"') && html.includes('src="omni-home-dashboard.js"'), "Le tableau de bord personnel doit être chargé.");
+assert.ok(html.includes('href="./assets/css/omni-home-dashboard.css"') && html.includes('src="./assets/js/omni-home-dashboard.js"'), "Le tableau de bord personnel doit être chargé.");
 assert.ok(homeDashboardCss.includes(".omni-home-dashboard-grid") && homeDashboardCss.includes("@media (prefers-reduced-motion:reduce)"), "Le tableau de bord doit rester responsive et respecter la réduction des animations.");
 const homeDashboardSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
 runInNewContext(homeDashboardJs, homeDashboardSandbox);
@@ -869,7 +870,7 @@ assert.equal(homeDashboardApi.createSnapshot({ username: "Joueur", omniPoints: -
 
 
 // LISTE DE SOUHAITS DE LA BOUTIQUE — favoris privés, sans impact économique.
-assert.ok(html.includes('href="./omni-shop-wishlist.css"') && html.includes('src="omni-shop-wishlist.js"'), "La liste de souhaits de la boutique doit être chargée.");
+assert.ok(html.includes('href="./assets/css/omni-shop-wishlist.css"') && html.includes('src="./assets/js/omni-shop-wishlist.js"'), "La liste de souhaits de la boutique doit être chargée.");
 assert.ok(js.includes("data-omni-shop-category") && js.includes("data-omni-shop-item-id"), "Les cartes cosmétiques doivent identifier leur catégorie et leur objet sans changer le prix.");
 assert.ok(shopWishlistJs.includes("omni_shop_wishlist_v1") && shopWishlistJs.includes("function normalizeWishlist(raw)"), "La liste de souhaits locale et sa validation sont absentes.");
 assert.ok(shopWishlistJs.includes("genererCartesCosmetiques") && shopWishlistJs.includes("changerCategorieBoutique") && shopWishlistJs.includes("profile-gallery-shop-grid"), "La liste de souhaits doit rester synchronisée avec les rendus et catégories de la boutique.");
@@ -968,9 +969,9 @@ assert.ok(js.includes("const sauvegarde = validerEnveloppeSauvegardeOMNI(envelop
 
 
 // APERÇU DE PROFIL — rendu sûr, aperçu direct et respect du réglage privé.
-const profilePreviewJs = readFileSync("omni-profile-preview.js", "utf8");
-const profilePreviewCss = readFileSync("omni-profile-preview.css", "utf8");
-assert.ok(html.includes('href="./omni-profile-preview.css"') && html.includes('src="omni-profile-preview.js"'), "Le module d’aperçu du profil doit être chargé.");
+const profilePreviewJs = readFileSync("assets/js/omni-profile-preview.js", "utf8");
+const profilePreviewCss = readFileSync("assets/css/omni-profile-preview.css", "utf8");
+assert.ok(html.includes('href="./assets/css/omni-profile-preview.css"') && html.includes('src="./assets/js/omni-profile-preview.js"'), "Le module d’aperçu du profil doit être chargé.");
 assert.ok(html.includes('id="omni-profile-preview-nickname"') && html.includes('id="omni-profile-preview-bio"') && html.includes('id="omni-profile-preview-visibility"'), "Les éléments de l’aperçu du profil doivent être présents.");
 assert.ok(platformJs.includes("actualiserApercuProfilOMNI"), "La lecture et l’enregistrement du profil doivent actualiser l’aperçu.");
 assert.ok(profilePreviewCss.includes(".omni-profile-preview-card") && profilePreviewCss.includes("@media (max-width: 480px)"), "L’aperçu du profil doit être lisible sur petits écrans.");
@@ -1032,7 +1033,7 @@ console.log("OMNI-APP : aperçu de profil direct, privé et rendu texte vérifi�
 
 
 // CONFORT & ACCESSIBILITÉ — préférences locales, taille de texte et commandes inclusives.
-assert.ok(html.includes('href="./omni-accessibility.css"') && html.includes('<script src="omni-accessibility.js"></script>'), "Le module accessibilité doit être chargé.");
+assert.ok(html.includes('href="./assets/css/omni-accessibility.css"') && html.includes('<script src="./assets/js/omni-accessibility.js"></script>'), "Le module accessibilité doit être chargé.");
 for (const id of ["omni-accessibility-toggle","omni-accessibility-panel","omni-accessibility-text-size","omni-accessibility-contrast","omni-accessibility-motion","omni-accessibility-motion-style","omni-accessibility-appearance","omni-accessibility-accent","omni-accessibility-ambience","omni-accessibility-reset"]) {
   assert.ok(html.includes('id="' + id + '"'), "Réglage d’accessibilité absent : " + id);
 }
@@ -1107,7 +1108,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(dashboardPagesApi.pageIds)), validPag
 
 
 // GUIDES ARCADE — une aide concrète pour chacun des quinze mini-jeux.
-assert.ok(html.includes('href="./omni-arcade-guides.css"') && html.includes('<script src="omni-arcade-guides.js"></script>'), "Les guides Arcade doivent être chargés.");
+assert.ok(html.includes('href="./assets/css/omni-arcade-guides.css"') && html.includes('<script src="./assets/js/omni-arcade-guides.js"></script>'), "Les guides Arcade doivent être chargés.");
 assert.ok(arcadeGuidesCss.includes(".omni-arcade-guide summary:focus-visible"), "Le résumé des guides doit rester accessible au clavier.");
 assert.ok(!arcadeGuidesJs.includes("innerHTML"), "Les guides doivent être construits sans injection HTML.");
 const guidesSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
@@ -1131,7 +1132,7 @@ console.log("OMNI-APP : réglages de confort, historique des pages et quinze gui
 
 
 // TENUES SAUVEGARDÉES — combinaisons cosmétiques déjà possédées, sans achat ni monnaie.
-assert.ok(html.includes('href="./omni-saved-outfits.css"') && html.includes('<script src="omni-saved-outfits.js"></script>'), "Le module de tenues doit être chargé.");
+assert.ok(html.includes('href="./assets/css/omni-saved-outfits.css"') && html.includes('<script src="./assets/js/omni-saved-outfits.js"></script>'), "Le module de tenues doit être chargé.");
 for (const id of ["omni-saved-outfits","omni-outfit-name","omni-save-current-outfit","omni-outfits-list","omni-outfits-status"]) assert.ok(html.includes('id="' + id + '"'), "Contrôle des tenues absent : " + id);
 assert.ok(savedOutfitsCss.includes(".omni-outfit-card") && savedOutfitsCss.includes("@media(max-width:560px)"), "Les tenues doivent être adaptées aux écrans mobiles.");
 assert.ok(!savedOutfitsJs.includes("omniPoints") && !savedOutfitsJs.includes("acheterCosmetique") && !savedOutfitsJs.includes("cost"), "Les tenues ne doivent ni acheter d’objets ni modifier les Points OMNI ou les prix.");
@@ -1202,7 +1203,7 @@ console.log("OMNI-APP : tenues locales, validation des objets possédés et rest
 
 
 // HISTORIQUE BOUTIQUE — seuls les déblocages réellement réussis sont journalisés.
-assert.ok(html.includes('href="./omni-shop-history.css"') && html.includes('<script src="omni-shop-history.js"></script>'), "L’historique boutique doit être chargé.");
+assert.ok(html.includes('href="./assets/css/omni-shop-history.css"') && html.includes('<script src="./assets/js/omni-shop-history.js"></script>'), "L’historique boutique doit être chargé.");
 for (const id of ["omni-purchase-history","omni-purchase-history-list","omni-purchase-history-clear","omni-purchase-history-status"]) assert.ok(html.includes('id="' + id + '"'), "Contrôle d’historique manquant : " + id);
 assert.ok(shopHistoryJs.includes("window.acheterCosmetique") && shopHistoryJs.includes("shouldRecordPurchase"), "L’historique doit s’intégrer à la fonction d’achat existante.");
 assert.ok(!shopHistoryJs.includes("sauvegarderDonnees") && !shopHistoryJs.includes("omniPoints") && !shopHistoryJs.includes("cost"), "L’historique ne doit modifier ni sauvegarde de progression, ni monnaie, ni coûts.");
@@ -1242,7 +1243,7 @@ console.log("OMNI-APP : historique local des achats et exclusion des rééquipem
 
 // PAGE POINTS OMNI — journal des variations uniquement après sauvegarde confirmée.
 assert.ok(html.includes('id="page-points"') && html.includes('id="btn-points"'), "La page Points OMNI doit être accessible dans la navigation.");
-assert.ok(html.includes('href="./omni-points-ledger.css"') && html.includes('<script src="omni-points-ledger.js"></script>'), "Le module Points OMNI doit être chargé.");
+assert.ok(html.includes('href="./assets/css/omni-points-ledger.css"') && html.includes('<script src="./assets/js/omni-points-ledger.js"></script>'), "Le module Points OMNI doit être chargé.");
 for (const id of ["omni-points-current-balance","omni-points-total-gains","omni-points-total-spends","omni-points-month-gains","omni-points-month-spends","omni-points-filter","omni-points-transactions"]) {
   assert.ok(html.includes('id="' + id + '"'), "Composant Points OMNI absent : " + id);
 }
@@ -1285,7 +1286,7 @@ assert.equal(monthEntries.monthSpends,7);
 assert.equal(monthEntries.count,2);
 
 // ANIMATIONS GLOBALES — styles variés, célébrations et respect de la réduction du mouvement.
-assert.ok(html.includes('href="./omni-motion.css"') && html.includes('<script src="omni-motion.js"></script>'), "Le moteur d’animations doit être chargé.");
+assert.ok(html.includes('href="./assets/css/omni-motion.css"') && html.includes('<script src="./assets/js/omni-motion.js"></script>'), "Le moteur d’animations doit être chargé.");
 assert.ok(motionCss.includes("@keyframes omniPageWelcome") && motionCss.includes("@keyframes omniCardReveal") && motionCss.includes("@keyframes omniParticleFly") && motionCss.includes("@keyframes omniRewardBurst"), "Les animations doivent couvrir pages, cartes, particules et récompenses.");
 assert.ok(motionCss.includes("@media(prefers-reduced-motion:reduce)") && motionCss.includes("body.omni-reduce-motion"), "La réduction du mouvement doit désactiver les animations globales.");
 const motionSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
@@ -1322,7 +1323,7 @@ assert.ok(wordGameJs.includes("omni:game-win") && wordGameJs.includes("omni:game
 assert.ok(mazeGameJs.includes("omni:game-win") && mazeGameJs.includes("omni:game-step") && mazeGameJs.includes("omni-maze-player"), "Labyrinthe doit animer les déplacements et la vraie sortie.");
 assert.ok(logicGameJs.includes("omni:game-win") && logicGameJs.includes("omni:game-complete"), "Puzzle Logique doit publier une victoire lors d'une grille résolue.");
 assert.ok(mathGameJs.includes("omni:game-answer") && mathGameJs.includes("omni:game-complete") && mathGameJs.includes("score === TOTAL_QUESTIONS"), "Calcul Mental doit animer les réponses et réserver les confettis au score parfait.");
-assert.ok(readFileSync("omni-profile-levels.js", "utf8").includes("omni:profile-level-up"), "Un niveau réellement atteint doit déclencher son événement d'animation.");
+assert.ok(readFileSync("assets/js/omni-profile-levels.js", "utf8").includes("omni:profile-level-up"), "Un niveau réellement atteint doit déclencher son événement d'animation.");
 const cardRevealSource = js.slice(js.indexOf("function revelerCarte"), js.indexOf("function reinitialiserBooster"));
 assert.ok(cardRevealSource.includes("omni:card-revealed"), "Une carte révélée après sauvegarde doit déclencher son animation.");
 assert.ok(cardRevealSource.indexOf("if (!sauvegarderDonnees())") < cardRevealSource.indexOf("omni:card-revealed"), "Une carte non sauvegardée ne doit jamais être célébrée comme révélée.");
@@ -1335,7 +1336,7 @@ console.log("OMNI-APP : page Points OMNI, historique des variations et moteur d�
 
 // PUZZLE LOGIQUE — grilles 3x3 et 5x5, coups réversibles, record local sans monnaie.
 assert.ok(html.includes('id="omni-game-logic"') && html.includes('onclick="ouvrirMiniJeu(\'logic\')"'), "Le Puzzle Logique doit être accessible dans l’Arcade.");
-assert.ok(html.includes('href="./omni-logic-game.css"') && html.includes('<script src="omni-logic-game.js"></script>'), "Le module Puzzle Logique doit être chargé.");
+assert.ok(html.includes('href="./assets/css/omni-logic-game.css"') && html.includes('<script src="./assets/js/omni-logic-game.js"></script>'), "Le module Puzzle Logique doit être chargé.");
 for (const id of ["omni-logic-size","omni-logic-grid","omni-logic-status","omni-logic-undo","omni-logic-new","logic-moves","logic-played","logic-wins","logic-best"]) {
   assert.ok(html.includes('id="' + id + '"'), "Contrôle du Puzzle Logique absent : " + id);
 }
@@ -1381,7 +1382,7 @@ console.log("OMNI-APP : Puzzle Logique, grilles 3x3/5x5, annulation et records l
 
 // UNIVERS OMNI — carte interactive, liens vers les pages et progression locale uniquement.
 assert.ok(html.includes('id="page-universe"') && html.includes('id="btn-universe"'), "La carte Univers OMNI doit être accessible dans la navigation.");
-assert.ok(html.includes('href="./omni-universe-map.css"') && html.includes('<script src="omni-universe-map.js"></script>'), "Le module Univers OMNI doit être chargé.");
+assert.ok(html.includes('href="./assets/css/omni-universe-map.css"') && html.includes('<script src="./assets/js/omni-universe-map.js"></script>'), "Le module Univers OMNI doit être chargé.");
 for (const id of ["omni-universe-zones","omni-universe-count","omni-universe-progress","omni-universe-percent","omni-universe-status","omni-universe-reset"]) {
   assert.ok(html.includes('id="' + id + '"'), "Composant de carte absent : " + id);
 }
@@ -1407,7 +1408,7 @@ console.log("OMNI-APP : carte Univers OMNI, exploration locale et liens de desti
 
 // CENTRE DE NOTIFICATIONS — événements locaux confirmés, historique privé et préférences.
 assert.ok(html.includes('id="page-notifications"') && html.includes('id="btn-notifications"') && html.includes('id="omni-notifications-button"'), "Le centre de notifications doit être accessible dans la navigation et par le bouton cloche.");
-assert.ok(html.includes('href="./omni-notifications.css"') && html.includes('<script src="omni-notifications.js"></script>'), "Le module de notifications doit être chargé.");
+assert.ok(html.includes('href="./assets/css/omni-notifications.css"') && html.includes('<script src="./assets/js/omni-notifications.js"></script>'), "Le module de notifications doit être chargé.");
 assert.ok(html.includes('id="omni-notifications-list"'), "Le conteneur des notifications de compte doit conserver son identifiant Supabase.");
 for (const id of [
   "omni-notifications-badge","omni-notifications-filter","omni-local-notifications-list",
@@ -1522,10 +1523,10 @@ console.log("OMNI-APP : centre de notifications local, catégories, préférence
 
 
 // ARCADE STATISTICS — agrégation honnête des records et compteurs locaux.
-assert.ok(html.includes('href="./omni-arcade-statistics.css"') && html.includes('<script src="omni-arcade-statistics.js"></script>'), "Le tableau de statistiques Arcade doit être chargé.");
-const arcadeStatisticsSource = readFileSync("omni-arcade-statistics.js", "utf8");
-const arcadeStatisticsStyles = readFileSync("omni-arcade-statistics.css", "utf8");
-const arcadeMotionSource = readFileSync("omni-motion.js", "utf8");
+assert.ok(html.includes('href="./assets/css/omni-arcade-statistics.css"') && html.includes('<script src="./assets/js/omni-arcade-statistics.js"></script>'), "Le tableau de statistiques Arcade doit être chargé.");
+const arcadeStatisticsSource = readFileSync("assets/js/omni-arcade-statistics.js", "utf8");
+const arcadeStatisticsStyles = readFileSync("assets/css/omni-arcade-statistics.css", "utf8");
+const arcadeMotionSource = readFileSync("assets/js/omni-motion.js", "utf8");
 const arcadeStatisticsSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
 runInNewContext(arcadeStatisticsSource, arcadeStatisticsSandbox);
 const arcadeStatisticsApi = arcadeStatisticsSandbox.window.OMNI_ARCADE_STATISTICS_API;
@@ -1585,8 +1586,8 @@ console.log("OMNI-APP : 15 fiches de statistiques Arcade, records et compteurs l
 
 
 // ANIMATIONS OMNI — durées adaptées, focus clavier, événements et réduction du mouvement.
-const omniMotionCoverageSource = readFileSync("omni-motion.js", "utf8");
-const omniMotionCoverageCss = readFileSync("omni-motion.css", "utf8");
+const omniMotionCoverageSource = readFileSync("assets/js/omni-motion.js", "utf8");
+const omniMotionCoverageCss = readFileSync("assets/css/omni-motion.css", "utf8");
 const omniMotionCoverageSandbox = {
   window: {},
   document: { readyState: "loading", addEventListener() {} }
@@ -1624,9 +1625,9 @@ console.log("OMNI-APP : moteur d’animations étendu, focus clavier, récompens
 
 
 // NIVEAUX DE PROFIL — XP décorative basée sur trophées et badges locaux.
-assert.ok(html.includes('href="./omni-profile-levels.css"') && html.includes('<script src="omni-profile-levels.js"></script>'), "Le module de niveaux doit être chargé.");
-const profileLevelsJs = readFileSync("omni-profile-levels.js", "utf8");
-const profileLevelsCss = readFileSync("omni-profile-levels.css", "utf8");
+assert.ok(html.includes('href="./assets/css/omni-profile-levels.css"') && html.includes('<script src="./assets/js/omni-profile-levels.js"></script>'), "Le module de niveaux doit être chargé.");
+const profileLevelsJs = readFileSync("assets/js/omni-profile-levels.js", "utf8");
+const profileLevelsCss = readFileSync("assets/css/omni-profile-levels.css", "utf8");
 assert.ok(!profileLevelsJs.includes("omniPoints") && !profileLevelsJs.includes("acheterCosmetique") && !profileLevelsJs.includes("state.pizzas"), "Les niveaux ne doivent pas toucher à l'économie ou aux achats.");
 const levelsSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
 runInNewContext(profileLevelsJs, levelsSandbox);
@@ -1648,7 +1649,7 @@ assert.equal(levelsApi.calculateLevel(20,40).maxLevel,true);
 assert.equal(levelsApi.calculateLevel(-10,1.5).xp,0);
 assert.ok(profileLevelsCss.includes(".omni-profile-level-track") && profileLevelsCss.includes("@media(max-width:520px)"));
 assert.ok(profileLevelsJs.includes("omni_achievements_unlocked_v1") && profileLevelsJs.includes("omni_periodic_missions_v1"));
-const periodicLevelTestSource=readFileSync("omni-periodic-missions.js","utf8");
+const periodicLevelTestSource=readFileSync("assets/js/omni-periodic-missions.js","utf8");
 const periodicLevelTestSandbox={window:{addEventListener(){}},document:{readyState:"loading",addEventListener(){}},Date};
 runInNewContext(periodicLevelTestSource,periodicLevelTestSandbox);
 const periodicLevelApi=periodicLevelTestSandbox.window.OMNI_PERIODIC_MISSIONS_API;
@@ -1666,7 +1667,7 @@ const oldPeriodicWithoutLifetime=periodicLevelApi.normalizeStore({
   weeklyHistory:[],monthlyHistory:[]
 },new Date(2026,11,12,12));
 assert.equal(oldPeriodicWithoutLifetime.lifetimeBadges,2,"Les anciens badges doivent être comptés lors de la migration.");
-const periodicCalendarCss = readFileSync("omni-periodic-missions.css","utf8");
+const periodicCalendarCss = readFileSync("assets/css/omni-periodic-missions.css","utf8");
 const calendarSnapshot = periodicLevelApi.createCalendarSnapshot({
   currentWeek:{id:"2026-12-07",games:["logic"],pages:["points"],pizzaClicks:0,contracts:0,unlocked:["explore"]},
   currentMonth:{id:"2026-12",games:["logic"],pages:["points"],pizzaClicks:0,contracts:0,unlocked:["explore"]},

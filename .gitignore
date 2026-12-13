@@ -1,0 +1,7 @@
+# Génération locale
+dist/
+node_modules/
+
+# Fichiers système
+.DS_Store
+Thumbs.db

@@ -3,11 +3,13 @@ import { readFileSync } from "node:fs";
 import { OMNI_GAME_META, OMNI_PAGE_META, buildStandaloneSite } from "./build-pages.mjs";
 
 const shell = readFileSync("templates/site-shell.html", "utf8");
-const polish = readFileSync("omni-visual-polish.css", "utf8");
-const script = readFileSync("script.js", "utf8");
+const polish = readFileSync("assets/css/omni-visual-polish.css", "utf8");
+const script = readFileSync("assets/js/script.js", "utf8");
 const arcade = readFileSync("pages/arcade.html", "utf8");
 
-assert.ok(shell.includes('href="./omni-visual-polish.css"'), "La finition globale doit être chargée sur toutes les pages.");
+assert.ok(shell.includes('href="./assets/css/style.css"'), "La feuille de style principale doit être chargée depuis assets/css.");
+assert.ok(shell.includes('src="./assets/js/script.js"'), "Le moteur principal doit être chargé depuis assets/js.");
+assert.ok(shell.includes('href="./assets/css/omni-visual-polish.css"'), "La finition globale doit être chargée sur toutes les pages.");
 assert.ok(polish.includes('"Apple Color Emoji"') && polish.includes('"Noto Color Emoji"'), "Les emojis doivent disposer de polices de secours.");
 assert.ok(polish.includes("font-size: clamp(12px, 1vw, 13px) !important"), "Les libellés de navigation doivent être lisibles.");
 assert.ok(polish.includes("font-size: 12px !important") && polish.includes("font-size: 14px !important"), "Les titres et liens des groupes Plus doivent être lisibles.");
