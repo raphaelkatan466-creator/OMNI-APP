@@ -684,7 +684,7 @@ Précision technique : le centre de notifications locales utilise un stockage et
 
 ## Journal d'avancement — calendrier des défis
 
-- [x] Ajout d'une vue mensuelle des périodes de défis hebdomadaires et mensuels sur l'accueil.
+- [x] Ajout d'une vue mensuelle des périodes de défis hebdomadaires et mensuels dans Progression.
 - [x] Navigation entre le mois courant et les cinq mois précédents ; aucun affichage d'événement futur inventé.
 - [x] Marqueurs pour la semaine active, aujourd'hui, les périodes archivées et les badges déjà obtenus.
 - [x] Affichage des dates de renouvellement hebdomadaire et mensuel, calculées en heure locale.
@@ -760,3 +760,14 @@ Précision technique : le centre de notifications locales utilise un stockage et
 - [ ] Parcours manuel de toutes les pages sur téléphone, tablette et ordinateur ; vérifier navigation, jeux, sauvegardes et retour navigateur.
 
 Précision sur le menu principal : la destination Jouer correspond à la page Pizza Clicker. Communauté est accessible depuis la barre principale mais son espace social reste protégé tant que les règles et la modération ne sont pas validées.
+
+
+## Journal d’avancement — audit de rangement et navigation (13 décembre 2026)
+
+- [x] Comparer les 17 anciennes pages principales avec les 19 pages autonomes et vérifier que les sections déplacées sont retrouvées dans Profil, Progression, Codex, Boutique et Créatif.
+- [x] Confirmer que les commandes globales (radio, effets, accessibilité, notifications, Matrix et CRT) restent dans le cadre partagé de chaque page.
+- [x] Corriger les accès à la catégorie Galerie depuis le Profil : le changement de page et la sélection de catégorie sont coordonnés par un lien direct restauré au chargement.
+- [x] Corriger le retour navigateur sur les filtres du Codex et les jeux de l’Arcade pour qu’il ne renvoie plus une page autonome vers l’accueil.
+- [x] Réorganiser le menu Plus en familles distinctes : Mon espace, Collections, Boutique & récompenses, Expériences & détente, Carnets & souvenirs, Explorer & alertes.
+- [x] Renforcer les tests sur les vrais documents HTML générés, leurs identifiants uniques et les éléments essentiels de plusieurs pages.
+- [ ] Vérifier manuellement tous les parcours sur téléphone, tablette et ordinateur ; notamment Galerie depuis Profil, retour navigateur, recherche globale, jeux et sauvegardes.
