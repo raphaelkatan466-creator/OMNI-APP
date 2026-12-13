@@ -51,3 +51,12 @@ GitHub Pages doit publier le contenu de \`dist/\`, jamais les fragments \`pages/
 - Ne pas modifier le prix des cosmétiques, les gains de jeux ou les récompenses en Points OMNI sans décision explicite.
 - Laisser la communauté protégée tant que rôles, signalements et modération ne sont pas validés.
 - Distinguer tests automatisés et essais manuels réels.
+
+
+## Regroupements fonctionnels pour éviter les doublons
+
+- **Cartes rares** sert à ouvrir les boosters et choisir une nouvelle carte.
+- **Codex OMNI** devient l’inventaire central : cartes obtenues, cartes encore à découvrir, objets et secrets. Le raccourci des boosters ouvre directement le filtre Collections du Codex.
+- **Progression** reste dédié aux missions, badges, trophées, niveaux et records. Le Codex ne remplace donc pas la progression.
+- **Plus** regroupe les pages secondaires par familles ; les fonctionnalités restent accessibles mais ne prennent plus toutes de place dans la barre du bas.
+- Les fragments de pages sont dans `pages/`, le cadre partagé dans `templates/site-shell.html`, et `scripts/build-pages.mjs` produit les URL HTML autonomes.
