@@ -356,6 +356,10 @@
     document.addEventListener("visibilitychange",()=>{
       if(!document.hidden)updateBadge();
     });
+    initialized=true;
+    const queued=pendingNotifications;
+    pendingNotifications=[];
+    queued.forEach(notify);
     if(!listNode||!filterNode){
       updateBadge();
       return;
@@ -378,10 +382,6 @@
     bindPreference("omni-notifications-pref-event","event");
     bindPreference("omni-notifications-pref-system","system");
     bindQuietPreferences();
-    initialized=true;
-    const queued=pendingNotifications;
-    pendingNotifications=[];
-    queued.forEach(notify);
     render();
     setStatus("Notifications locales : trophées, contrats, achats et roue. Le mode discret masque le badge sans supprimer l’historique ; aucun son automatique.");
   }
