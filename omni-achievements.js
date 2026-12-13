@@ -119,30 +119,37 @@
     }
   }
 
-  function render() {
-    if (!root || !status) return;
+  function refreshAchievements() {
     const state = window.OMNI_STATE || {};
     const earnedIds = evaluate(state, readRecentGames());
-    const earnedSet = new Set(earnedIds);
-    const existing = new Map(records.map(item => [item.id, item]));
+    const existing = new Set(records.map(item => item.id));
     let newlyUnlocked = 0;
 
     earnedIds.forEach(id => {
-      if (!existing.has(id)) {
-        records.push({ id, unlockedAt: new Date().toISOString() });
-        newlyUnlocked += 1;
-        const definition = definitions.find(item => item.id === id);
-        if (definition && typeof window.CustomEvent === "function") {
-          document.dispatchEvent(new window.CustomEvent("omni:achievement-unlocked", {
-            detail: { id: definition.id, title: definition.title, icon: definition.icon }
-          }));
-        }
+      if (existing.has(id)) return;
+      records.push({ id, unlockedAt: new Date().toISOString() });
+      existing.add(id);
+      newlyUnlocked += 1;
+      const definition = definitions.find(item => item.id === id);
+      if (definition && typeof window.CustomEvent === "function") {
+        document.dispatchEvent(new window.CustomEvent("omni:achievement-unlocked", {
+          detail: { id: definition.id, title: definition.title, icon: definition.icon }
+        }));
       }
     });
-    if (newlyUnlocked) saveRecords();
 
+    if (newlyUnlocked) saveRecords();
+    return { earnedIds, newlyUnlocked };
+  }
+
+  function render() {
+    // L'évaluation et les événements de trophées sont globaux : seule l'interface
+    // visuelle dépend de la présence de la page Progression.
+    const { earnedIds, newlyUnlocked } = refreshAchievements();
+    if (!root || !status) return;
+
+    const earnedSet = new Set(earnedIds);
     const recordMap = new Map(records.map(item => [item.id, item]));
-    const earnedCount = definitions.filter(item => recordMap.has(item.id) && earnedSet.has(item.id)).length;
     const unlockedCount = records.length;
     const total = definitions.length;
     const label = unlockedCount + " / " + total + " trophées débloqués";
