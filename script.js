@@ -6340,7 +6340,31 @@ if (omniMotionPreference.addEventListener) {
 }
 
 window.addEventListener("popstate", () => {
-  const match = window.location.hash.match(/^#page-([a-z0-9-]+)$/i);
-  switchTab(match ? match[1] : "home", false);
+  const legacyPageMatch = window.location.hash.match(/^#page-([a-z0-9-]+)$/i);
+  if (legacyPageMatch) {
+    const activePage = document.querySelector("main.content .page.active");
+    if (!activePage || activePage.id !== "page-" + legacyPageMatch[1]) {
+      switchTab(legacyPageMatch[1], false);
+    }
+    return;
+  }
+
+  const activePage = document.querySelector("main.content .page.active");
+  const activeTab = activePage && activePage.id.startsWith("page-")
+    ? activePage.id.slice(5)
+    : "home";
+
+  if (activeTab === "shop") {
+    const categoryMatch = window.location.hash.match(/^#shop-category-(skins|effects|themes|avatars|gallery)$/i);
+    changerCategorieBoutique(categoryMatch ? categoryMatch[1].toLowerCase() : "skins");
+    return;
+  }
+
+  if (activeTab === "codex") {
+    const codexMatch = window.location.hash.match(/^#codex-(all|secrets|collection|store|challenges)$/i);
+    if (typeof window.filtrerCodex === "function") {
+      window.filtrerCodex(codexMatch ? codexMatch[1].toLowerCase() : "all");
+    }
+  }
 });
 
