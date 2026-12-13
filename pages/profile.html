@@ -28,7 +28,7 @@
             <div class="omni-profile-photo-actions">
               <button type="button" id="profile-gallery-add-btn" class="music-btn" onclick="choisirPhotoProfil()">📷 Ajouter des photos</button>
               <button type="button" id="profile-photo-remove-btn" class="music-btn" onclick="retirerPhotoProfil()" hidden>↩ Revenir à l’avatar</button>
-              <button type="button" class="music-btn" onclick="switchTab('shop'); changerCategorieBoutique('gallery')">🔓 Agrandir la galerie</button>
+              <button type="button" class="music-btn" onclick="ouvrirBoutiqueCategorie('gallery')">🔓 Agrandir la galerie</button>
               <input type="file" id="profile-image-input" accept="image/png,image/jpeg,image/webp,image/gif" multiple onchange="importerPhotoProfil(event)" hidden>
             </div>
             <p id="profile-photo-status" class="omni-profile-photo-status" role="status" aria-live="polite">Les emplacements de la galerie se débloquent dans la boutique avec tes ⭐ Points OMNI.</p>
