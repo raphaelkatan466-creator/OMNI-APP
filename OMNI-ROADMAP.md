@@ -771,3 +771,12 @@ Précision sur le menu principal : la destination Jouer correspond à la page Pi
 - [x] Vérifier les identifiants HTML uniques dans chaque document autonome réellement généré.
 - [x] Vérifier la présence d’éléments essentiels sur les pages Profil, Progression, Cartes, Arcade, Boutique, Codex, Communauté et Notifications.
 - [ ] Contrôle visuel manuel du menu Plus sur téléphone, tablette et ordinateur.
+
+
+## Journal d’avancement — déblocage global des trophées (13 décembre 2026)
+
+- [x] Séparer le calcul et l'enregistrement des trophées de leur panneau visuel dans Progression.
+- [x] Détecter un nouveau trophée après une sauvegarde réussie, même depuis les autres pages autonomes.
+- [x] Déclencher l'événement de trophée une seule fois, afin que le centre de notifications global puisse l'enregistrer immédiatement.
+- [x] Ajouter un test qui simule une autre page sans panneau Progression et vérifie l'enregistrement ainsi que l'absence de doublon.
+- [ ] Vérifier manuellement la notification d'un trophée dans plusieurs pages et appareils.
