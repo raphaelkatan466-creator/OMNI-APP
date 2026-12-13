@@ -1935,43 +1935,9 @@ function classeRareteCarte(rarete) {
 }
 
 function afficherCollectionCartes() {
-  const grid = document.getElementById("card-collection-grid");
-  if (!grid) return;
-  if (!state.cardsCollection || typeof state.cardsCollection!=="object" || Array.isArray(state.cardsCollection)) {
-    state.cardsCollection = {};
-  }
-  grid.replaceChildren();
-  let unique = 0;
-  let total = 0;
-
-  cardsList.forEach(card => {
-    const count = Math.max(0,Number(state.cardsCollection[card.id])||0);
-    total += count;
-    if (count>0) unique++;
-    const item = document.createElement("article");
-    item.className = "omni-collection-card "+(count>0?classeRareteCarte(card.rarity):"is-locked");
-    const icon = document.createElement("span");
-    icon.className = "omni-collection-icon";
-    icon.textContent = count>0?card.icon:"🔒";
-    const name = document.createElement("strong");
-    name.textContent = count>0?card.name:"Carte à découvrir";
-    const rarity = document.createElement("small");
-    rarity.textContent = count>0?card.rarity:"INCONNUE";
-    const quantity = document.createElement("span");
-    quantity.className = "omni-collection-count";
-    quantity.textContent = count>0?"×"+count:"NON OBTENUE";
-    item.append(icon,name,rarity,quantity);
-    grid.appendChild(item);
-  });
-
-  const counter = document.getElementById("card-collection-count");
-  const progress = document.getElementById("card-collection-progress");
-  const badge = document.querySelector(".omni-collection-badge");
-  if (counter) counter.textContent = unique+" / "+cardsList.length;
-  if (progress) progress.style.width = (unique/cardsList.length*100)+"%";
-  if (badge) badge.textContent = "🎴 "+total+" CARTE"+(total>1?"S":"")+" OBTENUE"+(total>1?"S":"");
+  // La collection unique est affichée dans le Codex, pour éviter deux inventaires parallèles.
+  actualiserCodex();
 }
-
 function ouvrirBooster() {
   if (ouvertureBoosterEnCours) return;
   const booster = document.getElementById("booster-container");
