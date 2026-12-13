@@ -1500,7 +1500,7 @@ assert.equal(levelsApi.calculateLevel(-10,1.5).xp,0);
 assert.ok(profileLevelsCss.includes(".omni-profile-level-track") && profileLevelsCss.includes("@media(max-width:520px)"));
 assert.ok(profileLevelsJs.includes("omni_achievements_unlocked_v1") && profileLevelsJs.includes("omni_periodic_missions_v1"));
 const periodicLevelTestSource=readFileSync("omni-periodic-missions.js","utf8");
-const periodicLevelTestSandbox={window:{},document:{readyState:"loading",addEventListener(){}}};
+const periodicLevelTestSandbox={window:{},document:{readyState:"loading",addEventListener(){}},Date};
 runInNewContext(periodicLevelTestSource,periodicLevelTestSandbox);
 const periodicLevelApi=periodicLevelTestSandbox.window.OMNI_PERIODIC_MISSIONS_API;
 assert.ok(periodicLevelApi && periodicLevelApi.version===2);
