@@ -90,7 +90,7 @@ for (const [id, meta] of Object.entries(OMNI_PAGE_META)) {
   assert.ok(built.includes('id="btn-' + id + '"'), "La navigation partagée doit proposer la rubrique " + id + ".");
 }
 const generatedSitemap = readFileSync("dist/sitemap.xml", "utf8");
-assert.ok(Object.values(OMNI_PAGE_META).every(meta => generatedSitemap.includes(meta.file === "index.html" ? canonical : canonical + meta.file)), "Le sitemap doit référencer toutes les pages séparées.");
+assert.ok(Object.values(OMNI_PAGE_META).every(meta => generatedSitemap.includes(meta.file === "index.html" ? "https://raphaelkatan466-creator.github.io/OMNI-APP/" : "https://raphaelkatan466-creator.github.io/OMNI-APP/" + meta.file)), "Le sitemap doit référencer toutes les pages séparées.");
 
 const pageStart = id => html.indexOf('<section id="page-' + id + '"');
 const homeMarkup = html.slice(pageStart("home"), pageStart("profile"));
@@ -104,7 +104,7 @@ assert.ok(css.includes(".omni-profile-page .omni-profile-panel") && css.includes
 assert.ok(progressionMarkup.includes("omni-daily-title") && progressionMarkup.includes("omni-periodic-missions") && progressionMarkup.includes("omni-profile-level-anchor") && progressionMarkup.includes("omni-progression-statistics-anchor"), "Les missions, défis, niveaux et records doivent être réunis dans Progression.");
 assert.ok(sandboxMarkup.includes("omni-community-graffiti-card") && !communityMarkup.includes("omni-community-graffiti-card"), "L’atelier graffiti privé doit être dans Créatif et non dans la Communauté.");
 assert.ok(communityMarkup.includes("omni-community-app") && communityMarkup.includes("omni-community-safety-card"), "La Communauté doit rester dédiée aux espaces sociaux et à leur sécurité.");
-assert.ok(html.includes('id="btn-profile"') && html.includes('id="btn-progression"') && html.includes("Mon espace") && html.includes("Collections & économie") && html.includes("Créer & découvrir") && html.includes("Réseau & alertes"), "Le menu Plus doit regrouper les rubriques par fonction.");
+assert.ok(html.includes('id="btn-profile"') && html.includes('id="btn-progression"') && html.includes("Mon espace") && html.includes("Collections & boutique") && html.includes("Créer & souffler") && html.includes("Carnets & souvenirs") && html.includes("Explorer & informations"), "Le menu Plus doit regrouper les rubriques par fonction.");
 const routeTargets = [...html.matchAll(/switchTab\(['"]([a-z0-9-]+)['"]\)/g)].map(match => match[1]);
 assert.ok(routeTargets.every(tab => pageIds.includes(tab)), "Aucun raccourci de navigation ne doit pointer vers une page absente.");
 assert.ok(globalSearchJs.includes('id: "profile", tab: "profile"') && globalSearchJs.includes('id: "progression", tab: "progression"'), "La recherche doit ouvrir les deux nouvelles pages.");
