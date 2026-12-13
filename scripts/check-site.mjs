@@ -1,14 +1,25 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
+import { OMNI_PAGE_META, buildStandaloneSite } from "./build-pages.mjs";
 
 const requiredFiles = [
   "index.html", "privacy.html", "style.css", "script.js", "omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "OMNI-BACKEND-SETUP.md", "dilemmes.js", "omni-enhancements.css", "omni-enhancements.js", "omni-world-themes.css", "omni-world-themes.js", "omni-arcade-discovery.css", "omni-arcade-discovery.js", "omni-achievements.css", "omni-achievements.js", "omni-word-game.css", "omni-word-game.js", "omni-maze-game.css", "omni-maze-game.js", "omni-global-search.css", "omni-global-search.js", "omni-home-dashboard.css", "omni-home-dashboard.js", "omni-math-game.css", "omni-math-game.js", "omni-shop-wishlist.css", "omni-shop-wishlist.js", "omni-profile-preview.css", "omni-profile-preview.js", "omni-accessibility.css", "omni-accessibility.js", "omni-arcade-guides.css", "omni-arcade-guides.js", "omni-saved-outfits.css", "omni-saved-outfits.js", "omni-shop-history.css", "omni-shop-history.js", "omni-points-ledger.css", "omni-points-ledger.js", "omni-motion.css", "omni-motion.js", "omni-logic-game.css", "omni-logic-game.js", "omni-slide-puzzle.css", "omni-slide-puzzle.js", "omni-memory-galaxy.css", "omni-memory-galaxy.js", "omni-universe-map.css", "omni-universe-map.js", "omni-notifications.css", "omni-notifications.js", "omni-periodic-missions.css", "omni-periodic-missions.js", "omni-profile-levels.css", "omni-profile-levels.js", "omni-arcade-statistics.css", "omni-arcade-statistics.js", "omni-presence-config.js", "omni-live-presence.js", "COMMUNITY_RULES.md", "PRESENCE_SETUP.md", "manifest.json", "robots.txt",
-  "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html"
+  "sitemap.xml", "omni-app-icon-transparent.png", "googleb4eb5c2ae843f.html",
+  "templates/site-shell.html", "scripts/build-pages.mjs",
+  "pages/home.html", "pages/profile.html", "pages/progression.html", "pages/clicker.html", "pages/cards.html", "pages/arcade.html", "pages/pets.html", "pages/sandbox.html", "pages/community.html", "pages/dilemme.html", "pages/capsule.html", "pages/secrets.html", "pages/vent.html", "pages/shop.html", "pages/codex.html", "pages/wheel.html", "pages/points.html", "pages/universe.html", "pages/notifications.html"
 ];
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
 
-const html = readFileSync("index.html", "utf8");
+const sourceIndex = readFileSync("index.html", "utf8");
+const rootPageIds = [...sourceIndex.matchAll(/<section\\b[^>]*\\bid=["']page-([a-z0-9-]+)["']/g)].map(match => match[1]);
+assert.deepEqual(rootPageIds, ["home"], "La racine publiée doit être uniquement l’Accueil.");
+const pageSourceIds = Object.keys(OMNI_PAGE_META);
+const pageSources = Object.fromEntries(pageSourceIds.map(id => [id, readFileSync("pages/" + id + ".html", "utf8")]));
+const html = readFileSync("templates/site-shell.html", "utf8").replace(
+  "<!-- OMNI_PAGE_CONTENT -->",
+  pageSourceIds.map(id => pageSources[id]).join("\\n")
+);
 const js = readFileSync("script.js", "utf8");
 const dilemmesSource = readFileSync("dilemmes.js", "utf8");
 const css = readFileSync("style.css", "utf8");
@@ -70,6 +81,17 @@ const duplicates = ids.filter((id,index) => ids.indexOf(id)!==index);
 assert.deepEqual([...new Set(duplicates)], [], "Les identifiants HTML doivent être uniques.");
 const pageIds = [...html.matchAll(/<section\b[^>]*\bid="page-([a-z0-9-]+)"/g)].map(match => match[1]);
 assert.deepEqual(pageIds, ["home","profile","progression","clicker","cards","arcade","pets","sandbox","community","dilemme","capsule","secrets","vent","shop","codex","wheel","points","universe","notifications"], "Chaque grande rubrique doit être une page autonome et unique.");
+const generatedFiles = buildStandaloneSite();
+assert.equal(generatedFiles.length, pageSourceIds.length, "Le build doit générer une URL par rubrique.");
+for (const [id, meta] of Object.entries(OMNI_PAGE_META)) {
+  const built = readFileSync("dist/" + meta.file, "utf8");
+  const builtIds = [...built.matchAll(/<section\\b[^>]*\\bid=["']page-([a-z0-9-]+)["']/g)].map(match => match[1]);
+  assert.deepEqual(builtIds, [id], "La sortie " + meta.file + " ne doit contenir que page-" + id + ".");
+  assert.ok(built.includes('id="btn-' + id + '"'), "La navigation partagée doit proposer la rubrique " + id + ".");
+}
+const generatedSitemap = readFileSync("dist/sitemap.xml", "utf8");
+assert.ok(Object.values(OMNI_PAGE_META).every(meta => generatedSitemap.includes(meta.file === "index.html" ? canonical : canonical + meta.file)), "Le sitemap doit référencer toutes les pages séparées.");
+
 const pageStart = id => html.indexOf('<section id="page-' + id + '"');
 const homeMarkup = html.slice(pageStart("home"), pageStart("profile"));
 const profileMarkup = html.slice(pageStart("profile"), pageStart("progression"));
