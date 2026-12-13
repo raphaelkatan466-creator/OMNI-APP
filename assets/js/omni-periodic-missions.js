@@ -17,6 +17,7 @@
     ])
   });
   const MAX_HISTORY = 6;
+  const MAX_BADGE_HISTORY = 100;
   let store = null;
   let statusNode = null;
   let initialized = false;
@@ -85,6 +86,58 @@
     const byId = new Map(valid.map(item=>[item.id,item]));
     return [...byId.values()].sort((a,b)=>a.id.localeCompare(b.id)).slice(-MAX_HISTORY);
   }
+  function normalizeBadgeHistory(raw) {
+    if (!Array.isArray(raw)) return [];
+    const byId = new Map();
+    raw.forEach(entry => {
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) return;
+      const kind = entry.kind;
+      if (kind !== "week" && kind !== "month") return;
+      const periodId = typeof entry.periodId === "string" ? entry.periodId : "";
+      const validPeriod = kind === "week"
+        ? /^\d{4}-\d{2}-\d{2}$/.test(periodId)
+        : /^\d{4}-\d{2}$/.test(periodId);
+      if (!validPeriod || typeof entry.goalId !== "string") return;
+      const goal = GOALS[kind].find(item => item.id === entry.goalId);
+      if (!goal) return;
+      const id = kind + "-" + periodId.replace(/-/g, "") + "-" + goal.id;
+      const unlockedAt = typeof entry.unlockedAt === "string" && Number.isFinite(Date.parse(entry.unlockedAt))
+        ? new Date(entry.unlockedAt).toISOString()
+        : null;
+      const badge = typeof entry.badge === "string" && entry.badge.trim()
+        ? entry.badge.trim().slice(0, 60)
+        : goal.badge;
+      const existing = byId.get(id);
+      if (!existing || (!existing.unlockedAt && unlockedAt)) {
+        byId.set(id, { id, kind, periodId, goalId: goal.id, badge, unlockedAt });
+      }
+    });
+    const records = [...byId.values()];
+    records.sort((a, b) => {
+      const left = a.unlockedAt ? Date.parse(a.unlockedAt) : 0;
+      const right = b.unlockedAt ? Date.parse(b.unlockedAt) : 0;
+      return right - left || b.id.localeCompare(a.id);
+    });
+    return records.slice(0, MAX_BADGE_HISTORY);
+  }
+
+  function buildLegacyBadgeHistory(weeklyHistory, monthlyHistory, currentWeek, currentMonth) {
+    const periods = [
+      ...(weeklyHistory || []).map(period => ({ kind: "week", period })),
+      ...(monthlyHistory || []).map(period => ({ kind: "month", period })),
+      { kind: "week", period: currentWeek },
+      { kind: "month", period: currentMonth }
+    ];
+    return periods.flatMap(({ kind, period }) =>
+      (period && Array.isArray(period.unlocked) ? period.unlocked : []).map(goalId => {
+        const goal = GOALS[kind].find(item => item.id === goalId);
+        return goal ? {
+          kind, periodId: period.id, goalId: goal.id, badge: goal.badge, unlockedAt: null
+        } : null;
+      }).filter(Boolean)
+    );
+  }
+
   function normalizeStore(raw, now = new Date()) {
     const source=parseObject(raw)||{};
     const currentWeekId=getWeekId(now), currentMonthId=getMonthId(now);
@@ -105,7 +158,12 @@
     const lifetimeBadges=source.lifetimeBadges===undefined
       ? Math.min(1000000,fallbackLifetimeBadges)
       : safeCount(source.lifetimeBadges,1000000);
-    return {version:1,currentWeek,currentMonth,weeklyHistory,monthlyHistory,lifetimeBadges};
+    const legacyBadgeHistory = buildLegacyBadgeHistory(weeklyHistory, monthlyHistory, currentWeek, currentMonth);
+    const badgeHistory = normalizeBadgeHistory([
+      ...(Array.isArray(source.badgeHistory) ? source.badgeHistory : []),
+      ...legacyBadgeHistory
+    ]);
+    return {version:1,currentWeek,currentMonth,weeklyHistory,monthlyHistory,lifetimeBadges,badgeHistory};
   }
   function createCalendarSnapshot(raw, yearValue, monthValue, nowValue = new Date()) {
     const now = nowValue instanceof Date && Number.isFinite(nowValue.getTime())
@@ -231,7 +289,15 @@
         }
       });
     }
-    if(newlyUnlocked.length)store.lifetimeBadges=Math.min(1000000,safeCount(store.lifetimeBadges)+newlyUnlocked.length);
+    if(newlyUnlocked.length) {
+      store.lifetimeBadges=Math.min(1000000,safeCount(store.lifetimeBadges)+newlyUnlocked.length);
+      const unlockedAt = new Date().toISOString();
+      const newBadgeRecords = newlyUnlocked.map(item => ({
+        kind: item.kind, periodId: item.periodId, goalId: item.goal.id,
+        badge: item.goal.badge, unlockedAt
+      }));
+      store.badgeHistory = normalizeBadgeHistory([...(store.badgeHistory || []), ...newBadgeRecords]);
+    }
     if(!safeWrite()){
       store=JSON.parse(before);
       setStatus("Les missions ne peuvent pas être enregistrées sur cet appareil. Tes jeux et tes Points OMNI restent inchangés.");
@@ -570,6 +636,7 @@
   window.OMNI_PERIODIC_MISSIONS_API=Object.freeze({
     version:2,storageKey:STORAGE_KEY,gameIds:GAME_IDS,pageIds:PAGE_IDS,
     goals:GOALS,getWeekId,getMonthId,normalizePeriod,normalizeStore,
+    normalizeBadgeHistory,buildLegacyBadgeHistory,maxBadgeHistory:MAX_BADGE_HISTORY,
     getGoalProgress,periodHasActivity,createCalendarSnapshot
   });
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initialize,{once:true});
