@@ -892,7 +892,7 @@ function getMatrixConfiguration() {
   return {
     density: densityOptions[density] ? density : "normal",
     speed: speedOptions[speed] ? speed : "normal",
-    ...densityOptions[density] || densityOptions.normal,
+    ...(densityOptions[density] || densityOptions.normal),
     multiplier: speedOptions[speed] || speedOptions.normal
   };
 }
