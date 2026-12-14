@@ -1292,7 +1292,7 @@ for (const id of ["omni-points-current-balance","omni-points-total-gains","omni-
   assert.ok(html.includes('id="' + id + '"'), "Composant Points OMNI absent : " + id);
 }
 assert.ok(globalSearchJs.includes('id: "points", tab: "points"'), "La recherche générale doit trouver la page Points OMNI.");
-assert.ok(homeDashboardJs.includes('["⭐ Points OMNI", "points"]'), "Le tableau de bord doit proposer un raccourci Points OMNI.");
+assert.ok(homeDashboardJs.includes('points: { label: "Points OMNI", icon: "⭐" }'), "Le catalogue de raccourcis doit contenir Points OMNI.");
 assert.ok(pointsLedgerJs.includes("window.sauvegarderDonnees") && pointsLedgerJs.includes("result === true"), "L’historique doit attendre une sauvegarde réussie.");
 assert.ok(!pointsLedgerJs.includes("state.omniPoints =") && !pointsLedgerJs.includes("state.omniPoints+=") && !pointsLedgerJs.includes("state.omniPoints-="), "Le journal ne doit jamais modifier le solde de Points OMNI.");
 assert.ok(pointsLedgerCss.includes(".omni-points-transaction") && pointsLedgerCss.includes("@media(max-width:480px)"), "La page Points OMNI doit être responsive.");
@@ -1433,7 +1433,7 @@ assert.ok(html.includes('href="./assets/css/omni-universe-map.css"') && html.inc
 for (const id of ["omni-universe-zones","omni-universe-count","omni-universe-progress","omni-universe-percent","omni-universe-status","omni-universe-reset"]) {
   assert.ok(html.includes('id="' + id + '"'), "Composant de carte absent : " + id);
 }
-assert.ok(homeDashboardJs.includes('["🌌 Univers OMNI", "universe"]'), "Le tableau de bord doit proposer un raccourci vers l’univers.");
+assert.ok(homeDashboardJs.includes('universe: { label: "Univers OMNI", icon: "🌌" }'), "Le catalogue de raccourcis doit contenir l’univers OMNI.");
 assert.ok(globalSearchJs.includes('id: "universe", tab: "universe"'), "La recherche générale doit trouver la carte de l’univers.");
 assert.ok(!universeMapJs.includes("omniPoints") && !universeMapJs.includes("sauvegarderDonnees"), "La découverte de lieux ne doit ni modifier la monnaie ni la sauvegarde de progression.");
 assert.ok(universeMapCss.includes(".omni-universe-zone:hover") && universeMapCss.includes("@media(max-width:580px)"), "La carte doit avoir des effets visuels et une version mobile.");
@@ -1465,7 +1465,7 @@ for (const id of [
   "omni-notifications-quiet-mode","omni-notifications-quiet-hours-enabled",
   "omni-notifications-quiet-start","omni-notifications-quiet-end"
 ]) assert.ok(html.includes('id="' + id + '"'), "Contrôle du centre de notifications absent : " + id);
-assert.ok(homeDashboardJs.includes('["🔔 Notifications", "notifications"]'), "Le tableau de bord doit proposer les notifications.");
+assert.ok(homeDashboardJs.includes('notifications: { label: "Notifications", icon: "🔔" }'), "Le catalogue de raccourcis doit contenir les notifications.");
 assert.ok(globalSearchJs.includes('id: "notifications", tab: "notifications"'), "La recherche générale doit trouver les notifications.");
 assert.ok(achievementsJs.includes('new window.CustomEvent("omni:achievement-unlocked"'), "Les trophées doivent signaler les nouveaux déblocages au centre de notifications.");
 assert.ok(notificationsJs.includes('document.addEventListener("omni:achievement-unlocked"'), "Le centre doit écouter les événements de trophées.");
