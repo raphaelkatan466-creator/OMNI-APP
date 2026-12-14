@@ -7967,6 +7967,9 @@ body.rave-active .app-container::before { opacity:.28;animation:omniAmbientDrift
    OMNI NEXOR SPOTLIGHT — accueil premium
    Directement sous le hero « Joue. Crée. Explore. »
 ========================================================== */
+#page-home .omni-hero {
+  margin-bottom: clamp(16px, 2.4vw, 25px);
+}
 #page-home .omni-featured {
   position: relative;
   isolation: isolate;
