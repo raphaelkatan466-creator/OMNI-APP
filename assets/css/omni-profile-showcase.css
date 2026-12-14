@@ -180,6 +180,123 @@
   color: #94a3b8;
   font-size: .82rem;
 }
+.omni-profile-favourites-panel {
+  display: grid;
+  gap: 12px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(148, 163, 184, .18);
+}
+.omni-profile-favourites-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.omni-profile-favourites-heading h4 {
+  margin: 4px 0;
+  color: #f8fafc;
+  font-size: 1.03rem;
+}
+.omni-profile-favourites-heading p {
+  margin: 0;
+  color: #aebbd0;
+  font-size: .82rem;
+  line-height: 1.45;
+}
+.omni-profile-favourites-open {
+  min-height: 38px;
+  padding: 8px 11px;
+  border: 1px solid rgba(56, 189, 248, .35);
+  border-radius: 10px;
+  color: #bae6fd;
+  background: rgba(8, 47, 73, .42);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.omni-profile-favourites-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.omni-profile-favourite-game {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  min-height: 72px;
+  padding: 11px;
+  border: 1px solid rgba(56, 189, 248, .2);
+  border-radius: 13px;
+  color: #f8fafc;
+  background: linear-gradient(135deg, rgba(30, 41, 59, .92), rgba(15, 23, 42, .88));
+  text-align: left;
+  cursor: pointer;
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease, background .24s ease;
+}
+.omni-profile-favourite-game:focus-visible,
+.omni-profile-favourites-open:focus-visible {
+  outline: 3px solid #f8fafc;
+  outline-offset: 3px;
+}
+.omni-profile-favourite-game-icon {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(167, 139, 250, .25);
+  border-radius: 12px;
+  background: rgba(124, 58, 237, .17);
+  font-size: 1.45rem;
+}
+.omni-profile-favourite-game-copy {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+.omni-profile-favourite-game-copy strong {
+  color: #f8fafc;
+  font-size: .86rem;
+  overflow-wrap: anywhere;
+}
+.omni-profile-favourite-game-copy small {
+  color: #93c5fd;
+  font-size: .73rem;
+}
+.omni-profile-favourites-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 13px;
+  border: 1px dashed rgba(148, 163, 184, .3);
+  border-radius: 11px;
+  color: #aebbd0;
+  font-size: .82rem;
+  line-height: 1.45;
+}
+body.omni-motion-ready .omni-profile-favourite-game {
+  animation: omniProfileFavouriteIn calc(560ms * var(--omni-motion-speed,1)) cubic-bezier(.18,.78,.22,1) var(--omni-profile-game-delay,0ms) both;
+}
+body.omni-motion-ready .omni-profile-favourite-game:hover {
+  transform: translateY(calc(-1 * var(--omni-motion-lift,6px))) scale(1.015);
+  border-color: rgba(125, 211, 252, .58);
+  background: linear-gradient(135deg, rgba(49, 46, 129, .78), rgba(15, 23, 42, .94));
+  box-shadow: var(--omni-motion-glow, 0 0 18px rgba(56,189,248,.2));
+}
+body.omni-motion-ready .omni-profile-favourite-game-icon {
+  animation: omniProfileFavouriteFloat 3.8s ease-in-out infinite;
+}
+@keyframes omniProfileFavouriteIn {
+  0% { opacity: 0; transform: translateY(16px) scale(.965); filter: blur(2px); }
+  72% { opacity: 1; transform: translateY(-2px) scale(1.008); filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes omniProfileFavouriteFloat {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+}
 .omni-profile-showcase-status {
   min-height: 1.4em;
   margin: 0;
@@ -190,6 +307,11 @@
 @media (max-width: 700px) {
   .omni-profile-showcase-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .omni-profile-showcase-badges { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .omni-profile-favourites-grid { grid-template-columns: minmax(0, 1fr); }
+  .omni-profile-favourites-heading { align-items: stretch; }
+  .omni-profile-favourites-open { width: 100%; }
 }
 @media (max-width: 480px) {
   .omni-profile-showcase-badge-controls { grid-template-columns: minmax(0, 1fr); }
@@ -203,5 +325,17 @@
     scroll-behavior: auto !important;
     transition: none !important;
     animation: none !important;
+  }
+}
+body.omni-reduce-motion .omni-profile-favourite-game,
+body.omni-reduce-motion .omni-profile-favourite-game-icon {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .omni-profile-favourite-game,
+  .omni-profile-favourite-game-icon {
+    animation: none !important;
+    transition: none !important;
   }
 }
