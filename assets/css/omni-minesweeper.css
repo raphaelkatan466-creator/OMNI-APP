@@ -1,6 +1,6 @@
 .omni-minesweeper-panel{display:grid;gap:14px;max-width:780px;margin:0 auto}
 .omni-minesweeper-intro{margin:0;color:#cbd5e1;line-height:1.6}
-.omni-minesweeper-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.omni-minesweeper-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .omni-minesweeper-stat{display:grid;gap:5px;min-width:0;padding:12px;border:1px solid rgba(125,211,252,.2);border-radius:13px;background:rgba(15,23,42,.72)}
 .omni-minesweeper-stat span{color:#9fb0c6;font-size:.66rem;font-weight:850;letter-spacing:.08em}
 .omni-minesweeper-stat strong{color:#f8fafc;font-size:1.15rem;font-variant-numeric:tabular-nums}
