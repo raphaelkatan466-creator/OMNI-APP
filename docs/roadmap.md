@@ -74,7 +74,8 @@ Après développement :
 - [ ] Afficher un message de bienvenue personnalisé.
 - [ ] Afficher profil, avatar et solde de Points OMNI.
 - [x] Afficher un journal privé des dernières activités confirmées sur l’accueil (30 entrées maximum, stockage local dédié, effacement à la demande).
-- [ ] Ajouter « Reprendre ma partie ».
+- [x] Proposer un accès rapide au dernier mini-jeu lancé (relance explicite ; ne prétend pas restaurer une partie en cours).
+- [ ] Ajouter une véritable reprise d’état de partie pour les jeux disposant d’une sauvegarde fiable.
 - [ ] Ajouter les nouveautés et annonces.
 - [ ] Ajouter les jeux populaires et favoris.
 - [ ] Ajouter les défis et événements en cours.
