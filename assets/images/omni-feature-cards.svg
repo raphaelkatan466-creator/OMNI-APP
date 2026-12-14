@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="0" x2="880" y2="560" gradientUnits="userSpaceOnUse"><stop stop-color="#11133B"/><stop offset=".48" stop-color="#352064"/><stop offset="1" stop-color="#071A31"/></linearGradient>
+    <radialGradient id="aura" cx="0" cy="0" r="1" gradientTransform="matrix(0 285 -400 0 480 270)" gradientUnits="userSpaceOnUse"><stop stop-color="#A78BFA" stop-opacity=".7"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cardFront" x1="370" y1="100" x2="600" y2="455" gradientUnits="userSpaceOnUse"><stop stop-color="#293F83"/><stop offset=".42" stop-color="#32206D"/><stop offset="1" stop-color="#101A3A"/></linearGradient>
+    <linearGradient id="foil" x1="365" y1="120" x2="600" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#67E8F9" stop-opacity=".8"/><stop offset=".28" stop-color="#C4B5FD" stop-opacity=".56"/><stop offset=".56" stop-color="#F0ABFC" stop-opacity=".64"/><stop offset="1" stop-color="#22D3EE" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0ABFC"/><stop offset=".5" stop-color="#A5F3FC"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+    <filter id="shadow" x="180" y="30" width="620" height="530" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="shine" x="0" y="0" width="960" height="560" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <rect width="960" height="560" fill="url(#bg)"/>
+  <rect width="960" height="560" fill="url(#aura)"/>
+  <path d="M80 450L380 80M235 560L535 100M685 550L865 285" stroke="#A5F3FC" stroke-opacity=".12" stroke-width="2"/>
+  <circle cx="174" cy="115" r="4" fill="#67E8F9"/><circle cx="778" cy="128" r="5" fill="#F0ABFC"/><circle cx="824" cy="410" r="4" fill="#A5F3FC"/>
+  <path d="M225 175L234 199L258 208L234 217L225 241L216 217L192 208L216 199L225 175Z" fill="#E9D5FF"/>
+  <path d="M736 318L746 343L771 353L746 363L736 388L726 363L701 353L726 343L736 318Z" fill="#A5F3FC"/>
+  <ellipse cx="486" cy="474" rx="248" ry="38" fill="#080B1D" fill-opacity=".74" filter="url(#shadow)"/>
+  <g transform="translate(293 117) rotate(-16 150 180)">
+    <rect x="0" y="0" width="250" height="350" rx="22" fill="#151A42" stroke="#818CF8" stroke-opacity=".7" stroke-width="5"/>
+    <rect x="13" y="13" width="224" height="324" rx="16" fill="#24194D" stroke="#C4B5FD" stroke-opacity=".5" stroke-width="2"/>
+    <path d="M26 27H224V323H26V27Z" fill="#433080" fill-opacity=".4"/>
+    <circle cx="126" cy="168" r="82" fill="#8B5CF6" fill-opacity=".25"/>
+    <path d="M125 86L169 142L150 218L101 218L82 142L125 86Z" fill="url(#gem)" fill-opacity=".8"/>
+    <path d="M125 86L125 218M82 142H169M101 218L125 168L150 218" stroke="#F5D0FE" stroke-opacity=".72" stroke-width="3"/>
+    <text x="125" y="54" text-anchor="middle" fill="#EDE9FE" font-family="Arial,sans-serif" font-size="13" font-weight="800" letter-spacing="2">OMNI RARE</text>
+    <text x="125" y="271" text-anchor="middle" fill="#F5F3FF" font-family="Arial,sans-serif" font-size="23" font-weight="900">PHANTOM</text>
+    <text x="125" y="296" text-anchor="middle" fill="#C4B5FD" font-family="Arial,sans-serif" font-size="10" letter-spacing="3">HOLOGRAPHIC SERIES</text>
+    <path d="M44 312H206" stroke="#C4B5FD" stroke-opacity=".5" stroke-width="2"/>
+    <circle cx="125" cy="313" r="4" fill="#67E8F9"/>
+  </g>
+  <g transform="translate(418 76) rotate(8 150 180)">
+    <rect x="0" y="0" width="265" height="370" rx="24" fill="#0D1738" stroke="#67E8F9" stroke-width="5" stroke-opacity=".82" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="265" height="370" rx="24" fill="url(#cardFront)" stroke="url(#foil)" stroke-width="5"/>
+    <rect x="14" y="14" width="237" height="342" rx="17" fill="url(#foil)" fill-opacity=".17" stroke="#E0F2FE" stroke-opacity=".64" stroke-width="2"/>
+    <path d="M28 29H237V341H28V29Z" stroke="#C4B5FD" stroke-opacity=".6" stroke-width="1.5"/>
+    <path d="M132 50L216 155L180 250H85L49 155L132 50Z" fill="#A78BFA" fill-opacity=".2" stroke="url(#gem)" stroke-width="4"/>
+    <path d="M132 67L191 155L164 229H100L73 155L132 67Z" fill="#0E7490" fill-opacity=".38" stroke="#A5F3FC" stroke-width="3"/>
+    <path d="M132 67L132 229M73 155H191M100 229L132 155L164 229" stroke="#E0F2FE" stroke-opacity=".78" stroke-width="3"/>
+    <path d="M49 105L61 118L49 131L37 118L49 105ZM216 280L226 291L216 302L206 291L216 280Z" fill="#F0ABFC"/>
+    <text x="132" y="48" text-anchor="middle" fill="#F0FDFA" font-family="Arial,sans-serif" font-size="14" font-weight="900" letter-spacing="2">OMNI • 001</text>
+    <text x="132" y="286" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="26" font-weight="900">NOVA</text>
+    <text x="132" y="310" text-anchor="middle" fill="#CFFAFE" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3">LEGENDARY</text>
+    <path d="M44 329H220" stroke="#A5F3FC" stroke-opacity=".7" stroke-width="2"/>
+    <circle cx="132" cy="341" r="4" fill="#F0ABFC"/>
+  </g>
+  <g transform="translate(625 145) rotate(19 120 160)">
+    <rect x="0" y="0" width="205" height="310" rx="20" fill="#101735" stroke="#F0ABFC" stroke-opacity=".8" stroke-width="4"/>
+    <rect x="12" y="12" width="181" height="286" rx="14" fill="#3B1B5B"/>
+    <path d="M102 57L154 128L134 209H70L50 128L102 57Z" fill="#F0ABFC" fill-opacity=".25" stroke="#C4B5FD" stroke-width="3"/>
+    <path d="M102 57V209M50 128H154" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="102" y="35" text-anchor="middle" fill="#F5D0FE" font-family="Arial,sans-serif" font-size="11" font-weight="800" letter-spacing="2">COSMIC</text>
+    <text x="102" y="258" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="20" font-weight="900">ECLIPSE</text>
+    <text x="102" y="278" text-anchor="middle" fill="#E9D5FF" font-family="Arial,sans-serif" font-size="9" letter-spacing="2">RARE EDITION</text>
+  </g>
+  <path d="M480 34L490 60L516 70L490 80L480 106L470 80L444 70L470 60L480 34Z" fill="#F0ABFC" filter="url(#shine)"/>
+  <path d="M480 34L490 60L516 70L490 80L480 106L470 80L444 70L470 60L480 34Z" fill="#F5D0FE"/>
+  <circle cx="285" cy="390" r="5" fill="#67E8F9"/><circle cx="692" cy="80" r="4" fill="#F0ABFC"/>
+</svg>
