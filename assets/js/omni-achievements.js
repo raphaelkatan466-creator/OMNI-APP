@@ -3,7 +3,7 @@
   "use strict";
 
   const STORAGE_KEY = "omni_achievements_unlocked_v1";
-  const KNOWN_GAMES = ["simon", "snake", "memory", "reflex", "pong", "2048", "morpion", "space", "quiz", "word", "maze", "math", "logic", "slide", "memory-pro"];
+  const KNOWN_GAMES = ["simon", "snake", "memory", "reflex", "pong", "2048", "morpion", "space", "quiz", "word", "maze", "math", "logic", "slide", "memory-pro", "minesweeper"];
 
   const definitions = [
     { id: "first-click", icon: "🍕", title: "Premier clic", category: "Pizza Clicker", description: "Effectue ton tout premier clic dans Pizza Clicker.", test: state => number(state.pizzaClicks) >= 1 },
@@ -22,6 +22,7 @@
     { id: "first-photo", icon: "📸", title: "Souvenir enregistré", category: "Profil", description: "Ajoute une photo à ta galerie de profil.", test: (state, metrics) => metrics.photos >= 1 },
     { id: "three-arcade-games", icon: "🕹️", title: "Explorateur d'arcade", category: "Arcade", description: "Lance trois mini-jeux différents.", test: (state, metrics) => metrics.recentGames >= 3 },
     { id: "first-memory-galaxy", icon: "🌌", title: "Première orbite", category: "Arcade", description: "Découvre Memory Galaxy et lance ta première partie.", test: (state, metrics) => metrics.recentGameIds.includes("memory-pro") },
+    { id: "first-minesweeper", icon: "🧭", title: "Cartographe des anomalies", category: "Arcade", description: "Découvre Démineur Cyber et lance ta première partie.", test: (state, metrics) => metrics.recentGameIds.includes("minesweeper") },
     { id: "playtime-10-min", icon: "⌛", title: "Le temps passe vite", category: "Progression", description: "Cumule dix minutes de présence de jeu enregistrée.", test: state => number(state.playTimeSeconds) >= 600 }
   ];
 
