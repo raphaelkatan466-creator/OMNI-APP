@@ -473,6 +473,54 @@ assert.ok(arcadeDiscoveryJs.includes("function applyFilters()") && arcadeDiscove
 assert.ok(arcadeDiscoveryJs.includes("function renderFavouriteSettings()") && arcadeDiscoveryJs.includes("function recordRecent(id)"), "La gestion des favoris et l'historique des jeux récents sont absents.");
 assert.ok(arcadeDiscoveryJs.includes("aria-live") && arcadeDiscoveryCss.includes("@media (max-width: 480px)"), "Les commandes Arcade doivent être accessibles et adaptées aux petits écrans.");
 assert.ok(arcadeDiscoveryJs.includes("window.OMNI_ARCADE_DISCOVERY") && arcadeDiscoveryJs.includes("parseIdList"), "Les préférences Arcade doivent être normalisées et limitées aux mini-jeux connus.");
+assert.ok(arcadeDiscoveryJs.includes("checkbox.checked = favourites.includes(item.id)") && arcadeDiscoveryJs.includes("if (writeList(STORAGE_FAVOURITES, nextFavourites))"), "Un favori non sauvegardé doit retrouver son état précédent.");
+assert.ok(arcadeDiscoveryJs.includes("if (writeList(STORAGE_RECENT, next))") && arcadeDiscoveryJs.includes("JEUX RÉCENTS • RELANCER"), "Les jeux récents ne doivent annoncer que des relances, sans prétendre restaurer une partie.");
+const arcadeStorageSandbox = {
+  window: { localStorage: {
+    blocked: true,
+    getItem() { if (this.blocked) throw new Error("storage blocked"); return null; },
+    setItem() { if (this.blocked) throw new Error("storage blocked"); }
+  } },
+  document: { readyState: "loading", addEventListener() {} },
+  console: { warn() {} }
+};
+runInNewContext(arcadeDiscoveryJs, arcadeStorageSandbox);
+const arcadeStorageApi = arcadeStorageSandbox.window.OMNI_ARCADE_DISCOVERY;
+assert.deepEqual(
+  JSON.parse(JSON.stringify(arcadeStorageApi.updateIdList(["snake"], "simon", true, ["simon","snake"], 4))),
+  ["simon","snake"],
+  "L’ajout d’un favori doit produire une liste validée et sans doublon."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(arcadeStorageApi.updateIdList(["simon","snake"], "simon", false, ["simon","snake"], 4))),
+  ["snake"],
+  "Le retrait d’un favori doit conserver les autres choix."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(arcadeStorageApi.updateIdList(["snake"], "unknown", true, ["simon","snake"], 4))),
+  ["snake"],
+  "Un identifiant de jeu inconnu ne doit jamais être ajouté."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(arcadeStorageApi.prependRecentId(["snake","word"], "snake", ["snake","word","memory"], 4))),
+  ["snake","word"],
+  "Relancer un jeu récent doit le replacer en tête sans créer de doublon."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(arcadeStorageApi.normalizeIds(["simon","snake"], null, 4))),
+  [],
+  "Un catalogue autorisé invalide doit échouer sans exception."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(arcadeStorageApi.normalizeIds(["simon","snake"], ["simon","snake"], Number.NaN))),
+  [],
+  "Une limite invalide ne doit pas produire un résultat imprévisible."
+);
+assert.equal(arcadeStorageApi.writeList("omni_test", ["simon"]), false, "Un échec de stockage doit être remonté.");
+assert.equal(arcadeStorageApi.hasStorageWarning(), true, "Un échec local doit être visible comme avertissement.");
+arcadeStorageSandbox.window.localStorage.blocked = false;
+assert.equal(arcadeStorageApi.writeList("omni_test", ["simon"]), true, "Un enregistrement doit pouvoir réussir après récupération du stockage.");
+assert.equal(arcadeStorageApi.hasStorageWarning(), false, "Un enregistrement réussi doit effacer l'avertissement de stockage.");
 
 assert.ok(achievementsJs.includes("omni_achievements_unlocked_v1") && achievementsJs.includes("window.OMNI_STATE"), "Les trophées doivent être calculés depuis la progression OMNI et enregistrés localement.");
 assert.ok(achievementsJs.includes("function evaluate(state, recentGames = [])") && achievementsJs.includes("function normalizeUnlockedRecords(raw)"), "Le calcul et la validation des trophées sont absents.");
@@ -707,7 +755,7 @@ const arcadeDiscoverySandbox = {
 };
 runInNewContext(arcadeDiscoveryJs, arcadeDiscoverySandbox);
 const arcadeDiscoveryApi = arcadeDiscoverySandbox.window.OMNI_ARCADE_DISCOVERY;
-assert.ok(arcadeDiscoveryApi && arcadeDiscoveryApi.version === 1, "Le module de découverte Arcade doit s'initialiser.");
+assert.ok(arcadeDiscoveryApi && arcadeDiscoveryApi.version === 2, "Le module de découverte Arcade doit s'initialiser.");
 assert.deepEqual(
   JSON.parse(JSON.stringify(arcadeDiscoveryApi.normalizeIds(
     '["simon","snake","snake","unknown",7]',
@@ -871,6 +919,9 @@ assert.equal(homeDashboardApi.pickRandomGame([], () => 0), null);
 assert.equal(homeDashboardApi.pickRandomGame("snake", () => 0), null);
 assert.equal(homeDashboardApi.pickRandomGame(["snake","word"], () => Number.NaN), "snake");
 assert.ok(homeDashboardJs.includes("Surprends-moi") && homeDashboardJs.includes("pickRandomGame(availableGames())"), "Le tableau de bord doit proposer un lancement surprise parmi les jeux disponibles.");
+assert.ok(homeDashboardJs.includes("Relancer mon dernier jeu") && homeDashboardJs.includes("elle ne restaure pas une partie en cours") && homeDashboardJs.includes('makeButton("↻ Relancer " + first.icon'), "Le tableau de bord doit décrire honnêtement la relance du dernier jeu sans promettre une reprise de sauvegarde.");
+assert.ok(homeDashboardJs.includes("omni-home-dashboard-history-status") && homeDashboardJs.includes("Impossible d’effacer l’historique"), "L’effacement de l’historique doit annoncer clairement un échec du stockage local.");
+assert.ok(homeDashboardCss.includes(".omni-home-dashboard-history-status"), "Le statut d’effacement de l’historique doit être lisible.");
 assert.ok(homeDashboardJs.includes('setAttribute("aria-live", "polite")') && homeDashboardJs.includes("Aucun bonus automatique"), "Le lancement surprise doit annoncer son résultat et ne pas créer de bonus.");
 assert.ok(homeDashboardCss.includes(".omni-home-dashboard-surprise-button") && homeDashboardCss.includes(":focus-visible"), "Le bouton surprise doit avoir un style accessible au clavier.");
 assert.deepEqual(
