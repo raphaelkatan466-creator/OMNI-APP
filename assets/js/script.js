@@ -6524,6 +6524,10 @@ document.addEventListener("visibilitychange", () => {
 window.addEventListener("omni-accessibility-change", () => {
   matrixConfigKey = "";
   if (state.matrixMode && omniAmbienceVisible()) initMatrixEngine(true);
+  if (state.raveMode && raveEmojiInterval !== null) {
+    clearInterval(raveEmojiInterval);
+    raveEmojiInterval = null;
+  }
   synchroniserEffetsAmbiants();
 });
 
