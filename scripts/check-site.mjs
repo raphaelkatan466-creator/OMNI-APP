@@ -184,12 +184,12 @@ assert.equal((homeMarkup.match(/class="omni-feature-card omni-/g) || []).length,
 const homeHeroEnd = homeMarkup.indexOf("</section>", homeHeroIndex);
 const homeFeaturedGap = homeMarkup.slice(homeHeroEnd + "</section>".length, homeFeaturedIndex);
 assert.ok(homeHeroEnd > homeHeroIndex && !homeFeaturedGap.includes("<section") && !homeFeaturedGap.includes("<article"), "La sélection À LA UNE doit suivre immédiatement le bloc Joue. Crée. Explore., sans autre rubrique entre les deux.");
-const featuredImageTags = homeMarkup.match(/<img\\b[^>]*class="omni-feature-image"[^>]*>/g) || [];
+const featuredImageTags = homeMarkup.match(/<img\b[^>]*class="omni-feature-image"[^>]*>/g) || [];
 assert.equal(featuredImageTags.length, 3, "Les trois cartes À LA UNE doivent disposer chacune d’une image dédiée.");
 for (const image of featuredImageTags) {
-  assert.match(image, /\\bsrc="\\.\\/assets\\/images\\/omni-feature-(?:arcade|pizza|cards)\\.svg"/, "Chaque illustration À LA UNE doit être un fichier SVG local.");
-  assert.match(image, /\\balt="[^"]{12,}"/, "Chaque illustration doit disposer d’un texte alternatif descriptif.");
-  assert.match(image, /\\bwidth="960"[^>]*\\bheight="560"/, "Les illustrations doivent déclarer leur ratio pour éviter les sauts de mise en page.");
+  assert.match(image, /\bsrc="\.\/assets\/images\/omni-feature-(?:arcade|pizza|cards)\.svg"/, "Chaque illustration À LA UNE doit être un fichier SVG local.");
+  assert.match(image, /\balt="[^"]{12,}"/, "Chaque illustration doit disposer d’un texte alternatif descriptif.");
+  assert.match(image, /\bwidth="960"[^>]*\bheight="560"/, "Les illustrations doivent déclarer leur ratio pour éviter les sauts de mise en page.");
 }
 assert.ok(css.includes(".omni-feature-art .omni-feature-image") && css.includes("object-fit: cover;") && css.includes(".omni-feature-art::after") && css.includes(".omni-feature-card:hover .omni-feature-image"), "Les affiches À LA UNE doivent s’afficher, se cadrer et disposer d’un habillage adapté.");
 assert.ok(css.includes(".omni-feature-card:hover .omni-feature-image,") && css.includes("transform: none !important;") && css.includes(".omni-feature-art .omni-feature-image"), "Le zoom des illustrations doit respecter les préférences de réduction des mouvements.");
