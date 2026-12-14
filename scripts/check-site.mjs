@@ -526,6 +526,8 @@ assert.ok(html.includes('href="./privacy.html"'), "La page de confidentialité d
 const privacyPage = readFileSync("privacy.html", "utf8");
 assert.ok(privacyPage.includes("Données locales") && privacyPage.includes("Compte et sauvegarde cloud") && privacyPage.includes("Communauté et modération"), "La page de confidentialité doit expliquer les données locales, le cloud et la communauté.");
 assert.ok(privacyPage.includes("ne possède pas encore de bouton de suppression complète"), "La limite actuelle sur la suppression du compte doit être expliquée.");
+assert.ok(privacyPage.includes("MISE À JOUR : 14 DÉCEMBRE 2026") && privacyPage.includes("quota est restreint et susceptible d’évoluer") && !privacyPage.includes("2 e-mails par heure"), "La politique de confidentialité doit refléter l’audit récent sans figer un quota SMTP.");
+assert.ok(privacyPage.includes("Le profil est privé par défaut pour les nouveaux comptes"), "La politique de confidentialité doit expliquer le réglage privé par défaut des nouveaux profils.");
 assert.ok(enhancementCss.includes("omni-privacy-card") && enhancementCss.includes("@media(prefers-reduced-motion:reduce)"), "Le style responsive et accessible de la page confidentialité est absent.");
 assert.ok(html.includes('id="omni-auth-form"') && html.includes('id="omni-auth-email"') && html.includes('id="omni-auth-password"'), "Le formulaire sécurisé de compte OMNI est absent.");
 assert.ok(profileMarkup.includes('id="omni-auth-password-toggle"') && profileMarkup.includes('aria-controls="omni-auth-password"') && profileMarkup.includes('aria-pressed="false"'), "Le mot de passe d’inscription doit pouvoir être affiché et masqué avec un bouton accessible.");
