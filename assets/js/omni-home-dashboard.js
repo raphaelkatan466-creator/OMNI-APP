@@ -96,6 +96,15 @@
     const number = Number(value);
     return Number.isFinite(number) && number >= 0 ? number : 0;
   }
+  function pickRandomGame(rawIds, random = Math.random) {
+    const ids = [...new Set((Array.isArray(rawIds) ? rawIds : []).filter(id =>
+      typeof id === "string" && /^[a-z0-9-]{1,48}$/.test(id)
+    ))];
+    if (!ids.length) return null;
+    const rawRoll = typeof random === "function" ? Number(random()) : 0;
+    const roll = Number.isFinite(rawRoll) ? Math.min(Math.max(rawRoll, 0), 1 - Number.EPSILON) : 0;
+    return ids[Math.floor(roll * ids.length)];
+  }
   function createSnapshot(state, recentRaw, favouritesRaw, trophiesRaw, allowedIds, totalTrophies) {
     const safeState = state && typeof state === "object" && !Array.isArray(state) ? state : {};
     const contracts = safeState.dailyContracts && typeof safeState.dailyContracts === "object" ? safeState.dailyContracts : {};
@@ -296,6 +305,31 @@
     recent.setAttribute("aria-label", "Jeux récemment joués");
     resumeCard.append(recent);
 
+    const surpriseCard = element("article", "omni-home-dashboard-card omni-home-dashboard-surprise");
+    surpriseCard.append(
+      element("span", "omni-home-dashboard-card-label", "DÉCOUVERTE"),
+      element("h3", "", "Surprise OMNI")
+    );
+    const surpriseStatus = element("p", "omni-home-dashboard-surprise-status", "Laisse OMNI choisir un mini-jeu parmi ceux de l’Arcade.");
+    surpriseStatus.setAttribute("role", "status");
+    surpriseStatus.setAttribute("aria-live", "polite");
+    const surpriseButton = makeButton("🎲 Surprends-moi", "omni-home-dashboard-surprise-button", () => {
+      const gameId = pickRandomGame(availableGames());
+      if (!gameId) {
+        surpriseStatus.textContent = "Aucun mini-jeu n’est disponible pour le moment. Essaie de parcourir l’Arcade.";
+        return;
+      }
+      const info = gameDetails(gameId);
+      surpriseStatus.textContent = "Jeu choisi : " + info.title + ". Bonne partie !";
+      openGame(gameId);
+    });
+    surpriseButton.setAttribute("aria-label", "Lancer un mini-jeu choisi au hasard dans l’Arcade");
+    surpriseCard.append(
+      surpriseButton,
+      surpriseStatus,
+      element("p", "omni-home-dashboard-hint", "Le choix est fait parmi les jeux disponibles. Aucun bonus automatique n’est ajouté au lancement.")
+    );
+
     const shortcutCard = element("article", "omni-home-dashboard-card");
     shortcutCard.append(element("span", "omni-home-dashboard-card-label", "ACCÈS RAPIDE"), element("h3", "", "Mes raccourcis personnalisés"));
     const shortcuts = element("div", "omni-home-dashboard-shortcuts");
@@ -399,7 +433,7 @@
       "Recherche générale : retrouve rapidement une activité."
     ].forEach(item => newsList.append(element("li", "", item)));
     newsCard.append(newsList, makeButton("Explorer l’Arcade", "omni-home-dashboard-link", () => openTab("arcade")));
-    grid.append(resumeCard, shortcutCard, favouriteCard, pagesCard, activityCard, newsCard);
+    grid.append(resumeCard, surpriseCard, shortcutCard, favouriteCard, pagesCard, activityCard, newsCard);
     root.append(heading, grid);
     hero.insertAdjacentElement("afterend", root);
   }
@@ -468,7 +502,7 @@
       window.addEventListener("load", render, { once: true });
     }
   }
-  window.OMNI_HOME_DASHBOARD_API = Object.freeze({ version: 2, normalizeIds, normalizeTrophyCount, createSnapshot, normalizePageHistory, normalizeHomeShortcuts, maxHomeShortcuts: MAX_HOME_SHORTCUTS, defaultHomeShortcuts: DEFAULT_HOME_SHORTCUTS, pageIds: Object.freeze(Object.keys(PAGE_DETAILS)) });
+  window.OMNI_HOME_DASHBOARD_API = Object.freeze({ version: 3, normalizeIds, normalizeTrophyCount, createSnapshot, pickRandomGame, normalizePageHistory, normalizeHomeShortcuts, maxHomeShortcuts: MAX_HOME_SHORTCUTS, defaultHomeShortcuts: DEFAULT_HOME_SHORTCUTS, pageIds: Object.freeze(Object.keys(PAGE_DETAILS)) });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();
