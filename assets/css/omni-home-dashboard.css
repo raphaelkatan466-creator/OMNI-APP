@@ -41,3 +41,45 @@
 .omni-home-dashboard-pages [data-omni-dashboard-pages] { min-height: 42px; }
 .omni-home-dashboard-pages [data-omni-dashboard-pages-clear] { margin-top: 12px; }
 .omni-home-dashboard-pages [data-omni-dashboard-pages-clear]:disabled { opacity: .48; cursor: not-allowed; }
+
+.omni-home-dashboard-shortcut-item { display:flex; align-items:stretch; gap:6px; min-width:0; }
+.omni-home-dashboard-shortcut-item .omni-home-dashboard-shortcut { flex:1 1 auto; min-width:0; text-align:left; }
+.omni-home-dashboard-shortcut-remove {
+  min-height:40px; padding:8px 10px; border:1px solid rgba(248,113,113,.35);
+  border-radius:12px; color:#fecaca; background:rgba(127,29,29,.18);
+  font:inherit; font-size:.76rem; font-weight:700; cursor:pointer;
+}
+.omni-home-dashboard-shortcut-controls {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end;
+  gap:8px; margin-top:14px;
+}
+.omni-home-dashboard-shortcut-controls label {
+  grid-column:1 / -1; color:#cbd5e1; font-size:.82rem; font-weight:700;
+}
+.omni-home-dashboard-shortcut-select {
+  width:100%; min-width:0; min-height:42px; padding:8px 10px;
+  border:1px solid rgba(56,189,248,.3); border-radius:10px;
+  color:#e0f2fe; background:#0f172a; font:inherit;
+}
+.omni-home-dashboard-shortcut-add {
+  min-height:42px; padding:8px 12px; border:1px solid rgba(34,211,238,.45);
+  border-radius:10px; color:#ecfeff; background:rgba(8,145,178,.28);
+  font:inherit; font-weight:800; cursor:pointer;
+}
+.omni-home-dashboard-shortcut-add:disabled { opacity:.48; cursor:not-allowed; }
+.omni-home-dashboard-shortcut-status {
+  min-height:1.4em; margin:10px 0 0; color:#a5f3fc; font-size:.78rem;
+}
+.omni-home-dashboard-shortcut-remove:focus-visible,
+.omni-home-dashboard-shortcut-add:focus-visible,
+.omni-home-dashboard-shortcut-select:focus-visible {
+  outline:3px solid #f8fafc; outline-offset:3px;
+}
+@media (max-width:480px) {
+  .omni-home-dashboard-shortcut-controls { grid-template-columns:minmax(0,1fr); }
+  .omni-home-dashboard-shortcut-add { width:100%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .omni-home-dashboard-shortcut-remove,
+  .omni-home-dashboard-shortcut-add { transition:none !important; }
+}

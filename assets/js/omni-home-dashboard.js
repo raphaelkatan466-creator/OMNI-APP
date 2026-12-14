@@ -5,6 +5,7 @@
   const STORAGE_FAVOURITES = "omni_arcade_favourites_v1";
   const STORAGE_TROPHIES = "omni_achievements_unlocked_v1";
   const STORAGE_PAGE_HISTORY = "omni_navigation_history_v1";
+  const STORAGE_HOME_SHORTCUTS = "omni_home_shortcuts_v1";
   const PAGE_DETAILS = Object.freeze({
     clicker: { label: "Pizza Clicker", icon: "🍕" },
     profile: { label: "Mon profil", icon: "👤" },
@@ -26,6 +27,8 @@
     notifications: { label: "Notifications", icon: "🔔" }
   });
   const MAX_PAGE_HISTORY = 6;
+  const MAX_HOME_SHORTCUTS = 9;
+  const DEFAULT_HOME_SHORTCUTS = Object.freeze(["arcade","clicker","progression","profile","cards","codex","points","universe","notifications"]);
 
   function normalizeIds(raw, allowedIds, limit) {
     let candidate = raw;
@@ -46,6 +49,30 @@
     const allowed = new Set(Array.isArray(allowedTabs) ? allowedTabs : []);
     return [...new Set(candidate.filter(tab => typeof tab === "string" && allowed.has(tab) && tab !== "home"))]
       .slice(0, MAX_PAGE_HISTORY);
+  }
+  function normalizeHomeShortcuts(raw, allowedTabs = Object.keys(PAGE_DETAILS)) {
+    let candidate = raw;
+    if (typeof candidate === "string") {
+      try { candidate = JSON.parse(candidate); } catch { candidate = []; }
+    }
+    if (!Array.isArray(candidate)) return [];
+    const allowed = new Set(Array.isArray(allowedTabs) ? allowedTabs : []);
+    return [...new Set(candidate.filter(tab =>
+      typeof tab === "string" && allowed.has(tab) && tab !== "home"
+    ))].slice(0, MAX_HOME_SHORTCUTS);
+  }
+  function readHomeShortcuts() {
+    const raw = safeGet(STORAGE_HOME_SHORTCUTS);
+    return raw === null ? [...DEFAULT_HOME_SHORTCUTS] : normalizeHomeShortcuts(raw);
+  }
+  function saveHomeShortcuts(shortcuts) {
+    try {
+      window.localStorage.setItem(STORAGE_HOME_SHORTCUTS, JSON.stringify(normalizeHomeShortcuts(shortcuts)));
+      return true;
+    } catch (error) {
+      console.warn("OMNI Raccourcis : enregistrement local impossible.", error);
+      return false;
+    }
   }
   function recordPage(tab) {
     if (!Object.prototype.hasOwnProperty.call(PAGE_DETAILS, tab)) return;
@@ -177,6 +204,48 @@
       if (!snapshot.favouriteGames.length) favourites.append(element("p", "omni-home-dashboard-empty", "Tes jeux favoris apparaîtront ici. Ajoute-les depuis l’Arcade."));
     }
 
+    const shortcutsHost = root.querySelector("[data-omni-dashboard-shortcuts]");
+    const shortcutSelect = root.querySelector("[data-omni-dashboard-shortcut-select]");
+    const addShortcutButton = root.querySelector("[data-omni-dashboard-shortcut-add]");
+    const shortcutStatus = root.querySelector("[data-omni-dashboard-shortcut-status]");
+    const customShortcuts = readHomeShortcuts();
+    if (shortcutsHost) {
+      shortcutsHost.replaceChildren();
+      if (!customShortcuts.length) {
+        shortcutsHost.append(element("p", "omni-home-dashboard-empty", "Aucun raccourci pour le moment. Ajoute les rubriques que tu utilises le plus."));
+      } else {
+        customShortcuts.forEach(tab => {
+          const info = PAGE_DETAILS[tab];
+          if (!info) return;
+          const item = element("div", "omni-home-dashboard-shortcut-item");
+          const launch = makeButton(info.icon + " " + info.label, "omni-home-dashboard-shortcut", () => openTab(tab));
+          const remove = makeButton("Retirer", "omni-home-dashboard-shortcut-remove", () => {
+            const next = readHomeShortcuts().filter(value => value !== tab);
+            if (!saveHomeShortcuts(next)) {
+              if (shortcutStatus) shortcutStatus.textContent = "Stockage local indisponible : ton raccourci n’a pas été retiré.";
+              return;
+            }
+            render();
+            if (shortcutStatus) shortcutStatus.textContent = info.label + " retiré de tes raccourcis.";
+          });
+          remove.setAttribute("aria-label", "Retirer " + info.label + " des raccourcis");
+          item.append(launch, remove);
+          shortcutsHost.append(item);
+        });
+      }
+    }
+    if (shortcutSelect) {
+      const current = new Set(customShortcuts);
+      [...shortcutSelect.options].forEach(option => {
+        if (option.value) option.disabled = current.has(option.value);
+      });
+      if (shortcutSelect.value && current.has(shortcutSelect.value)) shortcutSelect.value = "";
+    }
+    if (addShortcutButton) {
+      addShortcutButton.disabled = customShortcuts.length >= MAX_HOME_SHORTCUTS || !shortcutSelect || !shortcutSelect.value;
+      addShortcutButton.textContent = customShortcuts.length >= MAX_HOME_SHORTCUTS ? "Limite atteinte" : "＋ Ajouter";
+    }
+
     const pages = root.querySelector("[data-omni-dashboard-pages]");
     if (pages) {
       pages.replaceChildren();
@@ -228,11 +297,53 @@
     resumeCard.append(recent);
 
     const shortcutCard = element("article", "omni-home-dashboard-card");
-    shortcutCard.append(element("span", "omni-home-dashboard-card-label", "ACCÈS RAPIDE"), element("h3", "", "Mes raccourcis"));
+    shortcutCard.append(element("span", "omni-home-dashboard-card-label", "ACCÈS RAPIDE"), element("h3", "", "Mes raccourcis personnalisés"));
     const shortcuts = element("div", "omni-home-dashboard-shortcuts");
-    [["🕹️ Arcade", "arcade"], ["🍕 Pizza Clicker", "clicker"], ["🏆 Progression", "progression"], ["👤 Mon profil", "profile"], ["🎴 Cartes rares", "cards"], ["📖 Codex OMNI", "codex"], ["⭐ Points OMNI", "points"], ["🌌 Univers OMNI", "universe"], ["🔔 Notifications", "notifications"]]
-      .forEach(([label, tab]) => shortcuts.append(makeButton(label, "omni-home-dashboard-shortcut", () => openTab(tab))));
-    shortcutCard.append(shortcuts, element("p", "omni-home-dashboard-hint", "Tes favoris Arcade servent aussi de raccourcis personnalisés."));
+    shortcuts.dataset.omniDashboardShortcuts = "";
+    shortcuts.setAttribute("aria-label", "Mes rubriques personnalisées");
+    const shortcutControls = element("div", "omni-home-dashboard-shortcut-controls");
+    const shortcutLabel = element("label", "", "Ajouter une rubrique");
+    shortcutLabel.setAttribute("for", "omni-home-dashboard-shortcut-select");
+    const shortcutSelect = element("select", "omni-home-dashboard-shortcut-select");
+    shortcutSelect.id = "omni-home-dashboard-shortcut-select";
+    shortcutSelect.dataset.omniDashboardShortcutSelect = "";
+    const chooseOption = element("option", "", "Choisir une rubrique…");
+    chooseOption.value = "";
+    shortcutSelect.append(chooseOption);
+    Object.entries(PAGE_DETAILS).forEach(([tab, info]) => {
+      const option = element("option", "", info.icon + " " + info.label);
+      option.value = tab;
+      shortcutSelect.append(option);
+    });
+    const addShortcut = makeButton("＋ Ajouter", "omni-home-dashboard-shortcut-add", () => {
+      const tab = shortcutSelect.value;
+      const current = readHomeShortcuts();
+      const status = root.querySelector("[data-omni-dashboard-shortcut-status]");
+      if (!tab || !Object.prototype.hasOwnProperty.call(PAGE_DETAILS, tab)) return;
+      if (current.includes(tab)) {
+        if (status) status.textContent = "Cette rubrique est déjà dans tes raccourcis.";
+        return;
+      }
+      if (current.length >= MAX_HOME_SHORTCUTS) {
+        if (status) status.textContent = "Tu as atteint la limite de " + MAX_HOME_SHORTCUTS + " raccourcis.";
+        return;
+      }
+      if (!saveHomeShortcuts([...current, tab])) {
+        if (status) status.textContent = "Stockage local indisponible : le raccourci n’a pas été ajouté.";
+        return;
+      }
+      shortcutSelect.value = "";
+      render();
+      if (status) status.textContent = PAGE_DETAILS[tab].label + " ajouté à tes raccourcis.";
+    });
+    addShortcut.dataset.omniDashboardShortcutAdd = "";
+    shortcutControls.append(shortcutLabel, shortcutSelect, addShortcut);
+    const shortcutStatus = element("p", "omni-home-dashboard-shortcut-status", "Tes choix sont enregistrés uniquement sur cet appareil.");
+    shortcutStatus.dataset.omniDashboardShortcutStatus = "";
+    shortcutStatus.setAttribute("role", "status");
+    shortcutStatus.setAttribute("aria-live", "polite");
+    shortcutCard.append(shortcuts, shortcutControls, shortcutStatus,
+      element("p", "omni-home-dashboard-hint", "Ajoute ou retire les rubriques que tu utilises le plus. Jusqu’à neuf raccourcis, sans effet sur tes sauvegardes ni tes Points OMNI."));
 
     const favouriteCard = element("article", "omni-home-dashboard-card");
     favouriteCard.append(element("span", "omni-home-dashboard-card-label", "PERSONNALISATION"), element("h3", "", "Mes jeux favoris"));
@@ -326,7 +437,7 @@
       window.switchTab = wrappedSwitchTab;
     }
     window.addEventListener("storage", event => {
-      if ([STORAGE_RECENT, STORAGE_FAVOURITES, STORAGE_TROPHIES, STORAGE_PAGE_HISTORY, "omni_app_full_save"].includes(event.key)) render();
+      if ([STORAGE_RECENT, STORAGE_FAVOURITES, STORAGE_TROPHIES, STORAGE_PAGE_HISTORY, STORAGE_HOME_SHORTCUTS, "omni_app_full_save"].includes(event.key)) render();
     });
   }
   function init() {
@@ -356,7 +467,7 @@
       window.addEventListener("load", render, { once: true });
     }
   }
-  window.OMNI_HOME_DASHBOARD_API = Object.freeze({ version: 1, normalizeIds, normalizeTrophyCount, createSnapshot, normalizePageHistory, pageIds: Object.freeze(Object.keys(PAGE_DETAILS)) });
+  window.OMNI_HOME_DASHBOARD_API = Object.freeze({ version: 2, normalizeIds, normalizeTrophyCount, createSnapshot, normalizePageHistory, normalizeHomeShortcuts, maxHomeShortcuts: MAX_HOME_SHORTCUTS, defaultHomeShortcuts: DEFAULT_HOME_SHORTCUTS, pageIds: Object.freeze(Object.keys(PAGE_DETAILS)) });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();

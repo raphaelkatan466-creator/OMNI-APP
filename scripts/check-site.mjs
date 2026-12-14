@@ -848,7 +848,27 @@ assert.ok(homeDashboardCss.includes(".omni-home-dashboard-grid") && homeDashboar
 const homeDashboardSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
 runInNewContext(homeDashboardJs, homeDashboardSandbox);
 const homeDashboardApi = homeDashboardSandbox.window.OMNI_HOME_DASHBOARD_API;
-assert.ok(homeDashboardApi && homeDashboardApi.version === 1, "L'API du tableau de bord doit être disponible.");
+assert.ok(homeDashboardApi && homeDashboardApi.version === 2, "L'API du tableau de bord doit être disponible.");
+assert.equal(homeDashboardApi.maxHomeShortcuts, 9);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(homeDashboardApi.defaultHomeShortcuts)),
+  ["arcade","clicker","progression","profile","cards","codex","points","universe","notifications"],
+  "Les neuf raccourcis déjà présents doivent rester disponibles par défaut."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(homeDashboardApi.normalizeHomeShortcuts('["arcade","profile","arcade","unknown","home","points"]'))),
+  ["arcade","profile","points"],
+  "Les raccourcis personnalisés doivent être dédupliqués et limités aux pages OMNI autorisées."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(homeDashboardApi.normalizeHomeShortcuts(["arcade","clicker","progression","profile","cards","codex","points","universe","notifications","community","shop"]))),
+  ["arcade","clicker","progression","profile","cards","codex","points","universe","notifications"],
+  "La limite de neuf raccourcis doit être appliquée sans modifier les pages existantes."
+);
+assert.equal(homeDashboardApi.normalizeHomeShortcuts("invalid").length, 0);
+assert.ok(homeDashboardJs.includes("omni_home_shortcuts_v1") && homeDashboardJs.includes("data-omni-dashboard-shortcuts"), "Les raccourcis doivent utiliser un stockage dédié et un rendu identifié.");
+assert.ok(homeDashboardJs.includes("window.localStorage.setItem(STORAGE_HOME_SHORTCUTS") && !homeDashboardJs.includes("OMNI_SUPABASE_CLIENT"), "Les raccourcis doivent rester privés et locaux.");
+assert.ok(homeDashboardCss.includes(".omni-home-dashboard-shortcut-controls") && homeDashboardCss.includes("@media (max-width:480px)"), "L’éditeur de raccourcis doit être utilisable sur mobile.");
 assert.ok(homeDashboardJs.includes("Puzzle Glissant : range les tuiles dans l'ordre."), "Le tableau de bord doit annoncer le nouveau mini-jeu.");
 assert.deepEqual(
   JSON.parse(JSON.stringify(homeDashboardApi.normalizeIds('["maze","snake","maze","unknown"]', ["maze","word","snake","math"], 4))),

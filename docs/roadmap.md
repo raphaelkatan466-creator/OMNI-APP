@@ -79,7 +79,7 @@ Après développement :
 - [ ] Ajouter les jeux populaires et favoris.
 - [ ] Ajouter les défis et événements en cours.
 - [ ] Ajouter les récompenses disponibles.
-- [ ] Ajouter des raccourcis personnalisables.
+- [x] Ajouter des raccourcis personnalisables sur le tableau de bord, jusqu’à neuf rubriques, enregistrés localement.
 - [x] Ajouter une recherche générale locale couvrant les pages, raccourcis et quatorze mini-jeux, avec navigation clavier et recherche sans service externe.
 - [x] Ajouter un historique local des pages visitées, avec raccourcis sur l’accueil et effacement à la demande.
 - [ ] Améliorer la navigation mobile et les menus.
@@ -813,3 +813,14 @@ Précision sur le menu principal : la destination Jouer correspond à la page Pi
 - [x] Masquer la biographie dans l’aperçu tant que la visibilité publique n’a pas été explicitement activée.
 - [x] Ajouter une migration Supabase et des tests de non-régression sur le défaut privé et la conservation des préférences existantes.
 - [ ] Vérifier manuellement la création d’un compte et le basculement privé/public dans un navigateur.
+
+ 
+## Journal d’avancement — raccourcis d’accueil personnalisables (14 décembre 2026)
+
+- [x] Conserver les neuf raccourcis déjà visibles comme réglage initial.
+- [x] Permettre d’ajouter ou de retirer des rubriques OMNI depuis l’accueil, avec une limite de neuf raccourcis.
+- [x] Vérifier les identifiants de pages, supprimer les doublons et ignorer les rubriques inconnues.
+- [x] Garder les préférences dans un stockage local dédié, sans compte, sans synchronisation cloud et sans impact économique.
+- [x] Ajouter des contrôles accessibles, des messages d’état et une mise en page adaptée aux petits écrans.
+- [x] Ajouter des tests automatisés pour les valeurs initiales, la validation, les doublons et la limite.
+- [ ] Vérifier manuellement l’ajout et le retrait sur téléphone et ordinateur.
