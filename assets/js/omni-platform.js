@@ -279,6 +279,39 @@
     }
   }
 
+  function togglePasswordVisibility(inputId, buttonId) {
+    const input = $(inputId);
+    const button = $(buttonId);
+    if (!input || !button) return;
+    const visible = input.type === "password";
+    input.type = visible ? "text" : "password";
+    button.textContent = visible ? "Masquer" : "Afficher";
+    button.setAttribute("aria-pressed", String(visible));
+    button.setAttribute(
+      "aria-label",
+      visible ? "Masquer le mot de passe" : "Afficher le mot de passe"
+    );
+  }
+
+  function updateAuthPasswordGuidance() {
+    const input = $("omni-auth-password");
+    const meter = $("omni-auth-password-meter");
+    const output = $("omni-auth-password-strength-label");
+    if (!input || !meter || !output) return;
+
+    const length = Array.from(input.value || "").length;
+    const level = length < 10 ? 0 : length < 14 ? 1 : length < 20 ? 2 : 3;
+    const messages = [
+      "10 caractères minimum.",
+      "Minimum atteint. Une phrase plus longue est préférable.",
+      "Bonne longueur. Garde ce mot de passe unique.",
+      "Très bonne longueur. Ne le réutilise pas sur un autre compte."
+    ];
+    meter.value = level;
+    meter.setAttribute("aria-valuetext", messages[level]);
+    if (output.textContent !== messages[level]) output.textContent = messages[level];
+  }
+
   function setAuthMode(mode) {
     authMode = mode === "login" ? "login" : "signup";
     const signup = $("omni-auth-mode-signup");
@@ -294,6 +327,9 @@
     show($("omni-auth-nickname-wrap"), authMode === "signup");
     const password = $("omni-auth-password");
     if (password) password.autocomplete = authMode === "signup" ? "new-password" : "current-password";
+    const passwordGuidance = $("omni-auth-password-guidance");
+    if (passwordGuidance) passwordGuidance.hidden = authMode !== "signup";
+    updateAuthPasswordGuidance();
     setText("omni-auth-submit", authMode === "signup" ? "✨ Créer mon compte OMNI" : "↗ Se connecter");
   }
 
@@ -804,7 +840,7 @@
       return;
     }
     if (authMode === "signup") {
-      if (password.length < 10) {
+      if (Array.from(password).length < 10) {
         setAccountStatus("Choisis un mot de passe d’au moins 10 caractères.", true);
         return;
       }
@@ -853,7 +889,7 @@
   async function updatePassword() {
     if (!supabase) return;
     const password = String($("omni-recovery-password") && $("omni-recovery-password").value || "");
-    if (password.length < 10) {
+    if (Array.from(password).length < 10) {
       setAccountStatus("Le nouveau mot de passe doit contenir au moins 10 caractères.", true);
       return;
     }
@@ -1522,6 +1558,13 @@
 
   function bindEvents() {
     $("omni-auth-google-btn")?.addEventListener("click", signInWithGoogle);
+    $("omni-auth-password-toggle")?.addEventListener("click", () =>
+      togglePasswordVisibility("omni-auth-password", "omni-auth-password-toggle")
+    );
+    $("omni-auth-password")?.addEventListener("input", updateAuthPasswordGuidance);
+    $("omni-recovery-password-toggle")?.addEventListener("click", () =>
+      togglePasswordVisibility("omni-recovery-password", "omni-recovery-password-toggle")
+    );
     $("omni-auth-mode-signup")?.addEventListener("click", () => setAuthMode("signup"));
     $("omni-auth-mode-login")?.addEventListener("click", () => setAuthMode("login"));
     $("omni-auth-form")?.addEventListener("submit", submitAuthForm);

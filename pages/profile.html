@@ -100,7 +100,15 @@
               <label for="omni-auth-email">Adresse e-mail</label>
               <input id="omni-auth-email" type="email" autocomplete="email" maxlength="254" required placeholder="ton-adresse@exemple.fr">
               <label for="omni-auth-password">Mot de passe</label>
-              <input id="omni-auth-password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required placeholder="10 caractères minimum">
+              <div class="omni-password-field omni-auth-password-field">
+                <input id="omni-auth-password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required placeholder="10 caractères minimum" aria-describedby="omni-auth-password-guidance-note omni-auth-password-strength-label">
+                <button id="omni-auth-password-toggle" type="button" class="omni-password-toggle" aria-controls="omni-auth-password" aria-pressed="false" aria-label="Afficher le mot de passe">Afficher</button>
+              </div>
+              <div id="omni-auth-password-guidance" class="omni-auth-password-guidance">
+                <progress id="omni-auth-password-meter" max="3" value="0" aria-label="Indicateur local de longueur du mot de passe" aria-valuetext="10 caractères minimum"></progress>
+                <span id="omni-auth-password-strength-label" class="omni-password-strength-label" role="status" aria-live="polite">10 caractères minimum.</span>
+                <p id="omni-auth-password-guidance-note">Choisis un mot de passe long et unique. Cet indicateur regarde uniquement la longueur : il ne détecte pas les mots de passe réutilisés ou compromis.</p>
+              </div>
               <div id="omni-auth-nickname-wrap">
                 <label for="omni-auth-nickname">Pseudonyme OMNI public</label>
                 <input id="omni-auth-nickname" type="text" minlength="2" maxlength="20" autocomplete="nickname" placeholder="Ton pseudo (2 à 20 caractères)">
@@ -112,7 +120,7 @@
               Google • activation requise
             </button>
             <p id="omni-auth-google-note" class="omni-auth-provider-note" role="status">OMNI vérifie automatiquement si Google est activé dans Supabase.</p>
-            <p id="omni-auth-free-limit-note" class="omni-auth-provider-note">ℹ️ Mode gratuit : le serveur e-mail de test Supabase n’envoie qu’aux adresses de l’équipe du projet, avec une limite de 2 e-mails par heure. Google sera l’option publique gratuite une fois activé.</p>
+            <p id="omni-auth-free-limit-note" class="omni-auth-provider-note">ℹ️ Mode gratuit : le serveur e-mail de test Supabase envoie uniquement aux adresses de l’équipe du projet. Son quota horaire est limité et peut évoluer ; Google sera l’option publique gratuite une fois activé.</p>
             <button id="omni-auth-reset-btn" type="button" class="omni-auth-reset">Mot de passe oublié ?</button>
           </div>
 
@@ -170,7 +178,11 @@
 
           <div id="omni-password-recovery" class="omni-password-recovery" hidden>
             <label for="omni-recovery-password">Nouveau mot de passe</label>
-            <input id="omni-recovery-password" type="password" minlength="10" maxlength="128" autocomplete="new-password">
+            <div class="omni-password-field">
+              <input id="omni-recovery-password" type="password" minlength="10" maxlength="128" autocomplete="new-password" aria-describedby="omni-recovery-password-hint">
+              <button id="omni-recovery-password-toggle" type="button" class="omni-password-toggle" aria-controls="omni-recovery-password" aria-pressed="false" aria-label="Afficher le nouveau mot de passe">Afficher</button>
+            </div>
+            <p id="omni-recovery-password-hint" class="omni-password-field-hint">10 caractères minimum. Utilise un mot de passe différent de ceux de tes autres comptes.</p>
             <button id="omni-recovery-submit" type="button" class="music-btn">Enregistrer le nouveau mot de passe</button>
           </div>
           <p id="omni-account-status" class="omni-account-status" role="status" aria-live="polite">Initialisation sécurisée du compte OMNI…</p>

@@ -1472,7 +1472,7 @@ body[data-omni-theme] .omni-profile-gallery-photo-actions button:disabled {
 .omni-community-message-form textarea:focus,.omni-password-recovery input:focus {
   border-color:rgba(103,232,249,.75);box-shadow:0 0 0 3px rgba(34,211,238,.1),0 0 18px rgba(56,189,248,.09);
 }
-#omni-auth-email,#omni-auth-password,#omni-auth-nickname {grid-column:1/-1}
+#omni-auth-email,#omni-auth-nickname {grid-column:1/-1}
 .omni-auth-submit {
   display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 18px;
   border:1px solid rgba(125,211,252,.45);border-radius:12px;color:#f0fdff;font-weight:900;letter-spacing:.02em;
@@ -1849,4 +1849,115 @@ body[data-omni-theme] .omni-profile-gallery-photo-actions button:disabled {
   .omni-progression-page > .omni-achievements-panel,
   .omni-progression-page > .omni-profile-level-panel,
   .omni-progression-page > .omni-arcade-statistics { margin-top: 15px; }
+}
+
+
+/* OMNI auth: accessible password controls and local length guidance. */
+.omni-auth-form .omni-password-field,
+.omni-auth-form .omni-auth-password-guidance {
+  grid-column: 1 / -1;
+}
+.omni-password-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+.omni-password-field > input {
+  width: 100%;
+  min-width: 0;
+}
+.omni-password-toggle {
+  min-width: 82px;
+  min-height: 43px;
+  padding: 9px 12px;
+  border: 1px solid rgba(125,170,220,.28);
+  border-radius: 11px;
+  color: #bdeaff;
+  background: rgba(15,23,42,.86);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 850;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+.omni-password-toggle:hover {
+  border-color: rgba(103,232,249,.68);
+  color: #f0fdff;
+  background: rgba(8,47,73,.72);
+}
+.omni-password-toggle:focus-visible {
+  outline: 3px solid #f8fafc;
+  outline-offset: 3px;
+}
+.omni-auth-password-guidance {
+  display: grid;
+  grid-template-columns: minmax(90px, 132px) minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 11px;
+  margin-top: -3px;
+}
+.omni-auth-password-guidance[hidden] {
+  display: none !important;
+}
+.omni-auth-password-guidance progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(100,116,139,.25);
+  accent-color: #38bdf8;
+}
+.omni-auth-password-guidance progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: rgba(100,116,139,.25);
+}
+.omni-auth-password-guidance progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg,#38bdf8,#a78bfa);
+}
+.omni-auth-password-guidance progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg,#38bdf8,#a78bfa);
+}
+.omni-password-strength-label {
+  color: #a9c5df;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.omni-auth-password-guidance > p,
+.omni-password-field-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #8299b6;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.omni-password-field-hint {
+  font-size: 11px;
+}
+@media (max-width: 560px) {
+  .omni-password-field {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  .omni-password-toggle {
+    min-width: 76px;
+    padding-inline: 9px;
+  }
+  .omni-auth-password-guidance {
+    grid-template-columns: minmax(72px, 96px) minmax(0, 1fr);
+    gap: 6px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .omni-password-toggle {
+    transition: none !important;
+  }
+}
+body.omni-reduce-motion .omni-password-toggle {
+  transition: none !important;
 }
