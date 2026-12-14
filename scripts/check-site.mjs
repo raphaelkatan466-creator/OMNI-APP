@@ -178,6 +178,51 @@ assert.ok(progressionMarkup.includes("omni-daily-title") && progressionMarkup.in
 assert.ok(sandboxMarkup.includes("omni-community-graffiti-card") && !communityMarkup.includes("omni-community-graffiti-card"), "L’atelier graffiti privé doit être dans Créatif et non dans la Communauté.");
 assert.ok(communityMarkup.includes("omni-community-app") && communityMarkup.includes("omni-community-safety-card"), "La Communauté doit rester dédiée aux espaces sociaux et à leur sécurité.");
 assert.ok(html.includes('id="btn-profile"') && html.includes('id="btn-progression"') && html.includes("Mon espace") && html.includes("Collections & personnalisation") && html.includes("Expériences & réflexion") && html.includes("Créer & souffler") && html.includes("Carnets & souvenirs") && html.includes("Explorer & alertes"), "Le menu Plus doit regrouper les rubriques par fonction.");
+assert.ok(js.includes("function actualiserNavigationOMNI(tabId)") && js.includes('button.setAttribute("aria-current", "page")') && js.includes('button.classList.toggle("active", isActive)') && js.includes('moreToggle.classList.toggle("active", moreMenuActive)'), "Le menu doit signaler la page active, y compris les pages rangées dans Plus.");
+const navigationSyncStart = js.indexOf("function actualiserNavigationOMNI(tabId)");
+const navigationSyncEnd = js.indexOf("\nfunction switchTab(", navigationSyncStart);
+assert.ok(navigationSyncStart >= 0 && navigationSyncEnd > navigationSyncStart, "La fonction de synchronisation de navigation doit pouvoir être isolée pour les tests.");
+const navigationSyncSource = js.slice(navigationSyncStart, navigationSyncEnd);
+function fakeNavControl(id) {
+  const classes = new Set();
+  const attributes = {};
+  return {
+    id,
+    classes,
+    attributes,
+    classList: {
+      toggle(name, enabled) { if (enabled) classes.add(name); else classes.delete(name); }
+    },
+    setAttribute(name, value) { attributes[name] = String(value); },
+    removeAttribute(name) { delete attributes[name]; }
+  };
+}
+const navButtons = ["home","clicker","arcade","community","profile","progression"].map(tab => fakeNavControl("btn-" + tab));
+const moreToggleControl = fakeNavControl("more-toggle");
+const navRoot = {
+  querySelectorAll(selector) { return selector === "button[id^='btn-']" ? navButtons : []; },
+  querySelector(selector) { return selector === ".more-toggle" ? moreToggleControl : null; }
+};
+const navigationSandbox = {
+  OMNI_PAGE_ROUTES: {home:"./",clicker:"./clicker.html",arcade:"./arcade.html",community:"./community.html",profile:"./profile.html",progression:"./progression.html"},
+  document: {
+    querySelector(selector) {
+      if (selector === ".bottom-nav") return navRoot;
+      if (selector === "main.content .page.active") return { id: "page-profile" };
+      return null;
+    }
+  }
+};
+runInNewContext(navigationSyncSource + "\nactualiserNavigationOMNI();", navigationSandbox);
+const navButton = id => navButtons.find(button => button.id === "btn-" + id);
+assert.ok(navButton("profile").classes.has("active") && navButton("profile").attributes["aria-current"] === "page", "Le profil actif doit être annoncé et surligné.");
+assert.ok(!navButton("home").classes.has("active") && !navButton("home").attributes["aria-current"], "Un onglet inactif ne doit pas conserver aria-current.");
+assert.ok(moreToggleControl.classes.has("active"), "Le bouton Plus doit signaler qu’une rubrique de son menu est active.");
+runInNewContext(navigationSyncSource + "\nactualiserNavigationOMNI('arcade');", navigationSandbox);
+assert.ok(navButton("arcade").classes.has("active") && navButton("arcade").attributes["aria-current"] === "page", "Un onglet principal activé doit recevoir aria-current.");
+assert.ok(!moreToggleControl.classes.has("active"), "Le bouton Plus ne doit pas rester actif lorsqu’un onglet principal est sélectionné.");
+assert.ok(js.includes("const returnFocus = moreMenu.contains(document.activeElement)") && js.includes('moreToggle.focus({ preventScroll: true })'), "La fermeture du menu Plus doit rendre le focus à son bouton déclencheur.");
+assert.ok(js.includes("actualiserNavigationOMNI();") && !html.includes("this.closest('details').open=false"), "L’état actif de navigation doit être restauré au chargement sans fermer le menu hors du gestionnaire central.");
 const routeTargets = [...html.matchAll(/switchTab\(['"]([a-z0-9-]+)['"]\)/g)].map(match => match[1]);
 assert.ok(routeTargets.every(tab => pageIds.includes(tab)), "Aucun raccourci de navigation ne doit pointer vers une page absente.");
 assert.ok(globalSearchJs.includes('id: "profile", tab: "profile"') && globalSearchJs.includes('id: "progression", tab: "progression"'), "La recherche doit ouvrir les deux nouvelles pages.");
