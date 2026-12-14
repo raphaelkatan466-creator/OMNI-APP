@@ -10,6 +10,7 @@ const requiredFiles = [
   "pages/home.html", "pages/profile.html", "pages/progression.html", "pages/clicker.html", "pages/cards.html", "pages/arcade.html", "pages/pets.html", "pages/sandbox.html", "pages/community.html", "pages/dilemme.html", "pages/capsule.html", "pages/secrets.html", "pages/vent.html", "pages/shop.html", "pages/codex.html", "pages/wheel.html", "pages/points.html", "pages/universe.html", "pages/notifications.html"
 ];
 requiredFiles.push("assets/css/omni-personal-goals.css", "assets/js/omni-personal-goals.js");
+requiredFiles.push(".github/workflows/static.yml");
 requiredFiles.push("assets/css/omni-profile-showcase.css", "assets/js/omni-profile-showcase.js");
 requiredFiles.push("assets/css/omni-visual-polish.css", "assets/css/omni-delight.css", "assets/js/omni-delight.js", "scripts/check-assets.mjs", "scripts/check-visual-quality.mjs",
   ...Object.keys(OMNI_GAME_META).map(id => "pages/games/" + id + ".html"));
@@ -36,6 +37,7 @@ const manifest = JSON.parse(readFileSync("manifest.json", "utf8"));
 const robots = readFileSync("robots.txt", "utf8");
 const sitemap = readFileSync("sitemap.xml", "utf8");
 const verification = readFileSync("googleb4eb5c2ae843f.html", "utf8").trim();
+const pagesWorkflow = readFileSync(".github/workflows/static.yml", "utf8");
 const platformMigration = readFileSync("supabase/migrations/20261212150124_omni_platform_v1.sql", "utf8");
 const platformMessageValidation = readFileSync("supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "utf8");
 const platformRealtimeUpdates = readFileSync("supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "utf8");
@@ -257,6 +259,9 @@ for (const page of ["home","clicker","cards","arcade","pets","sandbox","communit
 const canonical = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
 assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), "URL canonique manquante ou incorrecte.");
 assert.ok(/<meta name="robots" content="index, follow/.test(html), "Meta robots index/follow absente.");
+assert.ok(pagesWorkflow.includes("name: 'github-pages-${{ github.run_id }}-${{ github.run_attempt }}'") &&
+  pagesWorkflow.includes("artifact_name: 'github-pages-${{ github.run_id }}-${{ github.run_attempt }}'"),
+  "Chaque tentative GitHub Pages doit téléverser et déployer le même artefact au nom unique du run et de sa tentative.");
 assert.ok(html.includes('href="./assets/css/style.css"'), "Feuille de style absente.");
 assert.ok(html.includes('href="./assets/css/omni-arcade-discovery.css"') && html.includes('src="./assets/js/omni-arcade-discovery.js"'), "Les commandes de recherche et de favoris de l'Arcade doivent être chargées.");
 assert.ok(html.includes('href="./assets/css/omni-achievements.css"') && html.includes('src="./assets/js/omni-achievements.js"'), "La salle des trophées doit être chargée.");
