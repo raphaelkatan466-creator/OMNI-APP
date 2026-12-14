@@ -824,3 +824,13 @@ Précision sur le menu principal : la destination Jouer correspond à la page Pi
 - [x] Ajouter des contrôles accessibles, des messages d’état et une mise en page adaptée aux petits écrans.
 - [x] Ajouter des tests automatisés pour les valeurs initiales, la validation, les doublons et la limite.
 - [ ] Vérifier manuellement l’ajout et le retrait sur téléphone et ordinateur.
+
+## Journal d’avancement — lancement surprise de mini-jeu (14 décembre 2026)
+
+- [x] Ajouter une carte « Surprise OMNI » au tableau de bord.
+- [x] Choisir un mini-jeu au hasard uniquement parmi les jeux réellement disponibles dans l’Arcade.
+- [x] Gérer proprement le catalogue vide et les valeurs de tirage aux limites.
+- [x] Ajouter une annonce accessible et un affichage adapté aux petits écrans.
+- [x] Ne créer aucun bonus automatique, aucune transaction et aucune nouvelle donnée personnelle.
+- [x] Ajouter des tests automatisés du tirage aléatoire et des limites.
+- [ ] Vérifier manuellement le lancement depuis un téléphone et un ordinateur.
