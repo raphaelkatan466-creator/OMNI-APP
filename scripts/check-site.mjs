@@ -4,7 +4,7 @@ import { runInNewContext } from "node:vm";
 import { OMNI_PAGE_META, OMNI_GAME_META, buildStandaloneSite } from "./build-pages.mjs";
 
 const requiredFiles = [
-  "index.html", "privacy.html", "assets/css/style.css", "assets/js/script.js", "assets/js/omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261213210439_omni_private_profile_default.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "supabase/migrations/20261214180113_omni_reactions_follow_message_visibility.sql", "docs/backend-setup.md", "assets/js/dilemmes.js", "assets/css/omni-enhancements.css", "assets/js/omni-enhancements.js", "assets/css/omni-world-themes.css", "assets/js/omni-world-themes.js", "assets/css/omni-arcade-discovery.css", "assets/js/omni-arcade-discovery.js", "assets/css/omni-achievements.css", "assets/js/omni-achievements.js", "assets/css/omni-word-game.css", "assets/js/omni-word-game.js", "assets/css/omni-maze-game.css", "assets/js/omni-maze-game.js", "assets/css/omni-global-search.css", "assets/js/omni-global-search.js", "assets/css/omni-home-dashboard.css", "assets/js/omni-home-dashboard.js", "assets/css/omni-activity-feed.css", "assets/js/omni-activity-feed.js", "assets/css/omni-math-game.css", "assets/js/omni-math-game.js", "assets/css/omni-shop-wishlist.css", "assets/js/omni-shop-wishlist.js", "assets/css/omni-profile-preview.css", "assets/js/omni-profile-preview.js", "assets/css/omni-accessibility.css", "assets/js/omni-accessibility.js", "assets/css/omni-arcade-guides.css", "assets/js/omni-arcade-guides.js", "assets/css/omni-saved-outfits.css", "assets/js/omni-saved-outfits.js", "assets/css/omni-shop-history.css", "assets/js/omni-shop-history.js", "assets/css/omni-points-ledger.css", "assets/js/omni-points-ledger.js", "assets/css/omni-rewards-history.css", "assets/js/omni-rewards-history.js", "assets/css/omni-motion.css", "assets/js/omni-motion.js", "assets/css/omni-logic-game.css", "assets/js/omni-logic-game.js", "assets/css/omni-slide-puzzle.css", "assets/js/omni-slide-puzzle.js", "assets/css/omni-memory-galaxy.css", "assets/js/omni-memory-galaxy.js", "assets/css/omni-universe-map.css", "assets/js/omni-universe-map.js", "assets/css/omni-notifications.css", "assets/js/omni-notifications.js", "assets/css/omni-periodic-missions.css", "assets/js/omni-periodic-missions.js", "assets/css/omni-profile-levels.css", "assets/js/omni-profile-levels.js", "assets/css/omni-arcade-statistics.css", "assets/js/omni-arcade-statistics.js", "assets/js/omni-presence-config.js", "assets/js/omni-live-presence.js", "docs/community-rules.md", "docs/presence-setup.md", "manifest.json", "robots.txt",
+  "index.html", "privacy.html", "assets/css/style.css", "assets/js/script.js", "assets/js/omni-platform.js", "supabase/migrations/20261212155301_omni_message_url_validation_fix.sql", "supabase/migrations/20261212155432_omni_realtime_reactions_notifications.sql", "supabase/migrations/20261213210439_omni_private_profile_default.sql", "supabase/migrations/20261212150124_omni_platform_v1.sql", "supabase/migrations/20261212150336_omni_platform_hardening.sql", "supabase/migrations/20261212150442_omni_community_admin_gate.sql", "supabase/migrations/20261212151303_omni_staff_and_friend_notifications.sql", "supabase/migrations/20261212151321_omni_message_update_policy_consolidation.sql", "supabase/migrations/20261212152323_omni_index_and_private_member_rows.sql", "supabase/migrations/20261212152424_omni_restrict_system_rls_event_helper.sql", "supabase/migrations/20261214180113_omni_reactions_follow_message_visibility.sql", "docs/backend-setup.md", "assets/js/dilemmes.js", "assets/css/omni-enhancements.css", "assets/js/omni-enhancements.js", "assets/css/omni-world-themes.css", "assets/js/omni-world-themes.js", "assets/css/omni-arcade-discovery.css", "assets/js/omni-arcade-discovery.js", "assets/css/omni-achievements.css", "assets/js/omni-achievements.js", "assets/css/omni-word-game.css", "assets/js/omni-word-game.js", "assets/css/omni-maze-game.css", "assets/js/omni-maze-game.js", "assets/css/omni-global-search.css", "assets/js/omni-global-search.js", "assets/css/omni-home-dashboard.css", "assets/js/omni-home-dashboard.js", "assets/css/omni-activity-feed.css", "assets/js/omni-activity-feed.js", "assets/css/omni-math-game.css", "assets/js/omni-math-game.js", "assets/css/omni-shop-wishlist.css", "assets/js/omni-shop-wishlist.js", "assets/css/omni-profile-preview.css", "assets/js/omni-profile-preview.js", "assets/css/omni-accessibility.css", "assets/js/omni-accessibility.js", "assets/css/omni-arcade-guides.css", "assets/js/omni-arcade-guides.js", "assets/css/omni-saved-outfits.css", "assets/js/omni-saved-outfits.js", "assets/css/omni-shop-history.css", "assets/js/omni-shop-history.js", "assets/css/omni-points-ledger.css", "assets/js/omni-points-ledger.js", "assets/css/omni-rewards-history.css", "assets/js/omni-rewards-history.js", "assets/css/omni-motion.css", "assets/js/omni-motion.js", "assets/css/omni-visual-modes.css", "assets/css/omni-logic-game.css", "assets/js/omni-logic-game.js", "assets/css/omni-slide-puzzle.css", "assets/js/omni-slide-puzzle.js", "assets/css/omni-memory-galaxy.css", "assets/js/omni-memory-galaxy.js", "assets/css/omni-universe-map.css", "assets/js/omni-universe-map.js", "assets/css/omni-notifications.css", "assets/js/omni-notifications.js", "assets/css/omni-periodic-missions.css", "assets/js/omni-periodic-missions.js", "assets/css/omni-profile-levels.css", "assets/js/omni-profile-levels.js", "assets/css/omni-arcade-statistics.css", "assets/js/omni-arcade-statistics.js", "assets/js/omni-presence-config.js", "assets/js/omni-live-presence.js", "docs/community-rules.md", "docs/presence-setup.md", "manifest.json", "robots.txt",
   "sitemap.xml", "assets/images/omni-app-icon-transparent.png", "assets/images/omni-feature-arcade.svg", "assets/images/omni-feature-pizza.svg", "assets/images/omni-feature-cards.svg", "googleb4eb5c2ae843f.html",
   "templates/site-shell.html", "scripts/build-pages.mjs", "assets/css/omni-navigation.css",
   "pages/home.html", "pages/profile.html", "pages/progression.html", "pages/clicker.html", "pages/cards.html", "pages/arcade.html", "pages/pets.html", "pages/sandbox.html", "pages/community.html", "pages/dilemme.html", "pages/capsule.html", "pages/secrets.html", "pages/vent.html", "pages/shop.html", "pages/codex.html", "pages/wheel.html", "pages/points.html", "pages/universe.html", "pages/notifications.html"
@@ -71,6 +71,7 @@ const shopWishlistJs = readFileSync("assets/js/omni-shop-wishlist.js", "utf8");
 const shopWishlistCss = readFileSync("assets/css/omni-shop-wishlist.css", "utf8");
 const accessibilityJs = readFileSync("assets/js/omni-accessibility.js", "utf8");
 const accessibilityCss = readFileSync("assets/css/omni-accessibility.css", "utf8");
+const visualModesCss = readFileSync("assets/css/omni-visual-modes.css", "utf8");
 const arcadeGuidesJs = readFileSync("assets/js/omni-arcade-guides.js", "utf8");
 const arcadeGuidesCss = readFileSync("assets/css/omni-arcade-guides.css", "utf8");
 const savedOutfitsJs = readFileSync("assets/js/omni-saved-outfits.js", "utf8");
@@ -444,6 +445,9 @@ assert.ok(js.includes("function actualiserCodex("), "Inventaire Codex absent.");
 assert.ok(js.includes("function filtrerCodex(") && js.includes("function rechercherCodex("), "Filtres/recherche Codex absents.");
 assert.ok(js.includes('enregistrerDecouverte("matrix-hacker")'), "Découverte Matrix silencieuse absente.");
 assert.ok(js.includes("function dessinerFondMatrixStatique()"), "Rendu Matrix statique pour les préférences de mouvement réduit absent.");
+assert.ok(js.includes("function omniMotionAllowed()") && js.includes("omni-reduce-motion") && js.includes("omni-hide-ambience"), "Les boucles de rendu doivent respecter les deux préférences manuelles de confort.");
+assert.ok(js.includes('window.addEventListener("omni-accessibility-change"') && js.includes("getMatrixConfiguration") && js.includes("getRaveConfiguration"), "Les réglages locaux doivent reconfigurer les moteurs visuels sans recharger la page.");
+assert.ok(js.includes("matrix-toggle-btn") && js.includes("setMatrixButtonState") && js.includes("setCRTButtonState"), "Les trois modes doivent synchroniser leurs boutons et états accessibles.");
 assert.ok(js.includes("state.titleClicks >= 5") && js.includes("state.titleClicks > 4"), "Déclencheur Matrix et validation du compteur absents.");
 assert.ok(js.includes('typeof state.matrixMode !== "boolean"'), "Migration sécurisée du mode Matrix absente.");
 assert.ok(js.includes('document.body.classList.toggle("matrix-mode", state.matrixMode)'), "Activation visuelle du mode Matrix absente.");
@@ -1454,10 +1458,17 @@ console.log("OMNI-APP : vitrine privée du profil, titres atteints, trophées ac
 
 // CONFORT & ACCESSIBILITÉ — préférences locales, taille de texte et commandes inclusives.
 assert.ok(html.includes('href="./assets/css/omni-accessibility.css"') && html.includes('<script src="./assets/js/omni-accessibility.js"></script>'), "Le module accessibilité doit être chargé.");
-for (const id of ["omni-accessibility-toggle","omni-accessibility-panel","omni-accessibility-text-size","omni-accessibility-contrast","omni-accessibility-motion","omni-accessibility-motion-style","omni-accessibility-appearance","omni-accessibility-accent","omni-accessibility-ambience","omni-accessibility-reset"]) {
+for (const id of ["omni-accessibility-toggle","omni-accessibility-panel","omni-accessibility-text-size","omni-accessibility-contrast","omni-accessibility-motion","omni-accessibility-motion-style","omni-accessibility-appearance","omni-accessibility-accent","omni-accessibility-ambience","omni-accessibility-reset","omni-accessibility-rave-palette","omni-accessibility-rave-intensity","omni-accessibility-matrix-speed","omni-accessibility-matrix-density","omni-accessibility-crt-style","omni-accessibility-crt-intensity","matrix-toggle-btn"]) {
   assert.ok(html.includes('id="' + id + '"'), "Réglage d’accessibilité absent : " + id);
 }
 assert.ok(accessibilityCss.includes('data-omni-text-size="large"') && accessibilityCss.includes("omni-high-contrast") && accessibilityCss.includes("omni-reduce-motion") && accessibilityCss.includes("omni-hide-ambience"), "Les styles de confort doivent couvrir texte, contraste, mouvement et ambiances.");
+assert.ok(html.includes('href="./assets/css/omni-visual-modes.css"'), "Les effets visuels premium doivent charger leur feuille de style dédiée.");
+assert.ok(html.includes('onclick="toggleMatrix()"') && html.includes('id="matrix-toggle-btn"') && html.includes('aria-pressed="false"'), "Le mode Matrix doit disposer d’un bouton direct accessible.");
+assert.ok(visualModesCss.includes("@keyframes omniRaveAuroraA") && visualModesCss.includes("@keyframes omniRaveFall") && visualModesCss.includes("@keyframes omniRaveDrift") && visualModesCss.includes("@keyframes omniRaveOrbit"), "Rave doit proposer plusieurs mouvements lents sans flash.");
+assert.ok(visualModesCss.includes('data-omni-rave-palette="nebula"') && visualModesCss.includes('data-omni-rave-palette="sunset"') && visualModesCss.includes('data-omni-rave-palette="mint"'), "Les palettes Rave doivent être réellement appliquées.");
+assert.ok(visualModesCss.includes('data-omni-matrix-speed="calm"') && visualModesCss.includes('data-omni-matrix-density="dense"'), "Matrix doit proposer des profils de vitesse et de densité.");
+assert.ok(visualModesCss.includes('data-omni-crt-style="amber"') && visualModesCss.includes('data-omni-crt-style="mono"') && visualModesCss.includes("repeating-linear-gradient"), "CRT doit proposer des variantes statiques avec scanlines.");
+assert.ok(visualModesCss.includes("body.omni-reduce-motion") && visualModesCss.includes("body.omni-hide-ambience") && visualModesCss.includes("@media (prefers-reduced-motion: reduce)"), "Les trois modes doivent respecter les préférences de réduction et de masquage.");
 assert.ok(!accessibilityJs.includes("omni_app_full_save") && !accessibilityJs.includes("omniPoints") && !accessibilityJs.includes("pizzas"), "Les préférences de confort ne doivent pas toucher à la sauvegarde ni à l’économie.");
 
 const accessibilitySandbox = {
@@ -1469,23 +1480,34 @@ const accessibilityApi = accessibilitySandbox.window.OMNI_ACCESSIBILITY_API;
 assert.ok(accessibilityApi && accessibilityApi.version === 1, "L’API de confort doit être disponible.");
 assert.deepEqual(
   JSON.parse(JSON.stringify(accessibilityApi.normalizePreferences({
-    textSize: "xlarge", highContrast: true, reduceMotion: true, hideAmbience: true, motionStyle: "cinematic", appearance: "light", accentColor: "violet", unknown: "ignored"
+    textSize: "xlarge", highContrast: true, reduceMotion: true, hideAmbience: true, motionStyle: "cinematic", appearance: "light", accentColor: "violet",
+    ravePalette: "nebula", raveIntensity: "vivid", matrixSpeed: "fast", matrixDensity: "dense", crtStyle: "amber", crtIntensity: "strong", unknown: "ignored"
   }))),
-  { textSize: "xlarge", highContrast: true, reduceMotion: true, hideAmbience: true, motionStyle: "cinematic", appearance: "light", accentColor: "violet" },
+  { textSize: "xlarge", highContrast: true, reduceMotion: true, hideAmbience: true, motionStyle: "cinematic", appearance: "light", accentColor: "violet",
+    ravePalette: "nebula", raveIntensity: "vivid", matrixSpeed: "fast", matrixDensity: "dense", crtStyle: "amber", crtIntensity: "strong" },
   "Les préférences valides doivent être conservées sans propriétés inconnues."
 );
 assert.deepEqual(
   JSON.parse(JSON.stringify(accessibilityApi.normalizePreferences({
-    textSize: "gigantic", highContrast: "yes", reduceMotion: 1, hideAmbience: false, motionStyle: "impossible", appearance: "ultra", accentColor: "rainbow"
+    textSize: "gigantic", highContrast: "yes", reduceMotion: 1, hideAmbience: false, motionStyle: "impossible", appearance: "ultra", accentColor: "rainbow",
+    ravePalette: "laser", raveIntensity: "extreme", matrixSpeed: "warp", matrixDensity: "infinite", crtStyle: "rainbow", crtIntensity: "maximum"
   }))),
-  { textSize: "normal", highContrast: false, reduceMotion: false, hideAmbience: false, motionStyle: "dynamic", appearance: "system", accentColor: "default" },
+  { textSize: "normal", highContrast: false, reduceMotion: false, hideAmbience: false, motionStyle: "dynamic", appearance: "system", accentColor: "default",
+    ravePalette: "spectrum", raveIntensity: "balanced", matrixSpeed: "normal", matrixDensity: "normal", crtStyle: "classic", crtIntensity: "normal" },
   "Les préférences mal formées doivent revenir à des valeurs sûres."
 );
 const appliedPreferences = accessibilityApi.applyPreferences({
-  textSize: "large", highContrast: true, reduceMotion: false, hideAmbience: true, motionStyle: "soft"
+  textSize: "large", highContrast: true, reduceMotion: false, hideAmbience: true, motionStyle: "soft",
+  ravePalette: "mint", raveIntensity: "soft", matrixSpeed: "calm", matrixDensity: "sparse", crtStyle: "mono", crtIntensity: "soft"
 });
 assert.equal(accessibilitySandbox.document.documentElement.dataset.omniTextSize, "large");
 assert.equal(accessibilitySandbox.document.documentElement.dataset.omniMotionStyle, "soft");
+assert.equal(accessibilitySandbox.document.documentElement.dataset.omniRavePalette, "mint");
+assert.equal(accessibilitySandbox.document.documentElement.dataset.omniRaveIntensity, "soft");
+assert.equal(accessibilitySandbox.document.documentElement.dataset.omniMatrixSpeed, "calm");
+assert.equal(accessibilitySandbox.document.documentElement.dataset.omniMatrixDensity, "sparse");
+assert.equal(accessibilitySandbox.document.documentElement.dataset.omniCrtStyle, "mono");
+assert.equal(accessibilitySandbox.document.documentElement.dataset.omniCrtIntensity, "soft");
 assert.equal(appliedPreferences.highContrast, true);
 const lightApplied = accessibilityApi.applyPreferences({
   textSize:"normal",highContrast:false,reduceMotion:false,hideAmbience:false,
@@ -1500,6 +1522,12 @@ const systemAppearance = accessibilityApi.normalizePreferences({appearance:"syst
 assert.equal(systemAppearance.appearance,"system");
 assert.deepEqual(JSON.parse(JSON.stringify(accessibilityApi.appearances)),["system","dark","light"]);
 assert.deepEqual(JSON.parse(JSON.stringify(accessibilityApi.accentColors)),["default","cyan","violet","mint","amber"]);
+assert.deepEqual(JSON.parse(JSON.stringify(accessibilityApi.ravePalettes)),["spectrum","nebula","sunset","mint"]);
+assert.deepEqual(JSON.parse(JSON.stringify(accessibilityApi.raveIntensities)),["soft","balanced","vivid"]);
+assert.deepEqual(JSON.parse(JSON.stringify(accessibilityApi.matrixSpeeds)),["calm","normal","fast"]);
+assert.deepEqual(JSON.parse(JSON.stringify(accessibilityApi.matrixDensities)),["sparse","normal","dense"]);
+assert.deepEqual(JSON.parse(JSON.stringify(accessibilityApi.crtStyles)),["classic","amber","mono"]);
+assert.deepEqual(JSON.parse(JSON.stringify(accessibilityApi.crtIntensities)),["soft","normal","strong"]);
 assert.ok(html.includes('<meta name="color-scheme" content="light dark">'));
 assert.ok(accessibilityCss.includes("body.omni-light-mode") && accessibilityCss.includes("#f3f6fb"));
 
