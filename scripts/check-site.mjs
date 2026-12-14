@@ -690,6 +690,13 @@ const minesweeperStats=minesweeperApi.normalizeStats({
   wins:{easy:8,normal:5,hard:3},
   bestMoves:{easy:32,normal:"invalid",hard:0}
 });
+assert.deepEqual(
+  JSON.parse(JSON.stringify(minesweeperApi.incrementPlayed(minesweeperStats,"normal").played)),
+  {easy:4,normal:1,hard:10000000},
+  "Une partie ne doit compter qu'après une action valide et uniquement dans la difficulté sélectionnée."
+);
+assert.equal(minesweeperStats.played.normal,0,"L’incrémentation des parties ne doit pas muter le relevé précédent.");
+assert.ok(minesweeperJs.includes("if (sessionCounted) return false") && minesweeperJs.includes("markPlayed();"), "Chaque session doit être comptée une seule fois après la première action.");
 assert.deepEqual(JSON.parse(JSON.stringify(minesweeperStats)),{
   version:1,
   played:{easy:4,normal:0,hard:10000000},
