@@ -46,7 +46,7 @@ for (const file of imageFiles) {
 }
 
 const generated = buildStandaloneSite();
-assert.equal(generated.length, 34, "Le build doit publier 19 pages et 15 pages de mini-jeux.");
+assert.equal(generated.length, 35, "Le build doit publier 19 pages et 16 pages de mini-jeux.");
 for (const [id, meta] of Object.entries(OMNI_GAME_META)) {
   const built = readFileSync("dist/" + meta.file, "utf8");
   assert.ok(built.includes('data-omni-game-page="' + id + '"'), "La page générée doit reconnaître le jeu " + id + ".");
@@ -58,4 +58,4 @@ for (const [id, meta] of Object.entries(OMNI_GAME_META)) {
     assert.ok(!built.includes('id="omni-game-' + otherId + '"'), "La page " + id + " ne doit pas embarquer le jeu " + otherId + ".");
   }
 }
-console.log("OMNI-APP : 19 rubriques, 15 pages de jeux, textes, emojis, images et navigation vérifiés.");
+console.log("OMNI-APP : 19 rubriques, 16 pages de jeux, textes, emojis, images et navigation vérifiés.");
