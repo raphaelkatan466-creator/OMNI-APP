@@ -762,7 +762,7 @@ assert.deepEqual(
 );
 assert.equal(wordGameApi.scoreGuess("POMME", "MOT").length, 0, "Les propositions qui ne font pas cinq lettres doivent être rejetées.");
 
-assert.ok(html.includes("15 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"'), "Labyrinthe Cyber doit être intégré au menu et à la zone des mini-jeux.");
+assert.ok(html.includes("16 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"'), "Labyrinthe Cyber doit être intégré au menu et à la zone des mini-jeux.");
 assert.ok(arcadeDiscoveryJs.includes('maze: "puzzle"') && achievementsJs.includes('"word", "maze"'), "Labyrinthe Cyber doit être relié aux filtres Arcade et aux trophées.");
 assert.ok(mazeGameJs.includes("function generateMaze(") && mazeGameJs.includes("function hasPathToGoal("), "La génération et le contrôle de connectivité du labyrinthe sont absents.");
 assert.ok(mazeGameJs.includes('setAttribute("role", "gridcell")') && mazeGameJs.includes('setAttribute("aria-label", "Couloir'), "Les cellules du labyrinthe doivent être nommées pour les lecteurs d'écran.");
@@ -773,7 +773,7 @@ assert.ok(globalSearchJs.includes("function searchCatalog(query, limit = 8)") &&
 assert.ok(globalSearchJs.includes("aria-autocomplete") && globalSearchJs.includes("aria-activedescendant") && globalSearchJs.includes("ArrowDown"), "La recherche générale doit prendre en charge la navigation clavier accessible.");
 assert.ok(globalSearchCss.includes(".omni-global-search-results") && globalSearchCss.includes("@media (max-width:480px)"), "La recherche générale doit être responsive.");
 
-assert.ok(html.includes("15 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('math')") && html.includes('id="omni-game-math"'), "Calcul Mental doit être intégré au menu et à la zone des mini-jeux.");
+assert.ok(html.includes("16 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('math')") && html.includes('id="omni-game-math"'), "Calcul Mental doit être intégré au menu et à la zone des mini-jeux.");
 assert.ok(arcadeDiscoveryJs.includes('math: "puzzle"') && achievementsJs.includes('"maze", "math"') && globalSearchJs.includes('id: "math"'), "Calcul Mental doit être relié aux filtres Arcade, aux trophées et à la recherche.");
 assert.ok(mathGameJs.includes("function createQuestion(") && mathGameJs.includes("totalQuestions: TOTAL_QUESTIONS"), "Le générateur et les dix questions du Calcul Mental sont absents.");
 assert.ok(mathGameJs.includes("omni_math_game_stats_v1"), "Les statistiques locales du Calcul Mental sont absentes.");
@@ -811,6 +811,10 @@ assert.ok(
 assert.ok(
   globalSearchApi.searchCatalog("Mot-Mystère").some(item => item.id === "word"),
   "La recherche doit normaliser la ponctuation et les accents."
+);
+assert.ok(
+  globalSearchApi.searchCatalog("demineur").some(item => item.id === "minesweeper"),
+  "La recherche générale doit retrouver Démineur Cyber sans exiger d’accent."
 );
 assert.ok(
   globalSearchApi.searchCatalog("sauvegarde cloud").some(item => item.id === "account"),
@@ -859,6 +863,11 @@ assert.deepEqual(
   }, ["snake", "memory", "quiz", "memory-pro"]))),
   ["first-click","pizza-clicks-100","first-upgrade","first-card","three-cards","first-avatar","first-theme","first-contract","first-discovery","first-secret","three-arcade-games","first-memory-galaxy","playtime-10-min"],
   "Les critères des trophées doivent reconnaître correctement la progression existante sans attribuer de monnaie."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(achievementsApi.evaluate({}, ["minesweeper"]))),
+  ["first-minesweeper"],
+  "La découverte de Démineur Cyber doit débloquer uniquement son trophée de découverte, sans monnaie."
 );
 const normalizedAchievementRecords = achievementsApi.normalizeUnlockedRecords([
   { id: "first-click", unlockedAt: "2026-12-12T12:00:00.000Z" },
@@ -2040,6 +2049,7 @@ const periodicLevelTestSandbox={window:{addEventListener(){}},document:{readySta
 runInNewContext(periodicLevelTestSource,periodicLevelTestSandbox);
 const periodicLevelApi=periodicLevelTestSandbox.window.OMNI_PERIODIC_MISSIONS_API;
 assert.ok(periodicLevelApi && periodicLevelApi.version===2);
+assert.ok(periodicLevelApi.gameIds.includes("minesweeper"), "Démineur Cyber doit être pris en compte dans les défis Arcade hebdomadaires et mensuels.");
 assert.ok(periodicLevelTestSource.includes("lifetimeBadges") && periodicLevelTestSource.includes('omni:mission-badge-unlocked'));
 const periodicWithLifetime=periodicLevelApi.normalizeStore({
   currentWeek:{id:"2026-12-07",games:[],pages:[],pizzaClicks:0,contracts:0,unlocked:["arcade","pizza"]},
