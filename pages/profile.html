@@ -89,14 +89,24 @@
                   <strong>APERÇU DE TON PROFIL</strong>
                   <span class="omni-profile-preview-visibility" id="omni-profile-preview-visibility">Profil masqué dans la communauté</span>
                 </div>
-                <div class="omni-profile-preview-card">
+                <div id="omni-profile-preview-card" class="omni-profile-preview-card" data-profile-theme="cyber">
                   <span id="omni-profile-preview-avatar" class="omni-profile-preview-avatar" aria-hidden="true">🤖</span>
                   <div class="omni-profile-preview-copy">
                     <strong id="omni-profile-preview-nickname">Joueur OMNI</strong>
                     <p id="omni-profile-preview-bio" hidden></p>
                   </div>
                 </div>
-                <p class="omni-profile-preview-note">Ton profil reste privé par défaut : rends-le trouvable uniquement si tu le souhaites. L’aperçu se met à jour pendant ta saisie. Évite les noms complets, établissements scolaires, adresses, réseaux sociaux et coordonnées.</p>
+                <div class="omni-profile-preview-theme-controls">
+                  <label for="omni-profile-preview-theme">Décor de l’aperçu (sur cet appareil)</label>
+                  <select id="omni-profile-preview-theme">
+                    <option value="cyber">🌐 Cyber néon</option>
+                    <option value="aurora">🌿 Aurore</option>
+                    <option value="sunset">🌅 Sunset</option>
+                    <option value="mono">◻️ Monochrome</option>
+                  </select>
+                  <p id="omni-profile-preview-theme-status" class="omni-profile-preview-theme-status" role="status" aria-live="polite">Ce décor est mémorisé uniquement dans ce navigateur.</p>
+                </div>
+                <p class="omni-profile-preview-note">Ton profil reste privé par défaut : rends-le trouvable uniquement si tu le souhaites. Le décor est une préférence locale et ne sera pas envoyé au compte cloud. L’aperçu se met à jour pendant ta saisie. Évite les noms complets, établissements scolaires, adresses, réseaux sociaux et coordonnées.</p>
               </section>
             </div>
             <div class="omni-cloud-sync-card">
