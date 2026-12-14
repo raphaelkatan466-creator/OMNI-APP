@@ -34,6 +34,7 @@ const html = readFileSync("templates/site-shell.html", "utf8").replace(
 const js = readFileSync("assets/js/script.js", "utf8");
 const dilemmesSource = readFileSync("assets/js/dilemmes.js", "utf8");
 const css = readFileSync("assets/css/style.css", "utf8");
+const navigationCss = readFileSync("assets/css/omni-navigation.css", "utf8");
 const manifest = JSON.parse(readFileSync("manifest.json", "utf8"));
 const robots = readFileSync("robots.txt", "utf8");
 const sitemap = readFileSync("sitemap.xml", "utf8");
@@ -106,6 +107,10 @@ assert.ok(html.includes('onclick="ouvrirPageOMNI(\'codex\', \'codex-collection\'
 assert.ok(js.includes("function afficherCollectionCartes() {\n  // La collection unique est affichée dans le Codex"), "La page des boosters doit renvoyer vers la collection unique du Codex.");
 assert.ok(html.includes('data-codex-filter="collection"'), "Le Codex doit conserver la vue centralisée des cartes.");
 assert.ok(html.includes('href="./assets/css/omni-navigation.css"'), "Les styles responsives du menu Plus doivent être chargés.");
+assert.ok(navigationCss.includes("min-height: 44px") && navigationCss.includes("@media (max-width: 560px)") && navigationCss.includes("grid-template-columns: 1fr") && navigationCss.includes(":focus-visible"), "Les entrées du menu Plus doivent avoir une zone tactile confortable, une colonne sur petit écran et un focus clavier visible.");
+const readmeDoc = readFileSync("README.md", "utf8");
+const architectureDoc = readFileSync("docs/architecture.md", "utf8");
+assert.ok(readmeDoc.includes("16 mini-jeux") && readmeDoc.includes("35 pages HTML autonomes") && architectureDoc.includes("16 pages de mini-jeux") && architectureDoc.includes("35 pages HTML autonomes"), "La documentation principale doit refléter les seize jeux et les trente-cinq pages générées.");
 
 const generatedFiles = buildStandaloneSite();
 assert.equal(generatedFiles.length, pageSourceIds.length + gameSourceIds.length, "Le build doit générer une URL par rubrique et par mini-jeu.");
