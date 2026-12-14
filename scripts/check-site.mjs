@@ -660,6 +660,7 @@ const firstReveal=minesweeperApi.revealCell(minesweeperSourceBoard,0,8);
 assert.equal(firstReveal.outcome,"revealed");
 assert.equal(firstReveal.board[0].revealed,true);
 assert.equal(minesweeperSourceBoard[0].revealed,false,"La révélation ne doit pas muter le plateau source.");
+assert.ok(minesweeperJs.includes("if (board[index].flagged || board[index].revealed)") && minesweeperJs.indexOf("if (board[index].flagged || board[index].revealed)") < minesweeperJs.indexOf("ensureBoard(index)"), "Une case déjà balisée ne doit pas consommer la garantie du premier clic sûr.");
 const flagBoard=minesweeperApi.toggleFlagCell(minesweeperSourceBoard,2);
 assert.equal(flagBoard[2].flagged,true);
 assert.equal(minesweeperSourceBoard[2].flagged,false,"Le placement d’une balise ne doit pas muter le plateau source.");
