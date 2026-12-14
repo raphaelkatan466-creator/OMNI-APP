@@ -26,6 +26,7 @@
   let stats = EMPTY_STATS();
   let elements = null;
   let initialized = false;
+  let sessionActive = false;
   let storageWarning = false;
 
   function normalizeDifficulty(raw) {
@@ -237,10 +238,12 @@
 
   function handleCellKeydown(event, index, size) {
     let next = index;
+    const row = Math.floor(index / size);
+    const col = index % size;
     if (event.key === "ArrowUp") next = Math.max(0, index - size);
     else if (event.key === "ArrowDown") next = Math.min(board.length - 1, index + size);
-    else if (event.key === "ArrowLeft") next = Math.max(0, index - 1);
-    else if (event.key === "ArrowRight") next = Math.min(board.length - 1, index + 1);
+    else if (event.key === "ArrowLeft") next = row * size + Math.max(0, col - 1);
+    else if (event.key === "ArrowRight") next = row * size + Math.min(size - 1, col + 1);
     else if (event.key === "Home") next = Math.floor(index / size) * size;
     else if (event.key === "End") next = Math.floor(index / size) * size + size - 1;
     else return;
@@ -255,6 +258,7 @@
     const focusIndex = document.activeElement && document.activeElement.dataset
       ? Number(document.activeElement.dataset.mineIndex)
       : selectedIndex;
+    if (hadFocus && Number.isSafeInteger(focusIndex)) selectedIndex = focusIndex;
     elements.grid.replaceChildren();
     elements.grid.style.setProperty("--omni-minesweeper-size", String(config.size));
     elements.grid.setAttribute("aria-rowcount", String(config.size));
@@ -351,6 +355,7 @@
 
   function selectCell(index) {
     if (finished || !Number.isSafeInteger(index) || index < 0 || index >= board.length) return;
+    selectedIndex = index;
     if (mode === "flag") {
       toggleFlag(index);
       return;
@@ -378,6 +383,7 @@
   function toggleFlag(index) {
     if (finished || !Number.isSafeInteger(index) || index < 0 || index >= board.length) return;
     if (board[index].revealed) return;
+    selectedIndex = index;
     board = toggleFlagCell(board, index);
     moves += 1;
     renderBoard();
@@ -393,6 +399,7 @@
     mode = "reveal";
     moves = 0;
     selectedIndex = 0;
+    sessionActive = true;
     stats.played[difficulty] = Math.min(10000000, stats.played[difficulty] + 1);
     saveStats();
     renderBoard();
@@ -448,9 +455,9 @@
   function initialiserDemineur() {
     if (!initialized) init();
     if (!elements) return;
-    if (!started && moves === 0 && stats.played[difficulty] === 0) newGame();
-    else if (!started && !finished && moves === 0 && board.length) newGame();
-    elements.grid.querySelector('[data-mine-index="' + selectedIndex + '"]')?.focus({ preventScroll: true });
+    if (!sessionActive) newGame();
+    const activeCell = elements.grid.querySelector('[data-mine-index="' + selectedIndex + '"]');
+    if (activeCell) activeCell.focus({ preventScroll: true });
   }
 
   window.initialiserDemineur = initialiserDemineur;
