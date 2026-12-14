@@ -12,7 +12,7 @@ npm run check
 npm run build
 ```
 
-Le site généré se trouve dans `dist/`. Pour le prévisualiser localement :
+Le build publie 19 rubriques et 16 pages de mini-jeux, soit 35 pages HTML autonomes. Le site généré se trouve dans `dist/`. Pour le prévisualiser localement :
 
 ```sh
 python -m http.server 4173 --directory dist
@@ -28,7 +28,7 @@ Ouvre ensuite `http://localhost:4173`.
 | `assets/js/` | Moteur JavaScript et fonctionnalités |
 | `assets/images/` | Icônes et images statiques |
 | `pages/` | Fragments HTML des rubriques |
-| `pages/games/` | Fragments HTML des 15 mini-jeux |
+| `pages/games/` | Fragments HTML des 16 mini-jeux |
 | `templates/` | Cadre HTML partagé |
 | `scripts/` | Build et contrôles automatisés |
 | `docs/` | Architecture, configuration, règles et feuille de route |
