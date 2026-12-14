@@ -4,7 +4,7 @@
 
 Le projet Supabase OMNI-APP est créé dans la région Europe (Paris). Le dépôt utilise son URL de projet et sa clé publishable dans `assets/js/omni-presence-config.js`. Cette clé est destinée au navigateur ; aucune clé secrète ou `service_role` ne doit être publiée.
 
-Les neuf migrations suivantes sont appliquées sur le projet et conservées dans le dépôt dans le même ordre :
+Les onze migrations suivantes sont appliquées sur le projet et conservées dans le dépôt dans le même ordre :
 
 1. `20261212150124_omni_platform_v1.sql` — profils, Auth trigger, sauvegardes privées, galerie privée, salons et fonctionnalités sociales.
 2. `20261212150336_omni_platform_hardening.sql` — protections de modification, règles de modération et transitions contrôlées.
@@ -15,8 +15,10 @@ Les neuf migrations suivantes sont appliquées sur le projet et conservées dans
 7. `20261212152424_omni_restrict_system_rls_event_helper.sql` — retrait de l’exécution API directe du déclencheur système RLS ; l’événement reste actif.
 8. `20261212155301_omni_message_url_validation_fix.sql` — correction du filtre serveur pour les URL et adresses e-mail dans les messages publics.
 9. `20261212155432_omni_realtime_reactions_notifications.sql` — ajout des réactions et notifications à la publication Realtime, sous réserve des règles RLS par utilisateur.
+10. `20261213210439_omni_private_profile_default.sql` — les nouveaux profils sont privés par défaut, sans modifier la visibilité des profils existants.
+11. `20261214180113_omni_reactions_follow_message_visibility.sql` — limite la lecture des réactions aux messages non supprimés et accessibles selon leurs propres règles RLS.
 
-La base comporte cinq salons initiaux et trois défis hebdomadaires. Les listes de membres de défis et les scores non vérifiés sont privés par compte ; les index de clés étrangères ont été ajoutés pour les parcours sociaux. Le projet contient actuellement un utilisateur Auth et son profil. Aucun rôle staff n’est attribué, donc la communauté reste verrouillée. Les sauvegardes cloud et les photos doivent encore être validées en conditions réelles ; aucun score envoyé par le navigateur n’est certifié.
+La base comporte cinq salons initiaux et trois défis hebdomadaires. Les listes de membres de défis et les scores non vérifiés sont privés par compte ; les index de clés étrangères ont été ajoutés pour les parcours sociaux. Le projet contient actuellement un utilisateur Auth et son profil. Ce profil existant est marqué public ; la migration de confidentialité n’a modifié que la valeur par défaut des nouveaux profils, sans changer les profils déjà enregistrés. Son propriétaire ou un responsable doit confirmer que cette visibilité est intentionnelle. Aucun rôle staff n’est attribué, donc la communauté reste verrouillée. Les sauvegardes cloud et les photos doivent encore être validées en conditions réelles ; aucun score envoyé par le navigateur n’est certifié.
 
 ## Réglages Auth à vérifier dans le Dashboard
 
@@ -25,7 +27,7 @@ Le client du site propose Supabase Auth par e-mail et mot de passe et gère le r
 1. Auth → URL Configuration → Site URL : `https://raphaelkatan466-creator.github.io/OMNI-APP/`.
 2. Ajouter la même URL à la liste des redirections autorisées.
 3. Conserver la confirmation d’adresse e-mail activée.
-4. Pour rester à 0 € : ne configure aucun fournisseur SMTP payant et ne passe pas sur une offre payante. Le serveur e-mail intégré à Supabase Free ne livre les e-mails qu’aux adresses membres de l’équipe du projet et limite actuellement l’envoi à 2 e-mails par heure. Les inscriptions publiques par e-mail et la récupération de mot de passe ne sont donc pas garanties pour les autres adresses tant qu’un expéditeur gratuit convenable n’est pas configuré.
+4. Pour rester à 0 € : ne configure aucun fournisseur SMTP payant et ne passe pas sur une offre payante. Le serveur e-mail de test intégré à Supabase Free n’envoie qu’aux adresses membres de l’équipe du projet et son quota est restreint et susceptible d’évoluer. Les inscriptions publiques par e-mail et la récupération de mot de passe ne sont donc pas garanties pour les autres adresses tant qu’un expéditeur adapté n’est pas configuré.
 
 5. Privilégier Google OAuth pour l’inscription publique gratuite. Les fournisseurs OAuth sociaux sont inclus dans Supabase Free. Avec un parent ou responsable :
    - Dans Google Cloud Console, crée un identifiant OAuth pour une application Web.
