@@ -669,8 +669,9 @@ const flagBoard=minesweeperApi.toggleFlagCell(minesweeperSourceBoard,2);
 assert.equal(flagBoard[2].flagged,true);
 assert.equal(minesweeperSourceBoard[2].flagged,false,"Le placement d’une balise ne doit pas muter le plateau source.");
 assert.equal(minesweeperApi.toggleFlagCell(flagBoard,2)[2].flagged,false);
-const lockedFlagBoard=flagBoard.map((cell,index)=>index===2?{...cell,revealed:true}:cell);
-assert.equal(minesweeperApi.toggleFlagCell(lockedFlagBoard,2)[2].flagged,false,"Une case révélée ne doit pas recevoir de balise.");
+const revealedUnflaggedBoard=minesweeperApi.cloneBoard(minesweeperSourceBoard);
+revealedUnflaggedBoard[2].revealed=true;
+assert.equal(minesweeperApi.toggleFlagCell(revealedUnflaggedBoard,2)[2].flagged,false,"Une case révélée ne doit pas recevoir de nouvelle balise.");
 const floodBoard=Array.from({length:9},(_,index)=>({mine:index===8,revealed:false,flagged:false,adjacent:0}));
 floodBoard.forEach((cell,index)=>{
   if (!cell.mine) cell.adjacent=minesweeperApi.getNeighbors(index,3).filter(next=>floodBoard[next].mine).length;
