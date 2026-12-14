@@ -12,6 +12,7 @@ const requiredFiles = [
 requiredFiles.push("assets/css/omni-personal-goals.css", "assets/js/omni-personal-goals.js");
 requiredFiles.push(".github/workflows/static.yml");
 requiredFiles.push("assets/css/omni-profile-showcase.css", "assets/js/omni-profile-showcase.js");
+requiredFiles.push("assets/css/omni-minesweeper.css", "assets/js/omni-minesweeper.js");
 requiredFiles.push("assets/css/omni-visual-polish.css", "assets/css/omni-delight.css", "assets/js/omni-delight.js", "scripts/check-assets.mjs", "scripts/check-visual-quality.mjs",
   ...Object.keys(OMNI_GAME_META).map(id => "pages/games/" + id + ".html"));
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -88,6 +89,8 @@ const slidePuzzleJs = readFileSync("assets/js/omni-slide-puzzle.js", "utf8");
 const slidePuzzleCss = readFileSync("assets/css/omni-slide-puzzle.css", "utf8");
 const memoryGalaxyJs = readFileSync("assets/js/omni-memory-galaxy.js", "utf8");
 const memoryGalaxyCss = readFileSync("assets/css/omni-memory-galaxy.css", "utf8");
+const minesweeperJs = readFileSync("assets/js/omni-minesweeper.js", "utf8");
+const minesweeperCss = readFileSync("assets/css/omni-minesweeper.css", "utf8");
 const universeMapJs = readFileSync("assets/js/omni-universe-map.js", "utf8");
 const universeMapCss = readFileSync("assets/css/omni-universe-map.css", "utf8");
 const notificationsJs = readFileSync("assets/js/omni-notifications.js", "utf8");
@@ -612,13 +615,95 @@ assert.ok(achievementsJs.includes("function evaluate(state, recentGames = [])") 
 assert.ok(achievementsJs.includes("ne modifient pas les Points OMNI") && achievementsJs.includes("sauvegarderDonnees"), "Les trophées doivent rester décoratifs et se rafraîchir après les sauvegardes.");
 assert.ok(achievementsCss.includes(".omni-achievement-grid") && achievementsCss.includes("@media (prefers-reduced-motion: reduce)"), "La salle des trophées doit être responsive et respecter la réduction des animations.");
 
-assert.ok(html.includes("15 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('word')") && html.includes('id="omni-game-word"') && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"') && html.includes("ouvrirMiniJeu('logic')") && html.includes('id="omni-game-logic"') && html.includes("ouvrirMiniJeu('slide')") && html.includes('id="omni-game-slide"') && html.includes("ouvrirMiniJeu('memory-pro')") && html.includes('id="omni-game-memory-pro"'), "Les quinze mini-jeux doivent être intégrés au menu et à leurs panneaux.");
+assert.ok(html.includes("16 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('minesweeper')") && html.includes('id="omni-game-minesweeper"') && html.includes("ouvrirMiniJeu('word')") && html.includes('id="omni-game-word"') && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"') && html.includes("ouvrirMiniJeu('logic')") && html.includes('id="omni-game-logic"') && html.includes("ouvrirMiniJeu('slide')") && html.includes('id="omni-game-slide"') && html.includes("ouvrirMiniJeu('memory-pro')") && html.includes('id="omni-game-memory-pro"'), "Les seize mini-jeux doivent être intégrés au menu et à leurs panneaux.");
 assert.ok(html.includes('href="./assets/css/omni-slide-puzzle.css"') && html.includes('<script src="./assets/js/omni-slide-puzzle.js"></script>'), "Le Puzzle Glissant doit charger ses fichiers dédiés.");
 assert.ok(slidePuzzleCss.includes(".omni-slide-grid") && slidePuzzleCss.includes("@media(max-width:560px)") && slidePuzzleCss.includes("@keyframes omniSlideTileIn"), "Le Puzzle Glissant doit être stylé, animé et responsive.");
 for (const id of ["omni-game-slide","omni-slide-size","omni-slide-moves","omni-slide-played","omni-slide-wins","omni-slide-best","omni-slide-grid","omni-slide-status","omni-slide-new"]) {
   assert.ok(html.includes('id="' + id + '"'), "Contrôle HTML du Puzzle Glissant absent : " + id);
 }
 assert.ok(js.includes('"slide"') && arcadeDiscoveryJs.includes('slide: "puzzle"') && globalSearchJs.includes('id: "slide"') && achievementsJs.includes('"logic", "slide"'), "Le Puzzle Glissant doit être relié à la navigation, la recherche, aux favoris et aux trophées.");
+assert.ok(js.includes('"minesweeper": "./demineur.html"') && js.includes('"minesweeper"]') && js.includes('initialiserDemineur()'), "Démineur Cyber doit disposer d’une route autonome et d’une initialisation dédiée.");
+assert.ok(arcadeDiscoveryJs.includes('"minesweeper": "puzzle"') && globalSearchJs.includes('id: "minesweeper"') && arcadeGuidesJs.includes('minesweeper: {') && achievementsJs.includes('"minesweeper"') && readFileSync("assets/js/omni-profile-showcase.js", "utf8").includes('"minesweeper": {'), "Démineur Cyber doit être relié aux filtres, à la recherche, au guide, aux favoris privés et aux trophées.");
+assert.ok(html.includes('href="./assets/css/omni-minesweeper.css"') && html.includes('<script src="./assets/js/omni-minesweeper.js"></script>'), "Démineur Cyber doit charger ses fichiers dédiés.");
+assert.ok(minesweeperCss.includes(".omni-minesweeper-grid") && minesweeperCss.includes("@media(max-width:620px)") && minesweeperCss.includes("@media(prefers-reduced-motion:reduce)") && minesweeperCss.includes("body.omni-reduce-motion"), "Démineur Cyber doit être responsive et respecter la réduction des mouvements.");
+assert.ok(minesweeperCss.includes("grid-template-columns:repeat(3,minmax(0,1fr))"), "Les six indicateurs du Démineur doivent former une grille équilibrée sur ordinateur.");
+for (const id of ["omni-game-minesweeper","omni-minesweeper-difficulty","omni-minesweeper-mode","omni-minesweeper-new","omni-minesweeper-grid","omni-minesweeper-status","minesweeper-flags","minesweeper-moves","minesweeper-revealed","minesweeper-played","minesweeper-wins","minesweeper-best"]) {
+  assert.ok(html.includes('id="' + id + '"'), "Contrôle HTML du Démineur Cyber absent : " + id);
+}
+const minesweeperSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} }, console: { warn() {} } };
+runInNewContext(minesweeperJs, minesweeperSandbox);
+const minesweeperApi = minesweeperSandbox.window.OMNI_MINESWEEPER_API;
+assert.ok(minesweeperApi && minesweeperApi.version === 1, "L’API du Démineur Cyber doit être disponible.");
+assert.deepEqual(JSON.parse(JSON.stringify(minesweeperApi.difficulties)), {
+  easy: { label: "Découverte", size: 8, mines: 10 },
+  normal: { label: "Exploration", size: 9, mines: 14 },
+  hard: { label: "Expert", size: 10, mines: 18 }
+});
+assert.equal(minesweeperApi.getNeighbors(0,8).length,3);
+assert.equal(minesweeperApi.getNeighbors(27,8).length,8);
+assert.equal(minesweeperApi.getNeighbors(-1,8).length,0);
+for (const [level,size,mineCount] of [["easy",8,10],["normal",9,14],["hard",10,18]]) {
+  const generated = minesweeperApi.createBoard(level, () => 0, 0);
+  assert.equal(generated.length,size*size);
+  assert.equal(generated.filter(cell=>cell.mine).length,mineCount,"Le nombre d’anomalies doit respecter le niveau "+level+".");
+  assert.equal(generated[0].mine,false,"Le premier clic doit toujours être sans danger.");
+  generated.forEach((cell,index)=>{
+    if (!cell.mine) {
+      const expected=minesweeperApi.getNeighbors(index,size).filter(next=>generated[next].mine).length;
+      assert.equal(cell.adjacent,expected,"Chaque chiffre doit compter les anomalies voisines exactes.");
+    }
+  });
+}
+assert.equal(minesweeperApi.normalizeDifficulty("unknown"),"easy");
+assert.equal(minesweeperApi.createEmptyBoard("normal").length,81);
+const minesweeperSourceBoard=minesweeperApi.createBoard("easy",()=>0,0);
+const firstReveal=minesweeperApi.revealCell(minesweeperSourceBoard,0,8);
+assert.equal(firstReveal.outcome,"revealed");
+assert.equal(firstReveal.board[0].revealed,true);
+assert.equal(minesweeperSourceBoard[0].revealed,false,"La révélation ne doit pas muter le plateau source.");
+const minesweeperSelectStart=minesweeperJs.indexOf("function selectCell(index)");
+const minesweeperSafeGuard=minesweeperJs.indexOf("if (board[index].flagged || board[index].revealed)",minesweeperSelectStart);
+const minesweeperBoardStart=minesweeperJs.indexOf("ensureBoard(index)",minesweeperSelectStart);
+assert.ok(minesweeperSelectStart>=0 && minesweeperSafeGuard>minesweeperSelectStart && minesweeperSafeGuard<minesweeperBoardStart, "Une case déjà balisée ne doit pas consommer la garantie du premier clic sûr.");
+const flagBoard=minesweeperApi.toggleFlagCell(minesweeperSourceBoard,2);
+assert.equal(flagBoard[2].flagged,true);
+assert.equal(minesweeperSourceBoard[2].flagged,false,"Le placement d’une balise ne doit pas muter le plateau source.");
+assert.equal(minesweeperApi.toggleFlagCell(flagBoard,2)[2].flagged,false);
+const revealedUnflaggedBoard=minesweeperApi.cloneBoard(minesweeperSourceBoard);
+revealedUnflaggedBoard[2].revealed=true;
+assert.equal(minesweeperApi.toggleFlagCell(revealedUnflaggedBoard,2)[2].flagged,false,"Une case révélée ne doit pas recevoir de nouvelle balise.");
+const floodBoard=Array.from({length:9},(_,index)=>({mine:index===8,revealed:false,flagged:false,adjacent:0}));
+floodBoard.forEach((cell,index)=>{
+  if (!cell.mine) cell.adjacent=minesweeperApi.getNeighbors(index,3).filter(next=>floodBoard[next].mine).length;
+});
+const floodResult=minesweeperApi.revealCell(floodBoard,0,3);
+assert.equal(floodResult.outcome,"revealed");
+assert.equal(minesweeperApi.hasWon(floodResult.board),true,"Les zones vides doivent révéler toutes les cases sûres connectées.");
+assert.equal(minesweeperApi.countRevealed(floodResult.board),8);
+const mineReveal=minesweeperApi.revealCell(minesweeperSourceBoard,1,8);
+assert.equal(mineReveal.outcome,"mine");
+assert.equal(mineReveal.board[1].revealed,true);
+assert.equal(minesweeperApi.hasWon(minesweeperSourceBoard),false);
+const minesweeperStats=minesweeperApi.normalizeStats({
+  version:1,
+  played:{easy:4,normal:-2,hard:99999999},
+  wins:{easy:8,normal:5,hard:3},
+  bestMoves:{easy:32,normal:"invalid",hard:0}
+});
+assert.deepEqual(
+  JSON.parse(JSON.stringify(minesweeperApi.incrementPlayed(minesweeperStats,"normal").played)),
+  {easy:4,normal:1,hard:10000000},
+  "Une partie ne doit compter qu'après une action valide et uniquement dans la difficulté sélectionnée."
+);
+assert.equal(minesweeperStats.played.normal,0,"L’incrémentation des parties ne doit pas muter le relevé précédent.");
+assert.ok(minesweeperJs.includes("if (sessionCounted) return false") && minesweeperJs.includes("markPlayed();"), "Chaque session doit être comptée une seule fois après la première action.");
+assert.deepEqual(JSON.parse(JSON.stringify(minesweeperStats)),{
+  version:1,
+  played:{easy:4,normal:0,hard:10000000},
+  wins:{easy:4,normal:0,hard:3},
+  bestMoves:{easy:32,normal:null,hard:null}
+});
+console.log("OMNI-APP : Démineur Cyber — générations sûres, indices, balises, cascade et records locaux vérifiés.");
 const slidePuzzleSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
 runInNewContext(slidePuzzleJs, slidePuzzleSandbox);
 const slidePuzzleApi = slidePuzzleSandbox.window.OMNI_SLIDE_PUZZLE_API;
@@ -690,7 +775,7 @@ assert.deepEqual(
 );
 assert.equal(wordGameApi.scoreGuess("POMME", "MOT").length, 0, "Les propositions qui ne font pas cinq lettres doivent être rejetées.");
 
-assert.ok(html.includes("15 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"'), "Labyrinthe Cyber doit être intégré au menu et à la zone des mini-jeux.");
+assert.ok(html.includes("16 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('maze')") && html.includes('id="omni-game-maze"'), "Labyrinthe Cyber doit être intégré au menu et à la zone des mini-jeux.");
 assert.ok(arcadeDiscoveryJs.includes('maze: "puzzle"') && achievementsJs.includes('"word", "maze"'), "Labyrinthe Cyber doit être relié aux filtres Arcade et aux trophées.");
 assert.ok(mazeGameJs.includes("function generateMaze(") && mazeGameJs.includes("function hasPathToGoal("), "La génération et le contrôle de connectivité du labyrinthe sont absents.");
 assert.ok(mazeGameJs.includes('setAttribute("role", "gridcell")') && mazeGameJs.includes('setAttribute("aria-label", "Couloir'), "Les cellules du labyrinthe doivent être nommées pour les lecteurs d'écran.");
@@ -701,7 +786,7 @@ assert.ok(globalSearchJs.includes("function searchCatalog(query, limit = 8)") &&
 assert.ok(globalSearchJs.includes("aria-autocomplete") && globalSearchJs.includes("aria-activedescendant") && globalSearchJs.includes("ArrowDown"), "La recherche générale doit prendre en charge la navigation clavier accessible.");
 assert.ok(globalSearchCss.includes(".omni-global-search-results") && globalSearchCss.includes("@media (max-width:480px)"), "La recherche générale doit être responsive.");
 
-assert.ok(html.includes("15 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('math')") && html.includes('id="omni-game-math"'), "Calcul Mental doit être intégré au menu et à la zone des mini-jeux.");
+assert.ok(html.includes("16 JEUX DISPONIBLES") && html.includes("ouvrirMiniJeu('math')") && html.includes('id="omni-game-math"'), "Calcul Mental doit être intégré au menu et à la zone des mini-jeux.");
 assert.ok(arcadeDiscoveryJs.includes('math: "puzzle"') && achievementsJs.includes('"maze", "math"') && globalSearchJs.includes('id: "math"'), "Calcul Mental doit être relié aux filtres Arcade, aux trophées et à la recherche.");
 assert.ok(mathGameJs.includes("function createQuestion(") && mathGameJs.includes("totalQuestions: TOTAL_QUESTIONS"), "Le générateur et les dix questions du Calcul Mental sont absents.");
 assert.ok(mathGameJs.includes("omni_math_game_stats_v1"), "Les statistiques locales du Calcul Mental sont absentes.");
@@ -739,6 +824,10 @@ assert.ok(
 assert.ok(
   globalSearchApi.searchCatalog("Mot-Mystère").some(item => item.id === "word"),
   "La recherche doit normaliser la ponctuation et les accents."
+);
+assert.ok(
+  globalSearchApi.searchCatalog("demineur").some(item => item.id === "minesweeper"),
+  "La recherche générale doit retrouver Démineur Cyber sans exiger d’accent."
 );
 assert.ok(
   globalSearchApi.searchCatalog("sauvegarde cloud").some(item => item.id === "account"),
@@ -787,6 +876,11 @@ assert.deepEqual(
   }, ["snake", "memory", "quiz", "memory-pro"]))),
   ["first-click","pizza-clicks-100","first-upgrade","first-card","three-cards","first-avatar","first-theme","first-contract","first-discovery","first-secret","three-arcade-games","first-memory-galaxy","playtime-10-min"],
   "Les critères des trophées doivent reconnaître correctement la progression existante sans attribuer de monnaie."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(achievementsApi.evaluate({}, ["minesweeper"]))),
+  ["first-minesweeper"],
+  "La découverte de Démineur Cyber doit débloquer uniquement son trophée de découverte, sans monnaie."
 );
 const normalizedAchievementRecords = achievementsApi.normalizeUnlockedRecords([
   { id: "first-click", unlockedAt: "2026-12-12T12:00:00.000Z" },
@@ -1303,6 +1397,7 @@ assert.deepEqual(
   "Les identifiants de jeux inconnus ou absents du catalogue doivent être ignorés."
 );
 assert.deepEqual(JSON.parse(JSON.stringify(profileShowcaseApi.normalizeFavouriteIds("invalid"))), []);
+assert.deepEqual(JSON.parse(JSON.stringify(profileShowcaseApi.normalizeFavouriteIds(["minesweeper","simon"]))), ["minesweeper","simon"], "Démineur Cyber doit pouvoir être ajouté aux favoris privés du profil.");
 assert.deepEqual(
   JSON.parse(JSON.stringify(profileShowcaseApi.normalizeShowcaseIds(
     '["first-click","first-click","unknown","first-card","three-cards","six-cards","first-avatar"]',
@@ -1403,7 +1498,7 @@ assert.deepEqual(
 assert.deepEqual(JSON.parse(JSON.stringify(dashboardPagesApi.pageIds)), validPageIds);
 
 
-// GUIDES ARCADE — une aide concrète pour chacun des quinze mini-jeux.
+// GUIDES ARCADE — une aide concrète pour chacun des seize mini-jeux.
 assert.ok(html.includes('href="./assets/css/omni-arcade-guides.css"') && html.includes('<script src="./assets/js/omni-arcade-guides.js"></script>'), "Les guides Arcade doivent être chargés.");
 assert.ok(arcadeGuidesCss.includes(".omni-arcade-guide summary:focus-visible"), "Le résumé des guides doit rester accessible au clavier.");
 assert.ok(!arcadeGuidesJs.includes("innerHTML"), "Les guides doivent être construits sans injection HTML.");
@@ -1413,8 +1508,8 @@ const guidesApi = guidesSandbox.window.OMNI_ARCADE_GUIDES_API;
 assert.ok(guidesApi && guidesApi.version === 1, "L’API des guides Arcade doit être disponible.");
 assert.deepEqual(
   JSON.parse(JSON.stringify(Object.keys(guidesApi.guides).sort())),
-  ["2048","logic","math","maze","memory","memory-pro","morpion","pong","quiz","reflex","simon","snake","space","word","slide"].sort(),
-  "Les quinze mini-jeux doivent disposer de leur propre guide."
+  ["2048","logic","math","maze","memory","memory-pro","minesweeper","morpion","pong","quiz","reflex","simon","snake","space","word","slide"].sort(),
+  "Les seize mini-jeux doivent disposer de leur propre guide."
 );
 assert.ok(Object.values(guidesApi.guides).every(guide =>
   typeof guide.goal === "string" && guide.goal.length > 20 &&
@@ -1424,7 +1519,7 @@ assert.ok(Object.values(guidesApi.guides).every(guide =>
 for (const id of Object.keys(guidesApi.guides)) {
   assert.ok(html.includes('id="omni-game-' + id + '"'), "Panneau de jeu absent pour le guide : " + id);
 }
-console.log("OMNI-APP : réglages de confort, historique des pages et quinze guides Arcade vérifiés.");
+console.log("OMNI-APP : réglages de confort, historique des pages et seize guides Arcade vérifiés.");
 
 
 // TENUES SAUVEGARDÉES — combinaisons cosmétiques déjà possédées, sans achat ni monnaie.
@@ -1831,7 +1926,7 @@ runInNewContext(arcadeStatisticsSource, arcadeStatisticsSandbox);
 const arcadeStatisticsApi = arcadeStatisticsSandbox.window.OMNI_ARCADE_STATISTICS_API;
 assert.ok(arcadeStatisticsApi && arcadeStatisticsApi.version === 1);
 assert.deepEqual(JSON.parse(JSON.stringify(arcadeStatisticsApi.gameIds)), [
-  "simon","snake","memory","reflex","pong","2048","morpion","space","quiz","word","maze","math","logic","slide","memory-pro"
+  "simon","snake","memory","reflex","pong","2048","morpion","space","quiz","word","maze","math","logic","slide","memory-pro","minesweeper"
 ]);
 const arcadeStoredStats = {
   omni_simon_best_score:"12", omni_snake_best:"37", omni_memory_best_moves:"18",
@@ -1841,14 +1936,19 @@ const arcadeStoredStats = {
   omni_math_game_stats_v1:JSON.stringify({played:8,bestScore:9}),
   omni_logic_grid_stats_v1:JSON.stringify({played:{3:4,5:2},wins:{3:4,5:1},bestMoves:{3:12,5:29}}),
   omni_slide_puzzle_stats_v1:JSON.stringify({played:{3:4,4:1},wins:{3:3,4:1},bestMoves:{3:22,4:40}}),
-  omni_memory_galaxy_stats_v1:JSON.stringify({played:{4:4,6:2},wins:{4:3,6:1},bestMoves:{4:22,6:47}})
+  omni_memory_galaxy_stats_v1:JSON.stringify({played:{4:4,6:2},wins:{4:3,6:1},bestMoves:{4:22,6:47}}),
+  omni_minesweeper_stats_v1:JSON.stringify({played:{easy:4,normal:2,hard:1},wins:{easy:3,normal:2,hard:0},bestMoves:{easy:34,normal:58,hard:null}})
 };
 const arcadeReport = arcadeStatisticsApi.buildReport(key => arcadeStoredStats[key] ?? null);
-assert.equal(arcadeReport.games.length,15);
-assert.equal(arcadeReport.recordsAvailable,13);
-assert.equal(arcadeReport.trackedGames,13);
-assert.equal(arcadeReport.followedSessions,40);
-assert.equal(arcadeReport.followedWins,25);
+assert.equal(arcadeReport.games.length,16);
+assert.equal(arcadeReport.recordsAvailable,14);
+assert.equal(arcadeReport.trackedGames,14);
+assert.equal(arcadeReport.followedSessions,47);
+assert.equal(arcadeReport.followedWins,30);
+assert.equal(arcadeReport.games.find(game=>game.id==="minesweeper").recordText,"Découverte : 34 actions • Exploration : 58 actions");
+assert.equal(arcadeReport.games.find(game=>game.id==="minesweeper").direction,"lower");
+assert.equal(arcadeReport.games.find(game=>game.id==="minesweeper").played,7);
+assert.equal(arcadeReport.games.find(game=>game.id==="minesweeper").wins,5);
 assert.equal(arcadeReport.games.find(game=>game.id==="memory-pro").recordText,"4×4 : 22 coups • 6×6 : 47 coups");
 assert.equal(arcadeReport.games.find(game=>game.id==="memory-pro").direction,"lower");
 assert.equal(arcadeReport.games.find(game=>game.id==="slide").recordText,"3×3 : 22 coups • 4×4 : 40 coups");
@@ -1867,7 +1967,8 @@ const malformedArcadeReport = arcadeStatisticsApi.buildReport(key => ({
   omni_maze_stats_v1:"{bad json",
   omni_logic_grid_stats_v1:JSON.stringify({played:{3:2,5:1},wins:{3:9,5:-1},bestMoves:{3:-5,5:"oops"}}),
   omni_slide_puzzle_stats_v1:JSON.stringify({played:{3:2,4:-1},wins:{3:9,4:-1},bestMoves:{3:-5,4:"oops"}}),
-  omni_memory_galaxy_stats_v1:JSON.stringify({played:{4:2,6:-1},wins:{4:9,6:-1},bestMoves:{4:-5,6:"oops"}})
+  omni_memory_galaxy_stats_v1:JSON.stringify({played:{4:2,6:-1},wins:{4:9,6:-1},bestMoves:{4:-5,6:"oops"}}),
+  omni_minesweeper_stats_v1:JSON.stringify({played:{easy:2,normal:-1,hard:1},wins:{easy:9,normal:-2,hard:9},bestMoves:{easy:-4,normal:"oops",hard:20}})
 }[key] ?? null));
 assert.equal(malformedArcadeReport.games.find(game=>game.id==="word").wins,0);
 assert.equal(malformedArcadeReport.games.find(game=>game.id==="maze").played,0);
@@ -1879,9 +1980,14 @@ assert.equal(malformedArcadeReport.games.find(game=>game.id==="slide").record,nu
 assert.equal(malformedArcadeReport.games.find(game=>game.id==="memory-pro").played,2);
 assert.equal(malformedArcadeReport.games.find(game=>game.id==="memory-pro").wins,2);
 assert.equal(malformedArcadeReport.games.find(game=>game.id==="memory-pro").record,null);
+assert.equal(malformedArcadeReport.games.find(game=>game.id==="minesweeper").played,3);
+assert.equal(malformedArcadeReport.games.find(game=>game.id==="minesweeper").wins,3);
+assert.equal(malformedArcadeReport.games.find(game=>game.id==="minesweeper").recordText,"Expert : 20 actions");
 assert.ok(arcadeStatisticsStyles.includes(".omni-arcade-stat-card") && arcadeStatisticsStyles.includes("@media(max-width:520px)"));
+assert.equal(arcadeStatisticsApi.normalizeMinesweeperStats({played:{easy:3,normal:-1,hard:2},wins:{easy:5,normal:7,hard:1},bestMoves:{easy:12,normal:"bad",hard:28}}).wins.easy,3);
+
 assert.ok(arcadeMotionSource.includes(".omni-arcade-stat-card") && arcadeMotionSource.includes(".omni-arcade-stat-summary-card"), "Les cartes de statistiques doivent utiliser les animations globales.");
-console.log("OMNI-APP : 15 fiches de statistiques Arcade, records et compteurs locaux vérifiés.");
+console.log("OMNI-APP : 16 fiches de statistiques Arcade, records et compteurs locaux vérifiés.");
 
 
 // ANIMATIONS OMNI — durées adaptées, focus clavier, événements et réduction du mouvement.
@@ -1956,6 +2062,7 @@ const periodicLevelTestSandbox={window:{addEventListener(){}},document:{readySta
 runInNewContext(periodicLevelTestSource,periodicLevelTestSandbox);
 const periodicLevelApi=periodicLevelTestSandbox.window.OMNI_PERIODIC_MISSIONS_API;
 assert.ok(periodicLevelApi && periodicLevelApi.version===2);
+assert.ok(periodicLevelApi.gameIds.includes("minesweeper"), "Démineur Cyber doit être pris en compte dans les défis Arcade hebdomadaires et mensuels.");
 assert.ok(periodicLevelTestSource.includes("lifetimeBadges") && periodicLevelTestSource.includes('omni:mission-badge-unlocked'));
 const periodicWithLifetime=periodicLevelApi.normalizeStore({
   currentWeek:{id:"2026-12-07",games:[],pages:[],pizzaClicks:0,contracts:0,unlocked:["arcade","pizza"]},

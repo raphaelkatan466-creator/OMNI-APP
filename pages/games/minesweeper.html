@@ -1,0 +1,29 @@
+<div id="omni-game-minesweeper" class="omni-game-panel omni-minesweeper-panel" hidden>
+  <h3>🧭 DÉMINEUR CYBER</h3>
+  <p class="omni-minesweeper-intro">Explore une grille de données instable, repère les anomalies grâce aux indices numériques et balise les cases suspectes. Ton premier clic est toujours sans danger.</p>
+  <div class="omni-minesweeper-stats" aria-label="Statistiques du Démineur Cyber">
+    <article class="omni-minesweeper-stat"><span>ANOMALIES RESTANTES</span><strong id="minesweeper-flags">10</strong></article>
+    <article class="omni-minesweeper-stat"><span>ACTIONS</span><strong id="minesweeper-moves">0</strong></article>
+    <article class="omni-minesweeper-stat"><span>CASES EXPLORÉES</span><strong id="minesweeper-revealed">0 / 54</strong></article>
+    <article class="omni-minesweeper-stat"><span>RECORD</span><strong id="minesweeper-best">—</strong></article>
+    <article class="omni-minesweeper-stat"><span>PARTIES JOUÉES</span><strong id="minesweeper-played">0</strong></article>
+    <article class="omni-minesweeper-stat"><span>VICTOIRES</span><strong id="minesweeper-wins">0</strong></article>
+  </div>
+  <div class="omni-minesweeper-toolbar">
+    <label for="omni-minesweeper-difficulty">NIVEAU
+      <select id="omni-minesweeper-difficulty">
+        <option value="easy">Découverte • 8×8 • 10 anomalies</option>
+        <option value="normal">Exploration • 9×9 • 14 anomalies</option>
+        <option value="hard">Expert • 10×10 • 18 anomalies</option>
+      </select>
+    </label>
+    <button id="omni-minesweeper-mode" type="button" aria-pressed="false">👁️ Mode révéler</button>
+    <button id="omni-minesweeper-new" type="button">↻ Nouvelle grille</button>
+  </div>
+  <div class="omni-minesweeper-legend" aria-label="Légende">
+    <span>✦ Anomalie</span><span>⚑ Balise</span><span>1–8 Indices voisins</span>
+  </div>
+  <div id="omni-minesweeper-grid" class="omni-minesweeper-grid" role="grid" aria-label="Grille du Démineur Cyber"></div>
+  <p id="omni-minesweeper-status" class="omni-minesweeper-status" role="status" aria-live="polite">Préparation de la grille…</p>
+  <p class="omni-minesweeper-note">Commandes : sélectionne une case pour l’ouvrir, active le mode signaler ou utilise le clic droit. Les flèches du clavier déplacent le focus. Records conservés localement. Pas de Points OMNI, pas d’achat.</p>
+</div>

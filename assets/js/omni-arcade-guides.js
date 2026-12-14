@@ -91,6 +91,12 @@
       goal: "Range les tuiles de 1 au dernier nombre en laissant la case vide en bas à droite.",
       controls: "Sélectionne une tuile voisine de la case vide ou utilise les flèches du clavier. La taille 3 × 3 est plus accessible que la grille 4 × 4.",
       tip: "Garde les tuiles proches de leur position finale et évite de défaire plusieurs fois le même déplacement."
+    },
+    minesweeper: {
+      title: "Démineur Cyber",
+      goal: "Explore toutes les cases sûres sans toucher les anomalies. Les chiffres indiquent combien d’anomalies se trouvent dans les cases voisines.",
+      controls: "Sélectionne une case pour la révéler. Active le mode signaler pour poser ou retirer une balise ; le clic droit permet aussi de signaler. Utilise les flèches du clavier pour déplacer le focus.",
+      tip: "Le premier clic est toujours sans danger. Quand une case affiche zéro, les zones sûres voisines se révèlent automatiquement."
     }
   });
 

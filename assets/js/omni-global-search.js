@@ -41,7 +41,8 @@
     { type: "game", id: "maze", tab: "arcade", title: "Labyrinthe Cyber", icon: "🧭", description: "Trouve la sortie du labyrinthe.", keywords: "labyrinthe maze chemin sortie puzzle" },
     { type: "game", id: "math", tab: "arcade", title: "Calcul Mental", icon: "🧮", description: "Résous dix opérations et améliore ton record.", keywords: "calcul maths math opérations additions soustractions multiplication" },
     { type: "game", id: "logic", tab: "arcade", title: "Puzzle Logique", icon: "💡", description: "Éteins toutes les cases lumineuses et améliore ton record.", keywords: "jeu logique puzzle lights out grille cases réflexion" },
-    { type: "game", id: "slide", tab: "arcade", title: "Puzzle Glissant", icon: "🔢", description: "Range les tuiles numérotées avec la case vide.", keywords: "puzzle glissant nombres tuiles taquin réflexion" }
+    { type: "game", id: "slide", tab: "arcade", title: "Puzzle Glissant", icon: "🔢", description: "Range les tuiles numérotées avec la case vide.", keywords: "puzzle glissant nombres tuiles taquin réflexion" },
+    { type: "game", id: "minesweeper", tab: "arcade", title: "Démineur Cyber", icon: "🧭", description: "Repère les anomalies grâce aux indices numériques.", keywords: "demineur mines puzzle déduction logique grille anomalies balises" }
   ]);
 
   function normalizeText(value) {

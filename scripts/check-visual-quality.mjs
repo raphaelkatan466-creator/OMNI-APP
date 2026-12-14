@@ -26,7 +26,7 @@ assert.ok(polish.includes("[hidden] { display: none !important; }"), "Les pannea
 assert.ok(polish.includes("outline: 3px solid #8cecff"), "Les commandes doivent conserver un focus clavier visible.");
 assert.ok(!arcade.includes('id="omni-game-stage"'), "Arcade doit rester un catalogue, sans les panneaux de jeux.");
 assert.equal(Object.keys(OMNI_PAGE_META).length, 19, "Les dix-neuf rubriques doivent être conservées.");
-assert.equal(Object.keys(OMNI_GAME_META).length, 15, "Les quinze jeux doivent avoir leurs pages dédiées.");
+assert.equal(Object.keys(OMNI_GAME_META).length, 16, "Les seize jeux doivent avoir leurs pages dédiées.");
 assert.ok(script.includes("const OMNI_GAME_ROUTES = Object.freeze({") && script.includes("dedicatedGameId") && script.includes("OMNI_GAME_ROUTES[nom]"), "La navigation doit reconnaître les pages de jeux.");
 assert.ok(script.includes('const snakeCtx = snakeCanvas ? snakeCanvas.getContext("2d") : null;'), "Les scripts globaux doivent fonctionner sans canvas Snake.");
 assert.ok(script.includes("if (snakeCanvas) {") && script.includes('snakeCanvas.addEventListener("pointerdown"'), "Les commandes tactiles Snake doivent être attachées seulement si le canvas existe.");
@@ -46,7 +46,7 @@ for (const file of imageFiles) {
 }
 
 const generated = buildStandaloneSite();
-assert.equal(generated.length, 34, "Le build doit publier 19 pages et 15 pages de mini-jeux.");
+assert.equal(generated.length, 35, "Le build doit publier 19 pages et 16 pages de mini-jeux.");
 for (const [id, meta] of Object.entries(OMNI_GAME_META)) {
   const built = readFileSync("dist/" + meta.file, "utf8");
   assert.ok(built.includes('data-omni-game-page="' + id + '"'), "La page générée doit reconnaître le jeu " + id + ".");
@@ -58,4 +58,4 @@ for (const [id, meta] of Object.entries(OMNI_GAME_META)) {
     assert.ok(!built.includes('id="omni-game-' + otherId + '"'), "La page " + id + " ne doit pas embarquer le jeu " + otherId + ".");
   }
 }
-console.log("OMNI-APP : 19 rubriques, 15 pages de jeux, textes, emojis, images et navigation vérifiés.");
+console.log("OMNI-APP : 19 rubriques, 16 pages de jeux, textes, emojis, images et navigation vérifiés.");
