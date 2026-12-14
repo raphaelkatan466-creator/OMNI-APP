@@ -6453,6 +6453,7 @@ document.addEventListener("keydown", function(event) {
 function synchroniserEffetsAmbiants() {
   const ambienceVisible = omniAmbienceVisible();
   const motionAllowed = omniMotionAllowed();
+  const pageVisible = !document.hidden;
   const visualMotionAllowed = ambienceVisible && motionAllowed;
 
   if (!ambienceVisible) {
@@ -6488,7 +6489,7 @@ function synchroniserEffetsAmbiants() {
     }
   }
 
-  if (!visualMotionAllowed) {
+  if (!pageVisible || !motionAllowed) {
     if (radioTimer !== null) {
       clearInterval(radioTimer);
       radioTimer = null;
