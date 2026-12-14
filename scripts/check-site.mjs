@@ -107,6 +107,7 @@ assert.ok(html.includes('onclick="ouvrirPageOMNI(\'codex\', \'codex-collection\'
 assert.ok(js.includes("function afficherCollectionCartes() {\n  // La collection unique est affichée dans le Codex"), "La page des boosters doit renvoyer vers la collection unique du Codex.");
 assert.ok(html.includes('data-codex-filter="collection"'), "Le Codex doit conserver la vue centralisée des cartes.");
 assert.ok(html.includes('href="./assets/css/omni-navigation.css"'), "Les styles responsives du menu Plus doivent être chargés.");
+assert.ok(html.includes('<div class="more-menu" role="group" aria-label="Autres rubriques OMNI">') && (html.match(/class="omni-more-nav-group" role="group" aria-labelledby=/g) || []).length === 6, "Les groupes du menu Plus doivent être correctement exposés aux lecteurs d’écran.");
 assert.ok(navigationCss.includes("min-height: 44px") && navigationCss.includes("@media (max-width: 560px)") && navigationCss.includes("grid-template-columns: 1fr") && navigationCss.includes(":focus-visible"), "Les entrées du menu Plus doivent avoir une zone tactile confortable, une colonne sur petit écran et un focus clavier visible.");
 const readmeDoc = readFileSync("README.md", "utf8");
 const architectureDoc = readFileSync("docs/architecture.md", "utf8");
