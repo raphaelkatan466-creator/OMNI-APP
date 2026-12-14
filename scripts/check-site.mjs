@@ -848,8 +848,18 @@ assert.ok(homeDashboardCss.includes(".omni-home-dashboard-grid") && homeDashboar
 const homeDashboardSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
 runInNewContext(homeDashboardJs, homeDashboardSandbox);
 const homeDashboardApi = homeDashboardSandbox.window.OMNI_HOME_DASHBOARD_API;
-assert.ok(homeDashboardApi && homeDashboardApi.version === 2, "L'API du tableau de bord doit être disponible.");
+assert.ok(homeDashboardApi && homeDashboardApi.version === 3, "L'API du tableau de bord doit être disponible.");
 assert.equal(homeDashboardApi.maxHomeShortcuts, 9);
+assert.equal(homeDashboardApi.pickRandomGame(["snake","word","memory","snake"], () => 0), "snake");
+assert.equal(homeDashboardApi.pickRandomGame(["snake","word","memory"], () => 0.5), "word");
+assert.equal(homeDashboardApi.pickRandomGame(["snake","word","memory"], () => 1), "memory");
+assert.equal(homeDashboardApi.pickRandomGame(["bad ID","word"], () => 0), "word");
+assert.equal(homeDashboardApi.pickRandomGame([], () => 0), null);
+assert.equal(homeDashboardApi.pickRandomGame("snake", () => 0), null);
+assert.equal(homeDashboardApi.pickRandomGame(["snake","word"], () => Number.NaN), "snake");
+assert.ok(homeDashboardJs.includes("Surprends-moi") && homeDashboardJs.includes("pickRandomGame(availableGames())"), "Le tableau de bord doit proposer un lancement surprise parmi les jeux disponibles.");
+assert.ok(homeDashboardJs.includes('setAttribute("aria-live", "polite")') && homeDashboardJs.includes("Aucun bonus automatique"), "Le lancement surprise doit annoncer son résultat et ne pas créer de bonus.");
+assert.ok(homeDashboardCss.includes(".omni-home-dashboard-surprise-button") && homeDashboardCss.includes(":focus-visible"), "Le bouton surprise doit avoir un style accessible au clavier.");
 assert.deepEqual(
   JSON.parse(JSON.stringify(homeDashboardApi.defaultHomeShortcuts)),
   ["arcade","clicker","progression","profile","cards","codex","points","universe","notifications"],
