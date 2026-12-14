@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="70" y1="30" x2="900" y2="540" gradientUnits="userSpaceOnUse"><stop stop-color="#08172F"/><stop offset=".52" stop-color="#21134D"/><stop offset="1" stop-color="#071527"/></linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 300 -440 0 490 245)" gradientUnits="userSpaceOnUse"><stop stop-color="#8B5CF6" stop-opacity=".58"/><stop offset="1" stop-color="#06B6D4" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cabinet" x1="335" y1="68" x2="624" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#233C70"/><stop offset=".45" stop-color="#111A39"/><stop offset="1" stop-color="#070D20"/></linearGradient>
+    <linearGradient id="screen" x1="380" y1="130" x2="578" y2="305" gradientUnits="userSpaceOnUse"><stop stop-color="#132F64"/><stop offset=".5" stop-color="#16295B"/><stop offset="1" stop-color="#24144C"/></linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A5F3FC"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0ABFC"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" stroke="#7DD3FC" stroke-opacity=".12"/></pattern>
+    <filter id="shadow" x="250" y="25" width="460" height="520" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="20"/></filter>
+    <filter id="soft" x="0" y="0" width="960" height="560" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <rect width="960" height="560" fill="url(#bg)"/>
+  <rect width="960" height="560" fill="url(#glow)"/>
+  <rect width="960" height="560" fill="url(#grid)"/>
+  <ellipse cx="480" cy="470" rx="270" ry="38" fill="#22D3EE" fill-opacity=".26" filter="url(#soft)"/>
+  <circle cx="185" cy="150" r="5" fill="#A5F3FC"/><circle cx="754" cy="116" r="4" fill="#F0ABFC"/><circle cx="804" cy="392" r="6" fill="#67E8F9"/>
+  <path d="M150 390L290 310M670 118L800 55M760 455L850 410" stroke="#67E8F9" stroke-opacity=".3" stroke-width="2"/>
+  <path d="M480 46L488 68L510 76L488 84L480 106L472 84L450 76L472 68L480 46Z" fill="#A5F3FC" fill-opacity=".8"/>
+  <path d="M292 430L306 438L314 452L306 466L292 474L278 466L270 452L278 438L292 430Z" stroke="#A78BFA" stroke-opacity=".6" stroke-width="3"/>
+  <ellipse cx="480" cy="490" rx="160" ry="21" fill="#050B1B" fill-opacity=".8"/>
+  <path d="M356 95Q356 75 376 75H584Q604 75 604 95L635 420Q637 441 616 441H344Q323 441 325 420L356 95Z" fill="#071126" stroke="#22D3EE" stroke-opacity=".45" stroke-width="5" filter="url(#shadow)"/>
+  <path d="M356 95Q356 75 376 75H584Q604 75 604 95L635 420Q637 441 616 441H344Q323 441 325 420L356 95Z" fill="url(#cabinet)" stroke="url(#cyan)" stroke-width="4"/>
+  <path d="M370 111Q370 96 385 96H575Q590 96 590 111L607 292H353L370 111Z" fill="#09152F" stroke="#7DD3FC" stroke-opacity=".7" stroke-width="3"/>
+  <rect x="375" y="119" width="210" height="157" rx="14" fill="url(#screen)" stroke="#A5F3FC" stroke-width="3"/>
+  <rect x="389" y="133" width="182" height="128" rx="8" fill="#071429"/>
+  <path d="M389 214L430 178L462 207L504 158L571 216V261H389V214Z" fill="#312E81"/>
+  <path d="M389 228L432 197L465 220L508 178L571 229V261H389V228Z" fill="#0E7490" fill-opacity=".8"/>
+  <path d="M413 240L453 198L482 227L521 181L550 210" stroke="#A5F3FC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="480" y="158" fill="#E0F2FE" font-family="Arial,sans-serif" font-size="17" font-weight="800" text-anchor="middle" letter-spacing="3">NEXOR ARCADE</text>
+  <path d="M402 183H430M530 183H558" stroke="#C4B5FD" stroke-width="4" stroke-linecap="round"/>
+  <path d="M480 185L493 198L480 211L467 198L480 185Z" fill="#F0ABFC"/>
+  <path d="M356 310H604L614 401Q616 416 600 416H360Q344 416 346 401L356 310Z" fill="#0A1530" stroke="#8B5CF6" stroke-opacity=".8" stroke-width="3"/>
+  <path d="M390 344H570" stroke="#33466F" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="416" cy="367" r="23" fill="#101F40" stroke="#67E8F9" stroke-width="3"/>
+  <path d="M416 354V380M403 367H429" stroke="#A5F3FC" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="519" cy="359" r="12" fill="#F472B6" stroke="#FBCFE8" stroke-width="2"/>
+  <circle cx="548" cy="380" r="12" fill="#A78BFA" stroke="#E9D5FF" stroke-width="2"/>
+  <circle cx="493" cy="387" r="10" fill="#22D3EE" stroke="#CFFAFE" stroke-width="2"/>
+  <rect x="420" y="448" width="120" height="20" rx="10" fill="#101B37" stroke="#67E8F9" stroke-opacity=".6"/>
+  <path d="M442 458H518" stroke="#A5F3FC" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+  <path d="M290 220L305 235L290 250L275 235L290 220Z" fill="#A78BFA" fill-opacity=".75"/>
+  <path d="M680 270L690 280L680 290L670 280L680 270Z" fill="#67E8F9"/>
+  <path d="M190 300L196 318L214 324L196 330L190 348L184 330L166 324L184 318L190 300Z" fill="#A5F3FC" fill-opacity=".6"/>
+</svg>
