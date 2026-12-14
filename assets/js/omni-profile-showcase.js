@@ -5,7 +5,26 @@
   const TROPHIES_KEY = "omni_achievements_unlocked_v1";
   const SHOWCASE_KEY = "omni_profile_showcase_v1";
   const TITLE_KEY = "omni_profile_selected_title_v1";
+  const FAVOURITES_KEY = "omni_arcade_favourites_v1";
   const MAX_BADGES = 3;
+  const MAX_FAVOURITES = 4;
+  const GAME_DETAILS = Object.freeze({
+    simon: { title: "Simon Says", icon: "🧠" },
+    snake: { title: "Snake Cyber", icon: "🐍" },
+    memory: { title: "Memory Matrix", icon: "🧩" },
+    reflex: { title: "Réflexe Néon", icon: "⚡" },
+    pong: { title: "Pong Neon", icon: "🏓" },
+    "2048": { title: "2048 Cyber", icon: "🔢" },
+    morpion: { title: "Morpion Cyber", icon: "⭕" },
+    space: { title: "Space Dodger", icon: "🚀" },
+    quiz: { title: "Quiz Cyber", icon: "💡" },
+    word: { title: "Mot Mystère", icon: "🔤" },
+    maze: { title: "Labyrinthe Cyber", icon: "🧭" },
+    math: { title: "Calcul Mental", icon: "🧮" },
+    logic: { title: "Puzzle Logique", icon: "💡" },
+    slide: { title: "Puzzle Glissant", icon: "🔢" },
+    "memory-pro": { title: "Memory Galaxy", icon: "🌌" }
+  });
 
   function parseArray(raw) {
     let candidate = raw;
@@ -22,6 +41,15 @@
     return [...new Set(parseArray(raw).filter(id =>
       typeof id === "string" && allowed.has(id)
     ))].slice(0, MAX_BADGES);
+  }
+
+  function normalizeFavouriteIds(raw, allowedIds = Object.keys(GAME_DETAILS)) {
+    const allowed = new Set(Array.isArray(allowedIds)
+      ? allowedIds.filter(id => typeof id === "string" && Object.prototype.hasOwnProperty.call(GAME_DETAILS, id))
+      : Object.keys(GAME_DETAILS));
+    return [...new Set(parseArray(raw).filter(id =>
+      typeof id === "string" && allowed.has(id)
+    ))].slice(0, MAX_FAVOURITES);
   }
 
   function normalizeTitleLevel(raw, maxLevel) {
@@ -118,14 +146,65 @@
     const badgeSelect = document.getElementById("omni-profile-showcase-badge-select");
     const badgeAdd = document.getElementById("omni-profile-showcase-badge-add");
     const badgeHost = document.getElementById("omni-profile-showcase-badges");
+    const favouriteHost = document.getElementById("omni-profile-showcase-favourites");
+    const openArcadeButton = document.getElementById("omni-profile-favourites-open-arcade");
     const status = document.getElementById("omni-profile-showcase-status");
 
     function announce(message) {
       if (status) status.textContent = message;
     }
 
+    function renderFavouriteGames() {
+      if (!favouriteHost) return;
+      favouriteHost.replaceChildren();
+      const favouriteIds = normalizeFavouriteIds(safeRead(FAVOURITES_KEY));
+      if (!favouriteIds.length) {
+        favouriteHost.append(makeElement(
+          "p",
+          "omni-profile-favourites-empty",
+          "Aucun favori pour le moment. Ajoute des mini-jeux depuis « Gérer mes favoris » dans l’Arcade."
+        ));
+        return;
+      }
+
+      favouriteIds.forEach((id, index) => {
+        const details = GAME_DETAILS[id];
+        if (!details) return;
+        const card = makeElement("button", "omni-profile-favourite-game", "");
+        card.type = "button";
+        card.setAttribute("aria-label", "Lancer " + details.title);
+        card.style.setProperty("--omni-profile-game-delay", (index * 75) + "ms");
+        const icon = makeElement("span", "omni-profile-favourite-game-icon", details.icon);
+        icon.setAttribute("aria-hidden", "true");
+        const copy = makeElement("span", "omni-profile-favourite-game-copy");
+        copy.append(
+          makeElement("strong", "", details.title),
+          makeElement("small", "", "Cliquer pour jouer")
+        );
+        card.append(icon, copy);
+        card.addEventListener("click", () => {
+          if (typeof window.ouvrirPageOMNI === "function") {
+            window.ouvrirPageOMNI("arcade", "game-" + id);
+            return;
+          }
+          if (typeof window.switchTab === "function") window.switchTab("arcade");
+          if (typeof window.ouvrirMiniJeu === "function") window.ouvrirMiniJeu(id);
+        });
+        favouriteHost.append(card);
+      });
+    }
+
+    function openArcade() {
+      if (typeof window.ouvrirPageOMNI === "function") {
+        window.ouvrirPageOMNI("arcade");
+        return;
+      }
+      if (typeof window.switchTab === "function") window.switchTab("arcade");
+    }
+
     function render() {
       const model = getModel();
+      renderFavouriteGames();
       const { snapshot, levels, selectedTitle, unlocked, selectedBadges } = model;
 
       if (levelNode) levelNode.textContent = String(snapshot.level);
@@ -206,6 +285,8 @@
       }
     }
 
+    openArcadeButton && openArcadeButton.addEventListener("click", openArcade);
+
     titleSelect && titleSelect.addEventListener("change", () => {
       const model = getModel();
       const level = normalizeTitleLevel(titleSelect.value, model.snapshot.level);
@@ -257,16 +338,18 @@
       Promise.resolve().then(render);
     });
     window.addEventListener("storage", event => {
-      if ([TROPHIES_KEY, SHOWCASE_KEY, TITLE_KEY, "omni_periodic_missions_v1"].includes(event.key)) render();
+      if ([TROPHIES_KEY, SHOWCASE_KEY, TITLE_KEY, FAVOURITES_KEY, "omni_periodic_missions_v1"].includes(event.key)) render();
     });
 
     render();
   }
 
   window.OMNI_PROFILE_SHOWCASE_API = Object.freeze({
-    version: 1,
+    version: 2,
     maxBadges: MAX_BADGES,
+    maxFavourites: MAX_FAVOURITES,
     normalizeShowcaseIds,
+    normalizeFavouriteIds,
     normalizeTitleLevel
   });
 
