@@ -37,6 +37,18 @@
 @media (max-width:700px) { .omni-home-dashboard-heading { align-items:stretch; flex-direction:column; } .omni-home-dashboard-balance { width:auto; } .omni-home-dashboard-grid { grid-template-columns:minmax(0,1fr); } }
 @media (prefers-reduced-motion:reduce) { .omni-home-dashboard *,.omni-home-dashboard *::before,.omni-home-dashboard *::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
 
+.omni-home-dashboard-surprise { display:flex; flex-direction:column; justify-content:center; gap:8px; }
+.omni-home-dashboard-surprise-button {
+  width:100%; min-height:48px; padding:12px 14px; border:1px solid rgba(167,139,250,.55);
+  border-radius:12px; color:#f5f3ff; background:linear-gradient(100deg,rgba(109,40,217,.42),rgba(8,145,178,.28));
+  font:inherit; font-weight:800; text-align:center; cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.omni-home-dashboard-surprise-button:hover { border-color:rgba(196,181,253,.9); background:linear-gradient(100deg,rgba(124,58,237,.55),rgba(8,145,178,.38)); }
+.omni-home-dashboard-surprise-button:focus-visible { outline:3px solid #f8fafc; outline-offset:3px; }
+.omni-home-dashboard-surprise-status { min-height:1.4em; margin:4px 0 0; color:#c4b5fd; font-size:.84rem; line-height:1.45; }
+@media (prefers-reduced-motion:reduce) { .omni-home-dashboard-surprise-button { transition:none !important; } }
+
 .omni-home-dashboard-pages { min-width: 0; }
 .omni-home-dashboard-pages [data-omni-dashboard-pages] { min-height: 42px; }
 .omni-home-dashboard-pages [data-omni-dashboard-pages-clear] { margin-top: 12px; }
