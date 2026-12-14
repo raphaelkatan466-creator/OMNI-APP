@@ -29,7 +29,8 @@
     math: "puzzle",
     logic: "puzzle",
     slide: "puzzle",
-    "memory-pro": "memory"
+    "memory-pro": "memory",
+    "minesweeper": "puzzle"
   };
 
   function normalizeText(value) {
