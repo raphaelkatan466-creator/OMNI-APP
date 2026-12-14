@@ -40,7 +40,13 @@ Ne configure que le flux Google de base ; OMNI n’a pas besoin d’accéder aux
 
 Ne partage jamais le mot de passe de ton compte, un jeton, une clé secrète ou une capture contenant ces éléments.
 
-L'audit Supabase du 12 décembre 2026 signale que la protection contre les mots de passe compromis est désactivée. La documentation Supabase indique que cette option est réservée aux offres Pro et supérieures. L'organisation OMNI-APP est actuellement sur l'offre Free : ne pas activer un abonnement payant sans examiner le tarif et en discuter avec un parent ou responsable. En attendant, conserver la confirmation e-mail, utiliser un mot de passe long et unique et garder la limitation de longueur côté site.
+L'audit Supabase du 14 décembre 2026 signale que la protection contre les mots de passe compromis est désactivée. La documentation Supabase indique que cette option est réservée aux offres Pro et supérieures. L'organisation OMNI-APP est actuellement sur l'offre Free : ne pas activer un abonnement payant sans examiner le tarif et en discuter avec un parent ou responsable. Le formulaire du site impose 10 caractères minimum et propose désormais un indicateur local de longueur ; cet indicateur ne détecte ni les mots de passe compromis ni leur réutilisation. En attendant, choisir un mot de passe long et unique, et ne jamais promettre une vérification des fuites.
+
+L'audit de sécurité du 14 décembre confirme que les 16 tables du schéma public ont RLS activée. L'avertissement informatif « RLS Enabled No Policy » concerne uniquement la table public.omni_staff_roles : l'absence de politique cliente est volontaire afin d'empêcher les utilisateurs de s'attribuer un rôle. Ne pas ajouter de politique générique à cette table. L'avertissement de protection des mots de passe compromis reste lié au forfait ; il n'est pas corrigé par l'indicateur local de l'interface.
+
+L'audit de performance signale actuellement 15 index inutilisés, notamment sur des tables de communauté, de notifications et de scores qui ne contiennent pas encore de données ou restent protégées par le verrou administrateur. Ne pas supprimer ces index automatiquement : les réévaluer après ouverture contrôlée des fonctions correspondantes, avec des mesures réelles.
+
+Le projet ne compte toujours aucun rôle administrateur actif ; la communauté doit donc rester verrouillée. Les réglages du fournisseur Google et le parcours OAuth réel n'ont pas été vérifiés par cet audit et nécessitent un test distinct dans les tableaux de bord Google/Supabase.
 
 ## Première désignation de l’administrateur OMNI
 
