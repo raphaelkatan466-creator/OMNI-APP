@@ -24,7 +24,7 @@ npm run check
 npm run build
 ```
 
-Le build actuel produit 19 pages de rubriques et 15 pages de mini-jeux. Pour prévisualiser le résultat, lance un serveur statique depuis `dist/` :
+Le build actuel produit 19 pages de rubriques et 16 pages de mini-jeux, soit 35 pages HTML autonomes. Pour prévisualiser le résultat, lance un serveur statique depuis `dist/` :
 
 ```sh
 python -m http.server 4173 --directory dist
