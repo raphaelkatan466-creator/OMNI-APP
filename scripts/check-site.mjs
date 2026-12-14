@@ -180,7 +180,7 @@ assert.ok(communityMarkup.includes("omni-community-app") && communityMarkup.incl
 assert.ok(html.includes('id="btn-profile"') && html.includes('id="btn-progression"') && html.includes("Mon espace") && html.includes("Collections & personnalisation") && html.includes("Expériences & réflexion") && html.includes("Créer & souffler") && html.includes("Carnets & souvenirs") && html.includes("Explorer & alertes"), "Le menu Plus doit regrouper les rubriques par fonction.");
 assert.ok(js.includes("function actualiserNavigationOMNI(tabId)") && js.includes('button.setAttribute("aria-current", "page")') && js.includes('button.classList.toggle("active", isActive)') && js.includes('moreToggle.classList.toggle("active", moreMenuActive)'), "Le menu doit signaler la page active, y compris les pages rangées dans Plus.");
 const navigationSyncStart = js.indexOf("function actualiserNavigationOMNI(tabId)");
-const navigationSyncEnd = js.indexOf("\\nfunction switchTab(", navigationSyncStart);
+const navigationSyncEnd = js.indexOf("\nfunction switchTab(", navigationSyncStart);
 assert.ok(navigationSyncStart >= 0 && navigationSyncEnd > navigationSyncStart, "La fonction de synchronisation de navigation doit pouvoir être isolée pour les tests.");
 const navigationSyncSource = js.slice(navigationSyncStart, navigationSyncEnd);
 function fakeNavControl(id) {
@@ -213,12 +213,12 @@ const navigationSandbox = {
     }
   }
 };
-runInNewContext(navigationSyncSource + "\\nactualiserNavigationOMNI();", navigationSandbox);
+runInNewContext(navigationSyncSource + "\nactualiserNavigationOMNI();", navigationSandbox);
 const navButton = id => navButtons.find(button => button.id === "btn-" + id);
 assert.ok(navButton("profile").classes.has("active") && navButton("profile").attributes["aria-current"] === "page", "Le profil actif doit être annoncé et surligné.");
 assert.ok(!navButton("home").classes.has("active") && !navButton("home").attributes["aria-current"], "Un onglet inactif ne doit pas conserver aria-current.");
 assert.ok(moreToggleControl.classes.has("active"), "Le bouton Plus doit signaler qu’une rubrique de son menu est active.");
-runInNewContext(navigationSyncSource + "\\nactualiserNavigationOMNI('arcade');", navigationSandbox);
+runInNewContext(navigationSyncSource + "\nactualiserNavigationOMNI('arcade');", navigationSandbox);
 assert.ok(navButton("arcade").classes.has("active") && navButton("arcade").attributes["aria-current"] === "page", "Un onglet principal activé doit recevoir aria-current.");
 assert.ok(!moreToggleControl.classes.has("active"), "Le bouton Plus ne doit pas rester actif lorsqu’un onglet principal est sélectionné.");
 assert.ok(js.includes("const returnFocus = moreMenu.contains(document.activeElement)") && js.includes('moreToggle.focus({ preventScroll: true })'), "La fermeture du menu Plus doit rendre le focus à son bouton déclencheur.");
