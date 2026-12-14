@@ -3993,6 +3993,7 @@ const OMNI_GAME_ROUTES = Object.freeze({
   "logic": "./puzzle-logique.html",
   "slide": "./puzzle-glissant.html",
   "memory-pro": "./memory-galaxy.html",
+  "minesweeper": "./demineur.html",
 });
 window.OMNI_GAME_ROUTES = OMNI_GAME_ROUTES;
 
@@ -4242,7 +4243,7 @@ window.addEventListener("pagehide", () => {
 ========================================== */
 
 // Jeux actuellement programmés
-const omniJeuxDisponibles = ["simon", "snake", "memory", "reflex", "pong", "2048", "morpion", "space", "quiz", "word", "maze", "math", "logic", "slide", "memory-pro"];
+const omniJeuxDisponibles = ["simon", "snake", "memory", "reflex", "pong", "2048", "morpion", "space", "quiz", "word", "maze", "math", "logic", "slide", "memory-pro", "minesweeper"];
 
 
 
@@ -4290,6 +4291,9 @@ function ouvrirMiniJeu(nom) {
   }
   if (nom === "memory-pro" && typeof window.initialiserMemoryGalaxy === "function") {
     window.initialiserMemoryGalaxy();
+  }
+  if (nom === "minesweeper" && typeof window.initialiserDemineur === "function") {
+    window.initialiserDemineur();
   }
 
   // Initialiser Simon
