@@ -1018,6 +1018,9 @@ assert.ok(normalizedProfilePrivacyMigration.includes("ALTER TABLE PUBLIC.OMNI_PR
 assert.ok(!profilePrivacyMigration.toUpperCase().includes("UPDATE PUBLIC.OMNI_PROFILES"), "La migration ne doit pas modifier la visibilité des profils existants.");
 assert.ok(platformJs.includes("actualiserApercuProfilOMNI"), "La lecture et l’enregistrement du profil doivent actualiser l’aperçu.");
 assert.ok(profilePreviewCss.includes(".omni-profile-preview-card") && profilePreviewCss.includes("@media (max-width: 480px)"), "L’aperçu du profil doit être lisible sur petits écrans.");
+assert.ok(html.includes('id="omni-profile-preview-card"') && html.includes('id="omni-profile-preview-theme"') && html.includes('id="omni-profile-preview-theme-status"'), "Le choix de thème doit être présent dans l’aperçu du profil.");
+assert.ok(profilePreviewCss.includes('[data-profile-theme="aurora"]') && profilePreviewCss.includes('[data-profile-theme="sunset"]') && profilePreviewCss.includes('[data-profile-theme="mono"]'), "Les quatre thèmes visuels doivent avoir des styles dédiés.");
+assert.ok(profilePreviewJs.includes("omni_profile_preview_theme_v1") && !profilePreviewJs.includes("OMNI_SUPABASE_CLIENT"), "Le thème doit utiliser un stockage local indépendant du compte cloud.");
 assert.ok(!profilePreviewJs.includes("innerHTML"), "Les informations du profil doivent être rendues comme du texte, jamais comme du HTML.");
 
 const previewElements = new Map();
@@ -1028,13 +1031,16 @@ function makePreviewElement(initial = {}) {
     hidden: Boolean(initial.hidden),
     textContent: initial.textContent || "",
     listeners: {},
+    attributes: {},
+    setAttribute(name, value) { this.attributes[name] = String(value); },
     addEventListener(type, callback) { this.listeners[type] = callback; }
   };
 }
 for (const id of [
   "omni-profile-nickname","omni-profile-bio","omni-profile-public",
   "omni-profile-preview-avatar","omni-profile-preview-nickname",
-  "omni-profile-preview-bio","omni-profile-preview-visibility"
+  "omni-profile-preview-bio","omni-profile-preview-visibility",
+  "omni-profile-preview-card","omni-profile-preview-theme","omni-profile-preview-theme-status"
 ]) previewElements.set(id, makePreviewElement());
 previewElements.get("omni-profile-nickname").value = "Nexor";
 previewElements.get("omni-profile-bio").value = "Bienvenue dans OMNI";
@@ -1045,13 +1051,30 @@ const previewDocument = {
   querySelector() { return null; },
   addEventListener() {}
 };
-const previewSandbox = { window: { OMNI_STATE: { username: "Nexor", userAvatar: "🦊" } }, document: previewDocument };
+const profileThemeStorage = new Map([["omni_profile_preview_theme_v1", "aurora"]]);
+const previewSandbox = {
+  window: {
+    OMNI_STATE: { username: "Nexor", userAvatar: "🦊" },
+    localStorage: {
+      getItem(key) { return profileThemeStorage.has(key) ? profileThemeStorage.get(key) : null; },
+      setItem(key, value) { profileThemeStorage.set(key, String(value)); }
+    }
+  },
+  document: previewDocument
+};
 runInNewContext(profilePreviewJs, previewSandbox);
 assert.equal(previewElements.get("omni-profile-preview-nickname").textContent, "Nexor");
 assert.equal(previewElements.get("omni-profile-preview-avatar").textContent, "🦊");
 assert.equal(previewElements.get("omni-profile-preview-visibility").textContent, "Profil masqué dans la communauté");
 assert.equal(previewElements.get("omni-profile-preview-bio").textContent, "");
 assert.equal(previewElements.get("omni-profile-preview-bio").hidden, true, "Un nouveau profil doit commencer en mode privé.");
+assert.equal(previewElements.get("omni-profile-preview-card").attributes["data-profile-theme"], "aurora", "Le thème local existant doit être restauré.");
+assert.equal(previewElements.get("omni-profile-preview-theme").value, "aurora");
+previewElements.get("omni-profile-preview-theme").value = "sunset";
+previewElements.get("omni-profile-preview-theme").listeners.change();
+assert.equal(previewElements.get("omni-profile-preview-card").attributes["data-profile-theme"], "sunset");
+assert.equal(profileThemeStorage.get("omni_profile_preview_theme_v1"), "sunset");
+assert.equal(previewElements.get("omni-profile-preview-theme-status").textContent, "Thème enregistré uniquement sur cet appareil.");
 previewElements.get("omni-profile-public").checked = true;
 previewElements.get("omni-profile-public").listeners.change();
 assert.equal(previewElements.get("omni-profile-preview-visibility").textContent, "Visible dans la communauté");
@@ -1065,6 +1088,14 @@ previewElements.get("omni-profile-public").listeners.change();
 assert.equal(previewElements.get("omni-profile-preview-visibility").textContent, "Profil masqué dans la communauté");
 assert.equal(previewElements.get("omni-profile-preview-bio").textContent, "");
 assert.equal(previewElements.get("omni-profile-preview-bio").hidden, true, "La biographie doit être masquée lorsque le profil est privé.");
+
+const previewApi = previewSandbox.window.OMNI_PROFILE_PREVIEW_API;
+assert.equal(previewApi.version, 2);
+assert.deepEqual(JSON.parse(JSON.stringify(previewApi.profileThemes)), ["cyber", "aurora", "sunset", "mono"]);
+assert.equal(previewApi.defaultProfileTheme, "cyber");
+assert.equal(previewApi.normalizeProfileTheme("sunset"), "sunset");
+assert.equal(previewApi.normalizeProfileTheme("unknown"), "cyber");
+assert.equal(previewApi.normalizeProfileTheme(null), "cyber");
 
 const normalizedPreview = previewSandbox.window.OMNI_PROFILE_PREVIEW_API.normalizeProfilePreview({
   nickname: "A".repeat(30), bio: "B".repeat(140), isPublic: true, avatar: "🤖"
@@ -1083,7 +1114,7 @@ const privatePreview = previewSandbox.window.OMNI_PROFILE_PREVIEW_API.normalizeP
 assert.equal(privatePreview.visibleBio, "");
 assert.equal(privatePreview.isPublic, false);
 
-console.log("OMNI-APP : aperçu de profil direct, privé et rendu texte vérifiés.");
+console.log("OMNI-APP : aperçu de profil privé, thèmes locaux, rendu texte et préférences vérifiés.");
 
 
 // CONFORT & ACCESSIBILITÉ — préférences locales, taille de texte et commandes inclusives.

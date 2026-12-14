@@ -834,3 +834,13 @@ Précision sur le menu principal : la destination Jouer correspond à la page Pi
 - [x] Ne créer aucun bonus automatique, aucune transaction et aucune nouvelle donnée personnelle.
 - [x] Ajouter des tests automatisés du tirage aléatoire et des limites.
 - [ ] Vérifier manuellement le lancement depuis un téléphone et un ordinateur.
+
+## Journal d’avancement — thèmes de l’aperçu de profil (14 décembre 2026)
+
+- [x] Proposer quatre décors visuels pour la fiche d’aperçu du profil.
+- [x] Mémoriser le choix dans le navigateur, séparément des données du compte OMNI.
+- [x] Restaurer le thème choisi et revenir au thème Cyber par défaut si la préférence est invalide ou inaccessible.
+- [x] Garder le réglage privé : aucun décor n’est envoyé au cloud ni rendu public par cette amélioration.
+- [x] Ajouter des tests automatisés de normalisation, restauration, changement et conservation locale.
+- [ ] Vérifier manuellement le changement de thème sur téléphone et ordinateur.
+- [ ] La bannière publique synchronisée, les cadres de profil et l’affichage public des titres restent à concevoir séparément.
