@@ -8,6 +8,8 @@ const script = readFileSync("assets/js/script.js", "utf8");
 const arcade = readFileSync("pages/arcade.html", "utf8");
 const delightCss = readFileSync("assets/css/omni-delight.css", "utf8");
 const delightJs = readFileSync("assets/js/omni-delight.js", "utf8");
+const home = readFileSync("pages/home.html", "utf8");
+const featuredArtCss = readFileSync("assets/css/style.css", "utf8");
 
 assert.ok(shell.includes('href="./assets/css/style.css"'), "La feuille de style principale doit être chargée depuis assets/css.");
 assert.ok(shell.includes('src="./assets/js/script.js"'), "Le moteur principal doit être chargé depuis assets/js.");
@@ -37,6 +39,22 @@ const imageFiles = [
   ...Object.keys(OMNI_PAGE_META).map(id => "pages/" + id + ".html"),
   ...Object.keys(OMNI_GAME_META).map(id => "pages/games/" + id + ".html")
 ];
+const featuredArtworkFiles = [
+  "assets/images/omni-feature-arcade.svg",
+  "assets/images/omni-feature-pizza.svg",
+  "assets/images/omni-feature-cards.svg"
+];
+const featuredImages = home.match(/<img\b[^>]*class="omni-feature-image"[^>]*>/g) || [];
+assert.equal(featuredImages.length, 3, "Les trois cartes À LA UNE doivent intégrer trois illustrations locales.");
+assert.ok(home.indexOf('class="omni-featured"') > home.indexOf('class="omni-hero"'), "À LA UNE doit rester immédiatement après le bloc Joue. Crée. Explore.");
+assert.ok(featuredArtCss.includes(".omni-feature-art .omni-feature-image") && featuredArtCss.includes("object-fit: cover;"), "Les images À LA UNE doivent être visibles et correctement cadrées.");
+assert.ok(featuredArtCss.includes("@media (prefers-reduced-motion: reduce)") && featuredArtCss.includes(".omni-feature-card:hover .omni-feature-image"), "Le zoom des images doit respecter le réglage de réduction des animations.");
+for (const file of featuredArtworkFiles) {
+  const svg = readFileSync(file, "utf8");
+  assert.match(svg, /^<svg\b/, "Illustration SVG invalide : " + file);
+  assert.match(svg, /viewBox="0 0 960 560"/, "Ratio d’illustration inattendu : " + file);
+  assert.ok(!/<script\b|<foreignObject\b|(?:href|src)="https?:/i.test(svg), "Les illustrations doivent rester des fichiers SVG locaux sans contenu actif ni ressource distante : " + file);
+}
 for (const file of imageFiles) {
   const markup = readFileSync(file, "utf8");
   const images = markup.match(/<img\b[^>]*>/gi) || [];
@@ -47,6 +65,11 @@ for (const file of imageFiles) {
 
 const generated = buildStandaloneSite();
 assert.equal(generated.length, 35, "Le build doit publier 19 pages et 16 pages de mini-jeux.");
+const builtHome = readFileSync("dist/index.html", "utf8");
+assert.equal((builtHome.match(/class="omni-feature-image"/g) || []).length, 3, "La page d’accueil construite doit conserver les trois images À LA UNE.");
+for (const file of featuredArtworkFiles) {
+  assert.equal(readFileSync("dist/" + file, "utf8"), readFileSync(file, "utf8"), "Le build doit copier l’illustration " + file + " sans la perdre.");
+}
 for (const [id, meta] of Object.entries(OMNI_GAME_META)) {
   const built = readFileSync("dist/" + meta.file, "utf8");
   assert.ok(built.includes('data-omni-game-page="' + id + '"'), "La page générée doit reconnaître le jeu " + id + ".");
