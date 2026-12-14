@@ -80,7 +80,7 @@ Après développement :
 - [ ] Ajouter les défis et événements en cours.
 - [ ] Ajouter les récompenses disponibles.
 - [x] Ajouter des raccourcis personnalisables sur le tableau de bord, jusqu’à neuf rubriques, enregistrés localement.
-- [x] Ajouter une recherche générale locale couvrant les pages, raccourcis et quatorze mini-jeux, avec navigation clavier et recherche sans service externe.
+- [x] Ajouter une recherche générale locale couvrant les pages, raccourcis et quinze mini-jeux, avec navigation clavier et recherche sans service externe.
 - [x] Ajouter un historique local des pages visitées, avec raccourcis sur l’accueil et effacement à la demande.
 - [ ] Améliorer la navigation mobile et les menus.
 - [ ] Uniformiser le comportement du bouton retour et des changements d'onglet.
@@ -94,7 +94,7 @@ Après développement :
 - [x] Afficher un titre de niveau déjà atteint et jusqu’à trois trophées effectivement débloqués dans une vitrine privée locale.
 - [x] Afficher le niveau réel, l’XP décorative, les trophées et les badges de défis déjà obtenus.
 - [ ] Ajouter une bannière de profil publique synchronisée séparément, uniquement après revue de confidentialité.
-- [ ] Afficher les jeux favoris et les succès choisis.
+- [x] Afficher les jeux favoris (jusqu’à quatre) et les succès choisis dans la vitrine privée du profil.
 - [x] Prévoir un profil privé par défaut pour les nouveaux comptes ; la visibilité publique reste un choix explicite.
 - [x] Ajouter un aperçu avant validation du profil, actualisé en direct et respectant le réglage privé.
 - [ ] Ajouter des animations de profil avec option de réduction.
@@ -163,8 +163,8 @@ Après développement :
 - [ ] Créer une page regroupant tous les jeux.
 - [x] Ajouter recherche, catégories et favoris (recherche Arcade, filtres par catégorie et favoris locaux).
 - [x] Ajouter une liste d'accès rapide aux quatre derniers jeux lancés.
-- [x] Ajouter un tableau Arcade de records et statistiques locales pour les quatorze jeux, sans inventer de résultats lorsque le jeu ne suit pas encore ces données.
-- [x] Ajouter une aide contextuelle (objectif, commandes, astuce) pour chacun des quatorze mini-jeux Arcade.
+- [x] Ajouter un tableau Arcade de records et statistiques locales pour les quinze jeux, sans inventer de résultats lorsque le jeu ne suit pas encore ces données.
+- [x] Ajouter une aide contextuelle (objectif, commandes, astuce) pour chacun des quinze mini-jeux Arcade.
 - [ ] Ajouter sauvegarde et reprise fiables.
 - [ ] Ajouter animations de victoire.
 - [ ] Ajouter réglages de son par jeu.
@@ -529,10 +529,10 @@ Le compte OMNI dispose maintenant d’un aperçu en direct du pseudonyme, de la 
 
 - [x] Ajout d'un panneau de confort avec trois tailles de texte, contraste renforcé, réduction des animations et masquage des ambiances visuelles. Les réglages sont conservés dans une clé locale distincte de la sauvegarde du jeu.
 - [x] Ajout d'un historique local des six dernières rubriques visitées sur le tableau de bord, avec raccourcis et bouton d'effacement.
-- [x] Ajout d'une aide contextuelle pour les douze jeux Arcade : objectif, commandes et astuce.
+- [x] Ajout d'une aide contextuelle pour les quinze jeux Arcade : objectif, commandes et astuce.
 - [x] Ajout de tests de normalisation, de limites, de confidentialité de stockage et de présence des douze aides ; syntaxe des nouveaux modules incluse dans CI et publication Pages.
 - [ ] Vérifier manuellement le panneau, les tailles de texte et les réglages de contraste sur téléphone, tablette et ordinateur.
-- [ ] Vérifier manuellement les guides en ouvrant chacun des douze jeux dans un navigateur.
+- [ ] Vérifier manuellement les guides en ouvrant chacun des quinze jeux dans un navigateur.
 
 
 ## Journal d'avancement — tenues sauvegardées
