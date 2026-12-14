@@ -188,9 +188,11 @@
       lastGame.replaceChildren();
       if (snapshot.recentGames.length) {
         const first = gameDetails(snapshot.recentGames[0]);
-        lastGame.append(makeButton("▶ Reprendre " + first.icon + " " + first.title, "omni-home-dashboard-primary", () => openGame(first.id)));
+        const relaunch = makeButton("↻ Relancer " + first.icon + " " + first.title, "omni-home-dashboard-primary", () => openGame(first.id));
+        relaunch.setAttribute("aria-label", "Relancer le dernier jeu : " + first.title);
+        lastGame.append(relaunch);
       } else {
-        const note = element("p", "omni-home-dashboard-empty", "Aucune partie récente pour le moment. Lance un mini-jeu : il apparaîtra ici automatiquement.");
+        const note = element("p", "omni-home-dashboard-empty", "Tu n’as pas encore lancé de mini-jeu. Tes jeux récents apparaîtront ici.");
         lastGame.append(note, makeButton("Découvrir les jeux", "omni-home-dashboard-primary", () => openTab("arcade")));
       }
     }
@@ -296,10 +298,15 @@
 
     const grid = element("div", "omni-home-dashboard-grid");
     const resumeCard = element("article", "omni-home-dashboard-card omni-home-dashboard-resume");
-    resumeCard.append(element("span", "omni-home-dashboard-card-label", "À REPRENDRE"), element("h3", "", "Reprendre ma partie"));
+    resumeCard.append(element("span", "omni-home-dashboard-card-label", "DERNIER JEU LANCÉ"), element("h3", "", "Relancer mon dernier jeu"));
     const lastGame = element("div", "omni-home-dashboard-last-game");
     lastGame.dataset.omniDashboardLastGame = "";
     resumeCard.append(lastGame);
+    resumeCard.append(element(
+      "p",
+      "omni-home-dashboard-hint",
+      "Cette commande rouvre le dernier mini-jeu lancé ; elle ne restaure pas une partie en cours."
+    ));
     const recent = element("div", "omni-home-dashboard-chips");
     recent.dataset.omniDashboardRecent = "";
     recent.setAttribute("aria-label", "Jeux récemment joués");
@@ -393,12 +400,22 @@
     pagesHost.dataset.omniDashboardPages = "";
     pagesHost.setAttribute("aria-label", "Pages récemment visitées");
     const clearHistory = makeButton("Effacer l’historique", "omni-home-dashboard-link", () => {
-      try { window.localStorage.removeItem(STORAGE_PAGE_HISTORY); }
-      catch (error) { console.warn("OMNI Historique : suppression impossible.", error); }
-      render();
+      const historyStatus = root.querySelector("[data-omni-dashboard-pages-status]");
+      try {
+        window.localStorage.removeItem(STORAGE_PAGE_HISTORY);
+        render();
+        if (historyStatus) historyStatus.textContent = "Historique des pages effacé sur cet appareil.";
+      } catch (error) {
+        console.warn("OMNI Historique : suppression impossible.", error);
+        if (historyStatus) historyStatus.textContent = "Impossible d’effacer l’historique : le stockage local est indisponible.";
+      }
     });
     clearHistory.dataset.omniDashboardPagesClear = "";
-    pagesCard.append(pagesHost, clearHistory);
+    const historyStatus = element("p", "omni-home-dashboard-history-status", "Cet historique reste privé sur cet appareil.");
+    historyStatus.dataset.omniDashboardPagesStatus = "";
+    historyStatus.setAttribute("role", "status");
+    historyStatus.setAttribute("aria-live", "polite");
+    pagesCard.append(pagesHost, clearHistory, historyStatus);
 
     const activityCard = element("article", "omni-home-dashboard-card omni-home-dashboard-activity");
     activityCard.append(element("span", "omni-home-dashboard-card-label", "TA PROGRESSION"), element("h3", "", "Activité récente"));

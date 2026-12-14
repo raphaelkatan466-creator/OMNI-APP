@@ -95,3 +95,12 @@
   .omni-home-dashboard-shortcut-remove,
   .omni-home-dashboard-shortcut-add { transition:none !important; }
 }
+
+
+.omni-home-dashboard-history-status {
+  min-height: 1.35em;
+  margin: 9px 0 0;
+  color: #9fb0c6;
+  font-size: .76rem;
+  line-height: 1.45;
+}

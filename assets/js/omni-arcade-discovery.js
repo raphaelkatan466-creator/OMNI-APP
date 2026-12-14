@@ -50,17 +50,34 @@
       }
     }
     if (!Array.isArray(candidate)) return [];
-    const allowed = new Set(allowedIds);
-    return [...new Set(candidate.filter(id => typeof id === "string" && allowed.has(id)))].slice(0, limit);
+    const allowed = new Set(Array.isArray(allowedIds) ? allowedIds : []);
+    const maximum = Number.isSafeInteger(limit) ? Math.max(0, limit) : 0;
+    return [...new Set(candidate.filter(id => typeof id === "string" && allowed.has(id)))].slice(0, maximum);
   }
 
   function readList(key, allowedIds, limit) {
     try {
       return parseIdList(window.localStorage.getItem(key), allowedIds, limit);
     } catch (error) {
+      storageWarning = true;
       console.warn("OMNI Arcade : préférences locales indisponibles.", error);
+      updateStatus();
       return [];
     }
+  }
+
+  function updateIdList(current, id, enabled, allowedIds, limit) {
+    const allowed = Array.isArray(allowedIds) ? allowedIds : [];
+    const normalized = parseIdList(current, allowed, limit);
+    if (typeof id !== "string" || !allowed.includes(id)) return normalized;
+    const next = enabled
+      ? [id, ...normalized.filter(value => value !== id)]
+      : normalized.filter(value => value !== id);
+    return parseIdList(next, allowed, limit);
+  }
+
+  function prependRecentId(current, id, allowedIds, limit = MAX_RECENT) {
+    return updateIdList(current, id, true, allowedIds, limit);
   }
 
   let cards = [];
@@ -74,6 +91,8 @@
   function writeList(key, values) {
     try {
       window.localStorage.setItem(key, JSON.stringify(values));
+      storageWarning = false;
+      updateStatus();
       return true;
     } catch (error) {
       storageWarning = true;
@@ -112,11 +131,12 @@
     controls.recent.hidden = available.length === 0;
     if (!available.length) return;
 
-    controls.recent.append(element("span", "omni-arcade-recent-label", "REPRENDRE"));
+    controls.recent.append(element("span", "omni-arcade-recent-label", "JEUX RÉCENTS • RELANCER"));
     available.forEach(item => {
       const button = element("button", "omni-arcade-recent-button");
       button.type = "button";
       button.textContent = item.icon + " " + item.title;
+      button.setAttribute("aria-label", "Relancer " + item.title);
       button.addEventListener("click", () => {
         if (typeof window.ouvrirMiniJeu === "function") window.ouvrirMiniJeu(item.id);
       });
@@ -125,8 +145,8 @@
   }
 
   function recordRecent(id) {
-    recent = [id, ...recent.filter(value => value !== id)].slice(0, MAX_RECENT);
-    writeList(STORAGE_RECENT, recent);
+    const next = prependRecentId(recent, id, cards.map(item => item.id), MAX_RECENT);
+    if (writeList(STORAGE_RECENT, next)) recent = next;
     renderRecent();
   }
 
@@ -153,12 +173,14 @@
       checkbox.checked = favourites.includes(item.id);
       checkbox.value = item.id;
       checkbox.addEventListener("change", () => {
-        if (checkbox.checked) {
-          if (!favourites.includes(item.id)) favourites.push(item.id);
+        const nextFavourites = updateIdList(
+          favourites, item.id, checkbox.checked, cards.map(card => card.id), cards.length
+        );
+        if (writeList(STORAGE_FAVOURITES, nextFavourites)) {
+          favourites = nextFavourites;
         } else {
-          favourites = favourites.filter(id => id !== item.id);
+          checkbox.checked = favourites.includes(item.id);
         }
-        writeList(STORAGE_FAVOURITES, favourites);
         applyFilters();
       });
       label.append(checkbox, element("span", "", item.icon + " " + item.title));
@@ -291,9 +313,14 @@
   }
 
   window.OMNI_ARCADE_DISCOVERY = Object.freeze({
-    version: 1,
+    version: 2,
     categories: Object.freeze({ ...CATEGORY_LABELS }),
-    normalizeIds: parseIdList
+    normalizeIds: parseIdList,
+    updateIdList,
+    prependRecentId,
+    readList,
+    writeList,
+    hasStorageWarning: () => storageWarning
   });
 
   if (document.readyState === "loading") {
