@@ -37,23 +37,31 @@
   <link rel="stylesheet" href="./assets/css/omni-maze-game.css">
   <link rel="stylesheet" href="./assets/css/omni-global-search.css">
   <link rel="stylesheet" href="./assets/css/omni-home-dashboard.css">
+  <link rel="stylesheet" href="./assets/css/omni-activity-feed.css">
   <link rel="stylesheet" href="./assets/css/omni-shop-wishlist.css">
   <link rel="stylesheet" href="./assets/css/omni-saved-outfits.css">
   <link rel="stylesheet" href="./assets/css/omni-shop-history.css">
   <link rel="stylesheet" href="./assets/css/omni-points-ledger.css">
+  <link rel="stylesheet" href="./assets/css/omni-rewards-history.css">
   <link rel="stylesheet" href="./assets/css/omni-motion.css">
   <link rel="stylesheet" href="./assets/css/omni-logic-game.css">
   <link rel="stylesheet" href="./assets/css/omni-slide-puzzle.css">
   <link rel="stylesheet" href="./assets/css/omni-memory-galaxy.css">
+  <link rel="stylesheet" href="./assets/css/omni-minesweeper.css">
   <link rel="stylesheet" href="./assets/css/omni-universe-map.css">
   <link rel="stylesheet" href="./assets/css/omni-notifications.css">
   <link rel="stylesheet" href="./assets/css/omni-periodic-missions.css">
+  <link rel="stylesheet" href="./assets/css/omni-personal-goals.css">
   <link rel="stylesheet" href="./assets/css/omni-profile-levels.css">
+  <link rel="stylesheet" href="./assets/css/omni-profile-showcase.css">
   <link rel="stylesheet" href="./assets/css/omni-profile-preview.css">
   <link rel="stylesheet" href="./assets/css/omni-accessibility.css">
   <link rel="stylesheet" href="./assets/css/omni-arcade-guides.css">
   <link rel="stylesheet" href="./assets/css/omni-arcade-statistics.css">
   <link rel="stylesheet" href="./assets/css/omni-math-game.css">
+<link rel="stylesheet" href="./assets/css/omni-visual-polish.css">
+<link rel="stylesheet" href="./assets/css/omni-delight.css">
+  <link rel="stylesheet" href="./assets/css/omni-visual-modes.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -67,7 +75,6 @@
     "isAccessibleForFree": true
   }
   </script>
-  <link rel="stylesheet" href="./assets/css/omni-visual-polish.css">
 </head>
 <body>
 
@@ -78,8 +85,9 @@
   <div id="matrix-canvas-container"><canvas id="matrix-canvas"></canvas></div>
 
   <div class="omni-utility-bar" aria-label="Effets visuels">
-    <button id="crt-toggle-btn" class="music-btn" aria-pressed="false" onclick="toggleCRTMode()">📺 Filtre CRT</button>
-    <button id="rave-btn" class="music-btn" aria-pressed="false" onclick="toggleRaveMode()">🔴 Mode Rave : OFF</button>
+    <button id="crt-toggle-btn" class="music-btn omni-visual-mode-button" aria-pressed="false" onclick="toggleCRTMode()">📺 Filtre CRT</button>
+    <button id="rave-btn" class="music-btn omni-visual-mode-button" aria-pressed="false" onclick="toggleRaveMode()">🔴 Mode Rave : OFF</button>
+    <button id="matrix-toggle-btn" class="music-btn omni-visual-mode-button" aria-pressed="false" onclick="toggleMatrix()">🟢 Mode Matrix : OFF</button>
     <button id="omni-notifications-button" class="music-btn omni-notifications-button" type="button" aria-label="Notifications">🔔 <span>Notifications</span> <span id="omni-notifications-badge" class="omni-notifications-badge" hidden>0</span></button>
   </div>
   <button id="omni-accessibility-toggle" class="music-btn omni-accessibility-toggle" type="button" aria-expanded="false" aria-controls="omni-accessibility-panel">♿ Confort & accessibilité</button>
@@ -124,6 +132,61 @@
         <option value="cinematic">Cinématique et spectaculaire</option>
       </select>
     </label>
+    <section class="omni-visual-mode-settings" aria-labelledby="omni-visual-mode-settings-title">
+      <div class="omni-visual-mode-settings-heading">
+        <span aria-hidden="true">✦</span>
+        <div><h3 id="omni-visual-mode-settings-title">Personnaliser les effets visuels</h3><p>Réglages propres à cet appareil, sans modifier ta progression.</p></div>
+      </div>
+      <label class="omni-accessibility-field" for="omni-accessibility-rave-palette">
+        Palette du mode Rave
+        <select id="omni-accessibility-rave-palette">
+          <option value="spectrum">Spectre néon</option>
+          <option value="nebula">Nébuleuse violette</option>
+          <option value="sunset">Coucher solaire</option>
+          <option value="mint">Menthe électrique</option>
+        </select>
+      </label>
+      <label class="omni-accessibility-field" for="omni-accessibility-rave-intensity">
+        Intensité Rave
+        <select id="omni-accessibility-rave-intensity">
+          <option value="soft">Douce</option>
+          <option value="balanced">Équilibrée</option>
+          <option value="vivid">Intense (sans flash)</option>
+        </select>
+      </label>
+      <label class="omni-accessibility-field" for="omni-accessibility-matrix-speed">
+        Vitesse Matrix
+        <select id="omni-accessibility-matrix-speed">
+          <option value="calm">Calme</option>
+          <option value="normal">Normale</option>
+          <option value="fast">Rapide</option>
+        </select>
+      </label>
+      <label class="omni-accessibility-field" for="omni-accessibility-matrix-density">
+        Densité Matrix
+        <select id="omni-accessibility-matrix-density">
+          <option value="sparse">Aérée</option>
+          <option value="normal">Normale</option>
+          <option value="dense">Dense</option>
+        </select>
+      </label>
+      <label class="omni-accessibility-field" for="omni-accessibility-crt-style">
+        Teinte du filtre CRT
+        <select id="omni-accessibility-crt-style">
+          <option value="classic">Écran classique</option>
+          <option value="amber">Ambre rétro</option>
+          <option value="mono">Monochrome</option>
+        </select>
+      </label>
+      <label class="omni-accessibility-field" for="omni-accessibility-crt-intensity">
+        Intensité du filtre CRT
+        <select id="omni-accessibility-crt-intensity">
+          <option value="soft">Légère</option>
+          <option value="normal">Normale</option>
+          <option value="strong">Prononcée</option>
+        </select>
+      </label>
+    </section>
     <label class="omni-accessibility-check"><input id="omni-accessibility-ambience" type="checkbox"> <span>Masquer les ambiances visuelles animées (Matrix, Rave, CRT)</span></label>
     <button id="omni-accessibility-reset" class="omni-accessibility-reset" type="button">Réinitialiser les réglages</button>
     <p id="omni-accessibility-status" class="omni-accessibility-status" role="status" aria-live="polite">Les préférences sont enregistrées uniquement sur cet appareil.</p>
@@ -201,36 +264,39 @@
     <summary class="nav-item more-toggle">
       <span class="nav-icon" aria-hidden="true">☰</span><span>Plus</span>
     </summary>
-    <div class="more-menu" aria-label="Autres rubriques OMNI">
-      <div class="omni-more-nav-group" aria-labelledby="omni-more-account-title">
+    <div class="more-menu" role="group" aria-label="Autres rubriques OMNI">
+      <div class="omni-more-nav-group" role="group" aria-labelledby="omni-more-account-title">
         <h3 id="omni-more-account-title" class="omni-more-nav-group-title">Mon espace</h3>
-        <button id="btn-profile" class="menu-btn more-menu-item" type="button" onclick="switchTab('profile'); this.closest('details').open=false;">👤 Mon profil</button>
-        <button id="btn-progression" class="menu-btn more-menu-item" type="button" onclick="switchTab('progression'); this.closest('details').open=false;">🏆 Progression & trophées</button>
-        <button id="btn-points" class="menu-btn more-menu-item" type="button" onclick="switchTab('points'); this.closest('details').open=false;">⭐ Points OMNI</button>
+        <button id="btn-profile" class="menu-btn more-menu-item" type="button" onclick="switchTab('profile');">👤 Mon profil</button>
+        <button id="btn-progression" class="menu-btn more-menu-item" type="button" onclick="switchTab('progression');">🏆 Progression & trophées</button>
+        <button id="btn-points" class="menu-btn more-menu-item" type="button" onclick="switchTab('points');">⭐ Points OMNI</button>
       </div>
-      <div class="omni-more-nav-group" aria-labelledby="omni-more-play-title">
-        <h3 id="omni-more-play-title" class="omni-more-nav-group-title">Collections & boutique</h3>
-        <button id="btn-cards" class="menu-btn more-menu-item" type="button" onclick="switchTab('cards'); this.closest('details').open=false;">🎴 Cartes rares</button>
-        <button id="btn-codex" class="menu-btn more-menu-item" type="button" onclick="switchTab('codex'); this.closest('details').open=false;">◈ Codex OMNI</button>
-        <button id="btn-shop" class="menu-btn more-menu-item" type="button" onclick="switchTab('shop'); this.closest('details').open=false;">🛍️ Boutique & tenues</button>
-        <button id="btn-wheel" class="menu-btn more-menu-item" type="button" onclick="switchTab('wheel'); this.closest('details').open=false;">🎡 Roue OMNI</button>
-        <button id="btn-pets" class="menu-btn more-menu-item" type="button" onclick="switchTab('pets'); this.closest('details').open=false;">🤖 Cyber-Bot</button>
+      <div class="omni-more-nav-group" role="group" aria-labelledby="omni-more-collections-title">
+        <h3 id="omni-more-collections-title" class="omni-more-nav-group-title">Collections & personnalisation</h3>
+        <button id="btn-cards" class="menu-btn more-menu-item" type="button" onclick="switchTab('cards');">🎴 Cartes rares</button>
+        <button id="btn-codex" class="menu-btn more-menu-item" type="button" onclick="switchTab('codex');">◈ Codex OMNI</button>
+        <button id="btn-shop" class="menu-btn more-menu-item" type="button" onclick="switchTab('shop');">🛍️ Boutique & tenues</button>
+        <button id="btn-wheel" class="menu-btn more-menu-item" type="button" onclick="switchTab('wheel');">🎡 Roue OMNI</button>
       </div>
-      <div class="omni-more-nav-group" aria-labelledby="omni-more-create-title">
+      <div class="omni-more-nav-group" role="group" aria-labelledby="omni-more-experience-title">
+        <h3 id="omni-more-experience-title" class="omni-more-nav-group-title">Expériences & réflexion</h3>
+        <button id="btn-pets" class="menu-btn more-menu-item" type="button" onclick="switchTab('pets');">🤖 Cyber-Bot</button>
+        <button id="btn-dilemme" class="menu-btn more-menu-item" type="button" onclick="switchTab('dilemme');">⚖️ Dilemmes</button>
+      </div>
+      <div class="omni-more-nav-group" role="group" aria-labelledby="omni-more-create-title">
         <h3 id="omni-more-create-title" class="omni-more-nav-group-title">Créer & souffler</h3>
-        <button id="btn-sandbox" class="menu-btn more-menu-item" type="button" onclick="switchTab('sandbox'); this.closest('details').open=false;">🎨 Atelier créatif</button>
-        <button id="btn-vent" class="menu-btn more-menu-item" type="button" onclick="switchTab('vent'); this.closest('details').open=false;">🌿 Pause & détente</button>
-        <button id="btn-dilemme" class="menu-btn more-menu-item" type="button" onclick="switchTab('dilemme'); this.closest('details').open=false;">⚖️ Dilemmes</button>
+        <button id="btn-sandbox" class="menu-btn more-menu-item" type="button" onclick="switchTab('sandbox');">🎨 Atelier créatif</button>
+        <button id="btn-vent" class="menu-btn more-menu-item" type="button" onclick="switchTab('vent');">🌿 Pause & détente</button>
       </div>
-      <div class="omni-more-nav-group" aria-labelledby="omni-more-memories-title">
+      <div class="omni-more-nav-group" role="group" aria-labelledby="omni-more-memories-title">
         <h3 id="omni-more-memories-title" class="omni-more-nav-group-title">Carnets & souvenirs</h3>
-        <button id="btn-capsule" class="menu-btn more-menu-item" type="button" onclick="switchTab('capsule'); this.closest('details').open=false;">⏳ Capsule temporelle</button>
-        <button id="btn-secrets" class="menu-btn more-menu-item" type="button" onclick="switchTab('secrets'); this.closest('details').open=false;">📓 Carnet personnel</button>
+        <button id="btn-capsule" class="menu-btn more-menu-item" type="button" onclick="switchTab('capsule');">⏳ Capsule temporelle</button>
+        <button id="btn-secrets" class="menu-btn more-menu-item" type="button" onclick="switchTab('secrets');">📓 Carnet personnel</button>
       </div>
-      <div class="omni-more-nav-group" aria-labelledby="omni-more-explore-title">
-        <h3 id="omni-more-explore-title" class="omni-more-nav-group-title">Explorer & informations</h3>
-        <button id="btn-universe" class="menu-btn more-menu-item" type="button" onclick="switchTab('universe'); this.closest('details').open=false;">🌌 Univers OMNI</button>
-        <button id="btn-notifications" class="menu-btn more-menu-item" type="button" onclick="switchTab('notifications'); this.closest('details').open=false;">🔔 Notifications</button>
+      <div class="omni-more-nav-group" role="group" aria-labelledby="omni-more-explore-title">
+        <h3 id="omni-more-explore-title" class="omni-more-nav-group-title">Explorer & alertes</h3>
+        <button id="btn-universe" class="menu-btn more-menu-item" type="button" onclick="switchTab('universe');">🌌 Univers OMNI</button>
+        <button id="btn-notifications" class="menu-btn more-menu-item" type="button" onclick="switchTab('notifications');">🔔 Notifications</button>
       </div>
     </div>
   </details>
@@ -279,17 +345,24 @@
   </div>
 </section>
 
-<!-- SECTION À LA UNE -->
+<!-- SECTION À LA UNE : placée immédiatement sous « Joue. Crée. Explore. » -->
 
-<section class="omni-featured">
+<section class="omni-featured" aria-labelledby="omni-featured-title" data-omni-spotlight>
+  <div class="omni-featured-topline">
+    <span class="omni-featured-topline-brand"><span aria-hidden="true">✦</span> LA SÉLECTION DE NEXOR</span>
+    <span class="omni-featured-topline-edition">OMNI SPOTLIGHT <span aria-hidden="true">•</span> 001</span>
+  </div>
 
   <div class="omni-section-heading">
-    <div>
-      <span class="omni-section-label">
-        ✨ SÉLECTION NEXOR
-      </span>
-      <h2>À LA UNE <span>✦</span></h2>
-      <p>Choisis ta prochaine aventure.</p>
+    <div class="omni-featured-heading-copy">
+      <span class="omni-section-label">LES EXPÉRIENCES À NE PAS MANQUER</span>
+      <h2 id="omni-featured-title">À LA UNE <span aria-hidden="true">✦</span></h2>
+      <p>Trois univers choisis par Nexor pour lancer ta prochaine aventure.</p>
+    </div>
+    <div class="omni-featured-signature" aria-label="Sélection choisie par Nexor">
+      <span>CURATED BY</span>
+      <strong>NEXOR</strong>
+      <small>OMNI • 001</small>
     </div>
   </div>
 
@@ -297,13 +370,13 @@
 
     <!-- CARTE ARCADE -->
 
-    <article class="omni-feature-card omni-arcade">
+    <article class="omni-feature-card omni-arcade" aria-label="À la une : Arcade Hub">
 
-      <div class="omni-feature-art" aria-hidden="true">
-        <span class="omni-art-decoration">✦</span>
-        <span class="omni-art-decoration">⚡</span>
-        <span class="omni-art-icon">🕹️</span>
-        <span class="omni-art-caption">ARCADE WORLD</span>
+      <div class="omni-feature-art">
+        <img class="omni-feature-image" src="./assets/images/omni-feature-arcade.svg" alt="Illustration néon d’une borne d’arcade futuriste aux lumières cyan et violettes" width="960" height="560" decoding="async" fetchpriority="high">
+        <span class="omni-art-decoration" aria-hidden="true">✦</span>
+        <span class="omni-art-decoration" aria-hidden="true">⚡</span>
+        <span class="omni-art-caption" aria-hidden="true">ARCADE WORLD</span>
       </div>
 
       <div class="omni-feature-info">
@@ -330,13 +403,13 @@
 
     <!-- CARTE PIZZA CLICKER -->
 
-    <article class="omni-feature-card omni-pizza">
+    <article class="omni-feature-card omni-pizza" aria-label="À la une : Pizza Clicker">
 
-      <div class="omni-feature-art" aria-hidden="true">
-        <span class="omni-art-decoration">✦</span>
-        <span class="omni-art-decoration">🍅</span>
-        <span class="omni-art-icon">🍕</span>
-        <span class="omni-art-caption">PIZZA UNIVERSE</span>
+      <div class="omni-feature-art">
+        <img class="omni-feature-image" src="./assets/images/omni-feature-pizza.svg" alt="Illustration lumineuse d’une pizza garnie posée sur une assiette" width="960" height="560" decoding="async">
+        <span class="omni-art-decoration" aria-hidden="true">✦</span>
+        <span class="omni-art-decoration" aria-hidden="true">🍅</span>
+        <span class="omni-art-caption" aria-hidden="true">PIZZA UNIVERSE</span>
       </div>
 
       <div class="omni-feature-info">
@@ -363,13 +436,13 @@
 
     <!-- CARTE CARTES RARES -->
 
-    <article class="omni-feature-card omni-cards">
+    <article class="omni-feature-card omni-cards" aria-label="À la une : Cartes rares">
 
-      <div class="omni-feature-art" aria-hidden="true">
-        <span class="omni-art-decoration">✧</span>
-        <span class="omni-art-decoration">💎</span>
-        <span class="omni-art-icon">🃏</span>
-        <span class="omni-art-caption">LEGENDARY COLLECTION</span>
+      <div class="omni-feature-art">
+        <img class="omni-feature-image" src="./assets/images/omni-feature-cards.svg" alt="Illustration de cartes à collectionner holographiques de rareté légendaire" width="960" height="560" decoding="async">
+        <span class="omni-art-decoration" aria-hidden="true">✧</span>
+        <span class="omni-art-decoration" aria-hidden="true">💎</span>
+        <span class="omni-art-caption" aria-hidden="true">LEGENDARY COLLECTION</span>
       </div>
 
       <div class="omni-feature-info">
@@ -470,6 +543,7 @@
   <script src="./assets/js/omni-achievements.js"></script>
   <script src="./assets/js/omni-global-search.js"></script>
   <script src="./assets/js/omni-home-dashboard.js"></script>
+  <script src="./assets/js/omni-activity-feed.js"></script>
   <script src="./assets/js/omni-shop-wishlist.js"></script>
 <script src="./assets/js/omni-saved-outfits.js"></script>
 <script src="./assets/js/omni-shop-history.js"></script>
@@ -481,10 +555,15 @@
 <script src="./assets/js/omni-logic-game.js"></script>
 <script src="./assets/js/omni-slide-puzzle.js"></script>
 <script src="./assets/js/omni-memory-galaxy.js"></script>
+<script src="./assets/js/omni-minesweeper.js"></script>
 <script src="./assets/js/omni-universe-map.js"></script>
 <script src="./assets/js/omni-notifications.js"></script>
 <script src="./assets/js/omni-periodic-missions.js"></script>
+<script src="./assets/js/omni-personal-goals.js"></script>
 <script src="./assets/js/omni-arcade-statistics.js"></script>
 <script src="./assets/js/omni-profile-levels.js"></script>
+<script src="./assets/js/omni-profile-showcase.js"></script>
+<script src="./assets/js/omni-rewards-history.js"></script>
+<script src="./assets/js/omni-delight.js"></script>
 </body>
 </html>
