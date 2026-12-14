@@ -1,0 +1,800 @@
+/* OMNI-APP — ULTRA PREMIUM VISUAL SYSTEM
+   A unified cinematic interface for every standalone page.
+   Decorative only: no application state, economy, or storage is changed. */
+
+:root {
+  --omni-premium-bg: #070b17;
+  --omni-premium-surface: rgba(15, 23, 42, .78);
+  --omni-premium-surface-strong: rgba(17, 27, 49, .94);
+  --omni-premium-border: rgba(148, 181, 220, .17);
+  --omni-premium-border-bright: rgba(103, 232, 249, .36);
+  --omni-premium-text: #f4f8ff;
+  --omni-premium-muted: #9aacc8;
+  --omni-premium-cyan: #67e8f9;
+  --omni-premium-blue: #60a5fa;
+  --omni-premium-violet: #c4b5fd;
+  --omni-premium-pink: #f0abfc;
+  --omni-premium-green: #86efac;
+  --omni-premium-radius: 22px;
+  --omni-premium-shadow: 0 22px 60px rgba(0, 0, 0, .28);
+  --omni-premium-glow: 0 0 34px rgba(56, 189, 248, .12);
+  --omni-premium-transition: 220ms cubic-bezier(.2, .75, .25, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body:not(.omni-light-mode) {
+  color: var(--omni-premium-text);
+  background-color: var(--omni-premium-bg) !important;
+  background-image:
+    radial-gradient(ellipse at 8% 2%, rgba(14, 165, 233, .15), transparent 34%),
+    radial-gradient(ellipse at 94% 10%, rgba(124, 58, 237, .17), transparent 33%),
+    radial-gradient(ellipse at 48% 72%, rgba(14, 116, 144, .08), transparent 42%),
+    linear-gradient(180deg, #080d1b 0%, #0a1020 48%, #080c18 100%) !important;
+  background-attachment: fixed;
+}
+
+body:not(.omni-light-mode) .app-container {
+  width: min(1240px, 100%);
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: clamp(14px, 2.8vw, 30px) clamp(12px, 3vw, 34px) 176px;
+}
+
+body:not(.omni-light-mode) .app-container > header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-height: 132px;
+  margin: 8px 0 20px;
+  padding: clamp(20px, 3.2vw, 34px);
+  text-align: left;
+  border: 1px solid rgba(125, 211, 252, .2);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(139, 92, 246, .22), transparent 42%),
+    radial-gradient(ellipse at 12% 100%, rgba(34, 211, 238, .13), transparent 48%),
+    linear-gradient(130deg, rgba(17, 31, 57, .96), rgba(11, 16, 34, .94) 56%, rgba(27, 18, 54, .9));
+  box-shadow: var(--omni-premium-shadow), inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+body:not(.omni-light-mode) .app-container > header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .46;
+  background:
+    linear-gradient(115deg, transparent 20%, rgba(255,255,255,.055) 48%, transparent 68%),
+    radial-gradient(circle at 86% 45%, rgba(103,232,249,.12), transparent 18%);
+  background-size: 220% 100%, auto;
+  animation: omniPremiumHeaderShimmer 13s ease-in-out infinite alternate;
+}
+
+body:not(.omni-light-mode) #main-title {
+  margin: 0;
+  color: transparent !important;
+  background: linear-gradient(100deg, #f8fdff 0%, #a5f3fc 34%, #c4b5fd 72%, #f0abfc 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  font-size: clamp(38px, 6vw, 66px);
+  line-height: .98;
+  letter-spacing: -.065em;
+  font-weight: 1000;
+  text-shadow: 0 10px 34px rgba(56, 189, 248, .12);
+  filter: drop-shadow(0 0 18px rgba(103, 232, 249, .13));
+}
+
+body:not(.omni-light-mode) #user-title-tag {
+  margin: 5px 0 0;
+  color: #b7c8e5 !important;
+  font-size: clamp(11px, 1.5vw, 13px);
+  font-weight: 800 !important;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+body:not(.omni-light-mode) .content {
+  width: 100%;
+  color: var(--omni-premium-text);
+}
+
+body:not(.omni-light-mode) .page {
+  min-width: 0;
+  animation: omniPremiumPageIn .42s ease both;
+}
+
+body:not(.omni-light-mode) .page > h2,
+body:not(.omni-light-mode) .page > h1,
+body:not(.omni-light-mode) .page .omni-section-heading h2 {
+  color: #f5f8ff;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+body:not(.omni-light-mode) .page p,
+body:not(.omni-light-mode) .page li {
+  line-height: 1.7;
+}
+
+body:not(.omni-light-mode) :where(.card, .omni-panel, .omni-game-stage, .omni-game-panel,
+  .omni-home-dashboard, .omni-presence-panel, .omni-subpage-banner, .omni-page-banner,
+  .omni-seo-overview, .omni-arcade-game-intro, .omni-radio-player, .omni-points-ledger,
+  .omni-arcade-statistics, .omni-profile-preview, .omni-personal-goals, .omni-notification-card,
+  .omni-saved-outfits, .omni-purchase-history, .omni-universe-zone) {
+  border-color: var(--omni-premium-border);
+  border-radius: var(--omni-premium-radius);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, .17), inset 0 1px 0 rgba(255,255,255,.045);
+}
+
+body:not(.omni-light-mode) :where(.card, .omni-panel, .omni-home-dashboard, .omni-game-stage,
+  .omni-game-panel, .omni-subpage-banner, .omni-page-banner, .omni-seo-overview,
+  .omni-arcade-game-intro, .omni-points-ledger, .omni-arcade-statistics,
+  .omni-profile-preview, .omni-personal-goals, .omni-saved-outfits, .omni-purchase-history) {
+  background:
+    linear-gradient(145deg, rgba(21, 34, 58, .86), rgba(10, 17, 33, .91));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+body:not(.omni-light-mode) :where(.omni-subpage-banner, .omni-page-banner, .omni-arcade-game-intro) {
+  padding: clamp(20px, 3vw, 30px);
+  margin-bottom: 22px;
+}
+
+body:not(.omni-light-mode) :where(.omni-subpage-banner h2, .omni-page-banner h2, .omni-arcade-game-intro h2) {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  color: #f8fbff;
+}
+
+body:not(.omni-light-mode) :where(.omni-eyebrow, .omni-section-label, .omni-feature-category,
+  .omni-arcade-eyebrow, .omni-radio-eyebrow, .omni-home-dashboard-card-label) {
+  letter-spacing: .14em;
+  font-weight: 900;
+}
+
+/* The three featured experiences become the visual signature of the home page. */
+body:not(.omni-light-mode) #page-home .omni-hero {
+  min-height: clamp(270px, 32vw, 360px);
+  margin-bottom: 22px;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid rgba(103, 232, 249, .27);
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 82% 16%, rgba(167, 139, 250, .27), transparent 36%),
+    radial-gradient(ellipse at 8% 100%, rgba(34, 211, 238, .2), transparent 46%),
+    linear-gradient(125deg, #101d39 0%, #11132d 58%, #24133e 100%);
+  box-shadow: 0 28px 68px rgba(0,0,0,.27), 0 0 38px rgba(34,211,238,.07), inset 0 1px 0 rgba(255,255,255,.09);
+}
+
+body:not(.omni-light-mode) #page-home .omni-hero h2 {
+  font-size: clamp(38px, 6vw, 66px);
+  letter-spacing: -.065em;
+  line-height: .99;
+  text-wrap: balance;
+}
+
+body:not(.omni-light-mode) #page-home .omni-hero-content p {
+  max-width: 520px;
+  color: #c0cce2;
+  font-size: clamp(14px, 1.6vw, 16px);
+}
+
+body:not(.omni-light-mode) #page-home .omni-hero-tags span {
+  border-color: rgba(165, 243, 252, .16);
+  border-radius: 999px;
+  background: rgba(9, 20, 42, .52);
+  color: #d7edff;
+  padding: 9px 14px;
+}
+
+body:not(.omni-light-mode) #page-home .omni-hero-orbit {
+  width: clamp(150px, 18vw, 210px);
+  height: clamp(150px, 18vw, 210px);
+  border-color: rgba(103, 232, 249, .34);
+  box-shadow: 0 0 56px rgba(56, 189, 248, .16), inset 0 0 28px rgba(167,139,250,.06);
+}
+
+body:not(.omni-light-mode) #page-home .omni-hero-emoji {
+  font-size: clamp(82px, 10vw, 122px);
+  filter: drop-shadow(0 0 28px rgba(56, 189, 248, .34));
+}
+
+body:not(.omni-light-mode) #page-home .omni-featured {
+  position: relative;
+  margin: 0 0 30px;
+  padding: clamp(18px, 2.7vw, 30px);
+  border: 1px solid rgba(148, 181, 220, .15);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(124, 58, 237, .11), transparent 35%),
+    linear-gradient(145deg, rgba(15, 25, 46, .74), rgba(9, 16, 31, .62));
+  box-shadow: 0 20px 55px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+body:not(.omni-light-mode) #page-home .omni-featured-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  color: #a7bddb;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .15em;
+}
+
+body:not(.omni-light-mode) #page-home .omni-featured-topline-brand {
+  color: #a5f3fc;
+}
+
+body:not(.omni-light-mode) #page-home .omni-featured-topline-edition {
+  color: #8d9fbd;
+}
+
+body:not(.omni-light-mode) #page-home .omni-section-heading {
+  margin-bottom: 20px;
+}
+
+body:not(.omni-light-mode) #page-home .omni-section-heading h2 {
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+body:not(.omni-light-mode) #page-home .omni-featured-grid {
+  gap: clamp(12px, 1.8vw, 20px);
+}
+
+body:not(.omni-light-mode) #page-home .omni-feature-card {
+  border: 1px solid rgba(148, 181, 220, .2);
+  border-radius: 20px;
+  background:
+    linear-gradient(160deg, rgba(25, 39, 68, .97), rgba(12, 19, 37, .98));
+  box-shadow: 0 16px 34px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+body:not(.omni-light-mode) #page-home .omni-feature-card:hover {
+  border-color: rgba(103, 232, 249, .55);
+  box-shadow: 0 22px 48px rgba(0,0,0,.29), 0 0 28px rgba(56,189,248,.13);
+}
+
+body:not(.omni-light-mode) #page-home .omni-feature-art {
+  height: clamp(170px, 18vw, 220px);
+}
+
+body:not(.omni-light-mode) #page-home .omni-feature-info {
+  padding: clamp(15px, 1.8vw, 22px);
+}
+
+body:not(.omni-light-mode) #page-home .omni-feature-info h3 {
+  font-size: clamp(18px, 2vw, 22px);
+  letter-spacing: -.025em;
+}
+
+body:not(.omni-light-mode) #page-home .omni-feature-info p {
+  color: #a9bad4;
+}
+
+/* Shared buttons: tactile, consistent and readable without flattening game-specific controls. */
+body:not(.omni-light-mode) .page button:not(:disabled) {
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+body:not(.omni-light-mode) .page button:focus-visible,
+body:not(.omni-light-mode) .app-container button:focus-visible,
+body:not(.omni-light-mode) .app-container a:focus-visible,
+body:not(.omni-light-mode) .app-container input:focus-visible,
+body:not(.omni-light-mode) .app-container select:focus-visible,
+body:not(.omni-light-mode) .app-container textarea:focus-visible,
+body:not(.omni-light-mode) .app-container summary:focus-visible {
+  outline: 3px solid #a5f3fc !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(34, 211, 238, .12) !important;
+}
+
+body:not(.omni-light-mode) :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select, textarea) {
+  border: 1px solid rgba(125, 211, 252, .24);
+  border-radius: 12px;
+  background-color: rgba(5, 13, 28, .84);
+  color: #f1f7ff;
+  accent-color: #67e8f9;
+}
+
+body:not(.omni-light-mode) :where(input, select, textarea)::placeholder {
+  color: #7185a5;
+}
+
+body:not(.omni-light-mode) :where(input, select, textarea):focus {
+  border-color: rgba(103, 232, 249, .72);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, .12), 0 0 24px rgba(34, 211, 238, .08);
+}
+
+body:not(.omni-light-mode) :where(.omni-play-btn, .omni-home-dashboard-primary, .omni-arcade-search-button,
+  .omni-save-current-outfit, .omni-personal-goal-submit) {
+  border: 1px solid rgba(165, 243, 252, .44);
+  background: linear-gradient(110deg, #0879b8, #3657cf 54%, #7844c9);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(31, 108, 190, .2), inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+body:not(.omni-light-mode) :where(.omni-play-btn, .omni-home-dashboard-primary, .omni-save-current-outfit):hover {
+  filter: brightness(1.12) saturate(1.08);
+  box-shadow: 0 13px 30px rgba(31, 108, 190, .3), 0 0 24px rgba(103,232,249,.13);
+}
+
+/* Utility modes, radio and accessibility panel. */
+body:not(.omni-light-mode) .omni-utility-bar {
+  position: sticky;
+  top: 8px;
+  z-index: 980;
+  width: fit-content;
+  max-width: calc(100% - 20px);
+  margin: 8px auto 14px;
+  padding: 7px;
+  border: 1px solid rgba(148, 181, 220, .19);
+  border-radius: 18px;
+  background: rgba(7, 14, 29, .78);
+  box-shadow: 0 12px 30px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+body:not(.omni-light-mode) .omni-utility-bar .omni-visual-mode-button {
+  min-height: 42px;
+  padding: 9px 13px;
+  border-radius: 12px;
+}
+
+body:not(.omni-light-mode) #omni-accessibility-toggle {
+  position: relative;
+  z-index: 979;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border: 1px solid rgba(148, 181, 220, .2);
+  border-radius: 999px;
+  background: rgba(15, 28, 50, .78);
+  color: #dbeafe;
+  box-shadow: 0 8px 22px rgba(0,0,0,.14);
+}
+
+body:not(.omni-light-mode) .omni-accessibility-panel {
+  border: 1px solid rgba(103, 232, 249, .28);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(124,58,237,.18), transparent 42%),
+    rgba(8, 16, 32, .97);
+  box-shadow: 0 28px 70px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter: blur(22px);
+}
+
+body:not(.omni-light-mode) #omni-radio-player {
+  border: 1px solid rgba(103, 232, 249, .22);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(14,165,233,.14), transparent 40%),
+    linear-gradient(135deg, rgba(16, 30, 55, .94), rgba(10, 17, 34, .96));
+  box-shadow: 0 18px 42px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+/* Navigation: a floating glass dock with a calm, unmistakable active state. */
+body:not(.omni-light-mode) .bottom-nav {
+  width: min(760px, calc(100% - 22px));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  padding: 8px;
+  gap: 5px;
+  border: 1px solid rgba(148, 181, 220, .2);
+  border-radius: 24px;
+  background: rgba(7, 14, 29, .84);
+  box-shadow: 0 18px 48px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+body:not(.omni-light-mode) .bottom-nav .nav-item {
+  min-height: 56px;
+  padding: 7px 5px;
+  border: 1px solid transparent;
+  border-radius: 17px;
+  color: #9aacc8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .015em;
+  transition: background var(--omni-premium-transition), color var(--omni-premium-transition), border-color var(--omni-premium-transition), transform var(--omni-premium-transition);
+}
+
+body:not(.omni-light-mode) .bottom-nav .nav-item:hover {
+  color: #e7f8ff;
+  background: rgba(125, 211, 252, .08);
+  transform: translateY(-2px);
+}
+
+body:not(.omni-light-mode) .bottom-nav .nav-item.active {
+  border-color: rgba(103, 232, 249, .26);
+  background: linear-gradient(145deg, rgba(8, 145, 178, .2), rgba(99, 102, 241, .2));
+  color: #e8fbff;
+  box-shadow: 0 0 24px rgba(34, 211, 238, .1), inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+body:not(.omni-light-mode) .bottom-nav .nav-icon {
+  font-size: 21px;
+}
+
+body:not(.omni-light-mode) .more-menu {
+  border: 1px solid rgba(148, 181, 220, .2);
+  border-radius: 20px;
+  background: rgba(8, 16, 32, .97);
+  box-shadow: 0 22px 56px rgba(0,0,0,.42);
+  backdrop-filter: blur(20px);
+}
+
+body:not(.omni-light-mode) .bottom-nav .more-menu-item {
+  min-height: 42px;
+  border-radius: 11px;
+  color: #c8d6ea;
+}
+
+body:not(.omni-light-mode) .bottom-nav .more-menu-item:hover,
+body:not(.omni-light-mode) .bottom-nav .more-menu-item.active {
+  background: rgba(34, 211, 238, .1);
+  color: #a5f3fc;
+}
+
+/* Game discovery, score panels, collections and all the small surfaces. */
+body:not(.omni-light-mode) :where(.omni-game-card, .omni-delight-card, .omni-home-dashboard-card,
+  .omni-stat-card, .omni-arcade-stat-card, .omni-arcade-stat-summary-card,
+  .omni-outfit-card, .omni-notification-card, .omni-periodic-goal,
+  .omni-periodic-history-card, .omni-shop-cosmetic, .omni-codex-overview,
+  .omni-profile-preview-card, .omni-profile-gallery-card, .omni-personal-goal,
+  .omni-points-ledger-stat, .omni-points-transaction, .omni-universe-zone) {
+  border-color: rgba(148, 181, 220, .17);
+  border-radius: 18px;
+  box-shadow: 0 13px 32px rgba(0,0,0,.17), inset 0 1px 0 rgba(255,255,255,.045);
+  transition: border-color var(--omni-premium-transition), box-shadow var(--omni-premium-transition), transform var(--omni-premium-transition);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body:not(.omni-light-mode) :where(.omni-game-card, .omni-home-dashboard-card,
+    .omni-stat-card, .omni-arcade-stat-card, .omni-outfit-card,
+    .omni-notification-card, .omni-shop-cosmetic, .omni-profile-preview-card,
+    .omni-personal-goal, .omni-universe-zone):hover {
+    transform: translateY(-3px);
+    border-color: rgba(103, 232, 249, .34);
+    box-shadow: 0 19px 42px rgba(0,0,0,.24), 0 0 22px rgba(56,189,248,.07);
+  }
+}
+
+body:not(.omni-light-mode) :where(.omni-periodic-goal-track, .omni-profile-level-track,
+  .omni-codex-progress, .omni-universe-progress) {
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, .14);
+}
+
+body:not(.omni-light-mode) :where(.omni-periodic-goal-track > span, .omni-profile-level-track > span,
+  .omni-codex-progress > span, .omni-universe-progress > span) {
+  border-radius: inherit;
+  background: linear-gradient(90deg, #22d3ee, #3b82f6 52%, #a78bfa);
+  box-shadow: 0 0 16px rgba(56, 189, 248, .24);
+}
+
+body:not(.omni-light-mode) .omni-presence-panel {
+  background:
+    radial-gradient(ellipse at 0% 50%, rgba(34,211,238,.13), transparent 38%),
+    linear-gradient(130deg, rgba(13, 28, 51, .92), rgba(13, 18, 38, .92));
+}
+
+body:not(.omni-light-mode) .omni-seo-overview {
+  padding: clamp(20px, 3vw, 30px);
+}
+
+body:not(.omni-light-mode) .omni-seo-links a {
+  border: 1px solid rgba(125, 211, 252, .16);
+  border-radius: 12px;
+  background: rgba(103, 232, 249, .055);
+  color: #c9efff;
+  transition: background var(--omni-premium-transition), border-color var(--omni-premium-transition), transform var(--omni-premium-transition);
+}
+
+body:not(.omni-light-mode) .omni-seo-links a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(103, 232, 249, .42);
+  background: rgba(103, 232, 249, .1);
+}
+
+body:not(.omni-light-mode) ::selection {
+  color: #07111f;
+  background: #a5f3fc;
+}
+
+body:not(.omni-light-mode) ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+body:not(.omni-light-mode) ::-webkit-scrollbar-track {
+  background: #080e1b;
+}
+
+body:not(.omni-light-mode) ::-webkit-scrollbar-thumb {
+  border: 2px solid #080e1b;
+  border-radius: 999px;
+  background: linear-gradient(#1a7898, #6754bd);
+}
+
+/* Light mode keeps the same visual identity, with contrast adapted for daylight. */
+body.omni-light-mode {
+  --omni-premium-text: #172a43;
+  --omni-premium-muted: #52657e;
+  --omni-premium-border: rgba(59, 91, 128, .15);
+  background-color: #f1f6fd !important;
+  background-image:
+    radial-gradient(ellipse at 8% 2%, rgba(14,165,233,.11), transparent 34%),
+    radial-gradient(ellipse at 94% 10%, rgba(124,58,237,.09), transparent 33%),
+    linear-gradient(180deg, #f8fbff, #edf3fb 70%, #f5f8fd) !important;
+  background-attachment: fixed;
+}
+
+body.omni-light-mode .app-container > header {
+  border: 1px solid rgba(59, 91, 128, .15);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 86% 0%, rgba(167,139,250,.2), transparent 40%),
+    linear-gradient(125deg, rgba(255,255,255,.97), rgba(235,245,255,.96));
+  box-shadow: 0 18px 48px rgba(28, 58, 96, .09);
+}
+
+body.omni-light-mode #main-title {
+  color: #16456b !important;
+  background: linear-gradient(100deg, #16456b, #0b84a7 46%, #7048b8);
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow: none !important;
+}
+
+body.omni-light-mode #user-title-tag { color: #526b87 !important; }
+
+body.omni-light-mode #page-home .omni-hero {
+  border-color: rgba(37,99,235,.16);
+  background:
+    radial-gradient(ellipse at 85% 12%, rgba(167,139,250,.22), transparent 38%),
+    radial-gradient(ellipse at 8% 100%, rgba(34,211,238,.18), transparent 45%),
+    linear-gradient(125deg, #e3f5ff, #eeeaff 62%, #f5edff);
+  box-shadow: 0 22px 52px rgba(46, 75, 135, .12);
+}
+
+body.omni-light-mode #page-home .omni-hero h2 { color: #152b48; }
+body.omni-light-mode #page-home .omni-hero-content p { color: #4a607d; }
+body.omni-light-mode #page-home .omni-hero-tags span {
+  border-color: rgba(44, 94, 146, .16);
+  background: rgba(255,255,255,.62);
+  color: #284766;
+}
+
+body.omni-light-mode #page-home .omni-featured {
+  border-color: rgba(59, 91, 128, .12);
+  background: rgba(255,255,255,.58);
+  box-shadow: 0 15px 38px rgba(28, 58, 96, .07);
+}
+
+body.omni-light-mode #page-home .omni-feature-card {
+  border-color: rgba(59, 91, 128, .15);
+  background: linear-gradient(160deg, #fff, #f3f7fd);
+  box-shadow: 0 14px 32px rgba(30, 58, 93, .1);
+}
+
+body.omni-light-mode #page-home .omni-feature-info h3 { color: #172a43; }
+body.omni-light-mode #page-home .omni-feature-info p { color: #52657e; }
+body.omni-light-mode #page-home .omni-featured-topline,
+body.omni-light-mode #page-home .omni-featured-topline-edition { color: #61758f; }
+
+body.omni-light-mode :where(.card, .omni-panel, .omni-game-stage, .omni-game-panel,
+  .omni-home-dashboard, .omni-presence-panel, .omni-subpage-banner, .omni-page-banner,
+  .omni-seo-overview, .omni-arcade-game-intro, .omni-radio-player, .omni-points-ledger,
+  .omni-arcade-statistics, .omni-profile-preview, .omni-personal-goals,
+  .omni-saved-outfits, .omni-purchase-history) {
+  border-color: rgba(59, 91, 128, .14);
+  box-shadow: 0 14px 36px rgba(35, 60, 92, .075);
+}
+
+body.omni-light-mode .bottom-nav {
+  border-color: rgba(59, 91, 128, .15);
+  background: rgba(255,255,255,.87);
+  box-shadow: 0 16px 42px rgba(35,60,92,.16);
+}
+
+body.omni-light-mode .bottom-nav .nav-item { color: #61738b; }
+body.omni-light-mode .bottom-nav .nav-item.active {
+  border-color: rgba(14, 116, 144, .16);
+  background: linear-gradient(145deg, #def6fb, #ebe8ff);
+  color: #16456b;
+}
+
+body.omni-light-mode .more-menu {
+  border-color: #d4dfeb;
+  background: rgba(255,255,255,.98);
+  box-shadow: 0 18px 48px rgba(35,60,92,.16);
+}
+
+body.omni-light-mode .bottom-nav .more-menu-item { color: #304a68; }
+body.omni-light-mode .bottom-nav .more-menu-item:hover { background: #e8f4fc; color: #145a7c; }
+
+body.omni-light-mode .omni-utility-bar {
+  border-color: rgba(59, 91, 128, .15);
+  background: rgba(255,255,255,.84);
+  box-shadow: 0 10px 28px rgba(35,60,92,.1);
+}
+
+body.omni-light-mode #omni-accessibility-toggle {
+  border-color: rgba(59,91,128,.15);
+  background: rgba(255,255,255,.84);
+  color: #274764;
+}
+
+body.omni-light-mode :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select, textarea) {
+  border-color: #c3d2e3;
+  background: #fff;
+  color: #172a43;
+}
+
+body.omni-light-mode :where(input, textarea)::placeholder { color: #8091a6; }
+
+body.omni-light-mode .omni-seo-links a {
+  border-color: #d5e2ef;
+  background: #f5f9fe;
+  color: #235579;
+}
+
+/* Smaller screens: generous tap areas, no horizontal overflow, no oversized chrome. */
+@media (max-width: 820px) {
+  body:not(.omni-light-mode) .app-container > header { min-height: 112px; }
+  body:not(.omni-light-mode) #page-home .omni-hero { grid-template-columns: minmax(0, 1fr) 150px; }
+  body:not(.omni-light-mode) #page-home .omni-featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body:not(.omni-light-mode) #page-home .omni-feature-card:last-child { grid-column: 1 / -1; }
+  body:not(.omni-light-mode) #page-home .omni-feature-card:last-child .omni-feature-art { height: 190px; }
+}
+
+@media (max-width: 600px) {
+  body:not(.omni-light-mode) .app-container {
+    padding: 10px 10px calc(150px + env(safe-area-inset-bottom));
+  }
+  body:not(.omni-light-mode) .app-container > header {
+    min-height: 0;
+    margin: 5px 0 14px;
+    padding: 20px 18px;
+    border-radius: 21px;
+  }
+  body:not(.omni-light-mode) #main-title { font-size: clamp(36px, 11vw, 48px); }
+  body:not(.omni-light-mode) #user-title-tag { font-size: 9px; letter-spacing: .08em; }
+  body:not(.omni-light-mode) .omni-utility-bar {
+    position: relative;
+    top: auto;
+    width: calc(100% - 16px);
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 8px auto 10px;
+    gap: 6px;
+  }
+  body:not(.omni-light-mode) .omni-utility-bar .omni-visual-mode-button {
+    width: 100%;
+    min-height: 42px;
+    padding-inline: 8px;
+    font-size: 10px;
+  }
+  body:not(.omni-light-mode) #omni-accessibility-toggle {
+    min-height: 42px;
+    margin-bottom: 9px;
+  }
+  body:not(.omni-light-mode) #page-home .omni-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 24px 20px;
+    border-radius: 23px;
+  }
+  body:not(.omni-light-mode) #page-home .omni-hero-decoration {
+    position: absolute;
+    right: -15px;
+    bottom: -34px;
+    width: 130px;
+    min-height: 130px;
+    opacity: .5;
+    pointer-events: none;
+  }
+  body:not(.omni-light-mode) #page-home .omni-hero-content { max-width: 100%; }
+  body:not(.omni-light-mode) #page-home .omni-hero h2 { max-width: 8ch; font-size: clamp(37px, 11vw, 48px); }
+  body:not(.omni-light-mode) #page-home .omni-hero-content p { max-width: 34ch; font-size: 13px; }
+  body:not(.omni-light-mode) #page-home .omni-hero-tags { gap: 6px; }
+  body:not(.omni-light-mode) #page-home .omni-hero-tags span { padding: 7px 10px; font-size: 9px; }
+  body:not(.omni-light-mode) #page-home .omni-featured {
+    padding: 16px 12px;
+    border-radius: 22px;
+  }
+  body:not(.omni-light-mode) #page-home .omni-featured-topline {
+    align-items: flex-start;
+    font-size: 8px;
+    letter-spacing: .09em;
+  }
+  body:not(.omni-light-mode) #page-home .omni-featured-signature { display: none; }
+  body:not(.omni-light-mode) #page-home .omni-featured-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  body:not(.omni-light-mode) #page-home .omni-feature-card:last-child { grid-column: auto; }
+  body:not(.omni-light-mode) #page-home .omni-feature-card:last-child .omni-feature-art,
+  body:not(.omni-light-mode) #page-home .omni-feature-art { height: 188px; }
+  body:not(.omni-light-mode) #page-home .omni-feature-info { padding: 16px; }
+  body:not(.omni-light-mode) .bottom-nav {
+    width: calc(100% - 16px);
+    bottom: max(8px, env(safe-area-inset-bottom));
+    padding: 6px;
+    gap: 2px;
+    border-radius: 21px;
+  }
+  body:not(.omni-light-mode) .bottom-nav .nav-item {
+    min-height: 54px;
+    padding: 6px 2px;
+    gap: 3px;
+    font-size: 9px;
+  }
+  body:not(.omni-light-mode) .bottom-nav .nav-icon { font-size: 19px; }
+  body:not(.omni-light-mode) :where(.omni-subpage-banner, .omni-page-banner, .omni-arcade-game-intro) {
+    padding: 18px;
+    border-radius: 19px;
+  }
+}
+
+@media (max-width: 380px) {
+  body:not(.omni-light-mode) .bottom-nav .nav-item { font-size: 8px; }
+  body:not(.omni-light-mode) .omni-utility-bar .omni-visual-mode-button { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body:not(.omni-light-mode) .app-container > header::before,
+  body:not(.omni-light-mode) .page {
+    animation: none !important;
+  }
+  body:not(.omni-light-mode) :where(.omni-game-card, .omni-home-dashboard-card, .omni-stat-card,
+    .omni-arcade-stat-card, .omni-outfit-card, .omni-notification-card, .omni-shop-cosmetic,
+    .omni-profile-preview-card, .omni-personal-goal, .omni-universe-zone) {
+    transition: none !important;
+  }
+}
+
+body.omni-reduce-motion .app-container > header::before,
+body.omni-reduce-motion .page {
+  animation: none !important;
+}
+
+@keyframes omniPremiumHeaderShimmer {
+  from { background-position: 180% 0, center; opacity: .28; }
+  to { background-position: -40% 0, center; opacity: .55; }
+}
+
+@keyframes omniPremiumPageIn {
+  from { opacity: .82; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* High-contrast preference always takes priority over decorative surfaces. */
+body.omni-high-contrast :where(.card, .omni-panel, .omni-game-stage, .omni-feature-card,
+  .omni-home-dashboard-card, .omni-stat-card, .omni-arcade-stat-card, .omni-personal-goal) {
+  border: 2px solid #fff !important;
+  box-shadow: none !important;
+}
