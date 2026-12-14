@@ -100,7 +100,7 @@ Le Client Secret Google doit rester uniquement dans le tableau de bord Supabase.
 
 L'organisation OMNI-APP et son projet sont actuellement sur Supabase Free. La formule comprend des quotas et peut mettre le projet en pause après une semaine avec trop peu d'activité. Le projet peut rester à 0 € si l'on respecte les limites : ne pas ajouter de projets/branches, de compute ou d'options payantes ; ne pas saisir de moyen de paiement ni activer une mise à niveau.
 
-Le serveur e-mail de test Supabase n'est pas un service d'envoi public : seuls les membres de l'équipe projet peuvent recevoir les e-mails, avec une limite actuelle de 2 e-mails par heure. Cela concerne aussi les confirmations et la récupération de mot de passe par e-mail. Pour les inscriptions publiques sans service SMTP payant, privilégier Google OAuth, inclus dans l'offre Free. Ne pas promettre que l'inscription publique par e-mail fonctionne tant qu'un expéditeur gratuit adapté n'a pas été configuré.
+Le serveur e-mail de test Supabase n'est pas un service d'envoi public : seuls les membres de l'équipe projet peuvent recevoir les e-mails, avec un quota horaire limité et susceptible d’évoluer. Cela concerne aussi les confirmations et la récupération de mot de passe par e-mail. Pour les inscriptions publiques sans service SMTP payant, privilégier Google OAuth, inclus dans l'offre Free. Ne pas promettre que l'inscription publique par e-mail fonctionne tant qu'un expéditeur gratuit adapté n'a pas été configuré.
 
 
 
