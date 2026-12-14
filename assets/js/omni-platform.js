@@ -840,7 +840,7 @@
       return;
     }
     if (authMode === "signup") {
-      if (password.length < 10) {
+      if (Array.from(password).length < 10) {
         setAccountStatus("Choisis un mot de passe d’au moins 10 caractères.", true);
         return;
       }
@@ -889,7 +889,7 @@
   async function updatePassword() {
     if (!supabase) return;
     const password = String($("omni-recovery-password") && $("omni-recovery-password").value || "");
-    if (password.length < 10) {
+    if (Array.from(password).length < 10) {
       setAccountStatus("Le nouveau mot de passe doit contenir au moins 10 caractères.", true);
       return;
     }
