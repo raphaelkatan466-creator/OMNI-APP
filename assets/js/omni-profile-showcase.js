@@ -23,7 +23,8 @@
     math: { title: "Calcul Mental", icon: "🧮" },
     logic: { title: "Puzzle Logique", icon: "💡" },
     slide: { title: "Puzzle Glissant", icon: "🔢" },
-    "memory-pro": { title: "Memory Galaxy", icon: "🌌" }
+    "memory-pro": { title: "Memory Galaxy", icon: "🌌" },
+    "minesweeper": { title: "Démineur Cyber", icon: "🧭" }
   });
 
   function parseArray(raw) {
