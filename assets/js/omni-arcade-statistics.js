@@ -15,9 +15,10 @@
     maze:{key:"omni_maze_stats_v1",title:"Labyrinthe Cyber",icon:"🧭",label:"Meilleur parcours",shape:"maze",lower:true},
     math:{key:"omni_math_game_stats_v1",title:"Calcul Mental",icon:"🧮",label:"Meilleur score",shape:"math"},
     logic:{key:"omni_logic_grid_stats_v1",title:"Puzzle Logique",icon:"💠",label:"Meilleurs parcours",shape:"logic",lower:true},
-    slide:{key:"omni_slide_puzzle_stats_v1",title:"Puzzle Glissant",icon:"🔢",label:"Meilleur parcours",shape:"slide",lower:true}
+    slide:{key:"omni_slide_puzzle_stats_v1",title:"Puzzle Glissant",icon:"🔢",label:"Meilleur parcours",shape:"slide",lower:true},
+    minesweeper:{key:"omni_minesweeper_stats_v1",title:"Démineur Cyber",icon:"🧭",label:"Meilleurs parcours",shape:"minesweeper",lower:true}
   });
-  const GAME_IDS=Object.freeze(["simon","snake","memory","reflex","pong","2048","morpion","space","quiz","word","maze","math","logic","slide","memory-pro"]);
+  const GAME_IDS=Object.freeze(["simon","snake","memory","reflex","pong","2048","morpion","space","quiz","word","maze","math","logic","slide","memory-pro","minesweeper"]);
   function count(value){
     const n=Number(value);
     return Number.isSafeInteger(n)&&n>=0?n:0;
@@ -71,6 +72,15 @@
     });
     return {played,wins,bestMoves};
   }
+  function normalizeMinesweeperStats(raw){
+    const s=object(raw)||{},played={},wins={},bestMoves={};
+    ["easy","normal","hard"].forEach(level=>{
+      played[level]=count(s.played&&s.played[level]);
+      wins[level]=Math.min(played[level],count(s.wins&&s.wins[level]));
+      bestMoves[level]=record(s.bestMoves&&s.bestMoves[level]);
+    });
+    return {played,wins,bestMoves};
+  }
   function buildReport(readValue){
     const read=typeof readValue==="function"?readValue:()=>null;
     function readRecord(key){if(!key)return null;try{return record(read(key));}catch{return null;}}
@@ -81,6 +91,7 @@
     const logic=normalizeLogicStats(readJson(SOURCES.logic.key));
     const slide=normalizeSlideStats(readJson(SOURCES.slide.key));
     const memoryGalaxy=normalizeMemoryGalaxyStats(readJson(SOURCES["memory-pro"].key));
+    const minesweeper=normalizeMinesweeperStats(readJson(SOURCES.minesweeper.key));
     const games=GAME_IDS.map(id=>{
       const source=SOURCES[id];
       let best=readRecord(source.key),played=null,wins=null,recordText="Aucun record enregistré";
@@ -99,6 +110,9 @@
       }else if(id==="memory-pro"){
         const candidates=[memoryGalaxy.bestMoves[4],memoryGalaxy.bestMoves[6]].filter(v=>v!==null);
         best=candidates.length?Math.min(...candidates):null;
+      }else if(id==="minesweeper"){
+        const candidates=["easy","normal","hard"].map(level=>minesweeper.bestMoves[level]).filter(v=>v!==null);
+        best=candidates.length?Math.min(...candidates):null;
       }
       if(id==="logic"){
         const parts=[3,5].filter(n=>logic.bestMoves[n]!==null).map(n=>n+"×"+n+" : "+logic.bestMoves[n]+" coups");
@@ -115,6 +129,13 @@
         recordText=parts.length?parts.join(" • "):"Aucun record enregistré";
         played=memoryGalaxy.played[4]+memoryGalaxy.played[6];
         wins=memoryGalaxy.wins[4]+memoryGalaxy.wins[6];
+      }else if(id==="minesweeper"){
+        const labels={easy:"Découverte",normal:"Exploration",hard:"Expert"};
+        const parts=["easy","normal","hard"].filter(level=>minesweeper.bestMoves[level]!==null)
+          .map(level=>labels[level]+" : "+minesweeper.bestMoves[level]+" actions");
+        recordText=parts.length?parts.join(" • "):"Aucun record enregistré";
+        played=["easy","normal","hard"].reduce((total,level)=>total+minesweeper.played[level],0);
+        wins=["easy","normal","hard"].reduce((total,level)=>total+minesweeper.wins[level],0);
       }else if(best!==null&&source.format){recordText=source.format(best);}
       const hasData=best!==null||(played!==null&&played>0);
       return {
@@ -203,7 +224,8 @@
   }
   window.OMNI_ARCADE_STATISTICS_API=Object.freeze({
     version:1,gameIds:GAME_IDS,normalizeWordStats,normalizeMazeStats,
-    normalizeMathStats,normalizeLogicStats,normalizeSlideStats,normalizeMemoryGalaxyStats,buildReport
+    normalizeMathStats,normalizeLogicStats,normalizeSlideStats,normalizeMemoryGalaxyStats,
+    normalizeMinesweeperStats,buildReport
   });
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
