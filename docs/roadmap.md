@@ -150,6 +150,7 @@ Après développement :
 - [ ] Jeu de plateformes.
 - [ ] Jeu de cartes supplémentaire.
 - [ ] Jeu de stratégie au tour par tour.
+- [x] Démineur Cyber : trois difficultés, premier clic sûr, indices adjacents, révélation en cascade, balises tactiles/clavier et records locaux.
 - [ ] Jeu de construction.
 - [ ] Gestion de magasin.
 - [ ] Gestion de restaurant.
@@ -882,3 +883,15 @@ Précision sur le menu principal : la destination Jouer correspond à la page Pi
 - [x] Ajouter des effets néon et des transitions au survol tout en respectant les préférences de réduction des mouvements.
 - [x] Ajouter des tests de position, d’identité, de nombre de cartes, de responsive et d’accessibilité.
 - [ ] Vérifier manuellement le rendu de l’accueil sur ordinateur, tablette et téléphone.
+
+
+## Journal d’avancement — Démineur Cyber (14 décembre 2026)
+
+- [x] Ajouter un mini-jeu de déduction avec trois difficultés et une grille générée localement.
+- [x] Garantir que le premier clic révèle toujours une case sûre.
+- [x] Calculer les indices adjacents et révéler automatiquement les zones dégagées.
+- [x] Ajouter les balises, le mode tactile dédié, le clic droit et la navigation au clavier.
+- [x] Enregistrer parties, victoires et meilleurs parcours par difficulté, uniquement en local.
+- [x] Intégrer le jeu aux routes autonomes, au catalogue Arcade, aux favoris, à la recherche, aux guides, aux missions, aux trophées et aux statistiques.
+- [x] Ne modifier ni les Points OMNI, ni les prix, ni les sauvegardes des autres jeux.
+- [ ] Vérifier manuellement une partie complète sur téléphone et ordinateur.
