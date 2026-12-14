@@ -626,6 +626,7 @@ assert.ok(js.includes('"minesweeper": "./demineur.html"') && js.includes('"mines
 assert.ok(arcadeDiscoveryJs.includes('"minesweeper": "puzzle"') && globalSearchJs.includes('id: "minesweeper"') && arcadeGuidesJs.includes('minesweeper: {') && achievementsJs.includes('"minesweeper"') && readFileSync("assets/js/omni-profile-showcase.js", "utf8").includes('"minesweeper": {'), "Démineur Cyber doit être relié aux filtres, à la recherche, au guide, aux favoris privés et aux trophées.");
 assert.ok(html.includes('href="./assets/css/omni-minesweeper.css"') && html.includes('<script src="./assets/js/omni-minesweeper.js"></script>'), "Démineur Cyber doit charger ses fichiers dédiés.");
 assert.ok(minesweeperCss.includes(".omni-minesweeper-grid") && minesweeperCss.includes("@media(max-width:620px)") && minesweeperCss.includes("@media(prefers-reduced-motion:reduce)") && minesweeperCss.includes("body.omni-reduce-motion"), "Démineur Cyber doit être responsive et respecter la réduction des mouvements.");
+assert.ok(minesweeperCss.includes("grid-template-columns:repeat(3,minmax(0,1fr))"), "Les six indicateurs du Démineur doivent former une grille équilibrée sur ordinateur.");
 for (const id of ["omni-game-minesweeper","omni-minesweeper-difficulty","omni-minesweeper-mode","omni-minesweeper-new","omni-minesweeper-grid","omni-minesweeper-status","minesweeper-flags","minesweeper-moves","minesweeper-revealed","minesweeper-played","minesweeper-wins","minesweeper-best"]) {
   assert.ok(html.includes('id="' + id + '"'), "Contrôle HTML du Démineur Cyber absent : " + id);
 }
