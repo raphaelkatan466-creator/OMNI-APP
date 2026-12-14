@@ -236,3 +236,227 @@ body.omni-motion-ready .omni-game-card:hover::before,body.omni-motion-ready .omn
 body.omni-hide-ambience::after{display:none!important}
 body.omni-reduce-motion::after{animation:none!important;opacity:.08;will-change:auto}
 @media(prefers-reduced-motion:reduce){body.omni-motion-ready::after,body.omni-motion-ready .page.active .omni-subpage-banner-art,body.omni-motion-ready .page.active .omni-feature-art,body.omni-motion-ready .page.active .omni-logo-mark,body.omni-motion-ready .page.active .omni-eyebrow,body.omni-motion-ready .page.active .omni-banner-tag,body.omni-motion-ready .page.active .omni-section-label{animation:none!important;will-change:auto}}
+
+
+/* OMNI MOTION UPGRADE — couche de finition globale, lente et contextuelle. */
+:root {
+  --omni-motion-card-radius: 20px;
+  --omni-motion-entry-distance: 14px;
+}
+html[data-omni-motion-style="soft"] {
+  --omni-motion-entry-distance: 7px;
+  --omni-motion-card-glow: 0 10px 24px rgba(56,189,248,.09);
+}
+html[data-omni-motion-style="dynamic"] {
+  --omni-motion-entry-distance: 14px;
+  --omni-motion-card-glow: 0 16px 30px rgba(56,189,248,.15);
+}
+html[data-omni-motion-style="cinematic"] {
+  --omni-motion-entry-distance: 20px;
+  --omni-motion-card-glow: 0 20px 42px rgba(168,85,247,.18);
+}
+
+/* Couvre les panneaux principaux de toutes les rubriques sans modifier leur contenu. */
+body.omni-motion-ready .omni-profile-showcase,
+body.omni-motion-ready .omni-profile-favourites-panel,
+body.omni-motion-ready .omni-profile-level-panel,
+body.omni-motion-ready .omni-periodic-section,
+body.omni-motion-ready .omni-periodic-goal,
+body.omni-motion-ready .omni-arcade-guide,
+body.omni-motion-ready .omni-arcade-statistics,
+body.omni-motion-ready .omni-home-dashboard-card,
+body.omni-motion-ready .omni-social-card,
+body.omni-motion-ready .omni-community-access-card,
+body.omni-motion-ready .omni-featured,
+body.omni-motion-ready .omni-presence-panel,
+body.omni-motion-ready .omni-shop-panel,
+body.omni-motion-ready .omni-points-balance-card {
+  transition:
+    transform calc(300ms * var(--omni-motion-speed, 1)) cubic-bezier(.2,.8,.2,1),
+    box-shadow calc(340ms * var(--omni-motion-speed, 1)) ease,
+    border-color calc(280ms * var(--omni-motion-speed, 1)) ease,
+    filter calc(300ms * var(--omni-motion-speed, 1)) ease;
+}
+
+body.omni-motion-ready .omni-profile-showcase-stats article,
+body.omni-motion-ready .omni-periodic-goal,
+body.omni-motion-ready .omni-arcade-stat-card,
+body.omni-motion-ready .omni-achievement-card,
+body.omni-motion-ready .omni-profile-level-home,
+body.omni-motion-ready .omni-feature-card,
+body.omni-motion-ready .omni-home-dashboard-card,
+body.omni-motion-ready .omni-social-result,
+body.omni-motion-ready .omni-shop-cosmetic,
+body.omni-motion-ready .omni-outfit-card {
+  transform-origin: 50% 65%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.omni-motion-ready .omni-profile-showcase-stats article:hover,
+  body.omni-motion-ready .omni-achievement-card:hover,
+  body.omni-motion-ready .omni-profile-level-home:hover,
+  body.omni-motion-ready .omni-social-result:hover,
+  body.omni-motion-ready .omni-periodic-goal:hover {
+    transform: translateY(calc(-1 * var(--omni-motion-lift, 6px)));
+    box-shadow: var(--omni-motion-card-glow, var(--omni-motion-glow));
+    filter: brightness(1.035);
+  }
+  body.omni-motion-ready .omni-featured:hover,
+  body.omni-motion-ready .omni-profile-showcase:hover {
+    border-color: rgba(125,211,252,.34);
+  }
+  body.omni-motion-ready .omni-subpage-banner:hover .omni-subpage-orbit,
+  body.omni-motion-ready .omni-hero:hover .omni-hero-orbit {
+    animation-duration: calc(3.9s * var(--omni-motion-speed, 1));
+  }
+}
+
+/* Micro-mouvements permanents uniquement sur quelques marqueurs non essentiels. */
+body.omni-motion-ready .omni-subpage-spark,
+body.omni-motion-ready .omni-hero-spark {
+  transform-origin: center;
+  animation: omniAccentOrbit calc(6.6s * var(--omni-motion-speed, 1)) ease-in-out infinite;
+}
+body.omni-motion-ready .omni-live-indicator i,
+body.omni-motion-ready .omni-community-live-indicator i {
+  animation: omniSignalBreathe 3.8s ease-in-out infinite;
+}
+body.omni-motion-ready .omni-profile-showcase-private,
+body.omni-motion-ready .omni-profile-level-badge,
+body.omni-motion-ready .omni-arcade-version {
+  animation: omniBadgeSheen 7.5s ease-in-out infinite;
+}
+body.omni-motion-ready .omni-feature-category,
+body.omni-motion-ready .omni-section-label,
+body.omni-motion-ready .omni-subpage-banner .omni-eyebrow {
+  text-shadow: 0 0 14px rgba(103,232,249,.12);
+}
+body.omni-motion-ready .omni-profile-level-track > span,
+body.omni-motion-ready .omni-periodic-goal-track > span,
+body.omni-motion-ready .omni-codex-progress > span,
+body.omni-motion-ready .omni-universe-progress > span {
+  transition: width 900ms cubic-bezier(.2,.8,.2,1), background-color .5s ease, filter .5s ease;
+}
+body.omni-motion-ready .omni-profile-level-track > span::after,
+body.omni-motion-ready .omni-periodic-goal-track > span::after,
+body.omni-motion-ready .omni-codex-progress > span::after,
+body.omni-motion-ready .omni-universe-progress > span::after {
+  animation: omniProgressGlide 5.2s ease-in-out infinite;
+}
+body.omni-motion-ready .omni-featured-signature,
+body.omni-motion-ready .omni-profile-showcase-private {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 8px 24px rgba(0,0,0,.13);
+}
+body.omni-motion-ready .omni-game-card:focus-within,
+body.omni-motion-ready .omni-feature-card:focus-within,
+body.omni-motion-ready .omni-social-card:focus-within {
+  outline: 2px solid rgba(165,243,252,.72);
+  outline-offset: 3px;
+  transition: outline-offset .2s ease;
+}
+
+@keyframes omniAccentOrbit {
+  0%, 100% { transform: translateY(0) rotate(-5deg); opacity: .76; }
+  50% { transform: translateY(-4px) rotate(9deg); opacity: 1; }
+}
+@keyframes omniSignalBreathe {
+  0%, 100% { opacity: .72; filter: drop-shadow(0 0 2px currentColor); }
+  50% { opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
+}
+@keyframes omniBadgeSheen {
+  0%, 78%, 100% { filter: brightness(1); }
+  88% { filter: brightness(1.12); }
+}
+@keyframes omniProgressGlide {
+  0%, 15% { transform: translateX(-120%); opacity: 0; }
+  35% { opacity: .52; }
+  70%, 100% { transform: translateX(420%); opacity: 0; }
+}
+
+/* Le style cinématique accentue l'entrée, pas l'intensité lumineuse permanente. */
+html[data-omni-motion-style="soft"] .omni-motion-reveal {
+  transform: translateY(7px);
+}
+html[data-omni-motion-style="cinematic"] .omni-motion-reveal {
+  transform: translateY(21px) scale(.978);
+}
+html[data-omni-motion-style="cinematic"] body.omni-motion-ready .page.active {
+  animation-duration: calc(680ms * var(--omni-motion-speed, 1));
+}
+html[data-omni-motion-style="soft"] body.omni-motion-ready .page.active {
+  animation-duration: calc(420ms * var(--omni-motion-speed, 1));
+}
+
+/* Les contenus dynamiques arrivent avec une cadence modérée. */
+body.omni-motion-ready .omni-profile-showcase-stats article,
+body.omni-motion-ready .omni-arcade-stat-card,
+body.omni-motion-ready .omni-achievement-card,
+body.omni-motion-ready .omni-social-result {
+  animation-delay: var(--omni-motion-stagger, 0ms);
+}
+body.omni-motion-ready .omni-profile-showcase-stats article:hover,
+body.omni-motion-ready .omni-achievement-card:hover,
+body.omni-motion-ready .omni-arcade-stat-card:hover,
+body.omni-motion-ready .omni-social-result:hover {
+  border-color: rgba(125,211,252,.38);
+}
+
+@media (max-width: 700px) {
+  body.omni-motion-ready .omni-profile-showcase-stats article:hover,
+  body.omni-motion-ready .omni-achievement-card:hover,
+  body.omni-motion-ready .omni-arcade-stat-card:hover,
+  body.omni-motion-ready .omni-social-result:hover {
+    transform: none;
+  }
+  body.omni-motion-ready .page.active .omni-subpage-banner-art,
+  body.omni-motion-ready .page.active .omni-feature-art {
+    animation-duration: 8s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.omni-motion-ready .omni-profile-showcase-stats article,
+  body.omni-motion-ready .omni-periodic-goal,
+  body.omni-motion-ready .omni-arcade-stat-card,
+  body.omni-motion-ready .omni-achievement-card,
+  body.omni-motion-ready .omni-profile-level-home,
+  body.omni-motion-ready .omni-feature-card,
+  body.omni-motion-ready .omni-home-dashboard-card,
+  body.omni-motion-ready .omni-social-result,
+  body.omni-motion-ready .omni-shop-cosmetic,
+  body.omni-motion-ready .omni-outfit-card,
+  body.omni-motion-ready .omni-live-indicator i,
+  body.omni-motion-ready .omni-community-live-indicator i,
+  body.omni-motion-ready .omni-profile-showcase-private,
+  body.omni-motion-ready .omni-profile-level-badge,
+  body.omni-motion-ready .omni-arcade-version,
+  body.omni-motion-ready .omni-profile-level-track > span::after,
+  body.omni-motion-ready .omni-periodic-goal-track > span::after,
+  body.omni-motion-ready .omni-codex-progress > span::after,
+  body.omni-motion-ready .omni-universe-progress > span::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+body.omni-reduce-motion .omni-profile-showcase-stats article,
+body.omni-reduce-motion .omni-periodic-goal,
+body.omni-reduce-motion .omni-arcade-stat-card,
+body.omni-reduce-motion .omni-achievement-card,
+body.omni-reduce-motion .omni-profile-level-home,
+body.omni-reduce-motion .omni-feature-card,
+body.omni-reduce-motion .omni-home-dashboard-card,
+body.omni-reduce-motion .omni-social-result,
+body.omni-reduce-motion .omni-shop-cosmetic,
+body.omni-reduce-motion .omni-outfit-card,
+body.omni-reduce-motion .omni-live-indicator i,
+body.omni-reduce-motion .omni-community-live-indicator i,
+body.omni-reduce-motion .omni-profile-showcase-private,
+body.omni-reduce-motion .omni-profile-level-badge,
+body.omni-reduce-motion .omni-arcade-version,
+body.omni-reduce-motion .omni-profile-level-track > span::after,
+body.omni-reduce-motion .omni-periodic-goal-track > span::after,
+body.omni-reduce-motion .omni-codex-progress > span::after,
+body.omni-reduce-motion .omni-universe-progress > span::after {
+  animation: none !important;
+  transition: none !important;
+}
+body.omni-hide-ambience.omni-motion-ready::after { display: none !important; }

@@ -61,6 +61,7 @@
   <link rel="stylesheet" href="./assets/css/omni-math-game.css">
 <link rel="stylesheet" href="./assets/css/omni-visual-polish.css">
 <link rel="stylesheet" href="./assets/css/omni-delight.css">
+  <link rel="stylesheet" href="./assets/css/omni-visual-modes.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -84,8 +85,9 @@
   <div id="matrix-canvas-container"><canvas id="matrix-canvas"></canvas></div>
 
   <div class="omni-utility-bar" aria-label="Effets visuels">
-    <button id="crt-toggle-btn" class="music-btn" aria-pressed="false" onclick="toggleCRTMode()">📺 Filtre CRT</button>
-    <button id="rave-btn" class="music-btn" aria-pressed="false" onclick="toggleRaveMode()">🔴 Mode Rave : OFF</button>
+    <button id="crt-toggle-btn" class="music-btn omni-visual-mode-button" aria-pressed="false" onclick="toggleCRTMode()">📺 Filtre CRT</button>
+    <button id="rave-btn" class="music-btn omni-visual-mode-button" aria-pressed="false" onclick="toggleRaveMode()">🔴 Mode Rave : OFF</button>
+    <button id="matrix-toggle-btn" class="music-btn omni-visual-mode-button" aria-pressed="false" onclick="toggleMatrix()">🟢 Mode Matrix : OFF</button>
     <button id="omni-notifications-button" class="music-btn omni-notifications-button" type="button" aria-label="Notifications">🔔 <span>Notifications</span> <span id="omni-notifications-badge" class="omni-notifications-badge" hidden>0</span></button>
   </div>
   <button id="omni-accessibility-toggle" class="music-btn omni-accessibility-toggle" type="button" aria-expanded="false" aria-controls="omni-accessibility-panel">♿ Confort & accessibilité</button>
@@ -130,6 +132,61 @@
         <option value="cinematic">Cinématique et spectaculaire</option>
       </select>
     </label>
+    <section class="omni-visual-mode-settings" aria-labelledby="omni-visual-mode-settings-title">
+      <div class="omni-visual-mode-settings-heading">
+        <span aria-hidden="true">✦</span>
+        <div><h3 id="omni-visual-mode-settings-title">Personnaliser les effets visuels</h3><p>Réglages propres à cet appareil, sans modifier ta progression.</p></div>
+      </div>
+      <label class="omni-accessibility-field" for="omni-accessibility-rave-palette">
+        Palette du mode Rave
+        <select id="omni-accessibility-rave-palette">
+          <option value="spectrum">Spectre néon</option>
+          <option value="nebula">Nébuleuse violette</option>
+          <option value="sunset">Coucher solaire</option>
+          <option value="mint">Menthe électrique</option>
+        </select>
+      </label>
+      <label class="omni-accessibility-field" for="omni-accessibility-rave-intensity">
+        Intensité Rave
+        <select id="omni-accessibility-rave-intensity">
+          <option value="soft">Douce</option>
+          <option value="balanced">Équilibrée</option>
+          <option value="vivid">Intense (sans flash)</option>
+        </select>
+      </label>
+      <label class="omni-accessibility-field" for="omni-accessibility-matrix-speed">
+        Vitesse Matrix
+        <select id="omni-accessibility-matrix-speed">
+          <option value="calm">Calme</option>
+          <option value="normal">Normale</option>
+          <option value="fast">Rapide</option>
+        </select>
+      </label>
+      <label class="omni-accessibility-field" for="omni-accessibility-matrix-density">
+        Densité Matrix
+        <select id="omni-accessibility-matrix-density">
+          <option value="sparse">Aérée</option>
+          <option value="normal">Normale</option>
+          <option value="dense">Dense</option>
+        </select>
+      </label>
+      <label class="omni-accessibility-field" for="omni-accessibility-crt-style">
+        Teinte du filtre CRT
+        <select id="omni-accessibility-crt-style">
+          <option value="classic">Écran classique</option>
+          <option value="amber">Ambre rétro</option>
+          <option value="mono">Monochrome</option>
+        </select>
+      </label>
+      <label class="omni-accessibility-field" for="omni-accessibility-crt-intensity">
+        Intensité du filtre CRT
+        <select id="omni-accessibility-crt-intensity">
+          <option value="soft">Légère</option>
+          <option value="normal">Normale</option>
+          <option value="strong">Prononcée</option>
+        </select>
+      </label>
+    </section>
     <label class="omni-accessibility-check"><input id="omni-accessibility-ambience" type="checkbox"> <span>Masquer les ambiances visuelles animées (Matrix, Rave, CRT)</span></label>
     <button id="omni-accessibility-reset" class="omni-accessibility-reset" type="button">Réinitialiser les réglages</button>
     <p id="omni-accessibility-status" class="omni-accessibility-status" role="status" aria-live="polite">Les préférences sont enregistrées uniquement sur cet appareil.</p>

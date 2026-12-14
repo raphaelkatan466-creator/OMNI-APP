@@ -841,143 +841,215 @@ function toggleSoundEffects() {
 
 window.addEventListener("click",initAudio,{once:true});
 window.addEventListener("touchstart",initAudio,{once:true,passive:true});
-// MATRIX & RAVE
-let matrixCanvas, matrixCtx, matrixInterval;
+// MATRIX / RAVE / CRT — moteurs visuels pilotés par les préférences locales.
+let matrixCanvas, matrixCtx, matrixInterval = null;
 let matrixLastFrameAt = 0;
-const matrixChars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワABCDEFGHIJKLMNOPQRSTUVWXYZ";
 let matrixDrops = [];
 let matrixColumnSpeeds = [];
 let matrixColumnLengths = [];
+let matrixColumnWidth = 17;
+let matrixFontSize = 14;
+let matrixSpeedMultiplier = .9;
+let matrixConfigKey = "";
+let raveEmojiInterval = null;
+const matrixChars = "01アイウエオカキクケコサシスセソナニヌネノハヒフヘホマミムメモヤユヨラリルレロワABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-/* Mode Matrix sans mouvement : une composition statique reste visible si
-   l'appareil ou les préférences demandent de réduire les animations. */
-function dessinerFondMatrixStatique() {
-  if (!matrixCtx || !matrixCanvas) return;
-  const width=window.innerWidth;
-  const height=window.innerHeight;
-  matrixCtx.clearRect(0,0,width,height);
-  matrixCtx.font="14px monospace";
-  matrixCtx.textAlign="center";
-  matrixCtx.shadowBlur=0;
-
-  for (let column=0;column<matrixDrops.length;column++) {
-    const x=column*16+8;
-    const startY=12+Math.random()*Math.max(1,height/16-12);
-    const count=5+Math.floor(Math.random()*9);
-    for(let row=0;row<count;row++) {
-      const y=startY*16-row*16;
-      const symbol=matrixChars.charAt(Math.floor(Math.random()*matrixChars.length));
-      matrixCtx.globalAlpha=Math.max(.16,.88-row*.075);
-      matrixCtx.fillStyle=row===0 ? "#d5ffe2" : row<3 ? "#39ff83" : "#10a64e";
-      matrixCtx.shadowColor=row===0 ? "#baffd0" : "#00e85c";
-      matrixCtx.shadowBlur=row===0 ? 10 : 3;
-      matrixCtx.fillText(symbol,x,y);
-    }
-  }
-  matrixCtx.globalAlpha=1;
-  matrixCtx.shadowBlur=0;
-  matrixCtx.textAlign="start";
+function omniVisualPreference(name, fallback) {
+  const root = document.documentElement;
+  const value = root && root.dataset ? root.dataset[name] : "";
+  return typeof value === "string" && value ? value : fallback;
 }
 
-function initMatrixEngine() {
+function omniMotionAllowed() {
+  const manual = Boolean(document.body && document.body.classList.contains("omni-reduce-motion"));
+  let system = false;
+  try {
+    system = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  } catch (error) {
+    system = false;
+  }
+  return !manual && !system;
+}
+
+function omniAmbienceVisible() {
+  return !document.hidden &&
+    !(document.body && document.body.classList.contains("omni-hide-ambience"));
+}
+
+function omniVisualEffectsAllowed() {
+  return omniAmbienceVisible() && omniMotionAllowed();
+}
+
+function getMatrixConfiguration() {
+  const density = omniVisualPreference("omniMatrixDensity", "normal");
+  const speed = omniVisualPreference("omniMatrixSpeed", "normal");
+  const densityOptions = {
+    sparse: { column: 27, font: 14, trail: 2 },
+    normal: { column: 17, font: 14, trail: 3 },
+    dense: { column: 12, font: 12, trail: 4 }
+  };
+  const speedOptions = { calm: .52, normal: .9, fast: 1.28 };
+  return {
+    density: densityOptions[density] ? density : "normal",
+    speed: speedOptions[speed] ? speed : "normal",
+    ...(densityOptions[density] || densityOptions.normal),
+    multiplier: speedOptions[speed] || speedOptions.normal
+  };
+}
+
+function getRaveConfiguration() {
+  const intensity = omniVisualPreference("omniRaveIntensity", "balanced");
+  const options = {
+    soft: { interval: 1180, limit: 9, duration: [7.2, 9.2], opacity: [.28, .5], size: [15, 21] },
+    balanced: { interval: 820, limit: 16, duration: [6.4, 8.3], opacity: [.38, .68], size: [17, 26] },
+    vivid: { interval: 650, limit: 22, duration: [6.2, 8.1], opacity: [.48, .76], size: [19, 29] }
+  };
+  return options[intensity] || options.balanced;
+}
+
+function dessinerFondMatrixStatique() {
+  if (!matrixCtx || !matrixCanvas || !omniAmbienceVisible()) return;
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  matrixCtx.clearRect(0, 0, width, height);
+  matrixCtx.font = matrixFontSize + "px monospace";
+  matrixCtx.textAlign = "center";
+  matrixCtx.shadowBlur = 0;
+  for (let column = 0; column < matrixDrops.length; column++) {
+    const x = column * matrixColumnWidth + matrixColumnWidth / 2;
+    const startY = 3 + Math.random() * Math.max(1, height / matrixFontSize - 3);
+    const count = 4 + Math.floor(Math.random() * 7);
+    for (let row = 0; row < count; row++) {
+      const y = startY * matrixFontSize - row * matrixFontSize;
+      const symbol = matrixChars.charAt(Math.floor(Math.random() * matrixChars.length));
+      matrixCtx.globalAlpha = Math.max(.15, .82 - row * .08);
+      matrixCtx.fillStyle = row === 0 ? "#d5ffe2" : row < 3 ? "#39ff83" : "#10a64e";
+      matrixCtx.shadowColor = row === 0 ? "#baffd0" : "#00e85c";
+      matrixCtx.shadowBlur = row === 0 ? 8 : 2;
+      matrixCtx.fillText(symbol, x, y);
+    }
+  }
+  matrixCtx.globalAlpha = 1;
+  matrixCtx.shadowBlur = 0;
+  matrixCtx.textAlign = "start";
+}
+
+function initMatrixEngine(force = false) {
   matrixCanvas = document.getElementById("matrix-canvas");
-  if (!matrixCanvas) return;
+  if (!matrixCanvas) return false;
   matrixCtx = matrixCanvas.getContext("2d");
-  if (!matrixCtx) return;
+  if (!matrixCtx) return false;
 
-  const pixelRatio = Math.min(window.devicePixelRatio || 1,1.5);
-  matrixCanvas.width = Math.floor(window.innerWidth*pixelRatio);
-  matrixCanvas.height = Math.floor(window.innerHeight*pixelRatio);
-  matrixCanvas.style.width = window.innerWidth+"px";
-  matrixCanvas.style.height = window.innerHeight+"px";
-  matrixCtx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+  const config = getMatrixConfiguration();
+  const nextConfigKey = config.density + ":" + config.speed;
+  if (!force && matrixCanvas.width && matrixConfigKey === nextConfigKey) return true;
+  matrixConfigKey = nextConfigKey;
+  matrixColumnWidth = config.column;
+  matrixFontSize = config.font;
+  matrixSpeedMultiplier = config.multiplier;
 
-  const columns = Math.ceil(window.innerWidth/16);
+  const width = Math.max(1, window.innerWidth);
+  const height = Math.max(1, window.innerHeight);
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, config.density === "dense" ? 1.2 : 1.5);
+  matrixCanvas.width = Math.floor(width * pixelRatio);
+  matrixCanvas.height = Math.floor(height * pixelRatio);
+  matrixCanvas.style.width = width + "px";
+  matrixCanvas.style.height = height + "px";
+  matrixCtx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+  const columns = Math.ceil(width / matrixColumnWidth);
   matrixDrops = [];
   matrixColumnSpeeds = [];
   matrixColumnLengths = [];
-  for (let i=0;i<columns;i++) {
-    matrixDrops[i] = Math.floor(Math.random()*-70);
-    matrixColumnSpeeds[i] = .65+Math.random()*1.15;
-    matrixColumnLengths[i] = 18+Math.floor(Math.random()*32);
+  for (let i = 0; i < columns; i++) {
+    matrixDrops[i] = Math.floor(Math.random() * -48);
+    matrixColumnSpeeds[i] = (.55 + Math.random() * .8) * matrixSpeedMultiplier;
+    matrixColumnLengths[i] = 12 + Math.floor(Math.random() * 26);
   }
   matrixLastFrameAt = 0;
-  if (state.matrixMode && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    dessinerFondMatrixStatique();
-  }
+  return true;
 }
 
-function drawMatrixFrame(timestamp=performance.now()) {
+function drawMatrixFrame(timestamp = performance.now()) {
   matrixInterval = null;
-  if (!state.matrixMode || !matrixCtx || document.hidden ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!state.matrixMode || !matrixCtx || !omniVisualEffectsAllowed()) return;
 
-  if (timestamp-matrixLastFrameAt<32) {
+  if (timestamp - matrixLastFrameAt < 32) {
     matrixInterval = requestAnimationFrame(drawMatrixFrame);
     return;
   }
-  const delta = matrixLastFrameAt ? Math.min((timestamp-matrixLastFrameAt)/33.333,2) : 1;
+  const delta = matrixLastFrameAt
+    ? Math.min((timestamp - matrixLastFrameAt) / 33.333, 2)
+    : 1;
   matrixLastFrameAt = timestamp;
 
   const width = window.innerWidth;
   const height = window.innerHeight;
-  matrixCtx.fillStyle = "rgba(0,4,2,.14)";
-  matrixCtx.fillRect(0,0,width,height);
-  matrixCtx.font = "14px monospace";
+  matrixCtx.fillStyle = "rgba(0,4,2,.15)";
+  matrixCtx.fillRect(0, 0, width, height);
+  matrixCtx.font = matrixFontSize + "px monospace";
   matrixCtx.textAlign = "center";
 
-  for (let i=0;i<matrixDrops.length;i++) {
-    const x = i*16+8;
-    const y = matrixDrops[i]*16;
-    const length = matrixColumnLengths[i]||24;
-    const symbol = matrixChars.charAt(Math.floor(Math.random()*matrixChars.length));
+  const config = getMatrixConfiguration();
+  const trailCount = config.trail;
+  for (let i = 0; i < matrixDrops.length; i++) {
+    const x = i * matrixColumnWidth + matrixColumnWidth / 2;
+    const y = matrixDrops[i] * matrixFontSize;
+    const length = matrixColumnLengths[i] || 20;
+    const symbol = matrixChars.charAt(Math.floor(Math.random() * matrixChars.length));
 
     matrixCtx.shadowBlur = 0;
-    matrixCtx.fillStyle = "rgba(0,150,65,.48)";
-    matrixCtx.fillText(symbol,x,y-length*16);
+    matrixCtx.fillStyle = "rgba(0,150,65,.4)";
+    matrixCtx.fillText(symbol, x, y - length * matrixFontSize);
     matrixCtx.shadowColor = "#00ff70";
-    matrixCtx.shadowBlur = 9;
+    matrixCtx.shadowBlur = 8;
     matrixCtx.fillStyle = "#b9ffd0";
-    matrixCtx.fillText(symbol,x,y);
+    matrixCtx.fillText(symbol, x, y);
     matrixCtx.shadowBlur = 0;
 
-    matrixCtx.fillStyle = "rgba(20,255,115,.78)";
-    for (let trail=1;trail<=3;trail++) {
-      matrixCtx.globalAlpha = .68/trail;
-      matrixCtx.fillText(matrixChars.charAt(Math.floor(Math.random()*matrixChars.length)),x,y-trail*16);
+    matrixCtx.fillStyle = "rgba(20,255,115,.72)";
+    for (let trail = 1; trail <= trailCount; trail++) {
+      matrixCtx.globalAlpha = .68 / trail;
+      matrixCtx.fillText(
+        matrixChars.charAt(Math.floor(Math.random() * matrixChars.length)),
+        x,
+        y - trail * matrixFontSize
+      );
     }
     matrixCtx.globalAlpha = 1;
 
-    if (y>height+length*16 && Math.random()>.975) {
-      matrixDrops[i] = -Math.random()*35;
-      matrixColumnSpeeds[i] = .65+Math.random()*1.15;
-      matrixColumnLengths[i] = 18+Math.floor(Math.random()*32);
+    if (y > height + length * matrixFontSize && Math.random() > .975) {
+      matrixDrops[i] = -Math.random() * 28;
+      matrixColumnSpeeds[i] = (.55 + Math.random() * .8) * matrixSpeedMultiplier;
+      matrixColumnLengths[i] = 12 + Math.floor(Math.random() * 26);
     } else {
-      matrixDrops[i] += matrixColumnSpeeds[i]*delta;
+      matrixDrops[i] += matrixColumnSpeeds[i] * delta;
     }
   }
-
   matrixCtx.textAlign = "start";
   matrixInterval = requestAnimationFrame(drawMatrixFrame);
+}
+
+function setMatrixButtonState() {
+  const button = document.getElementById("matrix-toggle-btn");
+  if (!button) return;
+  button.textContent = state.matrixMode ? "🟢 Mode Matrix : ON" : "🟢 Mode Matrix : OFF";
+  button.setAttribute("aria-pressed", String(state.matrixMode));
 }
 
 function toggleMatrix() {
   jouerEffetSonore("matrix");
   state.matrixMode = !state.matrixMode;
   document.body.classList.toggle("matrix-mode", state.matrixMode);
-
+  setMatrixButtonState();
   if (state.matrixMode) {
-    initMatrixEngine();
-    if (!matrixInterval && !document.hidden &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      matrixInterval = requestAnimationFrame(drawMatrixFrame);
-    }
+    initMatrixEngine(true);
+    synchroniserEffetsAmbiants();
+    if (!omniVisualEffectsAllowed() && omniAmbienceVisible()) dessinerFondMatrixStatique();
   } else {
     if (matrixInterval !== null) cancelAnimationFrame(matrixInterval);
     matrixInterval = null;
-    if (matrixCtx && matrixCanvas) {
-      matrixCtx.clearRect(0,0,window.innerWidth,window.innerHeight);
-    }
+    if (matrixCtx && matrixCanvas) matrixCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
   }
   sauvegarderDonnees();
 }
@@ -995,48 +1067,68 @@ function compterClicsTitre() {
   }
 }
 
-let raveEmojiInterval;
 function creerParticuleRave() {
-  if (!state.raveMode || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!state.raveMode || !omniVisualEffectsAllowed()) return;
   const container = document.getElementById("rave-emoji-container");
   if (!container) return;
 
-  const symbols = ["✦","✧","⚡","♫","◆","✺","💠","★","♬","🔥"];
+  const symbols = ["✦", "✧", "⚡", "♫", "◆", "✺", "💠", "★", "♬", "◇", "✷", "❖"];
+  const colors = ["#a5f3fc", "#c4b5fd", "#f0abfc", "#86efac", "#fde68a"];
   const particle = document.createElement("span");
-  particle.className = "rave-emoji";
-  particle.textContent = symbols[Math.floor(Math.random()*symbols.length)];
-  particle.style.left = (3+Math.random()*94)+"vw";
-  particle.style.animationDuration = (4.1+Math.random()*3.2)+"s";
-  particle.style.opacity = String(.42+Math.random()*.42);
-  particle.style.fontSize = (17+Math.random()*21)+"px";
-  particle.style.setProperty("--rave-hue",Math.floor(Math.random()*90-35)+"deg");
+  const kinds = ["rave-particle-fall", "rave-particle-drift", "rave-particle-orbit"];
+  const config = getRaveConfiguration();
+  const duration = config.duration[0] + Math.random() * (config.duration[1] - config.duration[0]);
+  const size = config.size[0] + Math.random() * (config.size[1] - config.size[0]);
+  const opacity = config.opacity[0] + Math.random() * (config.opacity[1] - config.opacity[0]);
 
-  while (container.childElementCount >= 32) container.firstElementChild?.remove();
+  particle.className = "rave-emoji " + kinds[Math.floor(Math.random() * kinds.length)];
+  particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  particle.style.setProperty("--rave-x", (4 + Math.random() * 92) + "vw");
+  particle.style.setProperty("--rave-y", (-8 - Math.random() * 25) + "vh");
+  particle.style.setProperty("--rave-duration", duration.toFixed(2) + "s");
+  particle.style.setProperty("--rave-delay", (Math.random() * .35).toFixed(2) + "s");
+  particle.style.setProperty("--rave-size", size.toFixed(0) + "px");
+  particle.style.setProperty("--rave-drift", (12 + Math.random() * 54).toFixed(0) + "px");
+  particle.style.setProperty("--rave-color", colors[Math.floor(Math.random() * colors.length)]);
+  particle.style.opacity = String(opacity);
+
+  while (container.childElementCount >= config.limit) {
+    container.firstElementChild?.remove();
+  }
   container.appendChild(particle);
-  particle.addEventListener("animationend",() => particle.remove(),{once:true});
-  setTimeout(() => particle.remove(),8000);
+  particle.addEventListener("animationend", () => particle.remove(), { once: true });
+  window.setTimeout(() => particle.remove(), Math.ceil((duration + 1) * 1000));
+}
+
+function setRaveButtonState() {
+  const button = document.getElementById("rave-btn");
+  if (!button) return;
+  button.textContent = state.raveMode ? "🟣 Mode Rave : ON" : "🔴 Mode Rave : OFF";
+  button.setAttribute("aria-pressed", String(state.raveMode));
+}
+
+function setCRTButtonState() {
+  const button = document.getElementById("crt-toggle-btn");
+  const overlay = document.getElementById("crt-overlay");
+  if (overlay) overlay.style.display = state.crtMode ? "block" : "none";
+  if (button) {
+    button.textContent = state.crtMode ? "📺 Filtre CRT : ON" : "📺 Filtre CRT";
+    button.setAttribute("aria-pressed", String(state.crtMode));
+  }
 }
 
 function toggleRaveMode() {
   state.raveMode = !state.raveMode;
-  document.body.classList.toggle("rave-active",state.raveMode);
-  const button = document.getElementById("rave-btn");
-  if (button) {
-    button.textContent = state.raveMode ? "🟢 Mode Rave : ON" : "🔴 Mode Rave : OFF";
-    button.setAttribute("aria-pressed",String(state.raveMode));
-  }
-  if (raveEmojiInterval) {
+  document.body.classList.toggle("rave-active", state.raveMode);
+  setRaveButtonState();
+  if (raveEmojiInterval !== null) {
     clearInterval(raveEmojiInterval);
     raveEmojiInterval = null;
   }
-
   if (state.raveMode) {
     enregistrerDecouverte("rave-circuit");
     jouerEffetSonore("raveOn");
-    creerParticuleRave();
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && !document.hidden) {
-      raveEmojiInterval = setInterval(creerParticuleRave,560);
-    }
+    synchroniserEffetsAmbiants();
   } else {
     jouerEffetSonore("raveOff");
     const container = document.getElementById("rave-emoji-container");
@@ -1047,10 +1139,7 @@ function toggleRaveMode() {
 
 function toggleCRTMode() {
   state.crtMode = !state.crtMode;
-  const overlay = document.getElementById("crt-overlay");
-  const button = document.getElementById("crt-toggle-btn");
-  if (overlay) overlay.style.display = state.crtMode ? "block" : "none";
-  if (button) button.setAttribute("aria-pressed",String(state.crtMode));
+  setCRTButtonState();
   jouerEffetSonore("crt");
   sauvegarderDonnees();
 }
@@ -4132,26 +4221,13 @@ window.onload = () => {
     actualiserGalerieProfil();
   }
   appliquerThemeOMNI();
-  initMatrixEngine();
-  document.body.classList.toggle("matrix-mode",state.matrixMode);
-  if (state.matrixMode && !matrixInterval && !document.hidden &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    matrixInterval = requestAnimationFrame(drawMatrixFrame);
-  }
-  const raveButton = document.getElementById("rave-btn");
-  const crtButton = document.getElementById("crt-toggle-btn");
-  const crtOverlay = document.getElementById("crt-overlay");
-  document.body.classList.toggle("rave-active",state.raveMode);
-  if (raveButton) {
-    raveButton.textContent = state.raveMode ? "🟢 Mode Rave : ON" : "🔴 Mode Rave : OFF";
-    raveButton.setAttribute("aria-pressed",String(state.raveMode));
-  }
-  if (state.raveMode && !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    creerParticuleRave();
-    raveEmojiInterval = setInterval(creerParticuleRave,560);
-  }
-  if (crtOverlay) crtOverlay.style.display = state.crtMode ? "block" : "none";
-  if (crtButton) crtButton.setAttribute("aria-pressed",String(state.crtMode));
+  document.body.classList.toggle("matrix-mode", state.matrixMode);
+  document.body.classList.toggle("rave-active", state.raveMode);
+  setMatrixButtonState();
+  setRaveButtonState();
+  setCRTButtonState();
+  if (state.matrixMode) initMatrixEngine(true);
+  synchroniserEffetsAmbiants();
   initPapierBulle();
   initPixelArtPro();
   initGraffiti();
@@ -6375,21 +6451,45 @@ document.addEventListener("keydown", function(event) {
 
 /* GESTION DES ONGLETS, BATTERIE ET ANIMATIONS */
 function synchroniserEffetsAmbiants() {
-  const mouvementAutorise = !document.hidden &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ambienceVisible = omniAmbienceVisible();
+  const motionAllowed = omniMotionAllowed();
+  const pageVisible = !document.hidden;
+  const visualMotionAllowed = ambienceVisible && motionAllowed;
 
-  if (!mouvementAutorise) {
-    if (matrixInterval !== null) {
-      cancelAnimationFrame(matrixInterval);
-      matrixInterval = null;
+  if (!ambienceVisible) {
+    if (matrixInterval !== null) cancelAnimationFrame(matrixInterval);
+    matrixInterval = null;
+    if (matrixCtx && matrixCanvas) matrixCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    if (raveEmojiInterval !== null) clearInterval(raveEmojiInterval);
+    raveEmojiInterval = null;
+    const particles = document.getElementById("rave-emoji-container");
+    if (particles) particles.replaceChildren();
+  } else if (!motionAllowed) {
+    if (matrixInterval !== null) cancelAnimationFrame(matrixInterval);
+    matrixInterval = null;
+    if (state.matrixMode) {
+      if (!matrixCtx || !matrixCanvas) initMatrixEngine(true);
+      dessinerFondMatrixStatique();
     }
-    if (raveEmojiInterval !== null && raveEmojiInterval !== undefined) {
-      clearInterval(raveEmojiInterval);
-      raveEmojiInterval = null;
+    if (raveEmojiInterval !== null) clearInterval(raveEmojiInterval);
+    raveEmojiInterval = null;
+    const particles = document.getElementById("rave-emoji-container");
+    if (particles) particles.replaceChildren();
+  } else {
+    if (state.matrixMode) {
+      if (!matrixCtx || !matrixCanvas) initMatrixEngine(true);
+      const config = getMatrixConfiguration();
+      if (matrixCanvas && matrixConfigKey !== config.density + ":" + config.speed) initMatrixEngine(true);
+      if (matrixInterval === null && matrixCtx) matrixInterval = requestAnimationFrame(drawMatrixFrame);
     }
-    const particules = document.getElementById("rave-emoji-container");
-    if (particules) particules.replaceChildren();
+    if (state.raveMode && raveEmojiInterval === null) {
+      const config = getRaveConfiguration();
+      creerParticuleRave();
+      raveEmojiInterval = window.setInterval(creerParticuleRave, config.interval);
+    }
+  }
 
+  if (!pageVisible || !motionAllowed) {
     if (radioTimer !== null) {
       clearInterval(radioTimer);
       radioTimer = null;
@@ -6399,17 +6499,9 @@ function synchroniserEffetsAmbiants() {
     }
     return;
   }
-
-  if (state.matrixMode && matrixCanvas && matrixInterval === null) {
-    matrixInterval = requestAnimationFrame(drawMatrixFrame);
-  }
-  if (state.raveMode && (raveEmojiInterval === null || raveEmojiInterval === undefined)) {
-    creerParticuleRave();
-    raveEmojiInterval = setInterval(creerParticuleRave, 560);
-  }
   if (radioIsPlaying && audioCtx) {
     audioCtx.resume().then(() => {
-      if (document.hidden || !radioIsPlaying || radioTimer !== null) return;
+      if (!omniVisualEffectsAllowed() || !radioIsPlaying || radioTimer !== null) return;
       radioNextStepAt = audioCtx.currentTime + 0.06;
       programmerBoucleRadio();
       radioTimer = setInterval(programmerBoucleRadio, 70);
@@ -6426,6 +6518,12 @@ document.addEventListener("visibilitychange", () => {
     appliquerProductionEcoulee();
     document.body.classList.remove("omni-page-hidden");
   }
+  synchroniserEffetsAmbiants();
+});
+
+window.addEventListener("omni-accessibility-change", () => {
+  matrixConfigKey = "";
+  if (state.matrixMode && omniAmbienceVisible()) initMatrixEngine(true);
   synchroniserEffetsAmbiants();
 });
 
