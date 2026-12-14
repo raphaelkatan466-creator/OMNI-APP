@@ -27,6 +27,7 @@
   let elements = null;
   let initialized = false;
   let sessionActive = false;
+  let sessionCounted = false;
   let storageWarning = false;
 
   function normalizeDifficulty(raw) {
@@ -193,6 +194,21 @@
       result.bestMoves[id] = safeBest(source.bestMoves && source.bestMoves[id]);
     });
     return result;
+  }
+
+  function incrementPlayed(source, rawDifficulty) {
+    const next = normalizeStats(source);
+    const id = normalizeDifficulty(rawDifficulty);
+    next.played[id] = Math.min(10000000, next.played[id] + 1);
+    return next;
+  }
+
+  function markPlayed() {
+    if (sessionCounted) return false;
+    stats = incrementPlayed(stats, difficulty);
+    sessionCounted = true;
+    saveStats();
+    return true;
   }
 
   function saveStats() {
@@ -365,6 +381,7 @@
       return;
     }
     ensureBoard(index);
+    markPlayed();
     const result = revealCell(board, index, DIFFICULTIES[difficulty].size);
     if (result.outcome === "ignored") {
       status("Cette case est déjà ouverte ou signalée. Retire sa balise pour l’explorer.");
@@ -388,6 +405,7 @@
     if (finished || !Number.isSafeInteger(index) || index < 0 || index >= board.length) return;
     if (board[index].revealed) return;
     selectedIndex = index;
+    markPlayed();
     board = toggleFlagCell(board, index);
     moves += 1;
     renderBoard();
@@ -404,8 +422,7 @@
     moves = 0;
     selectedIndex = 0;
     sessionActive = true;
-    stats.played[difficulty] = Math.min(10000000, stats.played[difficulty] + 1);
-    saveStats();
+    sessionCounted = false;
     renderBoard();
     status("Nouvelle grille " + config.size + "×" + config.size + ". Premier clic garanti sans anomalie.");
   }
@@ -479,7 +496,8 @@
     hasWon,
     countFlags,
     countRevealed,
-    normalizeStats
+    normalizeStats,
+    incrementPlayed
   });
 
   if (document.readyState === "loading") {
