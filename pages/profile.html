@@ -35,6 +35,40 @@
           </div>
         </div>
       </section>
+      <section id="omni-profile-showcase" class="omni-profile-showcase" aria-labelledby="omni-profile-showcase-title">
+        <div class="omni-profile-showcase-heading">
+          <div>
+            <span class="omni-eyebrow">TON IDENTITÉ • TON PARCOURS</span>
+            <h3 id="omni-profile-showcase-title">🏅 Ma vitrine OMNI</h3>
+            <p>Choisis un titre déjà atteint et jusqu’à trois trophées que tu as réellement débloqués.</p>
+          </div>
+          <span class="omni-profile-showcase-private">🔒 Privé • Cet appareil</span>
+        </div>
+        <div class="omni-profile-showcase-stats" aria-label="Statistiques de progression locales">
+          <article><span>NIVEAU RÉEL</span><strong data-omni-showcase-level>1</strong></article>
+          <article><span>XP DE PROFIL</span><strong data-omni-showcase-xp>0 XP</strong></article>
+          <article><span>TROPHÉES</span><strong data-omni-showcase-trophies>0</strong></article>
+          <article><span>BADGES DE DÉFIS</span><strong data-omni-showcase-badges>0</strong></article>
+        </div>
+        <div class="omni-profile-showcase-title-picker">
+          <label for="omni-profile-showcase-title-select">Mon titre affiché</label>
+          <select id="omni-profile-showcase-title-select">
+            <option value="1">✨ Étincelle</option>
+          </select>
+          <strong id="omni-profile-showcase-title-name">✨ Étincelle</strong>
+        </div>
+        <div class="omni-profile-showcase-badge-editor">
+          <label for="omni-profile-showcase-badge-select">Ajouter un trophée déjà débloqué</label>
+          <div class="omni-profile-showcase-badge-controls">
+            <select id="omni-profile-showcase-badge-select">
+              <option value="">Débloque d’abord un trophée</option>
+            </select>
+            <button id="omni-profile-showcase-badge-add" type="button" class="music-btn" disabled>＋ Ajouter</button>
+          </div>
+          <div id="omni-profile-showcase-badges" class="omni-profile-showcase-badges" aria-label="Trophées choisis pour ma vitrine"></div>
+        </div>
+        <p id="omni-profile-showcase-status" class="omni-profile-showcase-status" role="status" aria-live="polite">Tes choix restent sur cet appareil. Ils ne sont pas publiés dans la communauté et ne donnent aucun Point OMNI.</p>
+      </section>
       <section class="card omni-account-panel" aria-labelledby="omni-account-title">
           <div class="omni-account-heading">
             <div class="omni-account-orb" aria-hidden="true">◈</div>
