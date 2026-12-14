@@ -10,6 +10,7 @@ const requiredFiles = [
   "pages/home.html", "pages/profile.html", "pages/progression.html", "pages/clicker.html", "pages/cards.html", "pages/arcade.html", "pages/pets.html", "pages/sandbox.html", "pages/community.html", "pages/dilemme.html", "pages/capsule.html", "pages/secrets.html", "pages/vent.html", "pages/shop.html", "pages/codex.html", "pages/wheel.html", "pages/points.html", "pages/universe.html", "pages/notifications.html"
 ];
 requiredFiles.push("assets/css/omni-personal-goals.css", "assets/js/omni-personal-goals.js");
+requiredFiles.push("assets/css/omni-profile-showcase.css", "assets/js/omni-profile-showcase.js");
 requiredFiles.push("assets/css/omni-visual-polish.css", "assets/css/omni-delight.css", "assets/js/omni-delight.js", "scripts/check-assets.mjs", "scripts/check-visual-quality.mjs",
   ...Object.keys(OMNI_GAME_META).map(id => "pages/games/" + id + ".html"));
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
@@ -624,6 +625,7 @@ const achievementsSandbox = {
 runInNewContext(achievementsJs, achievementsSandbox);
 const achievementsApi = achievementsSandbox.window.OMNI_ACHIEVEMENTS_API;
 assert.ok(achievementsApi && achievementsApi.definitions.length >= 15, "Le catalogue de trophées OMNI est incomplet.");
+assert.ok(achievementsApi.version === 2 && achievementsApi.definitions.every(item => item.icon), "Le catalogue doit exposer les icônes réelles des trophées.");
 assert.deepEqual(
   JSON.parse(JSON.stringify(achievementsApi.evaluate({
     pizzaClicks: 100,
@@ -1116,6 +1118,49 @@ assert.equal(privatePreview.isPublic, false);
 
 console.log("OMNI-APP : aperçu de profil privé, thèmes locaux, rendu texte et préférences vérifiés.");
 
+
+
+ 
+// VITRINE DE PROFIL — titres atteints et trophées réellement débloqués, stockage local uniquement.
+const profileShowcaseJs = readFileSync("assets/js/omni-profile-showcase.js", "utf8");
+const profileShowcaseCss = readFileSync("assets/css/omni-profile-showcase.css", "utf8");
+assert.ok(html.includes('href="./assets/css/omni-profile-showcase.css"') && html.includes('<script src="./assets/js/omni-profile-showcase.js"></script>'), "La vitrine privée doit être chargée.");
+for (const id of [
+  "omni-profile-showcase","omni-profile-showcase-title-select","omni-profile-showcase-title-name",
+  "omni-profile-showcase-badge-select","omni-profile-showcase-badge-add","omni-profile-showcase-badges",
+  "omni-profile-showcase-status"
+]) assert.ok(html.includes('id="' + id + '"'), "Élément de vitrine absent : " + id);
+assert.ok(profileShowcaseCss.includes(".omni-profile-showcase-stats") && profileShowcaseCss.includes("@media (max-width: 700px)"), "La vitrine doit s’adapter aux petits écrans.");
+assert.ok(profileShowcaseJs.includes("omni_profile_showcase_v1") && profileShowcaseJs.includes("omni_profile_selected_title_v1"), "Les choix de vitrine doivent être conservés séparément.");
+assert.ok(!profileShowcaseJs.includes("OMNI_SUPABASE_CLIENT") && !profileShowcaseJs.includes("omniPoints") && !profileShowcaseJs.includes("sauvegarderDonnees"), "La vitrine ne doit appeler aucun service cloud, modifier aucun Point OMNI ni réécrire la sauvegarde de jeu.");
+assert.ok(!profileShowcaseJs.includes("innerHTML"), "Les titres et badges doivent être rendus comme du texte.");
+const profileShowcaseSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
+runInNewContext(profileShowcaseJs, profileShowcaseSandbox);
+const profileShowcaseApi = profileShowcaseSandbox.window.OMNI_PROFILE_SHOWCASE_API;
+assert.ok(profileShowcaseApi && profileShowcaseApi.version === 1);
+assert.equal(profileShowcaseApi.maxBadges, 3);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(profileShowcaseApi.normalizeShowcaseIds(
+    '["first-click","first-click","unknown","first-card","three-cards","six-cards","first-avatar"]',
+    ["first-click","first-card","three-cards","six-cards","first-avatar"]
+  ))),
+  ["first-click","first-card","three-cards"],
+  "La vitrine doit éliminer les doublons, refuser les trophées non débloqués et respecter la limite de trois."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(profileShowcaseApi.normalizeShowcaseIds(["first-click","first-card"], ["first-click"]))),
+  ["first-click"],
+  "Seuls les trophées déjà acquis peuvent être sélectionnés."
+);
+assert.deepEqual(JSON.parse(JSON.stringify(profileShowcaseApi.normalizeShowcaseIds("invalid", ["first-click"]))), []);
+assert.equal(profileShowcaseApi.normalizeTitleLevel(null, 4), 4, "Le titre initial doit correspondre au plus haut niveau atteint.");
+assert.equal(profileShowcaseApi.normalizeTitleLevel("2", 4), 2);
+assert.equal(profileShowcaseApi.normalizeTitleLevel(9, 4), 4, "Un titre non atteint doit être plafonné au niveau disponible.");
+assert.equal(profileShowcaseApi.normalizeTitleLevel(-3, 4), 1);
+assert.equal(profileShowcaseApi.normalizeTitleLevel("bad", 4), 4);
+assert.ok(profileShowcaseJs.includes('addEventListener("omni:achievement-unlocked"') && profileShowcaseJs.includes('addEventListener("omni:mission-badge-unlocked"'), "La vitrine doit se rafraîchir quand les réussites locales progressent.");
+assert.ok(profileShowcaseJs.includes('addEventListener("storage"'), "La vitrine doit se rafraîchir lors des changements locaux entre onglets.");
+console.log("OMNI-APP : vitrine privée du profil, titres atteints, trophées acquis et limites locales vérifiés.");
 
 // CONFORT & ACCESSIBILITÉ — préférences locales, taille de texte et commandes inclusives.
 assert.ok(html.includes('href="./assets/css/omni-accessibility.css"') && html.includes('<script src="./assets/js/omni-accessibility.js"></script>'), "Le module accessibilité doit être chargé.");
@@ -1720,7 +1765,10 @@ assert.ok(!profileLevelsJs.includes("omniPoints") && !profileLevelsJs.includes("
 const levelsSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
 runInNewContext(profileLevelsJs, levelsSandbox);
 const levelsApi = levelsSandbox.window.OMNI_PROFILE_LEVELS_API;
-assert.ok(levelsApi && levelsApi.version === 1);
+assert.ok(levelsApi && levelsApi.version === 2);
+assert.equal(levelsApi.levels.length, 12);
+assert.equal(typeof levelsApi.getCurrentSnapshot, "function");
+assert.equal(levelsApi.getCurrentSnapshot().level, 1, "Sans progression existante, le niveau initial reste Étincelle.");
 assert.equal(levelsApi.xpPerTrophy, 100);
 assert.equal(levelsApi.xpPerBadge, 75);
 assert.deepEqual(JSON.parse(JSON.stringify(levelsApi.calculateLevel(0,0))), {
