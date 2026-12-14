@@ -283,9 +283,10 @@
   }
 
   window.OMNI_ACHIEVEMENTS_API = Object.freeze({
-    version: 1,
+    version: 2,
     definitions: Object.freeze(definitions.map(item => Object.freeze({
       id: item.id,
+      icon: item.icon,
       title: item.title,
       category: item.category,
       description: item.description
