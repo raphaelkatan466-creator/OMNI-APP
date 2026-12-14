@@ -183,7 +183,8 @@ assert.ok(homeMarkup.includes('aria-labelledby="omni-featured-title"') && homeMa
 assert.equal((homeMarkup.match(/class="omni-feature-card omni-/g) || []).length, 3, "La sélection À LA UNE doit conserver ses trois cartes d’origine.");
 const homeHeroEnd = homeMarkup.indexOf("</section>", homeHeroIndex);
 const homeFeaturedGap = homeMarkup.slice(homeHeroEnd + "</section>".length, homeFeaturedIndex);
-assert.ok(homeHeroEnd > homeHeroIndex && !homeFeaturedGap.includes("<section") && !homeFeaturedGap.includes("<article"), "La sélection À LA UNE doit suivre immédiatement le bloc Joue. Crée. Explore., sans autre rubrique entre les deux.");
+const homeFeaturedGapContent = homeFeaturedGap.replace(/<section\\s*$/, "").replace(/<!--[\\s\\S]*?-->/g, "").trim();
+assert.ok(homeHeroEnd > homeHeroIndex && homeFeaturedGapContent === "", "La sélection À LA UNE doit suivre immédiatement le bloc Joue. Crée. Explore., sans autre rubrique entre les deux.");
 const featuredImageTags = homeMarkup.match(/<img\b[^>]*class="omni-feature-image"[^>]*>/g) || [];
 assert.equal(featuredImageTags.length, 3, "Les trois cartes À LA UNE doivent disposer chacune d’une image dédiée.");
 for (const image of featuredImageTags) {
