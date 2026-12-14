@@ -15,6 +15,8 @@ requiredFiles.push("assets/css/omni-profile-showcase.css", "assets/js/omni-profi
 requiredFiles.push("assets/css/omni-minesweeper.css", "assets/js/omni-minesweeper.js");
 requiredFiles.push("assets/css/omni-visual-polish.css", "assets/css/omni-delight.css", "assets/js/omni-delight.js", "scripts/check-assets.mjs", "scripts/check-visual-quality.mjs",
   ...Object.keys(OMNI_GAME_META).map(id => "pages/games/" + id + ".html"));
+requiredFiles.push("assets/css/omni-premium-design.css");
+
 for (const file of requiredFiles) assert.ok(existsSync(file), `Fichier requis manquant : ${file}`);
 assert.ok(!existsSync("dist/docs"), "La documentation de développement ne doit pas être copiée dans le site publié.");
 
@@ -2307,3 +2309,19 @@ assert.equal(reopenedPersonalGoals[0].completed,false);
 assert.equal(reopenedPersonalGoals[0].completedAt,null);
 assert.equal(personalGoalsApi.removeGoal([personalGoal],personalGoal.id).length,0);
 console.log("OMNI-APP : objectifs personnels privés, validation, limite, dates et états terminés vérifiés.");
+
+
+// ULTRA PREMIUM DESIGN — stylesheet shared by every standalone page.
+const premiumDesignCss = readFileSync("assets/css/omni-premium-design.css", "utf8");
+const premiumDesignShell = readFileSync("templates/site-shell.html", "utf8");
+assert.ok(premiumDesignShell.includes('href="./assets/css/omni-premium-design.css"'), "Le système visuel premium doit être chargé par le modèle partagé.");
+assert.ok(premiumDesignShell.indexOf("omni-visual-modes.css") < premiumDesignShell.indexOf("omni-premium-design.css"), "Le système visuel premium doit venir après les styles de modes.");
+for (const selector of [
+  "--omni-premium-bg", ".omni-premium-surface", "#page-home .omni-hero",
+  "#page-home .omni-featured-grid", ".bottom-nav", ".omni-accessibility-panel",
+  "body.omni-light-mode", "@media (max-width: 600px)",
+  "@media (prefers-reduced-motion: reduce)", "body.omni-high-contrast"
+]) {
+  assert.ok(premiumDesignCss.includes(selector), "Le système visuel premium doit couvrir : " + selector);
+}
+console.log("OMNI-APP : direction artistique premium, accueil, navigation, mode clair, mobile et accessibilité vérifiés.");
