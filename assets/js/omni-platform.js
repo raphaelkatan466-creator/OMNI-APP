@@ -293,6 +293,16 @@
     );
   }
 
+  function hidePasswordVisibility(inputId, buttonId) {
+    const input = $(inputId);
+    const button = $(buttonId);
+    if (!input || !button) return;
+    input.type = "password";
+    button.textContent = "Afficher";
+    button.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-label", "Afficher le mot de passe");
+  }
+
   function updateAuthPasswordGuidance() {
     const input = $("omni-auth-password");
     const meter = $("omni-auth-password-meter");
@@ -327,6 +337,7 @@
     show($("omni-auth-nickname-wrap"), authMode === "signup");
     const password = $("omni-auth-password");
     if (password) password.autocomplete = authMode === "signup" ? "new-password" : "current-password";
+    hidePasswordVisibility("omni-auth-password", "omni-auth-password-toggle");
     const passwordGuidance = $("omni-auth-password-guidance");
     if (passwordGuidance) passwordGuidance.hidden = authMode !== "signup";
     updateAuthPasswordGuidance();
@@ -896,6 +907,7 @@
     const result = await supabase.auth.updateUser({ password });
     if (result.error) setAccountStatus("Mot de passe non modifié : " + formatError(result.error, "erreur inconnue"), true);
     else {
+      hidePasswordVisibility("omni-recovery-password", "omni-recovery-password-toggle");
       show($("omni-password-recovery"), false);
       setAccountStatus("✅ Ton mot de passe a été modifié.");
     }
