@@ -360,6 +360,10 @@
       toggleFlag(index);
       return;
     }
+    if (board[index].flagged || board[index].revealed) {
+      status("Cette case est déjà ouverte ou signalée. Retire sa balise pour l’explorer.");
+      return;
+    }
     ensureBoard(index);
     const result = revealCell(board, index, DIFFICULTIES[difficulty].size);
     if (result.outcome === "ignored") {
