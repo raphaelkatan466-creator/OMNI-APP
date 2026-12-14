@@ -217,11 +217,16 @@
       }
       if (!safeWrite(TITLE_KEY, String(level))) {
         render();
-        announce("Le titre est modifié pour cette session, mais le navigateur n’a pas pu l’enregistrer.");
+        announce("Le navigateur n’a pas pu enregistrer ce choix ; le titre précédent est conservé.");
         return;
       }
       render();
       announce("Titre " + title.name + " enregistré uniquement sur cet appareil.");
+    });
+
+    badgeSelect && badgeSelect.addEventListener("change", () => {
+      if (badgeAdd) badgeAdd.disabled = !badgeSelect.value ||
+        getModel().selectedBadges.length >= MAX_BADGES;
     });
 
     badgeAdd && badgeAdd.addEventListener("click", () => {
