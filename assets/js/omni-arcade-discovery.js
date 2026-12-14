@@ -59,7 +59,7 @@
     try {
       return parseIdList(window.localStorage.getItem(key), allowedIds, limit);
     } catch (error) {
-      storageWarning = true;
+      storageWarnings.add(key);
       console.warn("OMNI Arcade : préférences locales indisponibles.", error);
       updateStatus();
       return [];
@@ -84,18 +84,18 @@
   let favourites = [];
   let recent = [];
   let favouriteOnly = false;
-  let storageWarning = false;
+  const storageWarnings = new Set();
   let originalOpenGame = null;
   let controls = null;
 
   function writeList(key, values) {
     try {
       window.localStorage.setItem(key, JSON.stringify(values));
-      storageWarning = false;
+      storageWarnings.delete(key);
       updateStatus();
       return true;
     } catch (error) {
-      storageWarning = true;
+      storageWarnings.add(key);
       console.warn("OMNI Arcade : impossible d'enregistrer cette préférence.", error);
       updateStatus();
       return false;
@@ -119,7 +119,9 @@
     if (!controls) return;
     const visible = cards.filter(item => !item.card.hidden).length;
     const total = cards.length;
-    const suffix = storageWarning ? " Les préférences n'ont pas pu être enregistrées sur cet appareil." : "";
+    const suffix = storageWarnings.size
+      ? " Certaines préférences locales n'ont pas pu être lues ou enregistrées sur cet appareil."
+      : "";
     controls.status.textContent = visible + " jeu" + (visible > 1 ? "x" : "") +
       " affiché" + (visible > 1 ? "s" : "") + " sur " + total + "." + suffix;
   }
@@ -320,7 +322,8 @@
     prependRecentId,
     readList,
     writeList,
-    hasStorageWarning: () => storageWarning
+    hasStorageWarning: () => storageWarnings.size > 0,
+    getStorageWarnings: () => [...storageWarnings]
   });
 
   if (document.readyState === "loading") {

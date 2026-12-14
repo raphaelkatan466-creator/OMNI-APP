@@ -564,8 +564,15 @@ assert.deepEqual(
 assert.equal(arcadeStorageApi.writeList("omni_test", ["simon"]), false, "Un échec de stockage doit être remonté.");
 assert.equal(arcadeStorageApi.hasStorageWarning(), true, "Un échec local doit être visible comme avertissement.");
 arcadeStorageSandbox.window.localStorage.blocked = false;
-assert.equal(arcadeStorageApi.writeList("omni_test", ["simon"]), true, "Un enregistrement doit pouvoir réussir après récupération du stockage.");
-assert.equal(arcadeStorageApi.hasStorageWarning(), false, "Un enregistrement réussi doit effacer l'avertissement de stockage.");
+assert.equal(arcadeStorageApi.writeList("omni_recent_test", ["snake"]), true, "Une autre préférence peut être enregistrée après récupération du stockage.");
+assert.equal(arcadeStorageApi.hasStorageWarning(), true, "La réussite de l'historique ne doit pas masquer l'échec antérieur des favoris.");
+assert.deepEqual(
+  JSON.parse(JSON.stringify(arcadeStorageApi.getStorageWarnings())),
+  ["omni_test"],
+  "Les avertissements doivent rester associés à leur clé de stockage."
+);
+assert.equal(arcadeStorageApi.writeList("omni_test", ["simon"]), true, "La préférence fautive doit pouvoir être enregistrée à nouveau.");
+assert.equal(arcadeStorageApi.hasStorageWarning(), false, "Seule la réussite de la préférence fautive doit effacer son avertissement.");
 
 assert.ok(achievementsJs.includes("omni_achievements_unlocked_v1") && achievementsJs.includes("window.OMNI_STATE"), "Les trophées doivent être calculés depuis la progression OMNI et enregistrés localement.");
 assert.ok(achievementsJs.includes("function evaluate(state, recentGames = [])") && achievementsJs.includes("function normalizeUnlockedRecords(raw)"), "Le calcul et la validation des trophées sont absents.");
