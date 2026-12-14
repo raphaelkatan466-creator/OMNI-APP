@@ -447,6 +447,7 @@ assert.ok(js.includes('enregistrerDecouverte("matrix-hacker")'), "Découverte Ma
 assert.ok(js.includes("function dessinerFondMatrixStatique()"), "Rendu Matrix statique pour les préférences de mouvement réduit absent.");
 assert.ok(js.includes("function omniMotionAllowed()") && js.includes("omni-reduce-motion") && js.includes("omni-hide-ambience"), "Les boucles de rendu doivent respecter les deux préférences manuelles de confort.");
 assert.ok(js.includes('window.addEventListener("omni-accessibility-change"') && js.includes("getMatrixConfiguration") && js.includes("getRaveConfiguration"), "Les réglages locaux doivent reconfigurer les moteurs visuels sans recharger la page.");
+assert.ok(js.includes('if (state.raveMode && raveEmojiInterval !== null)') && js.includes("clearInterval(raveEmojiInterval)"), "Changer l’intensité Rave doit appliquer immédiatement la nouvelle cadence des particules.");
 assert.ok(js.includes("matrix-toggle-btn") && js.includes("setMatrixButtonState") && js.includes("setCRTButtonState"), "Les trois modes doivent synchroniser leurs boutons et états accessibles.");
 assert.ok(js.includes("state.titleClicks >= 5") && js.includes("state.titleClicks > 4"), "Déclencheur Matrix et validation du compteur absents.");
 assert.ok(js.includes('typeof state.matrixMode !== "boolean"'), "Migration sécurisée du mode Matrix absente.");
