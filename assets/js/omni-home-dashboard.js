@@ -315,6 +315,7 @@
       option.value = tab;
       shortcutSelect.append(option);
     });
+    shortcutSelect.addEventListener("change", render);
     const addShortcut = makeButton("＋ Ajouter", "omni-home-dashboard-shortcut-add", () => {
       const tab = shortcutSelect.value;
       const current = readHomeShortcuts();
