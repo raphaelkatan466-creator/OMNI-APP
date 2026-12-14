@@ -2317,7 +2317,7 @@ const premiumDesignShell = readFileSync("templates/site-shell.html", "utf8");
 assert.ok(premiumDesignShell.includes('href="./assets/css/omni-premium-design.css"'), "Le système visuel premium doit être chargé par le modèle partagé.");
 assert.ok(premiumDesignShell.indexOf("omni-visual-modes.css") < premiumDesignShell.indexOf("omni-premium-design.css"), "Le système visuel premium doit venir après les styles de modes.");
 for (const selector of [
-  "--omni-premium-bg", ".omni-premium-surface", "#page-home .omni-hero",
+  "--omni-premium-bg", "--omni-premium-surface-strong", "#page-home .omni-hero",
   "#page-home .omni-featured-grid", ".bottom-nav", ".omni-accessibility-panel",
   "body.omni-light-mode", "@media (max-width: 600px)",
   "@media (prefers-reduced-motion: reduce)", "body.omni-high-contrast"
