@@ -4061,20 +4061,53 @@ function ouvrirBoutiqueCategorie(categorie) {
 }
 window.ouvrirBoutiqueCategorie = ouvrirBoutiqueCategorie;
 
+function actualiserNavigationOMNI(tabId) {
+  const activePage = document.querySelector("main.content .page.active");
+  const pageTab = activePage && activePage.id.startsWith("page-")
+    ? activePage.id.slice(5)
+    : "home";
+  const activeTab = Object.prototype.hasOwnProperty.call(OMNI_PAGE_ROUTES, tabId)
+    ? tabId
+    : pageTab;
+  const nav = document.querySelector(".bottom-nav");
+  if (!nav) return activeTab;
+
+  const primaryTabs = ["home", "clicker", "arcade", "community"];
+  let moreMenuActive = false;
+  nav.querySelectorAll("button[id^='btn-']").forEach(button => {
+    const buttonTab = button.id.slice(4);
+    const isActive = buttonTab === activeTab;
+    button.classList.toggle("active", isActive);
+    if (isActive) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+    if (isActive && !primaryTabs.includes(buttonTab)) moreMenuActive = true;
+  });
+
+  const moreToggle = nav.querySelector(".more-toggle");
+  if (moreToggle) moreToggle.classList.toggle("active", moreMenuActive);
+  return activeTab;
+}
+
 function switchTab(tabId, mettreAJourURL = true) {
   if (!OMNI_PAGE_ROUTES[tabId]) return;
 
   ajouterProgressionContratOMNI("explore", tabId);
   jouerEffetSonore("nav");
   const moreMenu = document.querySelector(".more-nav");
-  if (moreMenu) moreMenu.open = false;
+  if (moreMenu && moreMenu.open) {
+    const moreToggle = moreMenu.querySelector(".more-toggle");
+    const returnFocus = moreMenu.contains(document.activeElement);
+    moreMenu.open = false;
+    if (returnFocus && moreToggle && typeof moreToggle.focus === "function") {
+      moreToggle.focus({ preventScroll: true });
+    }
+  }
 
   const currentPage = document.querySelector("main.content .page.active");
   const destination = new URL(OMNI_PAGE_ROUTES[tabId], window.location.href);
   if (destination.pathname === window.location.pathname &&
       currentPage && currentPage.id === "page-" + tabId) {
-    const button = document.getElementById("btn-" + tabId);
-    if (button) button.classList.add("active");
+    actualiserNavigationOMNI(tabId);
     return;
   }
 
@@ -4082,6 +4115,7 @@ function switchTab(tabId, mettreAJourURL = true) {
 }
 
 window.onload = () => {
+  actualiserNavigationOMNI();
   chargerDonnees();
   initialiserContratsQuotidiens();
     // Restaurer le profil sauvegardé
