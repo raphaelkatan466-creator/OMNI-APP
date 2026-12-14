@@ -857,3 +857,15 @@ Précision sur le menu principal : la destination Jouer correspond à la page Pi
 - [x] Préserver la sauvegarde de jeu, les Points OMNI, les prix et les objets possédés.
 - [x] Ajouter des contrôles automatisés sur les niveaux atteints, les identifiants acquis, les doublons et la limite de trois.
 - [ ] Vérifier manuellement la sélection et la suppression d’un trophée sur téléphone et ordinateur.
+
+
+## Journal d’avancement — sélection « À LA UNE » de Nexor sur l’accueil (14 décembre 2026)
+
+- [x] Conserver la sélection immédiatement sous le bandeau « Joue. Crée. Explore. ».
+- [x] Renforcer l’identité éditoriale « La sélection de Nexor » et le titre « À LA UNE ».
+- [x] Créer un panneau premium dédié avec signature, édition, fond technique discret et profondeur visuelle.
+- [x] Harmoniser les trois cartes Arcade, Pizza Clicker et Cartes rares sans changer leurs destinations.
+- [x] Améliorer la hiérarchie des titres, les contrastes, la hauteur des visuels et l’alignement des boutons.
+- [x] Ajouter des effets néon et des transitions au survol tout en respectant les préférences de réduction des mouvements.
+- [x] Ajouter des tests de position, d’identité, de nombre de cartes, de responsive et d’accessibilité.
+- [ ] Vérifier manuellement le rendu de l’accueil sur ordinateur, tablette et téléphone.
