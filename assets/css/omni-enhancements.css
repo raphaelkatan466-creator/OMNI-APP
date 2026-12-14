@@ -1472,7 +1472,7 @@ body[data-omni-theme] .omni-profile-gallery-photo-actions button:disabled {
 .omni-community-message-form textarea:focus,.omni-password-recovery input:focus {
   border-color:rgba(103,232,249,.75);box-shadow:0 0 0 3px rgba(34,211,238,.1),0 0 18px rgba(56,189,248,.09);
 }
-#omni-auth-email,#omni-auth-password,#omni-auth-nickname {grid-column:1/-1}
+#omni-auth-email,#omni-auth-nickname {grid-column:1/-1}
 .omni-auth-submit {
   display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 18px;
   border:1px solid rgba(125,211,252,.45);border-radius:12px;color:#f0fdff;font-weight:900;letter-spacing:.02em;
