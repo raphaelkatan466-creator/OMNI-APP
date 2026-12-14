@@ -81,7 +81,7 @@ Après développement :
 - [ ] Ajouter les défis et événements en cours.
 - [ ] Ajouter les récompenses disponibles.
 - [x] Ajouter des raccourcis personnalisables sur le tableau de bord, jusqu’à neuf rubriques, enregistrés localement.
-- [x] Ajouter une recherche générale locale couvrant les pages, raccourcis et quinze mini-jeux, avec navigation clavier et recherche sans service externe.
+- [x] Ajouter une recherche générale locale couvrant les pages, raccourcis et seize mini-jeux, avec navigation clavier et recherche sans service externe.
 - [x] Ajouter un historique local des pages visitées, avec raccourcis sur l’accueil et effacement à la demande.
 - [ ] Améliorer la navigation mobile et les menus.
 - [ ] Uniformiser le comportement du bouton retour et des changements d'onglet.
@@ -165,8 +165,8 @@ Après développement :
 - [ ] Créer une page regroupant tous les jeux.
 - [x] Ajouter recherche, catégories et favoris (recherche Arcade, filtres par catégorie et favoris locaux).
 - [x] Ajouter une liste d'accès rapide aux quatre derniers jeux lancés.
-- [x] Ajouter un tableau Arcade de records et statistiques locales pour les quinze jeux, sans inventer de résultats lorsque le jeu ne suit pas encore ces données.
-- [x] Ajouter une aide contextuelle (objectif, commandes, astuce) pour chacun des quinze mini-jeux Arcade.
+- [x] Ajouter un tableau Arcade de records et statistiques locales pour les seize jeux, sans inventer de résultats lorsque le jeu ne suit pas encore ces données.
+- [x] Ajouter une aide contextuelle (objectif, commandes, astuce) pour chacun des seize mini-jeux Arcade.
 - [ ] Ajouter sauvegarde et reprise fiables.
 - [ ] Ajouter animations de victoire.
 - [ ] Ajouter réglages de son par jeu.
@@ -531,10 +531,10 @@ Le compte OMNI dispose maintenant d’un aperçu en direct du pseudonyme, de la 
 
 - [x] Ajout d'un panneau de confort avec trois tailles de texte, contraste renforcé, réduction des animations et masquage des ambiances visuelles. Les réglages sont conservés dans une clé locale distincte de la sauvegarde du jeu.
 - [x] Ajout d'un historique local des six dernières rubriques visitées sur le tableau de bord, avec raccourcis et bouton d'effacement.
-- [x] Ajout d'une aide contextuelle pour les quinze jeux Arcade : objectif, commandes et astuce.
+- [x] Ajout d'une aide contextuelle pour les seize jeux Arcade : objectif, commandes et astuce.
 - [x] Ajout de tests de normalisation, de limites, de confidentialité de stockage et de présence des douze aides ; syntaxe des nouveaux modules incluse dans CI et publication Pages.
 - [ ] Vérifier manuellement le panneau, les tailles de texte et les réglages de contraste sur téléphone, tablette et ordinateur.
-- [ ] Vérifier manuellement les guides en ouvrant chacun des quinze jeux dans un navigateur.
+- [ ] Vérifier manuellement les guides en ouvrant chacun des seize jeux dans un navigateur.
 
 
 ## Journal d'avancement — tenues sauvegardées
@@ -787,12 +787,12 @@ Précision sur le menu principal : la destination Jouer correspond à la page Pi
 
 ## Journal d’avancement — pages Arcade individuelles et lisibilité globale (13 décembre 2026)
 
-- [x] Transformer Arcade en catalogue de découverte plutôt qu'en page contenant les quinze jeux.
-- [x] Créer un fragment et une URL autonome pour chacun des quinze mini-jeux.
+- [x] Transformer Arcade en catalogue de découverte plutôt qu'en page contenant les seize jeux.
+- [x] Créer un fragment et une URL autonome pour chacun des seize mini-jeux.
 - [x] Conserver les moteurs, guides, records locaux, identifiants de sauvegarde et commandes existants.
 - [x] Rendre les scripts du jeu Snake sûrs lorsque son canvas est absent des autres pages autonomes.
 - [x] Renforcer globalement la taille et la visibilité des libellés, des titres de menu, des emojis et des images.
-- [x] Vérifier automatiquement les 34 pages générées et les alternatives textuelles des images.
+- [x] Vérifier automatiquement les 35 pages générées (19 rubriques et 16 jeux) et les alternatives textuelles des images.
 - [ ] Vérifier manuellement l'affichage et les interactions sur téléphone, tablette et ordinateur.
 
 
@@ -895,3 +895,14 @@ Précision sur le menu principal : la destination Jouer correspond à la page Pi
 - [x] Intégrer le jeu aux routes autonomes, au catalogue Arcade, aux favoris, à la recherche, aux guides, aux missions, aux trophées et aux statistiques.
 - [x] Ne modifier ni les Points OMNI, ni les prix, ni les sauvegardes des autres jeux.
 - [ ] Vérifier manuellement une partie complète sur téléphone et ordinateur.
+
+
+## Journal d’avancement — aide à la saisie des mots de passe et catalogue à 16 jeux (14 décembre 2026)
+
+- [x] Ajouter un contrôle accessible pour afficher ou masquer le mot de passe d’inscription et de récupération.
+- [x] Ajouter un indicateur local de longueur, sans envoyer ni enregistrer le mot de passe ailleurs.
+- [x] Expliquer que l’indicateur ne vérifie ni la réutilisation ni les mots de passe compromis.
+- [x] Respecter les réglages de réduction du mouvement et les interactions au clavier.
+- [x] Aligner la feuille de route avec les 16 mini-jeux et les 35 pages générées.
+- [x] Ajouter des tests de régression pour les nouveaux contrôles de saisie et les limites annoncées.
+- [ ] Vérifier manuellement les parcours de connexion, inscription et récupération avec les paramètres Auth réellement activés.
