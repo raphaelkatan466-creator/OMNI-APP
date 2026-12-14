@@ -91,8 +91,9 @@ Après développement :
 - [ ] Ajouter une biographie facultative, courte et modérée.
 - [ ] Ajouter une bannière de profil.
 - [ ] Ajouter des cadres et fonds de profil.
-- [ ] Ajouter des badges et titres visibles.
-- [ ] Ajouter un niveau général et des statistiques.
+- [x] Afficher un titre de niveau déjà atteint et jusqu’à trois trophées effectivement débloqués dans une vitrine privée locale.
+- [x] Afficher le niveau réel, l’XP décorative, les trophées et les badges de défis déjà obtenus.
+- [ ] Ajouter une bannière de profil publique synchronisée séparément, uniquement après revue de confidentialité.
 - [ ] Afficher les jeux favoris et les succès choisis.
 - [x] Prévoir un profil privé par défaut pour les nouveaux comptes ; la visibilité publique reste un choix explicite.
 - [x] Ajouter un aperçu avant validation du profil, actualisé en direct et respectant le réglage privé.
@@ -844,3 +845,15 @@ Précision sur le menu principal : la destination Jouer correspond à la page Pi
 - [x] Ajouter des tests automatisés de normalisation, restauration, changement et conservation locale.
 - [ ] Vérifier manuellement le changement de thème sur téléphone et ordinateur.
 - [ ] La bannière publique synchronisée, les cadres de profil et l’affichage public des titres restent à concevoir séparément.
+
+## Journal d’avancement — vitrine privée de profil (14 décembre 2026)
+
+- [x] Afficher le niveau réel et les statistiques de progression déjà calculées par OMNI.
+- [x] Permettre de choisir uniquement un titre correspondant à un niveau réellement atteint.
+- [x] Permettre de présenter jusqu’à trois trophées réellement débloqués, sans inventer ni attribuer de réussite.
+- [x] Restaurer les choix depuis deux clés locales indépendantes ; retirer automatiquement les trophées qui ne sont plus valides.
+- [x] Rafraîchir la vitrine après un nouveau trophée ou badge de défi et lors des mises à jour entre onglets.
+- [x] Ne synchroniser aucun choix vers Supabase et ne rien rendre public.
+- [x] Préserver la sauvegarde de jeu, les Points OMNI, les prix et les objets possédés.
+- [x] Ajouter des contrôles automatisés sur les niveaux atteints, les identifiants acquis, les doublons et la limite de trois.
+- [ ] Vérifier manuellement la sélection et la suppression d’un trophée sur téléphone et ordinateur.
