@@ -857,3 +857,15 @@ Précision sur le menu principal : la destination Jouer correspond à la page Pi
 - [x] Préserver la sauvegarde de jeu, les Points OMNI, les prix et les objets possédés.
 - [x] Ajouter des contrôles automatisés sur les niveaux atteints, les identifiants acquis, les doublons et la limite de trois.
 - [ ] Vérifier manuellement la sélection et la suppression d’un trophée sur téléphone et ordinateur.
+
+
+## Journal d’avancement — favoris Arcade dans la vitrine privée et animations du profil (14 décembre 2026)
+
+- [x] Réutiliser la liste existante `omni_arcade_favourites_v1` sans créer de seconde liste ni modifier les favoris enregistrés.
+- [x] Afficher jusqu’à quatre jeux favoris réels dans la vitrine privée du profil.
+- [x] Permettre de lancer directement chaque mini-jeu favori depuis Mon profil.
+- [x] Prévoir un état vide clair et un accès direct à l’Arcade pour gérer les favoris.
+- [x] Ajouter des animations d’apparition décalées, un mouvement flottant discret des icônes et des retours au survol.
+- [x] Respecter les réglages OMNI et système de réduction du mouvement.
+- [x] Ajouter des tests automatisés pour les identifiants, doublons, limites, accès direct, confidentialité et animations.
+- [ ] Vérifier manuellement la vitrine et le lancement des favoris sur téléphone, tablette et ordinateur.
