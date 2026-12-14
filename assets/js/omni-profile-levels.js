@@ -171,8 +171,8 @@
   }
   function initialize(){if(!window.OMNI_STATE)return;buildUI();installRefreshHooks();render();}
   window.OMNI_PROFILE_LEVELS_API=Object.freeze({
-    version:1,xpPerTrophy:XP_PER_TROPHY,xpPerBadge:XP_PER_BADGE,
-    levels:LEVELS,calculateLevel,normalizeCount:count
+    version:2,xpPerTrophy:XP_PER_TROPHY,xpPerBadge:XP_PER_BADGE,
+    levels:LEVELS,calculateLevel,normalizeCount:count,getCurrentSnapshot:readProgression
   });
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initialize,{once:true});
   else initialize();
