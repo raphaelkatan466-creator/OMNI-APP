@@ -43,6 +43,7 @@ export const OMNI_GAME_META = Object.freeze({
   "logic": { file: "puzzle-logique.html", title: "Puzzle Logique — Arcade OMNI", description: "Résous les grilles du Puzzle Logique." },
   "slide": { file: "puzzle-glissant.html", title: "Puzzle Glissant — Arcade OMNI", description: "Range les tuiles avec le Puzzle Glissant." },
   "memory-pro": { file: "memory-galaxy.html", title: "Memory Galaxy — Arcade OMNI", description: "Retrouve les paires cosmiques dans Memory Galaxy." },
+  "minesweeper": { file: "demineur.html", title: "Démineur Cyber — Arcade OMNI", description: "Repère les anomalies dans une grille de réflexion cyber." },
 });
 
 const BASE_URL = "https://raphaelkatan466-creator.github.io/OMNI-APP/";
