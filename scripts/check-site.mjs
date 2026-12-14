@@ -1133,17 +1133,34 @@ assert.ok(html.includes('href="./assets/css/omni-profile-showcase.css"') && html
 for (const id of [
   "omni-profile-showcase","omni-profile-showcase-title-select","omni-profile-showcase-title-name",
   "omni-profile-showcase-badge-select","omni-profile-showcase-badge-add","omni-profile-showcase-badges",
-  "omni-profile-showcase-status"
+  "omni-profile-showcase-favourites","omni-profile-favourites-open-arcade","omni-profile-showcase-status"
 ]) assert.ok(html.includes('id="' + id + '"'), "Élément de vitrine absent : " + id);
-assert.ok(profileShowcaseCss.includes(".omni-profile-showcase-stats") && profileShowcaseCss.includes("@media (max-width: 700px)"), "La vitrine doit s’adapter aux petits écrans.");
-assert.ok(profileShowcaseJs.includes("omni_profile_showcase_v1") && profileShowcaseJs.includes("omni_profile_selected_title_v1"), "Les choix de vitrine doivent être conservés séparément.");
+assert.ok(profileShowcaseCss.includes(".omni-profile-showcase-stats") && profileShowcaseCss.includes("@media (max-width: 700px)") && profileShowcaseCss.includes(".omni-profile-favourite-game"), "La vitrine et les favoris doivent s’adapter aux petits écrans.");
+assert.ok(profileShowcaseCss.includes("@keyframes omniProfileFavouriteIn") && profileShowcaseCss.includes("@keyframes omniProfileFavouriteFloat") && profileShowcaseCss.includes("body.omni-reduce-motion"), "Les cartes favorites doivent être animées et respecter la réduction des mouvements.");
+assert.ok(profileShowcaseJs.includes("omni_profile_showcase_v1") && profileShowcaseJs.includes("omni_profile_selected_title_v1") && profileShowcaseJs.includes("omni_arcade_favourites_v1"), "Les choix de vitrine et le stockage existant des favoris doivent être référencés séparément.");
 assert.ok(!profileShowcaseJs.includes("OMNI_SUPABASE_CLIENT") && !profileShowcaseJs.includes("omniPoints") && !profileShowcaseJs.includes("sauvegarderDonnees"), "La vitrine ne doit appeler aucun service cloud, modifier aucun Point OMNI ni réécrire la sauvegarde de jeu.");
 assert.ok(!profileShowcaseJs.includes("innerHTML"), "Les titres et badges doivent être rendus comme du texte.");
 const profileShowcaseSandbox = { window: {}, document: { readyState: "loading", addEventListener() {} } };
 runInNewContext(profileShowcaseJs, profileShowcaseSandbox);
 const profileShowcaseApi = profileShowcaseSandbox.window.OMNI_PROFILE_SHOWCASE_API;
-assert.ok(profileShowcaseApi && profileShowcaseApi.version === 1);
+assert.ok(profileShowcaseApi && profileShowcaseApi.version === 2);
 assert.equal(profileShowcaseApi.maxBadges, 3);
+assert.equal(profileShowcaseApi.maxFavourites, 4);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(profileShowcaseApi.normalizeFavouriteIds(
+    '["simon","snake","simon","unknown","memory","reflex","pong","2048"]'
+  ))),
+  ["simon","snake","memory","reflex"],
+  "Les favoris affichés doivent être dédupliqués, validés et limités à quatre."
+);
+assert.deepEqual(
+  JSON.parse(JSON.stringify(profileShowcaseApi.normalizeFavouriteIds(
+    ["memory-pro","script-inconnu","slide"], ["memory-pro","slide"]
+  ))),
+  ["memory-pro","slide"],
+  "Les identifiants de jeux inconnus ou absents du catalogue doivent être ignorés."
+);
+assert.deepEqual(JSON.parse(JSON.stringify(profileShowcaseApi.normalizeFavouriteIds("invalid"))), []);
 assert.deepEqual(
   JSON.parse(JSON.stringify(profileShowcaseApi.normalizeShowcaseIds(
     '["first-click","first-click","unknown","first-card","three-cards","six-cards","first-avatar"]',
@@ -1164,7 +1181,9 @@ assert.equal(profileShowcaseApi.normalizeTitleLevel(9, 4), 4, "Un titre non atte
 assert.equal(profileShowcaseApi.normalizeTitleLevel(-3, 4), 1);
 assert.equal(profileShowcaseApi.normalizeTitleLevel("bad", 4), 4);
 assert.ok(profileShowcaseJs.includes('addEventListener("omni:achievement-unlocked"') && profileShowcaseJs.includes('addEventListener("omni:mission-badge-unlocked"'), "La vitrine doit se rafraîchir quand les réussites locales progressent.");
-assert.ok(profileShowcaseJs.includes('addEventListener("storage"'), "La vitrine doit se rafraîchir lors des changements locaux entre onglets.");
+assert.ok(profileShowcaseJs.includes('addEventListener("storage"') && profileShowcaseJs.includes("FAVOURITES_KEY"), "La vitrine doit se rafraîchir lors des changements locaux entre onglets, y compris les favoris.");
+assert.ok(profileShowcaseJs.includes('ouvrirPageOMNI("arcade", "game-" + id)'), "Un favori doit ouvrir son mini-jeu depuis le profil.");
+assert.ok(!profileShowcaseJs.includes("setItem(FAVOURITES_KEY"), "La vitrine ne doit pas modifier la liste de favoris originale.");
 console.log("OMNI-APP : vitrine privée du profil, titres atteints, trophées acquis et limites locales vérifiés.");
 
 // CONFORT & ACCESSIBILITÉ — préférences locales, taille de texte et commandes inclusives.
