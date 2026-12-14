@@ -222,6 +222,39 @@ runInNewContext(navigationSyncSource + "\nactualiserNavigationOMNI('arcade');", 
 assert.ok(navButton("arcade").classes.has("active") && navButton("arcade").attributes["aria-current"] === "page", "Un onglet principal activé doit recevoir aria-current.");
 assert.ok(!moreToggleControl.classes.has("active"), "Le bouton Plus ne doit pas rester actif lorsqu’un onglet principal est sélectionné.");
 assert.ok(js.includes("const returnFocus = moreMenu.contains(document.activeElement)") && js.includes('moreToggle.focus({ preventScroll: true })'), "La fermeture du menu Plus doit rendre le focus à son bouton déclencheur.");
+const switchFunctionStart = js.indexOf("function switchTab(tabId, mettreAJourURL = true)");
+const switchFunctionEnd = js.indexOf("\nwindow.onload", switchFunctionStart);
+assert.ok(switchFunctionStart >= 0 && switchFunctionEnd > switchFunctionStart, "La fonction de navigation doit pouvoir être isolée pour les tests.");
+const switchFunctionSource = js.slice(switchFunctionStart, switchFunctionEnd);
+const menuItemFocus = {};
+const moreToggleFocus = { focus() { navigationFocusDocument.activeElement = moreToggleFocus; } };
+const moreDetails = {
+  open: true,
+  contains(node) { return node === menuItemFocus; },
+  querySelector(selector) { return selector === ".more-toggle" ? moreToggleFocus : null; }
+};
+const navigationFocusDocument = {
+  activeElement: menuItemFocus,
+  querySelector(selector) {
+    if (selector === ".more-nav") return moreDetails;
+    if (selector === "main.content .page.active") return { id: "page-profile" };
+    return null;
+  }
+};
+const navigationCalls = [];
+const switchFocusSandbox = {
+  OMNI_PAGE_ROUTES: { profile: "./profile.html" },
+  URL,
+  window: { location: { href: "https://omni.test/profile.html", pathname: "/profile.html" } },
+  document: navigationFocusDocument,
+  ajouterProgressionContratOMNI() {},
+  jouerEffetSonore() {},
+  actualiserNavigationOMNI(tab) { navigationCalls.push(tab); }
+};
+runInNewContext(switchFunctionSource + "\nswitchTab('profile');", switchFocusSandbox);
+assert.equal(moreDetails.open, false, "Choisir une rubrique dans Plus doit fermer le menu.");
+assert.equal(navigationFocusDocument.activeElement, moreToggleFocus, "La fermeture de Plus doit rendre le focus à son déclencheur.");
+assert.deepEqual(navigationCalls, ["profile"], "La sélection d’une rubrique active déjà ouverte doit synchroniser l’onglet sans changer de page.");
 assert.ok(js.includes("actualiserNavigationOMNI();") && !html.includes("this.closest('details').open=false"), "L’état actif de navigation doit être restauré au chargement sans fermer le menu hors du gestionnaire central.");
 const routeTargets = [...html.matchAll(/switchTab\(['"]([a-z0-9-]+)['"]\)/g)].map(match => match[1]);
 assert.ok(routeTargets.every(tab => pageIds.includes(tab)), "Aucun raccourci de navigation ne doit pointer vers une page absente.");
